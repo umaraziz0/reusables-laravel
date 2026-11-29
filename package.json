@@ -50,7 +50,7 @@
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
-    "@typescript-eslint/parser": "^8.73.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.6.0",
     "concurrently": "^10.0.7",
