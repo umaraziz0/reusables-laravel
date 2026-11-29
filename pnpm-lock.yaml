@@ -192,11 +192,11 @@ importers:
         specifier: ^1.73.0
         version: 1.73.0(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
       '@tanstack/vue-query':
-        specifier: ^5.107.1
-        version: 5.107.1(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
+        specifier: ^5.108.4
+        version: 5.108.4(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
       '@tanstack/vue-query-devtools':
         specifier: ^6.4.1
-        version: 6.4.1(@tanstack/vue-query@5.107.1(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)))(csstype@3.2.3)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
+        version: 6.4.1(@tanstack/vue-query@5.108.4(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)))(csstype@3.2.3)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
@@ -1438,6 +1438,9 @@ packages:
   '@tanstack/query-core@5.107.1':
     resolution: {integrity: sha512-PSyAik11oQBEVOiVy5hjZWHmoUqOXqK1WYy4v55mcxozEfKaQgpUMsgnXhWjuESzSht8JfzqMS1m6M/9CpNgvg==}
 
+  '@tanstack/query-core@5.108.4':
+    resolution: {integrity: sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==}
+
   '@tanstack/query-devtools@5.107.1':
     resolution: {integrity: sha512-cZvgIPNvsh57mM3yTTwuL2GUMmMp5XR+3k5r2UJDyStmPYCqSwZf8z7OulgA4X8vISziAG5PoykbQ1q+2zemdA==}
 
@@ -1455,8 +1458,8 @@ packages:
       '@tanstack/vue-query': ^5.107.1
       vue: ^3.3.0
 
-  '@tanstack/vue-query@5.107.1':
-    resolution: {integrity: sha512-O08F25JtbFDWJwEUjQNgSFRhkAXjlrAIUe0o06LfHC5agyNaxgzK9VUqjONu/BOUckARYdlXxSS7KIiKWeWlRw==}
+  '@tanstack/vue-query@5.108.4':
+    resolution: {integrity: sha512-yvvIjGz3g8vxN+CCBFS7HC6o+RtIsMtgTQFbXsxxeNjOro219CT+55peW6APpGlkxU9FZGIVy6KuNgWlL7agnQ==}
     peerDependencies:
       '@vue/composition-api': ^1.1.2
       vue: ^2.6.0 || ^3.3.0
@@ -3472,10 +3475,12 @@ packages:
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.19.0:
     resolution: {integrity: sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
@@ -4328,6 +4333,8 @@ snapshots:
 
   '@tanstack/query-core@5.107.1': {}
 
+  '@tanstack/query-core@5.108.4': {}
+
   '@tanstack/query-devtools@5.107.1(csstype@3.2.3)':
     dependencies:
       '@kobalte/core': 0.13.14(solid-js@1.9.19)
@@ -4352,18 +4359,18 @@ snapshots:
 
   '@tanstack/virtual-core@3.19.11': {}
 
-  '@tanstack/vue-query-devtools@6.4.1(@tanstack/vue-query@5.107.1(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)))(csstype@3.2.3)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))':
+  '@tanstack/vue-query-devtools@6.4.1(@tanstack/vue-query@5.108.4(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)))(csstype@3.2.3)(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))':
     dependencies:
       '@tanstack/query-devtools': 5.107.1(csstype@3.2.3)
-      '@tanstack/vue-query': 5.107.1(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
+      '@tanstack/vue-query': 5.108.4(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
       vue: 3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)
     transitivePeerDependencies:
       - csstype
 
-  '@tanstack/vue-query@5.107.1(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))':
+  '@tanstack/vue-query@5.108.4(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))':
     dependencies:
       '@tanstack/match-sorter-utils': 9.2.6
-      '@tanstack/query-core': 5.107.1
+      '@tanstack/query-core': 5.108.4
       '@vue/devtools-api': 6.6.4
       vue: 3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2)
       vue-demi: 0.14.10(vue@3.5.45(typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2))
