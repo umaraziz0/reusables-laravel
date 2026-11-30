@@ -26,18 +26,6 @@ Fix a failing test by fixing the code, or by correcting what the test asserts an
 
 Rule descriptions: `docs/agents/sloppy-rules.md`.
 
-=== .ai/vite-doctor rules ===
-
-# Vite Doctor
-
-Vite Doctor checks the Vue code for framework bugs that Oxlint misses. `pnpm run check` runs it as `pnpm run check:doctor`, and the lefthook pre-commit hook runs it on changed lines.
-
-Before finishing a change to `resources/js`, run `pnpm exec vite-doctor . --changed --format agent` and fix the findings your change introduced. For commits already on a branch, use `--since <base-ref>` (for example `--since main`) in place of `--changed`. Use the `doctor` skill for the workflow.
-
-Suppress a finding only when it is a false positive, on the line above, with a reason: `<!-- doctor-disable-next-line <rule> -- <reason> -->` in a template, `// doctor-disable-next-line <rule> -- <reason>` in script code. Excluded paths live in `doctor.config.json`.
-
-Never run `pnpm doctor`: it runs pnpm's own health check, not Vite Doctor.
-
 === .ai/vite-plus rules ===
 
 # Vite+
@@ -46,7 +34,7 @@ The frontend toolchain is Vite+, a global CLI called `vp` that wraps Vite, Rolld
 
 ## Built-in commands vs scripts
 
-`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs ESLint on Vue templates. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
+`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs Vize's Vue linter through `vize-vp-task lint`. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
 
 ## Running scripts
 
@@ -64,7 +52,7 @@ Run `vp toolchain` to show versions in the active Vite+ release, and `vp toolcha
 ## Review checklist
 
 - Run `vp install` after pulling remote changes. It uses the pnpm version pinned in `package.json`.
-- Run `vp run check` (format, lint, type check, Vue template lint), `vp run types:check` (vue-tsc for `.vue` files) and `vp test`.
+- Run `vp run check` (format, Oxlint with type check, Vize Vue template lint), `vp run types:check` (`tsrs` with the Vize content mapper for `.vue` files) and `vp test`.
 - If setup, runtime or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 === .ai/wayfinder-generate rules ===

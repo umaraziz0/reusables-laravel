@@ -106,10 +106,13 @@ defineOptions({
   </div>
 
   <ManageTwoFactor
-    :canManageTwoFactor="canManageTwoFactor"
-    :requiresConfirmation="requiresConfirmation"
-    :twoFactorEnabled="twoFactorEnabled"
+    :can-manage-two-factor="canManageTwoFactor"
+    :requires-confirmation="requiresConfirmation"
+    :two-factor-enabled="twoFactorEnabled"
   />
 
-  <ManagePasskeys :canManagePasskeys="canManagePasskeys" :passkeys="passkeys" />
+  <ManagePasskeys
+    :can-manage-passkeys="canManagePasskeys"
+    :passkeys="passkeys"
+  />
 </template>

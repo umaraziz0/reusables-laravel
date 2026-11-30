@@ -33,7 +33,7 @@ const getDefaultPasskeyName = () => {
   return [browser, os].filter(Boolean).join(' on ') || '';
 };
 
-const name = ref(getDefaultPasskeyName());
+const name = ref('');
 
 const showForm = ref(false);
 
@@ -57,6 +57,12 @@ const handleSubmit = async (event: Event) => {
   await register(name.value);
 };
 
+const openForm = () => {
+  name.value = getDefaultPasskeyName();
+
+  showForm.value = true;
+};
+
 const handleCancel = () => {
   showForm.value = false;
 
@@ -69,7 +75,7 @@ const handleCancel = () => {
     Passkeys are not supported in this browser.
   </div>
 
-  <Button v-else-if="!showForm" variant="outline" @click="showForm = true">
+  <Button v-else-if="!showForm" variant="outline" @click="openForm">
     Add passkey
   </Button>
 

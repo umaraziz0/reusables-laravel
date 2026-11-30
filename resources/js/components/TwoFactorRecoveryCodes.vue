@@ -71,7 +71,7 @@ onMounted(async () => {
           method="post"
           :options="{ preserveScroll: true }"
           @success="fetchRecoveryCodes"
-          #default="{ processing }"
+          v-slot="{ processing }"
         >
           <Button variant="secondary" type="submit" :disabled="processing">
             <RefreshCw /> Regenerate Codes
@@ -99,9 +99,11 @@ onMounted(async () => {
                 class="h-4 animate-pulse rounded bg-muted-foreground/20"
               ></div>
             </div>
-            <div v-else v-for="(code, index) in recoveryCodesList" :key="index">
-              {{ code }}
-            </div>
+            <template v-else>
+              <div v-for="(code, index) in recoveryCodesList" :key="index">
+                {{ code }}
+              </div>
+            </template>
           </div>
           <p class="text-xs text-muted-foreground select-none">
             Each recovery code can be used once to access your account and will

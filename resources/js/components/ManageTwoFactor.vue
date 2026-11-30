@@ -55,7 +55,7 @@ onUnmounted(() => clearTwoFactorAuthData());
           v-else
           v-bind="enable.form()"
           @success="showSetupModal = true"
-          #default="{ processing }"
+          v-slot="{ processing }"
         >
           <Button type="submit" :disabled="processing"> Enable 2FA </Button>
         </Form>
@@ -69,7 +69,7 @@ onUnmounted(() => clearTwoFactorAuthData());
       </p>
 
       <div class="relative inline">
-        <Form v-bind="disable.form()" #default="{ processing }">
+        <Form v-bind="disable.form()" v-slot="{ processing }">
           <Button variant="destructive" type="submit" :disabled="processing">
             Disable 2FA
           </Button>
@@ -80,9 +80,9 @@ onUnmounted(() => clearTwoFactorAuthData());
     </div>
 
     <TwoFactorSetupModal
-      v-model:isOpen="showSetupModal"
-      :requiresConfirmation="requiresConfirmation"
-      :twoFactorEnabled="twoFactorEnabled"
+      v-model:is-open="showSetupModal"
+      :requires-confirmation="requiresConfirmation"
+      :two-factor-enabled="twoFactorEnabled"
     />
   </div>
 </template>

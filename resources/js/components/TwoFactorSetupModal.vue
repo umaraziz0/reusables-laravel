@@ -168,7 +168,7 @@ watch(
                   <Spinner class="size-6" />
                 </div>
                 <div v-else class="relative z-10 overflow-hidden border p-5">
-                  <!-- doctor-disable-next-line vue/security/restrict-v-html -- Fortify renders this QR code SVG on the server; it holds no user input. -->
+                  <!-- oxlint-disable-next-line vue/no-v-html -- Fortify renders this QR code SVG on the server; it holds no user input. -->
                   <div
                     v-html="qrCodeSvg"
                     class="flex aspect-square size-full items-center justify-center"
@@ -210,6 +210,7 @@ watch(
                   <input
                     type="text"
                     readonly
+                    aria-label="Manual setup key"
                     :value="manualSetupKey"
                     class="h-full w-full bg-background p-3 text-foreground"
                   />
@@ -234,7 +235,7 @@ watch(
             reset-on-error
             @finish="code = ''"
             @success="isOpen = false"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors: formErrors, processing }"
           >
             <input type="hidden" name="code" :value="code" />
             <div ref="pinInputContainerRef" class="relative w-full space-y-3">
@@ -256,7 +257,7 @@ watch(
                     />
                   </InputOTPGroup>
                 </InputOTP>
-                <InputError :message="errors?.code" />
+                <InputError :message="formErrors?.code" />
               </div>
 
               <div class="flex w-full items-center space-x-5">
