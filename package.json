@@ -13,7 +13,7 @@
     "check": "vp check && pnpm run check:doctor",
     "check:doctor": "vite-doctor . --max-warnings 0",
     "check:fix": "vp check --fix",
-    "types:check": "tsc --runExternalCode --noEmit -p tsconfig.types.json",
+    "types:check": "tsrs --runExternalCode --noEmit -p tsconfig.types.json",
     "test": "vp test",
     "preinstall": "npx only-allow pnpm"
   },
@@ -62,6 +62,7 @@
     "prettier-plugin-blade": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss-debug-screens": "^3.0.1",
+    "tsrs": "7.1.0-beta.tsrs3",
     "typescript": "7.1.0-beta",
     "vite": "catalog:",
     "vite-doctor": "^0.1.3",

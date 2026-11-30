@@ -332,7 +332,7 @@ The lint job validates code quality and formatting:
 
 - **Vite+**: Runs unified frontend formatting, lint (Cloudflare Oxlint preset, landmines), and security checks (`pnpm run check`)
 - **Wayfinder**: Regenerates frontend routes and actions (`php artisan wayfinder:generate --with-form`)
-- **TypeScript + Vize**: Type-checks the frontend, including `.vue` files (`pnpm run types:check`)
+- **tsrs + Vize**: Type-checks the frontend, including `.vue` files (`pnpm run types:check`)
 
 #### Tests Job
 
