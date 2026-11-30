@@ -131,10 +131,6 @@ export default defineConfig(
         plugins: ['unicorn', 'typescript', 'oxc', 'vue'],
         jsPlugins: [
           {
-            name: 'shadcn',
-            specifier: '@shadcn/lint',
-          },
-          {
             name: 'security',
             specifier: 'eslint-plugin-security',
           },
@@ -171,12 +167,6 @@ export default defineConfig(
           typeCheck: true,
         },
         rules: {
-          'shadcn/no-restyle': ['off', { allow: ['layout'] }],
-          'shadcn/no-raw-colors': 'error',
-          'shadcn/no-arbitrary-values': 'off',
-          'shadcn/no-inline-styles': 'off',
-          'shadcn/no-unknown-classes': 'error',
-          'shadcn/require-static-classes': 'off',
           'security/detect-buffer-noassert': 'warn',
           'security/detect-child-process': 'warn',
           'security/detect-disable-mustache-escape': 'warn',
