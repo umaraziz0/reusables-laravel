@@ -118,7 +118,7 @@ const rightNavItems: Array<NavItem> = [
                   </Link>
                 </nav>
                 <div class="flex flex-col space-y-4">
-                  <!-- eslint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
+                  <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
                   <a
                     v-for="item in rightNavItems"
                     :key="item.title"
@@ -134,7 +134,7 @@ const rightNavItems: Array<NavItem> = [
                     />
                     <span>{{ item.title }}</span>
                   </a>
-                  <!-- eslint-enable vue/no-unsafe-url -->
+                  <!-- oxlint-enable vue/no-unsafe-url -->
                 </div>
               </div>
             </SheetContent>
@@ -199,7 +199,7 @@ const rightNavItems: Array<NavItem> = [
                         as-child
                         class="group h-9 w-9 cursor-pointer"
                       >
-                        <!-- eslint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
+                        <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
                         <a
                           :href="toUrl(item.href)"
                           target="_blank"
@@ -211,7 +211,7 @@ const rightNavItems: Array<NavItem> = [
                             class="size-5 opacity-80 group-hover:opacity-100"
                           />
                         </a>
-                        <!-- eslint-enable vue/no-unsafe-url -->
+                        <!-- oxlint-enable vue/no-unsafe-url -->
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent>

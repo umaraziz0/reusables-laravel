@@ -168,7 +168,7 @@ watch(
                   <Spinner class="size-6" />
                 </div>
                 <div v-else class="relative z-10 overflow-hidden border p-5">
-                  <!-- eslint-disable-next-line vue/no-v-html -- Fortify renders this QR code SVG on the server; it holds no user input. -->
+                  <!-- oxlint-disable-next-line vue/no-v-html -- Fortify renders this QR code SVG on the server; it holds no user input. -->
                   <div
                     v-html="qrCodeSvg"
                     class="flex aspect-square size-full items-center justify-center"

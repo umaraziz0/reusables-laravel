@@ -29,7 +29,7 @@ defineProps<Props>();
             class="text-sidebar-foreground hover:text-sidebar-accent-foreground"
             as-child
           >
-            <!-- eslint-disable vue/no-unsafe-url -- footer items are hard-coded links passed by the app, not user input. -->
+            <!-- oxlint-disable vue/no-unsafe-url -- footer items are hard-coded links passed by the app, not user input. -->
             <a
               :href="toUrl(item.href)"
               target="_blank"
@@ -38,7 +38,7 @@ defineProps<Props>();
               <component :is="item.icon" />
               <span>{{ item.title }}</span>
             </a>
-            <!-- eslint-enable vue/no-unsafe-url -->
+            <!-- oxlint-enable vue/no-unsafe-url -->
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
