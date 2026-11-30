@@ -210,6 +210,7 @@ watch(
                   <input
                     type="text"
                     readonly
+                    aria-label="Manual setup key"
                     :value="manualSetupKey"
                     class="h-full w-full bg-background p-3 text-foreground"
                   />
@@ -234,7 +235,7 @@ watch(
             reset-on-error
             @finish="code = ''"
             @success="isOpen = false"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors: formErrors, processing }"
           >
             <input type="hidden" name="code" :value="code" />
             <div ref="pinInputContainerRef" class="relative w-full space-y-3">
@@ -256,7 +257,7 @@ watch(
                     />
                   </InputOTPGroup>
                 </InputOTP>
-                <InputError :message="errors?.code" />
+                <InputError :message="formErrors?.code" />
               </div>
 
               <div class="flex w-full items-center space-x-5">

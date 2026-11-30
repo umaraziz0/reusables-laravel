@@ -62,7 +62,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
         class="space-y-4"
         reset-on-error
         @error="code = ''"
-        #default="{ errors, processing, clearErrors }"
+        v-slot="{ errors, processing, clearErrors }"
       >
         <input type="hidden" name="code" :value="code" />
         <div
@@ -108,7 +108,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
         v-bind="store.form()"
         class="space-y-4"
         reset-on-error
-        #default="{ errors, processing, clearErrors }"
+        v-slot="{ errors, processing, clearErrors }"
       >
         <Input
           name="recovery_code"
