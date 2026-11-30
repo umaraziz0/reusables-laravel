@@ -83,7 +83,7 @@ pre-commit:
     - name: Typecheck FE
       tags:
         - frontend
-      run: pnpm exec vue-tsc --noEmit
+      run: pnpm run types:check
       glob: '**/*.{ts,vue}'
 
     - name: Lint BE (PHPStan)

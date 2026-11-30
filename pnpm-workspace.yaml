@@ -1,6 +1,5 @@
 overrides:
   'vite@*': 'catalog:'
-  typescript: 'npm:typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2'
 ignoreScripts: true
 publicHoistPattern:
   - '@inertiajs/core'

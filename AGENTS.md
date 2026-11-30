@@ -64,7 +64,7 @@ Run `vp toolchain` to show versions in the active Vite+ release, and `vp toolcha
 ## Review checklist
 
 - Run `vp install` after pulling remote changes. It uses the pnpm version pinned in `package.json`.
-- Run `vp run check` (format, lint, type check, Vite Doctor), `vp run types:check` (vue-tsc for `.vue` files) and `vp test`.
+- Run `vp run check` (format, lint, type check, Vite Doctor), `vp run types:check` (`tsc` with the Vize content mapper for `.vue` files) and `vp test`.
 - If setup, runtime or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 === .ai/wayfinder-generate rules ===

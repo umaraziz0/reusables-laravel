@@ -49,6 +49,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 #### Linting & Formatting
 
 - [Vite+](https://viteplus.dev/guide) - unified frontend formatter and linter, using the [@cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) preset, [landmines](https://github.com/interfere-inc/landmines) test-honesty rules, and security checks ([security](https://github.com/eslint-community/eslint-plugin-security), [no-secrets](https://github.com/nickdeis/eslint-plugin-no-secrets) and [no-unsanitized](https://github.com/mozilla/eslint-plugin-no-unsanitized) as Oxlint JS plugins)
+- [Vize](https://vizejs.dev/) - Vue SFC compilation (Vite plugin) and `.vue` type checking through the TypeScript 7.1 content mapper
 
 #### Data Fetching
 
@@ -331,7 +332,7 @@ The lint job validates code quality and formatting:
 
 - **Vite+**: Runs unified frontend formatting, lint (Cloudflare Oxlint preset, landmines), and security checks (`pnpm run check`)
 - **Wayfinder**: Regenerates frontend routes and actions (`php artisan wayfinder:generate --with-form`)
-- **vue-tsc**: Type-checks the frontend (`pnpm run types:check`)
+- **TypeScript + Vize**: Type-checks the frontend, including `.vue` files (`pnpm run types:check`)
 
 #### Tests Job
 

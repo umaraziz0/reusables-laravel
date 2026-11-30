@@ -3,7 +3,7 @@ import inertia from '@inertiajs/vite';
 import landminesRecommended from '@interfere/landmines/configs/recommended.json' with { type: 'json' };
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
-import vue from '@vitejs/plugin-vue';
+import { vize } from '@vizejs/vite-plugin';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus';
@@ -61,7 +61,7 @@ export default defineConfig({
     }),
     inertia(),
     tailwindcss(),
-    vue({
+    vize({
       template: {
         transformAssetUrls: {
           base: undefined,
