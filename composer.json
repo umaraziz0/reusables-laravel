@@ -5,7 +5,7 @@
   "description": "A collection of reusable components, sections, services, methods, etc for Laravel / Vue projects.",
   "license": "MIT",
   "require": {
-    "php": "^8.5",
+    "php": "^8.6",
     "beyondcode/laravel-self-diagnosis": "^3.1",
     "dedoc/scramble": "^0.13.55",
     "doctrine/dbal": "^4.6.0",
@@ -147,7 +147,7 @@
   },
   "config": {
     "platform": {
-      "php": "8.5"
+      "php": "8.6"
     },
     "optimize-autoloader": true,
     "preferred-install": "dist",
