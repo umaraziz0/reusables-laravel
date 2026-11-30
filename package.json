@@ -10,9 +10,8 @@
     "build:ssr": "vp build --ssr",
     "preview": "vp preview",
     "dev": "vp dev",
-    "check": "vp check && pnpm run check:doctor",
-    "check:doctor": "vite-doctor . --max-warnings 0",
-    "check:fix": "vp check --fix",
+    "check": "vp fmt --check && vize-vp-task lint",
+    "check:fix": "vp fmt && vize-vp-task lint:fix",
     "types:check": "tsrs --runExternalCode --noEmit -p tsconfig.types.json",
     "test": "vp test",
     "preinstall": "npx only-allow pnpm"
@@ -65,7 +64,6 @@
     "tsrs": "7.1.0-beta.tsrs3",
     "typescript": "7.1.0-beta",
     "vite": "catalog:",
-    "vite-doctor": "^0.1.3",
     "vite-plus": "catalog:",
     "vize": "0.815.0"
   },

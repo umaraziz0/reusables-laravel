@@ -1,6 +1,5 @@
 /.phpunit.cache
 /bootstrap/ssr
-/.vite-doctor
 
 /node_modules
 

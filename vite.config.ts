@@ -4,6 +4,7 @@ import landminesRecommended from '@interfere/landmines/configs/recommended.json'
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import { vize } from '@vizejs/vite-plugin';
+import { vitePlusConfig } from '@vizejs/vite-plugin/vite-plus';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus';
@@ -45,215 +46,247 @@ const disabledReactRules = Object.fromEntries(
     .map((rule) => [rule, 'off' as const]),
 );
 
-export default defineConfig({
-  define: {
-    __COMPONENT_PREVIEWS__: JSON.stringify(isComponentPreviewsEnabled),
-  },
-  plugins: lazyPlugins(() => [
-    laravel({
-      input: ['resources/css/app.css', 'resources/js/app.ts'],
-      refresh: true,
-      fonts: [
-        bunny('Instrument Sans', {
-          weights: [400, 500, 600],
+/**
+ * Vize's Vite+ integration adds its native Vue linter (run by
+ * `vize-vp-task lint`) and turns off the Oxlint `vue/*` rules it overlaps.
+ * The compiler stays in `lazyPlugins` below.
+ *
+ * - `fmt: false` keeps `.vue` formatting with Oxfmt, which sorts Tailwind
+ *   classes and imports.
+ * - `check: false` keeps Vize's packaged checker (`vize check`) out of its
+ *   tasks, including `lint` with `lint.vue.typecheck`. It reports errors
+ *   from `node_modules` sources, so `types:check` runs tsrs with the Vize
+ *   content mapper instead.
+ */
+const vizeIntegration = { fmt: false, check: false } as const;
+
+export default defineConfig(
+  await vitePlusConfig(
+    {
+      compiler: false,
+      define: {
+        __COMPONENT_PREVIEWS__: JSON.stringify(isComponentPreviewsEnabled),
+      },
+      plugins: lazyPlugins(() => [
+        laravel({
+          input: ['resources/css/app.css', 'resources/js/app.ts'],
+          refresh: true,
+          fonts: [
+            bunny('Instrument Sans', {
+              weights: [400, 500, 600],
+            }),
+          ],
         }),
-      ],
-    }),
-    inertia(),
-    tailwindcss(),
-    vize({
-      template: {
-        transformAssetUrls: {
-          base: undefined,
-          includeAbsolute: false,
+        inertia(),
+        tailwindcss(),
+        vize({
+          template: {
+            transformAssetUrls: {
+              base: undefined,
+              includeAbsolute: false,
+            },
+          },
+        }),
+        wayfinder({
+          formVariants: true,
+        }),
+      ]),
+      server: {
+        watch: {
+          ignored: [
+            '**/.ai/**',
+            '**/.agents/**',
+            '**/.claude/**',
+            '**/.cursor/**',
+            '**/.junie/**',
+            '**/vendor/**',
+          ],
+        },
+        hmr: {
+          host: 'localhost', // Use localhost (IPv4) for HMR to avoid IPv6 CSP parsing issues
         },
       },
-    }),
-    wayfinder({
-      formVariants: true,
-    }),
-  ]),
-  server: {
-    watch: {
-      ignored: [
-        '**/.ai/**',
-        '**/.agents/**',
-        '**/.claude/**',
-        '**/.cursor/**',
-        '**/.junie/**',
-        '**/vendor/**',
-      ],
-    },
-    hmr: {
-      host: 'localhost', // Use localhost (IPv4) for HMR to avoid IPv6 CSP parsing issues
-    },
-  },
-  lint: {
-    extends: [cloudflare],
-    env: cloudflare.env,
-    ignorePatterns: [
-      ...cloudflare.ignorePatterns,
-      'vendor/**',
-      'node_modules/**',
-      'public/**',
-      'bootstrap/ssr/**',
-      'tailwind.config.js',
-      'resources/js/actions/**',
-      'resources/js/components/ui/**',
-      'resources/js/routes/**',
-      'resources/js/wayfinder/**',
-      'reports/**',
-      '.agents/**',
-      '.claude/**',
-      '.codex/**',
-      '.cursor/**',
-      '.pi/**',
-      '.ai/**',
-    ],
-    plugins: ['unicorn', 'typescript', 'oxc', 'vue'],
-    jsPlugins: [
-      {
-        name: 'shadcn',
-        specifier: '@shadcn/lint',
-      },
-      {
-        name: 'security',
-        specifier: 'eslint-plugin-security',
-      },
-      {
-        name: 'no-unsanitized',
-        specifier: 'eslint-plugin-no-unsanitized',
-      },
-      {
-        name: 'no-secrets',
-        specifier: 'eslint-plugin-no-secrets',
-      },
-      {
-        name: 'landmines',
-        specifier: '@interfere/landmines',
-      },
-    ],
-    categories: {
-      correctness: 'error',
-    },
-    options: {
-      denyWarnings: true,
-      typeAware: true,
-      typeCheck: true,
-    },
-    rules: {
-      'shadcn/no-restyle': ['off', { allow: ['layout'] }],
-      'shadcn/no-raw-colors': 'error',
-      'shadcn/no-arbitrary-values': 'off',
-      'shadcn/no-inline-styles': 'off',
-      'shadcn/no-unknown-classes': 'error',
-      'shadcn/require-static-classes': 'off',
-      'security/detect-buffer-noassert': 'warn',
-      'security/detect-child-process': 'warn',
-      'security/detect-disable-mustache-escape': 'warn',
-      'security/detect-eval-with-expression': 'warn',
-      'security/detect-new-buffer': 'warn',
-      'security/detect-no-csrf-before-method-override': 'warn',
-      'security/detect-non-literal-fs-filename': 'warn',
-      'security/detect-non-literal-regexp': 'warn',
-      'security/detect-non-literal-require': 'warn',
-      'security/detect-object-injection': 'off',
-      'security/detect-possible-timing-attacks': 'warn',
-      'security/detect-pseudoRandomBytes': 'warn',
-      'security/detect-unsafe-regex': 'warn',
-      'security/detect-bidi-characters': 'warn',
-      'no-unsanitized/property': 'error',
-      'no-unsanitized/method': 'error',
-      ...landminesRules,
-      'landmines/padding-between-statements': 'error',
-      ...disabledReactRules,
-      // Hex values here are code points, which read better ungrouped.
-      'unicorn/numeric-separators-style': [
-        'error',
-        { hexadecimal: { onlyIfContainsSeparator: true } },
-      ],
-    },
-    overrides: [
-      {
-        files: ['resources/js/**/*.vue'],
+      lint: {
+        extends: [cloudflare],
+        env: cloudflare.env,
+        ignorePatterns: [
+          ...cloudflare.ignorePatterns,
+          'vendor/**',
+          'node_modules/**',
+          'public/**',
+          'bootstrap/ssr/**',
+          'tailwind.config.js',
+          'resources/js/actions/**',
+          'resources/js/components/ui/**',
+          'resources/js/routes/**',
+          'resources/js/wayfinder/**',
+          'reports/**',
+          '.agents/**',
+          '.claude/**',
+          '.codex/**',
+          '.cursor/**',
+          '.pi/**',
+          '.ai/**',
+        ],
+        plugins: ['unicorn', 'typescript', 'oxc', 'vue'],
+        jsPlugins: [
+          {
+            name: 'shadcn',
+            specifier: '@shadcn/lint',
+          },
+          {
+            name: 'security',
+            specifier: 'eslint-plugin-security',
+          },
+          {
+            name: 'no-unsanitized',
+            specifier: 'eslint-plugin-no-unsanitized',
+          },
+          {
+            name: 'no-secrets',
+            specifier: 'eslint-plugin-no-secrets',
+          },
+          {
+            name: 'landmines',
+            specifier: '@interfere/landmines',
+          },
+        ],
+        vue: {
+          preset: 'recommended',
+          maxWarnings: 0,
+          rules: {
+            // Oxfmt owns attribute layout, and the starter kit keeps `props.x`.
+            'vue/attribute-order': 'off',
+            'script/define-props-destructuring': 'off',
+            // Oxfmt picks attribute quotes, so values holding `"` stay single-quoted.
+            'vue/html-quotes': 'off',
+          },
+        },
+        categories: {
+          correctness: 'error',
+        },
+        options: {
+          denyWarnings: true,
+          typeAware: true,
+          typeCheck: true,
+        },
         rules: {
-          // Vue compiler macros (defineProps, defineModel, ...) are not
-          // globals; typeCheck already reports undefined names.
-          'no-undef': 'off',
+          'shadcn/no-restyle': ['off', { allow: ['layout'] }],
+          'shadcn/no-raw-colors': 'error',
+          'shadcn/no-arbitrary-values': 'off',
+          'shadcn/no-inline-styles': 'off',
+          'shadcn/no-unknown-classes': 'error',
+          'shadcn/require-static-classes': 'off',
+          'security/detect-buffer-noassert': 'warn',
+          'security/detect-child-process': 'warn',
+          'security/detect-disable-mustache-escape': 'warn',
+          'security/detect-eval-with-expression': 'warn',
+          'security/detect-new-buffer': 'warn',
+          'security/detect-no-csrf-before-method-override': 'warn',
+          'security/detect-non-literal-fs-filename': 'warn',
+          'security/detect-non-literal-regexp': 'warn',
+          'security/detect-non-literal-require': 'warn',
+          'security/detect-object-injection': 'off',
+          'security/detect-possible-timing-attacks': 'warn',
+          'security/detect-pseudoRandomBytes': 'warn',
+          'security/detect-unsafe-regex': 'warn',
+          'security/detect-bidi-characters': 'warn',
+          'no-unsanitized/property': 'error',
+          'no-unsanitized/method': 'error',
+          ...landminesRules,
+          'landmines/padding-between-statements': 'error',
+          ...disabledReactRules,
+          // Hex values here are code points, which read better ungrouped.
+          'unicorn/numeric-separators-style': [
+            'error',
+            { hexadecimal: { onlyIfContainsSeparator: true } },
+          ],
+        },
+        overrides: [
+          {
+            files: ['resources/js/**/*.vue'],
+            rules: {
+              // Vue compiler macros (defineProps, defineModel, ...) are not
+              // globals; typeCheck already reports undefined names.
+              'no-undef': 'off',
+            },
+          },
+          {
+            files: ['resources/js/types/global.d.ts'],
+            rules: {
+              'quality/no-unsafe-dictionary-type': 'off',
+            },
+          },
+          {
+            files: ['resources/js/**/*.{js,ts,vue}'],
+            rules: {
+              'no-secrets/no-secrets': 'error',
+            },
+          },
+        ],
+      },
+      fmt: {
+        printWidth: 80,
+        tabWidth: 2,
+        singleQuote: true,
+        semi: true,
+        singleAttributePerLine: false,
+        htmlWhitespaceSensitivity: 'css',
+        ignorePatterns: [
+          '.github/**',
+          'composer.json',
+          'package.json',
+          'pnpm-lock.yaml',
+          'README.md',
+          'CHANGELOG.md',
+          'docs/**',
+          'AGENTS.md',
+          'CLAUDE.md',
+          'boost.json',
+          '.agents/**',
+          '.claude/**',
+          '.codex/**',
+          '.cursor/**',
+          '.pi/**',
+          '.ai/**',
+          'vendor/**',
+          'node_modules/**',
+          'public/**',
+          'bootstrap/ssr/**',
+          'tailwind.config.js',
+          'resources/js/actions/**',
+          'resources/js/components/ui/**',
+          'resources/js/routes/**',
+          'resources/js/wayfinder/**',
+          'resources/views/mail/**',
+        ],
+        sortTailwindcss: {
+          functions: ['clsx', 'cn', 'cva'],
+          stylesheet: 'resources/css/app.css',
+        },
+        sortImports: {
+          groups: [
+            'type',
+            'builtin',
+            'external',
+            'internal',
+            ['parent', 'sibling', 'index'],
+            'style',
+            'unknown',
+          ],
+          internalPattern: ['@/'],
+          sortSideEffects: false,
         },
       },
-      {
-        files: ['resources/js/types/global.d.ts'],
-        rules: {
-          'quality/no-unsafe-dictionary-type': 'off',
-        },
+      staged: {
+        '**/*.{js,ts,vue,css,md,yml,yaml,json}': 'vp check --fix',
+        '**/*.vue': 'vize-vp-task lint',
       },
-      {
-        files: ['resources/js/**/*.{js,ts,vue}'],
-        rules: {
-          'no-secrets/no-secrets': 'error',
-        },
+      test: {
+        environment: 'happy-dom',
+        include: ['resources/js/**/*.test.ts'],
       },
-    ],
-  },
-  fmt: {
-    printWidth: 80,
-    tabWidth: 2,
-    singleQuote: true,
-    semi: true,
-    singleAttributePerLine: false,
-    htmlWhitespaceSensitivity: 'css',
-    ignorePatterns: [
-      '.github/**',
-      'composer.json',
-      'package.json',
-      'pnpm-lock.yaml',
-      'README.md',
-      'CHANGELOG.md',
-      'docs/**',
-      'AGENTS.md',
-      'CLAUDE.md',
-      'boost.json',
-      '.agents/**',
-      '.claude/**',
-      '.codex/**',
-      '.cursor/**',
-      '.pi/**',
-      '.ai/**',
-      'vendor/**',
-      'node_modules/**',
-      'public/**',
-      'bootstrap/ssr/**',
-      'tailwind.config.js',
-      'resources/js/actions/**',
-      'resources/js/components/ui/**',
-      'resources/js/routes/**',
-      'resources/js/wayfinder/**',
-      'resources/views/mail/**',
-    ],
-    sortTailwindcss: {
-      functions: ['clsx', 'cn', 'cva'],
-      stylesheet: 'resources/css/app.css',
     },
-    sortImports: {
-      groups: [
-        'type',
-        'builtin',
-        'external',
-        'internal',
-        ['parent', 'sibling', 'index'],
-        'style',
-        'unknown',
-      ],
-      internalPattern: ['@/'],
-      sortSideEffects: false,
-    },
-  },
-  staged: {
-    '**/*.{js,ts,vue,css,md,yml,yaml,json}': 'vp check --fix',
-  },
-  test: {
-    environment: 'happy-dom',
-    include: ['resources/js/**/*.test.ts'],
-  },
-});
+    vizeIntegration,
+  ),
+);
