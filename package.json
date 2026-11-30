@@ -62,7 +62,6 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss-debug-screens": "^3.0.1",
     "tsrs": "7.1.0-beta.tsrs3",
-    "typescript": "7.1.0-beta",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vize": "0.815.0"
