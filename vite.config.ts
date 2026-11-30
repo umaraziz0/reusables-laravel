@@ -180,12 +180,6 @@ export default defineConfig({
           // Vue compiler macros (defineProps, defineModel, ...) are not
           // globals; typeCheck already reports undefined names.
           'no-undef': 'off',
-          'shadcn/no-restyle': 'off',
-          'shadcn/no-raw-colors': 'off',
-          'shadcn/no-arbitrary-values': 'off',
-          'shadcn/no-inline-styles': 'off',
-          'shadcn/no-unknown-classes': 'off',
-          'shadcn/require-static-classes': 'off',
         },
       },
       {

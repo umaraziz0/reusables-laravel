@@ -48,8 +48,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Linting & Formatting
 
-- [Vite+](https://viteplus.dev/guide) - unified frontend formatter and linter, using the [@cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) preset, [landmines](https://github.com/interfere-inc/landmines) test-honesty rules, and security checks
-- [ESLint](https://eslint.org/) - Vue template linting with [security](https://github.com/eslint-community/eslint-plugin-security), [no-secrets](https://github.com/nickdeis/eslint-plugin-no-secrets) and [no-unsanitized](https://github.com/mozilla/eslint-plugin-no-unsanitized) plugins
+- [Vite+](https://viteplus.dev/guide) - unified frontend formatter and linter, using the [@cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) preset, [landmines](https://github.com/interfere-inc/landmines) test-honesty rules, and security checks ([security](https://github.com/eslint-community/eslint-plugin-security), [no-secrets](https://github.com/nickdeis/eslint-plugin-no-secrets) and [no-unsanitized](https://github.com/mozilla/eslint-plugin-no-unsanitized) as Oxlint JS plugins)
 
 #### Data Fetching
 

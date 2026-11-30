@@ -6,7 +6,7 @@ The frontend toolchain is Vite+, a global CLI called `vp` that wraps Vite, Rolld
 
 ## Built-in commands vs scripts
 
-`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs ESLint on Vue templates. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
+`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs Vite Doctor. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
 
 ## Running scripts
 
@@ -24,6 +24,6 @@ Run `vp toolchain` to show versions in the active Vite+ release, and `vp toolcha
 ## Review checklist
 
 - Run `vp install` after pulling remote changes. It uses the pnpm version pinned in `package.json`.
-- Run `vp run check` (format, lint, type check, Vue template lint), `vp run types:check` (vue-tsc for `.vue` files) and `vp test`.
+- Run `vp run check` (format, lint, type check, Vite Doctor), `vp run types:check` (vue-tsc for `.vue` files) and `vp test`.
 - If setup, runtime or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 @endverbatim
