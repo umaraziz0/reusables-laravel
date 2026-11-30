@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.1](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.13.0...reusables-laravel-v0.13.1) (2026-11-30)
+
+
+### Build System
+
+* **php:** upgrade to PHP 8.6 ([2e19172](https://github.com/umaraziz0/reusables-laravel/commit/2e191722faa5be9b5d6df60576bf293f2144c6ab)), closes [#131](https://github.com/umaraziz0/reusables-laravel/issues/131)
+* **php:** upgrade to PHP 8.6 ([#177](https://github.com/umaraziz0/reusables-laravel/issues/177)) ([3c1e2b3](https://github.com/umaraziz0/reusables-laravel/commit/3c1e2b3bec60c37c0f83f5a965c04e419e1df61c)), closes [#131](https://github.com/umaraziz0/reusables-laravel/issues/131)
+
 ## [0.13.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.12.0...reusables-laravel-v0.13.0) (2026-11-30)
 
 
