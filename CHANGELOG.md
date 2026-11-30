@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.13.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.12.0...reusables-laravel-v0.13.0) (2026-11-30)
+
+
+### Features
+
+* **http:** trust proxies from TRUSTED_PROXIES ([a1ecdbe](https://github.com/umaraziz0/reusables-laravel/commit/a1ecdbe2538d46c8993a7971967241a7510ea481))
+* **http:** trust proxies from TRUSTED_PROXIES ([#153](https://github.com/umaraziz0/reusables-laravel/issues/153)) ([1b35f73](https://github.com/umaraziz0/reusables-laravel/commit/1b35f73594b67ed40523130e78abbdfcd50dea78))
+
+
+### Bug Fixes
+
+* **auth:** follow DOM order for tab focus on login and register ([edbba24](https://github.com/umaraziz0/reusables-laravel/commit/edbba240b01be8bdf70b22b74255c788e7611cd7)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** fix Vue template issues Vize lint reports ([867b8d3](https://github.com/umaraziz0/reusables-laravel/commit/867b8d3b84449f9cfe01c5f0877c411158509e95)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **passkeys:** suggest a passkey name each time the form opens ([7658439](https://github.com/umaraziz0/reusables-laravel/commit/7658439587faffe276e88ce2c0c73e0cdfe41ded)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+
+
+### Code Refactoring
+
+* **frontend:** use oxlint- suppression comments in templates ([3ef8f81](https://github.com/umaraziz0/reusables-laravel/commit/3ef8f8114714cb5a3ba6989c5ceedbf47561ee7e)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+
+
+### Build System
+
+* **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 in the github-actions group across 1 directory ([86c4670](https://github.com/umaraziz0/reusables-laravel/commit/86c4670597ac6ec032feb3fa75ca6ef2fdf6b586))
+* **frontend:** add fontaine for optimized font fallbacks ([16ca88f](https://github.com/umaraziz0/reusables-laravel/commit/16ca88f3fb77400a20fe1a7049de9488fe19a98f))
+* **frontend:** lint Vue templates with Vize and remove Vite Doctor ([8342a8c](https://github.com/umaraziz0/reusables-laravel/commit/8342a8c76be6820f8ab4f23fe69c5c72650d9ea2)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** remove @shadcn/lint ([68eca70](https://github.com/umaraziz0/reusables-laravel/commit/68eca708c67fc25137528cdefab01c54f9dbbdac)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** remove ESLint ([4e2cf70](https://github.com/umaraziz0/reusables-laravel/commit/4e2cf70837df6e05e93ca6cc862ab96e380c08f4)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** remove the typescript package ([f89d88e](https://github.com/umaraziz0/reusables-laravel/commit/f89d88e441c994f9fa55324ea9d0a69528a79148))
+* **frontend:** remove the typescript package ([c49c1ca](https://github.com/umaraziz0/reusables-laravel/commit/c49c1caae3872a450d22bc78b581647ada72a4d4)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** replace ESLint, vue-tsc and Vite Doctor with Vize ([d1b2d61](https://github.com/umaraziz0/reusables-laravel/commit/d1b2d616be2f7f059d2597e0e69d2997f8684089))
+* **frontend:** type-check on TypeScript 7.1 and compile SFCs with Vize ([801b072](https://github.com/umaraziz0/reusables-laravel/commit/801b072774b7d2df8b30fb0c2a0d9d2ca806de4e)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+* **frontend:** type-check with tsrs ([75a5286](https://github.com/umaraziz0/reusables-laravel/commit/75a5286c52798c7a78c7c17bf96db646f9549b65)), closes [#171](https://github.com/umaraziz0/reusables-laravel/issues/171)
+
 ## [0.12.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.11.1...reusables-laravel-v0.12.0) (2026-11-26)
 
 
