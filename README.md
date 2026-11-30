@@ -69,7 +69,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 ### Backend
 
-- [PHP](https://www.php.net/) 8.5
+- [PHP](https://www.php.net/) 8.6
 - [Laravel](https://laravel.com/) v13
 - [PostgreSQL](https://www.postgresql.org/) v18
 - [Redis](https://redis.io/) - cache (`CACHE_STORE=redis`), queues, Horizon
