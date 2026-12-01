@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.14.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.13.1...reusables-laravel-v0.14.0) (2026-12-01)
+
+
+### Features
+
+* **ui:** add breadcrumbs component showcase page ([2485503](https://github.com/umaraziz0/reusables-laravel/commit/24855039269b103337abcb4d1ca3f13785f94a2b))
+* **ui:** add breadcrumbs component showcase page ([4da8e29](https://github.com/umaraziz0/reusables-laravel/commit/4da8e29e5275390eedb79c2bb8e88d9758974eb6)), closes [#135](https://github.com/umaraziz0/reusables-laravel/issues/135)
+
+
+### Bug Fixes
+
+* **security:** leave upgrade-insecure-requests out of the testing CSP ([ce80699](https://github.com/umaraziz0/reusables-laravel/commit/ce806992666750807df0878b087b92c622a8158d))
+* **security:** unblock browser-test form submits; track the verify-app skill ([77bb4b7](https://github.com/umaraziz0/reusables-laravel/commit/77bb4b76366ac4d4ba9602e46c2809d3395b13d3))
+
 ## [0.13.1](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.13.0...reusables-laravel-v0.13.1) (2026-11-30)
 
 
