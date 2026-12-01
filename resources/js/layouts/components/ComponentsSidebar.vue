@@ -5,6 +5,7 @@ import { Link } from '@inertiajs/vue3';
 import {
   AlertCircle,
   ChevronDown,
+  ChevronsRight,
   ChevronsUpDown,
   CircleDot,
   Ellipsis,
@@ -53,6 +54,7 @@ import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import {
   alert,
   badges,
+  breadcrumbs,
   buttons,
   collapsible,
   pagination,
@@ -71,6 +73,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Badges',
     href: badges(),
     icon: Tag,
+  },
+  {
+    title: 'Breadcrumbs',
+    href: breadcrumbs(),
+    icon: ChevronsRight,
   },
   {
     title: 'Buttons',
