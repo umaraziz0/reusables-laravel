@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Read-only health check: is this checkout worth driving?
-# Usage: .ai/skills/verify-reusables-laravel/scripts/doctor.sh
+# Usage: .ai/skills/verify-app/scripts/doctor.sh
 # Exit 0 = healthy, 1 = blocked. Prints one line per check.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -11,10 +11,13 @@ bad()  { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 php artisan --version >/dev/null 2>&1 && ok "php artisan runs ($(php artisan --version))" || bad "php artisan does not run"
 
-if DB_CONNECTION=pgsql DB_DATABASE=reusables_laravel_testing php artisan db:show --json >/dev/null 2>&1; then
-  ok "testing database reusables_laravel_testing reachable"
+db=$(sed -n 's/.*<env name="DB_DATABASE" value="\([^"]*\)".*/\1/p' phpunit.xml | head -1)
+if [ -z "$db" ]; then
+  bad "no DB_DATABASE env in phpunit.xml"
+elif DB_CONNECTION=pgsql DB_DATABASE="$db" php artisan db:show --json >/dev/null 2>&1; then
+  ok "testing database $db reachable"
 else
-  bad "testing database reusables_laravel_testing unreachable (is Postgres.app running on 127.0.0.1:5432?)"
+  bad "testing database $db unreachable (is Postgres.app running on 127.0.0.1:5432?)"
 fi
 
 [ -x node_modules/.bin/playwright ] && ok "playwright installed" || bad "playwright missing: run vp install"
@@ -39,6 +42,12 @@ fi
 
 others=$(pgrep -f 'vendor/bin/pest|artisan test' | grep -v "^$$\$" || true)
 [ -z "$others" ] && ok "no other Pest run in progress" || bad "another Pest run is in progress (pids: $(echo $others)); it shares the testing database"
+
+if [ -d tmp/verify-runs/.drive.lock ]; then
+  [ -z "$others" ] && bad "stale drive lock tmp/verify-runs/.drive.lock with no Pest running: rmdir it" || ok "a drive holds tmp/verify-runs/.drive.lock"
+else
+  ok "no drive lock held"
+fi
 
 [ -d tests/Browser/Screenshots ] && warn "tests/Browser/Screenshots has leftovers: run scripts/cleanup.sh <run-id>" || ok "no leftover screenshots"
 

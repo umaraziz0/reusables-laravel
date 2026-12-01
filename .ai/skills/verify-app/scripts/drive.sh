@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run one browser drive and file its evidence.
-# Usage: .ai/skills/verify-reusables-laravel/scripts/drive.sh <run-id> <drive-name> <snippet.php> [guest|user|superadmin]
+# Usage: .ai/skills/verify-app/scripts/drive.sh <run-id> <drive-name> <snippet.php> [guest|user|superadmin]
 #
 # <snippet.php> holds Pest statements only (no <?php, no use, fully qualified
 # classes). The role prelude runs first: it seeds roles plus the demo users
@@ -17,6 +17,12 @@ set -u
 run_id=$1; name=$2; snippet=$3; role=${4:-superadmin}
 cd "$(git rev-parse --show-toplevel)" || exit 1
 [ -f "$snippet" ] || { echo "no snippet file: $snippet"; exit 2; }
+# One drive at a time: mkdir is atomic, so two drives started together can't
+# both pass the Pest check below. The lock is held until screenshots are filed.
+mkdir -p tmp/verify-runs
+lock=tmp/verify-runs/.drive.lock
+mkdir "$lock" 2>/dev/null || { echo "another drive holds $lock (remove it if no drive is running)"; exit 1; }
+trap 'rmdir "$lock"' EXIT
 if pgrep -f 'vendor/bin/pest|artisan test' >/dev/null; then
   echo "another Pest run is in progress; it shares the testing database. Wait for it."; exit 1
 fi

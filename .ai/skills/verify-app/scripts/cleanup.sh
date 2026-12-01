@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tear down what a run left behind. Keeps the evidence.
-# Usage: .ai/skills/verify-reusables-laravel/scripts/cleanup.sh <run-id>
+# Usage: .ai/skills/verify-app/scripts/cleanup.sh <run-id>
 # - moves stray screenshots (e.g. it_verify.png from a failed drive) into
 #   tmp/verify-runs/<run-id>/leftovers/ instead of deleting them;
 # - removes the empty tests/Browser/Screenshots directory.

@@ -18,7 +18,7 @@ A signed-in user manages sign-in security under Settings → Security: they chan
 Preconditions:
 
 - Role `user` (`test@example.com`, password `password`).
-- Skip the gate with `$this->withSession(["auth.password_confirmed_at" => time()]);` as the snippet's first line. Confirming through the form hits the form-submission gap.
+- Skip the gate with `$this->withSession(["auth.password_confirmed_at" => time()]);` as the snippet's first line.
 
 - **Page renders.** Run:
   ```php
@@ -40,5 +40,4 @@ Preconditions:
 - The new password must pass `Password::defaults()`, like registration. `Zx7!kQm9@pL2#vR` is the known-good password.
 - Password updates are throttled to 6 a minute. The array cache resets on every drive.
 - Passkeys need a WebAuthn authenticator, which headless Chromium lacks. Prove passkeys with feature tests and report the browser journey as unreachable.
-- Enabling 2FA is a form submission behind the gap. Prove it with feature tests.
-- Verified on 2026-12-01: the gate, the page, and the stored password change. `Password updated.` never appeared, because of the form-submission gap.
+- Verified on 2026-12-01: the gate, the page, and the password change with its `Password updated.` toast.

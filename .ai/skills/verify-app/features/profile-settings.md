@@ -47,4 +47,4 @@ Preconditions:
 - The delete trigger and the dialog's confirm button both read `Delete account`. Click the `data-test` hooks, not the text.
 - Deleting requires a verified email, so run it in its own drive, never after an email change.
 - Emails must be lowercase; an uppercase email fails validation.
-- Form submission is a known harness gap (see SKILL.md). Reconfirmed on 2026-12-01: `Save` stored `Renamed User` with the button still disabled and no toast, and delete removed the row while the browser stayed on `/settings/profile`. On 2026-11-19 `Save` stored `Renamed User` in the database, but the button stayed disabled and `Profile updated.` never appeared. Dump the row to prove the change, and report the toast as blocked. `tests/Feature/Settings/ProfileUpdateTest.php` covers the update itself but not the flash toast.
+- Verified in the browser on 2026-12-01: `Save` shows `Profile updated.` and stores the name; delete removes the row.

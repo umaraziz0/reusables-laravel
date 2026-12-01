@@ -37,6 +37,6 @@
         "laravel-brain",
         "pest-plugin-agent",
         "spatie-laravel-php-standards",
-        "verify-reusables-laravel"
+        "verify-app"
     ]
 }

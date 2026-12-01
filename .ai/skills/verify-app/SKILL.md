@@ -1,22 +1,22 @@
 ---
-name: verify-reusables-laravel
-description: Drive the reusables-laravel web app (Laravel + Inertia + Vue) in a real headless browser through Pest's browser plugin and capture proof. Use to verify a UI or HTTP behavior change works for a user, to reproduce a UI bug, or when another workflow (verify-implementation) asks for this project's verify skill.
+name: verify-app
+description: Drive this project's web app (Laravel + Inertia + Vue) in a real headless browser through Pest's browser plugin and capture proof. Use to verify a UI or HTTP behavior change works for a user, to reproduce a UI bug, or when another workflow (verify-implementation) asks for this project's verify skill.
 ---
 
-# Verify reusables-laravel
+# Verify the app
 
 The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard, settings (profile, security, appearance), and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
 
-Paths below are relative to the repo root. `$S` is `.ai/skills/verify-reusables-laravel/scripts`.
+Paths below are relative to the repo root. `$S` is `.ai/skills/verify-app/scripts`.
 
 ## Launch
 
-There is no long-lived server. Each `drive.sh` call boots its own in-process app server on `127.0.0.1:<random port>`, with `APP_ENV=testing`, the `reusables_laravel_testing` Postgres database (reset by `RefreshDatabase`), array mail, cache and sessions, and the assets in `public/build`.
+There is no long-lived server. Each `drive.sh` call boots its own in-process app server on `127.0.0.1:<random port>`, with `APP_ENV=testing`, the Postgres testing database named by `DB_DATABASE` in `phpunit.xml` (reset by `RefreshDatabase`), array mail, cache and sessions, and the assets in `public/build`.
 
-1. Run `$S/launch.sh`. It runs `vp build` (skipped when `public/hot` shows a Vite dev server is running), then `doctor.sh`.
+1. Run `$S/launch.sh`. It runs `vp build` every time, even while a Vite dev server is running, then `doctor.sh`. A failed build prints the end of its log and the log's path.
 2. Ready = `doctor.sh` exits 0.
 
-Never drive `https://reusables-laravel.test`. Herd serves it from the user's own `.env` database and session. Leave it alone.
+Never drive the Herd site (`https://<project-folder>.test`; `herd sites` lists it). Herd serves it from the user's own `.env` database and session. Leave it alone.
 
 Teardown: `$S/cleanup.sh <run-id>`.
 
@@ -27,14 +27,14 @@ Run `$S/doctor.sh` before the first drive, and again after any failed or surpris
 - `php artisan` runs, and the testing database answers.
 - Playwright is installed.
 - `public/build` is newer than `resources/js` and `resources/css`, and contains the `/components` pages.
-- No other Pest process is running.
+- No other Pest process is running, and no stale drive lock (`tmp/verify-runs/.drive.lock`) is left behind.
 - No screenshots are left over in `tests/Browser/Screenshots`.
 
 Exit 1 means do not drive. Fix what it names. A stale build is fixed by `launch.sh`.
 
 ## Isolation
 
-Each drive gets its own port, browser and database transaction. However, every Pest process runs `migrate:fresh` on the shared `reusables_laravel_testing` database when it starts. Never run two drives, or a drive and the user's test suite, at the same time. `drive.sh` refuses while another Pest process is running.
+Each drive gets its own port, browser and database transaction. However, every Pest process runs `migrate:fresh` on the shared testing database when it starts. Never run two drives, or a drive and the user's test suite, at the same time. `drive.sh` takes the lock `tmp/verify-runs/.drive.lock` for the whole drive and refuses while another drive holds it or another Pest process is running. A drive killed with `SIGKILL` leaves the lock behind; `doctor.sh` reports it.
 
 ## Drive
 
@@ -97,20 +97,9 @@ Run `$S/cleanup.sh <run-id>` after the last drive and after every failed drive. 
 
 `launch.sh` leaves a fresh `public/build` behind. That is the normal dev artifact, so leave it.
 
-## Known harness gap: form submissions
+## Form submissions and the CSP
 
-Inertia form submissions (POST/PUT/PATCH/DELETE through `useForm` or `<Form>`) reach the server and change the database. The browser side never finishes:
-
-- the submit button stays disabled (processing);
-- the flash toast never appears;
-- session changes, such as a login or registration, don't reach the next page, so the user is sent back to `/login`.
-
-Seen on 2026-11-19 with `/login`, `/register` and `/settings/profile` under array, cookie and file session drivers. Reconfirmed on 2026-12-01 with login, profile save, account delete and password change. Root cause unknown.
-
-Until it's fixed:
-
-- Prove a mutation's side effect by dumping the stored row after `press`. Inside an assertion that waits, the row is already written.
-- Prove login, registration and redirects with Pest feature tests (`tests/Feature/Auth`, `tests/Feature/Settings`). Report the browser journey as blocked with this reason. Don't report it as passing.
+Inertia form submissions complete in drives: the redirect is followed, the flash toast shows and login sessions stick. This depends on `SecurityHeaders` leaving out the CSP `upgrade-insecure-requests` directive under `APP_ENV=testing`. With it, Chromium upgrades the 303 redirect to HTTPS on the plain-HTTP test server, re-sends the POST, and the submit button stays disabled. If submits hang again, check the CSP header of the page first. `tests/Browser/Settings/ProfileUpdateTest.php` guards this.
 
 ## Gotchas
 

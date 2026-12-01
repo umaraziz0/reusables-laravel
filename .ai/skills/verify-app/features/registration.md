@@ -36,4 +36,4 @@ Preconditions:
 
 - Passwords must pass `Password::defaults()`: at least 8 characters, mixed case, a number, a symbol, and not compromised. The `uncompromised()` rule calls the Have I Been Pwned range API over the network, so it depends on network access. `Zx7!kQm9@pL2#vR` is the suite's known-good password.
 - The page shows no live password hints. Password rules surface only as the server error after `press`.
-- Form submission is a known harness gap (see SKILL.md). On 2026-11-19 `Create account` stayed processing on `/register`. Prove registration with `tests/Feature/Auth/RegistrationTest.php`, and report the browser journey as blocked.
+- Submitting runs Fortify's `CreateNewUser`, so the `uncompromised()` check needs network access during the drive.

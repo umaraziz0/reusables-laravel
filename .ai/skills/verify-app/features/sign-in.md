@@ -43,6 +43,5 @@ Preconditions:
 - `actingAs` (role `user` or `superadmin`) skips the login form. Use role `guest` when the login itself is under test.
 - At 390 px the sidebar is off-canvas, so `sidebar-menu-button` is hidden until the sidebar opens. Drive logout at desktop width, or open the sidebar first with its trigger.
 - The test cache is an in-memory array, so login throttling resets on every drive.
-- Form submission is a known harness gap (see SKILL.md). `Log in`, `wrong password` and `Log out` are form submissions. On 2026-11-19 `Log in` POSTed, but `/dashboard` then threw `AuthenticationException` and the browser went back to `/login`. Prove these with `tests/Feature/Auth/AuthenticationTest.php`, and report the browser journey as blocked.
 - `/dashboard` also requires a verified email. The seeded users are verified.
-- Verified in the browser on 2026-12-01: the home page `Log in` link, the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link. `Log in` still hit the form-submission gap.
+- Verified in the browser on 2026-12-01: the home page `Log in` link, the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link, then logging in to `/dashboard`, logging out to `/`, and the wrong-password error.

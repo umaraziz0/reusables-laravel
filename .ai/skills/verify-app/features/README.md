@@ -1,15 +1,15 @@
-# reusables-laravel verification map
+# Verification map
 
-This directory is the maintained source for verifying user-facing behavior of the reusables-laravel web app. Read this index before driving, then use the matching feature file as the recipe.
+This directory is the maintained source for verifying user-facing behavior of this web app. Read this index before driving, then use the matching feature file as the recipe.
 
 ## Baseline preconditions
 
 - `scripts/launch.sh` ran in this checkout and `scripts/doctor.sh` exits 0.
-- No other Pest process is running. All drives share the `reusables_laravel_testing` database.
+- No other Pest process is running. All drives share the testing database (`DB_DATABASE` in `phpunit.xml`).
 - Every drive starts from an empty, freshly migrated database. The `drive.sh` prelude seeds the roles and two verified demo users, both with password `password`:
   - `superadmin@example.com`, with the superadmin role;
   - `test@example.com`, a plain user.
-- The Herd site `https://reusables-laravel.test` is the user's own instance. Never drive it.
+- The Herd site (`herd sites` lists it) is the user's own instance. Never drive it.
 
 ## Driving conventions
 
