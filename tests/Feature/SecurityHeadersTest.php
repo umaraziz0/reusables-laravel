@@ -34,6 +34,8 @@ test('production csp allows inline styles for vue :style bindings', function ():
 });
 
 test('production csp does not leak dev-only sources', function (): void {
+    $this->app->detectEnvironment(fn (): string => 'production');
+
     // Without a Vite hot file, dev server sources and unsafe-eval must be absent.
     $csp = contentSecurityPolicy(isViteRunningHot: false);
 
