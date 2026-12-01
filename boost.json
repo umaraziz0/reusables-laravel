@@ -14,7 +14,8 @@
         "laramint/laravel-brain",
         "pestphp/pest-plugin-agent",
         "albertoarena/laravel-truss",
-        "dedoc/scramble"
+        "dedoc/scramble",
+        "spatie/laravel-activitylog"
     ],
     "sail": false,
     "skills": [
@@ -30,6 +31,7 @@
         "inertia-vue-development",
         "tailwindcss-development",
         "scramble-development",
+        "activitylog-development",
         "laravel-permission-development",
         "truss-schema",
         "laravel-brain",
