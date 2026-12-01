@@ -12,6 +12,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('/', [ComponentPreviewController::class, 'index'])->name('components.index');
         Route::get('alert', [ComponentPreviewController::class, 'alert'])->name('components.alert');
         Route::get('badges', [ComponentPreviewController::class, 'badges'])->name('components.badges');
+        Route::get('breadcrumbs', [ComponentPreviewController::class, 'breadcrumbs'])->name('components.breadcrumbs');
         Route::get('buttons', [ComponentPreviewController::class, 'buttons'])->name('components.buttons');
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');

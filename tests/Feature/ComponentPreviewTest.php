@@ -43,6 +43,7 @@ test('component preview pages require authentication', function (string $routeNa
 })->with([
     'alert'                    => 'components.alert',
     'badges'                   => 'components.badges',
+    'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
     'pagination'               => 'components.pagination',
@@ -67,6 +68,7 @@ test('component preview pages require superadmin role', function (string $routeN
 })->with([
     'alert'                    => 'components.alert',
     'badges'                   => 'components.badges',
+    'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
     'pagination'               => 'components.pagination',
@@ -92,6 +94,7 @@ test('superadmin can view component preview pages', function (string $routeName)
 })->with([
     'alert'                    => 'components.alert',
     'badges'                   => 'components.badges',
+    'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
     'pagination'               => 'components.pagination',

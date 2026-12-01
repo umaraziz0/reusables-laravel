@@ -25,6 +25,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Badges');
     }
 
+    public function breadcrumbs(): Response
+    {
+        return Inertia::render('components/Breadcrumbs');
+    }
+
     public function buttons(): Response
     {
         return Inertia::render('components/Buttons');
