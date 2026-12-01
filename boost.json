@@ -36,6 +36,7 @@
         "truss-schema",
         "laravel-brain",
         "pest-plugin-agent",
-        "spatie-laravel-php-standards"
+        "spatie-laravel-php-standards",
+        "verify-reusables-laravel"
     ]
 }

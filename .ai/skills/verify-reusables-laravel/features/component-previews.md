@@ -1,0 +1,55 @@
+# Component previews
+
+Superadmins browse 16 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews (Form items in a collapsible group), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+
+## Sub-features
+
+- `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
+- `preview-index`: `/components` redirects to `/components/buttons`.
+- `preview-pages`: these 16 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `alert`, `badges`, `breadcrumbs`, `buttons`, `collapsible`, `pagination`, `table`;
+  - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`.
+- `preview-nav`: sidebar links switch pages without remounting the layout.
+- `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
+- `preview-disabled`: with previews disabled, `/components/*` returns 404 for everyone.
+
+## How to get to it (user POV)
+
+- Sign in as a superadmin and open `/components`, or any `/components/<name>` or `/components/form/<name>` URL.
+- Inside the previews, use the sidebar: top-level items, or expand `Form` for the field previews.
+
+## Driving it with drive.sh
+
+Preconditions:
+
+- Role `superadmin` (default), except the access checks.
+- `doctor.sh` reports `build includes /components preview pages`.
+
+- **Open and navigate.** Run:
+  ```php
+  $page = visit("/components")->assertPathIs("/components/buttons")->assertSee("Collapsible")->assertNoJavaScriptErrors();
+  $page->script("document.querySelector(\"[data-slot=sidebar]\").dataset.persist = \"kept\"");
+  $page->click("Alert")->assertPathIs("/components/alert");
+  dump(["layoutKept" => $page->script("document.querySelector(\"[data-slot=sidebar]\")?.dataset.persist ?? null"), "crumb" => $page->script("document.querySelector(\"[data-slot=breadcrumb-page]\").textContent.trim()"), "h2" => $page->script("document.querySelector(\"h2\").textContent.trim()")]);
+  $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
+  ```
+  The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
+- **Every page.** Loop over the 16 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and dump `[header crumb, h2]` with `document.querySelector("header [data-slot=breadcrumb-page]")` and `document.querySelector("h2")`. Each pair reads the same.
+- **Form group.** Run `$page->click("Form")->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
+- **Mobile header.** Run:
+  ```php
+  $m = visit("/components/form/phone-number-field")->resize(390, 844);
+  dump($m->script("(() => { const c = document.querySelector(\"[data-slot=breadcrumb]\").getBoundingClientRect(), t = document.querySelector(\"header > :last-child\").getBoundingClientRect(); return { crumbH: Math.round(c.height), gap: Math.round(t.left - c.right), overflowX: document.documentElement.scrollWidth - innerWidth }; })()"));
+  $m->screenshot(fullPage: false, filename: "previews-phone-mobile");
+  ```
+  The dump shows `crumbH => 20`, `gap >= 0` and `overflowX => 0`.
+- **Access.** With role `guest`, run `visit("/components/buttons")->assertPathIs("/login");`. With role `user`, run `visit("/components/buttons")->assertSee("403");`.
+- **Disabled previews.** Run `config(["app.component_previews" => false]); visit("/components/buttons")->assertSee("404");`.
+
+## Gotchas
+
+- The `Form` sidebar group starts collapsed. `assertSee("Input Field")` fails on non-Form pages.
+- At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
+- The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
+- The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
+- A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
