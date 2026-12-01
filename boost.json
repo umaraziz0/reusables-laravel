@@ -3,15 +3,13 @@
         "cursor",
         "claude_code",
         "opencode",
-        "codex",
-        "pi"
+        "codex"
     ],
     "cloud": false,
     "guidelines": true,
     "mcp": true,
     "nightwatch": false,
     "packages": [
-        "spatie/boost-spatie-guidelines",
         "spatie/laravel-permission",
         "laramint/laravel-brain",
         "pestphp/pest-plugin-agent",
@@ -36,7 +34,6 @@
         "truss-schema",
         "laravel-brain",
         "pest-plugin-agent",
-        "spatie-laravel-php-standards",
         "verify-app"
     ]
 }

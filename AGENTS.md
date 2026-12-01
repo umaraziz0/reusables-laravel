@@ -277,11 +277,4 @@ If you can run tinker but not shell commands:
 
 Truss never returns row data. Do not reach for it to inspect records.
 
-=== spatie/boost-spatie-guidelines/core rules ===
-
-# Project Coding Guidelines
-
-- This codebase follows Spatie's Laravel & PHP guidelines.
-- Always activate the `spatie-laravel-php-standards` skill whenever writing, editing, reviewing, or formatting Laravel or PHP code.
-
 </laravel-boost-guidelines>
