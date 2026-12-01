@@ -125,8 +125,9 @@ class SecurityHeaders
             $directives[] = "{$directive} " . implode(' ', $sources);
         }
 
-        // Add upgrade-insecure-requests in production
-        if (! $isDevelopment) {
+        // Add upgrade-insecure-requests outside development. Tests are skipped: browser tests
+        // serve plain HTTP, and Chromium cannot follow a redirect it upgrades to HTTPS there.
+        if (! $isDevelopment && ! app()->runningUnitTests()) {
             $directives[] = 'upgrade-insecure-requests';
         }
 
