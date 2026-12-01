@@ -240,6 +240,14 @@ This project uses `dedoc/scramble` to generate OpenAPI documentation from applic
 
 Follow the `scramble-development` skill when changing API endpoints or the resources, FormRequests, shared types, and authentication they use, or when configuring or troubleshooting Scramble documentation.
 
+=== spatie/laravel-activitylog/core rules ===
+
+## Activitylog
+
+- `spatie/laravel-activitylog` logs model events and manual activities to a database table, with subjects, causers, tracked attribute changes, and custom properties.
+- Always activate the `activitylog-development` skill when working with activity logging or any code that uses the `LogsActivity`, `CausesActivity`, or `HasActivity` traits, `LogOptions`, the `Activity` model, or the `activity()` helper.
+- If the skill is unavailable, read `vendor/spatie/laravel-activitylog/resources/boost/skills/activitylog-development/SKILL.md` before making changes.
+
 === albertoarena/laravel-truss/truss rules ===
 
 # Laravel Truss
@@ -276,12 +284,5 @@ If you can run tinker but not shell commands:
 `Truss::snapshot()->focus('users')->compact()->toLlm()`.
 
 Truss never returns row data. Do not reach for it to inspect records.
-
-=== spatie/boost-spatie-guidelines/core rules ===
-
-# Project Coding Guidelines
-
-- This codebase follows Spatie's Laravel & PHP guidelines.
-- Always activate the `spatie-laravel-php-standards` skill whenever writing, editing, reviewing, or formatting Laravel or PHP code.
 
 </laravel-boost-guidelines>
