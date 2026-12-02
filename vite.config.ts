@@ -3,6 +3,7 @@ import {
   antipattern as effectAntipattern,
   correctness as effectCorrectness,
   recommended as effectRecommended,
+  style as effectStyle,
 } from '@effect/tsgo/oxlint-presets';
 import inertia from '@inertiajs/vite';
 import landminesRecommended from '@interfere/landmines/configs/recommended.json' with { type: 'json' };
@@ -117,6 +118,7 @@ export default defineConfig(
           effectCorrectness,
           effectAntipattern,
           effectRecommended,
+          effectStyle,
         ],
         env: cloudflare.env,
         ignorePatterns: [
@@ -195,6 +197,8 @@ export default defineConfig(
           'no-unsanitized/method': 'error',
           ...landminesRules,
           'landmines/padding-between-statements': 'error',
+          // Truthy checks on strings and nullable values are idiomatic here.
+          'effecttsgo/strict-boolean-expressions': 'off',
           ...disabledReactRules,
           // Hex values here are code points, which read better ungrouped.
           'unicorn/numeric-separators-style': [
