@@ -13,6 +13,7 @@ import {
   LetterText,
   ListChevronsUpDown,
   Phone,
+  RectangleEllipsis,
   SquareCheckBig,
   SquarePower,
   Table,
@@ -58,6 +59,7 @@ import {
   buttons,
   collapsible,
   pagination,
+  skeleton,
   table,
 } from '@/routes/components';
 
@@ -146,6 +148,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Pagination',
     href: pagination(),
     icon: Ellipsis,
+  },
+  {
+    title: 'Skeleton',
+    href: skeleton(),
+    icon: RectangleEllipsis,
   },
   {
     title: 'Table',
