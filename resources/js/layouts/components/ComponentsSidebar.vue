@@ -8,6 +8,7 @@ import {
   ChevronsRight,
   ChevronsUpDown,
   CircleDot,
+  CloudDownload,
   Ellipsis,
   FormInput,
   LetterText,
@@ -58,6 +59,7 @@ import {
   breadcrumbs,
   buttons,
   collapsible,
+  dataFetching,
   pagination,
   skeleton,
   table,
@@ -90,6 +92,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Collapsible',
     href: collapsible(),
     icon: ChevronsUpDown,
+  },
+  {
+    title: 'Data Fetching',
+    href: dataFetching(),
+    icon: CloudDownload,
   },
   {
     title: 'Form',

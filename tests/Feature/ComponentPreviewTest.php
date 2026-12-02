@@ -46,6 +46,8 @@ test('component preview pages require authentication', function (string $routeNa
     'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
+    'data fetching'            => 'components.data-fetching',
+    'data fetching users'      => 'components.data-fetching.users',
     'pagination'               => 'components.pagination',
     'skeleton'                 => 'components.skeleton',
     'table'                    => 'components.table',
@@ -72,6 +74,8 @@ test('component preview pages require superadmin role', function (string $routeN
     'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
+    'data fetching'            => 'components.data-fetching',
+    'data fetching users'      => 'components.data-fetching.users',
     'pagination'               => 'components.pagination',
     'skeleton'                 => 'components.skeleton',
     'table'                    => 'components.table',
@@ -99,6 +103,8 @@ test('superadmin can view component preview pages', function (string $routeName)
     'breadcrumbs'              => 'components.breadcrumbs',
     'buttons'                  => 'components.buttons',
     'collapsible'              => 'components.collapsible',
+    'data fetching'            => 'components.data-fetching',
+    'data fetching users'      => 'components.data-fetching.users',
     'pagination'               => 'components.pagination',
     'skeleton'                 => 'components.skeleton',
     'table'                    => 'components.table',
@@ -129,6 +135,15 @@ test('table preview paginates hardcoded invoices', function (): void {
         ->where('invoices.data.0.number', 'INV-011'));
 });
 
+test('data fetching preview renders the data fetching page', function (): void {
+    $superadmin = User::factory()->create();
+    $superadmin->assignRole(Role::SUPERADMIN->value);
+
+    $response = $this->actingAs($superadmin)->get(route('components.data-fetching'));
+
+    $response->assertInertia(fn (Assert $page): Assert => $page->component('components/DataFetching'));
+});
+
 test('component previews return not found when disabled', function (): void {
     config(['app.component_previews' => false]);
     $superadmin = User::factory()->create();
@@ -136,4 +151,5 @@ test('component previews return not found when disabled', function (): void {
 
     $this->get(route('components.buttons'))->assertNotFound();
     $this->actingAs($superadmin)->get(route('components.buttons'))->assertNotFound();
+    $this->actingAs($superadmin)->getJson(route('components.data-fetching.users'))->assertNotFound();
 });
