@@ -1,7 +1,7 @@
 /* oxlint-disable effecttsgo/unstable-api-usage -- Effect HTTP modules carry an unstable annotation; the API client uses them deliberately. */
 import type { HttpClientError } from 'effect/http';
 
-import { Duration, Effect, ManagedRuntime, Option, Schema } from 'effect';
+import { Effect, ManagedRuntime, Option, Schema } from 'effect';
 import { FetchHttpClient, HttpClient, HttpClientResponse } from 'effect/http';
 
 import { ApiErrorResponse } from '@/types/api/ApiResponse';
@@ -91,23 +91,15 @@ export const getJson = Effect.fn('Api.getJson')(function* <
  */
 const apiRuntime = ManagedRuntime.make(FetchHttpClient.layer);
 
-/** Holds a response long enough to see a loading state. */
-const simulatedLatency = Duration.millis(600);
-
 /**
  * Runs an API effect on the shared fetch runtime for a TanStack Query
  * `queryFn`. Aborting `signal` interrupts the request, and failures reject
- * with the typed error so the query exposes it as `error`. Set
- * `simulateLatency` to hold the response long enough to see a loading state.
+ * with the typed error so the query exposes it as `error`.
  */
 // oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Promise adapter for TanStack Query, not an Effect API.
 export function runQuery<A, E>(
   effect: Effect.Effect<A, E, HttpClient.HttpClient>,
-  options: { signal?: AbortSignal; simulateLatency?: boolean } = {},
+  options: { signal?: AbortSignal } = {},
 ): Promise<A> {
-  const latency = options.simulateLatency ? simulatedLatency : Duration.zero;
-
-  return apiRuntime.runPromise(effect.pipe(Effect.delay(latency)), {
-    signal: options.signal,
-  });
+  return apiRuntime.runPromise(effect, { signal: options.signal });
 }

@@ -5,6 +5,7 @@ import type { UserResource } from '@/types/api/UserResource';
 import { Head } from '@inertiajs/vue3';
 import { AlertCircle, RefreshCw } from '@lucide/vue';
 import { keepPreviousData, useQuery } from '@tanstack/vue-query';
+import { Duration, Effect } from 'effect';
 import { computed, ref, watch } from 'vue';
 
 import Heading from '@/components/Heading.vue';
@@ -60,6 +61,9 @@ const scenarios: Array<{ value: UsersScenario; label: string }> = [
   { value: 'error', label: 'Server error' },
 ];
 
+/** Holds the first response long enough to see the loading state. */
+const previewLatency = Duration.millis(600);
+
 const joinedFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
 });
@@ -84,9 +88,11 @@ const {
   queryKey: ['components', 'data-fetching', 'users', scenario, page],
   queryFn: ({ signal }) =>
     runQuery(
-      fetchUsers({ scenario: scenario.value, page: page.value }),
-      // Only the first load has no rows to keep on screen while it loads.
-      { signal, simulateLatency: !hasLoadedUsers.value },
+      fetchUsers({ scenario: scenario.value, page: page.value }).pipe(
+        // Only the first load has no rows to keep on screen while it loads.
+        Effect.delay(hasLoadedUsers.value ? Duration.zero : previewLatency),
+      ),
+      { signal },
     ),
   placeholderData: keepPreviousData,
   retry: false,
