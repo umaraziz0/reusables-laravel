@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LengthAwarePaginator } from '@/types/Pagination';
+import type { LengthAwarePaginator } from '@/types/api/Pagination';
 
 import { Head, router } from '@inertiajs/vue3';
 
