@@ -45,6 +45,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Pagination');
     }
 
+    public function skeleton(): Response
+    {
+        return Inertia::render('components/Skeleton');
+    }
+
     public function table(): Response
     {
         $statuses = ['paid', 'pending', 'unpaid'];
