@@ -1,7 +1,7 @@
 /* oxlint-disable effecttsgo/unstable-api-usage -- Effect HTTP modules carry an unstable annotation; the API client uses them deliberately. */
 import type { HttpClientError } from 'effect/http';
 
-import { Duration, Effect, Schema } from 'effect';
+import { Duration, Effect, Option, Schema } from 'effect';
 import { FetchHttpClient, HttpClient, HttpClientResponse } from 'effect/http';
 
 import { ApiErrorResponse } from '@/types/api/ApiResponse';
@@ -40,19 +40,20 @@ export const isApiResponseInvalid = Schema.is(ApiResponseInvalid);
 const toRequestFailed = Effect.fnUntraced(function* (
   error: HttpClientError.HttpClientError,
 ) {
-  const serverMessage =
+  const envelope =
     error.response === undefined
-      ? undefined
-      : yield* HttpClientResponse.schemaBodyJson(ApiErrorResponse)(
-          error.response,
-        ).pipe(
-          Effect.map((body) => body.message),
-          Effect.orElseSucceed(() => undefined),
+      ? Option.none()
+      : yield* error.response.pipe(
+          HttpClientResponse.schemaBodyJson(ApiErrorResponse),
+          Effect.option,
         );
 
   return yield* ApiRequestFailed.make({
     status: error.response?.status,
-    message: serverMessage ?? error.message,
+    message: Option.match(envelope, {
+      onNone: () => error.message,
+      onSome: (body) => body.message,
+    }),
   });
 });
 
