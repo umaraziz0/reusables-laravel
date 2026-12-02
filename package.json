@@ -14,7 +14,8 @@
     "check:fix": "vp fmt && vize-vp-task lint:fix",
     "types:check": "tsrs --runExternalCode --noEmit -p tsconfig.types.json",
     "test": "vp test",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "prepare": "effect-tsgo patch --no-typescript --tsrs --oxlint"
   },
   "dependencies": {
     "@effect/atom-vue": "^4.1.7",
@@ -45,6 +46,7 @@
     "@cloudflare/oxlint-config": "0.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@effect/tsgo": "0.74.1",
     "@interfere/landmines": "0.3.1",
     "@laravel/vite-plugin-wayfinder": "^0.1.11",
     "@oxlint/plugins": "^1.95.0",
@@ -63,7 +65,7 @@
     "prettier-plugin-blade": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss-debug-screens": "^3.0.1",
-    "tsrs": "7.1.0-beta.tsrs3",
+    "tsrs": "7.1.0-beta.tsrs5",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vize": "0.815.0"

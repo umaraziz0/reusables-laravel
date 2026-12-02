@@ -1,4 +1,9 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
+import {
+  antipattern as effectAntipattern,
+  correctness as effectCorrectness,
+  recommended as effectRecommended,
+} from '@effect/tsgo/oxlint-presets';
 import inertia from '@inertiajs/vite';
 import landminesRecommended from '@interfere/landmines/configs/recommended.json' with { type: 'json' };
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
@@ -107,7 +112,12 @@ export default defineConfig(
         },
       },
       lint: {
-        extends: [cloudflare],
+        extends: [
+          cloudflare,
+          effectCorrectness,
+          effectAntipattern,
+          effectRecommended,
+        ],
         env: cloudflare.env,
         ignorePatterns: [
           ...cloudflare.ignorePatterns,
