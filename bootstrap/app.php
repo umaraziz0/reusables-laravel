@@ -8,6 +8,7 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\IpWhitelisted;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Responses\ApiResponse;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -87,12 +88,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
-            return response()->json([
-                'success' => false,
-                'message' => $exception->getMessage(),
-                'data'    => null,
-                'errors'  => $exception->errors(),
-            ], Response::HTTP_UNPROCESSABLE_ENTITY);
+            return ApiResponse::failureWithErrors(
+                message: $exception->getMessage(),
+                status: Response::HTTP_UNPROCESSABLE_ENTITY,
+                errors: $exception->errors(),
+            );
         });
 
         // Custom error handling for ThrottleRequestsExceptions in API routes
@@ -101,11 +101,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
-            return response()->json([
-                'success' => false,
-                'message' => $exception->getMessage(),
-                'data'    => null,
-            ], Response::HTTP_TOO_MANY_REQUESTS, $exception->getHeaders());
+            return ApiResponse::failure(
+                message: $exception->getMessage(),
+                status: Response::HTTP_TOO_MANY_REQUESTS,
+                headers: $exception->getHeaders(),
+            );
         });
 
         $exceptions->dontReportDuplicates();
