@@ -17,6 +17,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@effect/atom-vue": "^4.1.7",
     "@inertiajs/vite": "^3.11.0",
     "@inertiajs/vue3": "^3.11.0",
     "@laravel/passkeys": "^0.4.1",
@@ -28,6 +29,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dayjs": "^1.11.23",
+    "effect": "^4.1.7",
     "fontaine": "^1.1.0",
     "ky": "^2.2.0",
     "laravel-vite-plugin": "^3.2.1",
