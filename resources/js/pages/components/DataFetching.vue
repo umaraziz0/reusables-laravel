@@ -107,6 +107,20 @@ watch(usersPage, (value) => {
 // --- Computed -- //
 
 const errorMessage = computed(() => {
+  if (isApiRequestFailed(error.value) && error.value.reason === 'network') {
+    return {
+      title: 'No connection',
+      description: 'The server could not be reached. Check your connection.',
+    };
+  }
+
+  if (isApiRequestFailed(error.value) && error.value.reason === 'timeout') {
+    return {
+      title: 'Request timed out',
+      description: 'The server took too long to respond.',
+    };
+  }
+
   if (isApiRequestFailed(error.value)) {
     const status = error.value.status ? ` (status ${error.value.status})` : '';
 
