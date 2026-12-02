@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\UserSeeder;
 use Spatie\Permission\Models\Role as RoleModel;
 
 test('seeding creates the roles and a superadmin who can open the admin tools', function (): void {
@@ -23,7 +24,7 @@ test('seeding twice does not duplicate users', function (): void {
     $this->seed(DatabaseSeeder::class);
     $this->seed(DatabaseSeeder::class);
 
-    expect(User::query()->count())->toBe(2);
+    expect(User::query()->count())->toBe(2 + UserSeeder::COUNT);
 });
 
 test('seeding outside local and testing creates roles but no demo users', function (string $environment): void {

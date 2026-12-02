@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
             ->assignRole(Role::SUPERADMIN->value);
 
         $this->findOrCreateUser('Test User', self::USER_EMAIL);
+
+        $this->call(UserSeeder::class);
     }
 
     private function findOrCreateUser(string $name, string $email): User

@@ -49,6 +49,17 @@ class UserFactory extends Factory
     }
 
     /**
+     * Indicate that the model has an Indonesian phone number.
+     */
+    public function withIndonesianPhoneNumber(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'country_code' => '+62',
+            'phone_number' => fake()->numerify('81#########'),
+        ]);
+    }
+
+    /**
      * Indicate that the model has two-factor authentication configured.
      */
     public function withTwoFactor(): static
