@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.14.0...reusables-laravel-v0.15.0) (2026-12-02)
+
+
+### Features
+
+* **components:** add Skeleton showcase page ([88fea10](https://github.com/umaraziz0/reusables-laravel/commit/88fea1003093bd0685af9c75ea02be586dbf4d02))
+* **components:** add Skeleton showcase page ([271694f](https://github.com/umaraziz0/reusables-laravel/commit/271694f28f2e62c19ff968b97423c6ae2ab17bb2)), closes [#187](https://github.com/umaraziz0/reusables-laravel/issues/187)
+
 ## [0.14.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.13.1...reusables-laravel-v0.14.0) (2026-12-01)
 
 
