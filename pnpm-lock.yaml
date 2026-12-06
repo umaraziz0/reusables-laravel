@@ -274,8 +274,8 @@ importers:
         specifier: 0.74.1
         version: 0.74.1
       '@interfere/landmines':
-        specifier: 0.3.1
-        version: 0.3.1(oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.11)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.65.1)))
+        specifier: 0.4.0
+        version: 0.4.0(oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.11)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.65.1)))
       '@laravel/vite-plugin-wayfinder':
         specifier: ^0.1.11
         version: 0.1.11
@@ -662,8 +662,8 @@ packages:
       '@laravel/echo-vue':
         optional: true
 
-  '@interfere/landmines@0.3.1':
-    resolution: {integrity: sha512-w55JbpiBaswGV+kZmp7C1pxfcB/s+UIWuKP2NZpKqgDSpro7SguhBC9rXHa9+2WaTEwny6PO0VUWyQ1CV/Mjbg==}
+  '@interfere/landmines@0.4.0':
+    resolution: {integrity: sha512-/ylJn+5umWpQvnDJYtYQRq4ul1p3LevAf02r74tx0VBYJky61AQvfAjST6HVNXVWrMLg+PIKvg+fm0946GqfHg==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       oxlint: '>=1.81.0'
@@ -3811,7 +3811,7 @@ snapshots:
     transitivePeerDependencies:
       - axios
 
-  '@interfere/landmines@0.3.1(oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.11)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.65.1)))':
+  '@interfere/landmines@0.4.0(oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.11)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.65.1)))':
     dependencies:
       '@babel/parser': 8.0.4
       '@babel/types': 8.0.4
