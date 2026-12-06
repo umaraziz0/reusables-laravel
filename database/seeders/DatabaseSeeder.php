@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
 
     private function findOrCreateUser(string $name, string $email): User
     {
-        return User::query()->where('email', $email)->first()
+        return User::withTrashed()->where('email', $email)->first()
             ?? User::factory()->create(['name' => $name, 'email' => $email]);
     }
 }

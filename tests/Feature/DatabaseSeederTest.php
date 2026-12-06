@@ -27,6 +27,17 @@ test('seeding twice does not duplicate users', function (): void {
     expect(User::query()->count())->toBe(2 + UserSeeder::COUNT);
 });
 
+test('reseeding after users are soft-deleted does not fail or duplicate them', function (): void {
+    $this->seed(DatabaseSeeder::class);
+
+    User::query()->where('email', DatabaseSeeder::SUPERADMIN_EMAIL)->sole()->delete();
+    User::query()->where('email', 'demo-user-1@example.com')->sole()->delete();
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect(User::withTrashed()->count())->toBe(2 + UserSeeder::COUNT);
+});
+
 test('seeding outside local and testing creates roles but no demo users', function (string $environment): void {
     app()->instance('env', $environment);
 
@@ -35,4 +46,12 @@ test('seeding outside local and testing creates roles but no demo users', functi
 
     expect(RoleModel::query()->count())->toBe(count(Role::cases()))
         ->and(User::query()->count())->toBe(0);
+})->with(['production', 'staging', 'dev']);
+
+test('running the user seeder directly outside local and testing creates no users', function (string $environment): void {
+    app()->instance('env', $environment);
+
+    resolve(UserSeeder::class)->setContainer(app())->__invoke();
+
+    expect(User::query()->count())->toBe(0);
 })->with(['production', 'staging', 'dev']);
