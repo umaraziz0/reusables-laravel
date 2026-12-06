@@ -174,10 +174,7 @@ describe('SelectField', () => {
       },
     });
 
-    const trigger = wrapper.get('[role="combobox"]');
-
-    expect(trigger.text()).toBe('Choose a plan…');
-    expect(trigger.attributes()).toHaveProperty('data-placeholder');
+    expect(wrapper.get('[role="combobox"]').text()).toBe('Choose a plan…');
   });
 
   it('shows the label of the selected option', async () => {

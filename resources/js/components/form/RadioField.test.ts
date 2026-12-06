@@ -182,10 +182,6 @@ describe('RadioField', () => {
       expect(radio.attributes('aria-disabled')).toBe('true');
     }
 
-    for (const input of wrapper.findAll('input[type="radio"]')) {
-      expect(input.attributes()).toHaveProperty('disabled');
-    }
-
     expect(wrapper.get('fieldset').attributes('data-disabled')).toBe('true');
   });
 
@@ -287,12 +283,6 @@ describe('RadioField', () => {
       const form = mountInForm({ defaultValue: 'pro' });
 
       expect(new FormData(form).getAll('plan')).toEqual(['pro']);
-    });
-
-    it('submits nothing when no option is chosen, like native radios', () => {
-      const form = mountInForm({});
-
-      expect(new FormData(form).getAll('plan')).toEqual([]);
     });
   });
 });

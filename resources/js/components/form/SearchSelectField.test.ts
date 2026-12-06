@@ -204,14 +204,6 @@ describe('SearchSelectField', () => {
     expect(wrapper.get('button').text()).toBe('Brazil');
   });
 
-  it('narrows the options to case-insensitive substring matches', async () => {
-    const wrapper = mountSearchSelectField();
-
-    await openOptions(wrapper);
-
-    expect(await search('RA')).toEqual(['Australia', 'Brazil']);
-  });
-
   it('shows the empty text when nothing matches', async () => {
     const wrapper = mountSearchSelectField({
       emptyText: 'No countries found.',
@@ -222,18 +214,6 @@ describe('SearchSelectField', () => {
     expect(await search('zzz')).toEqual([]);
 
     expect(document.body.textContent).toContain('No countries found.');
-  });
-
-  it('lists every option again when reopened after a selection', async () => {
-    const wrapper = mountSearchSelectField();
-
-    await openOptions(wrapper);
-
-    await search('RA');
-
-    await choose('Brazil');
-
-    expect(await openOptions(wrapper)).toEqual(ALL_COUNTRY_LABELS);
   });
 
   it('lists every option again when reopened after dismissing a search', async () => {

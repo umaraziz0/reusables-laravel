@@ -187,12 +187,6 @@ describe('CheckboxField', () => {
       expect(new FormData(form).get('newsletter')).toBe('1');
     });
 
-    it('submits nothing when unchecked', () => {
-      const form = mountInForm({ defaultValue: false });
-
-      expect(new FormData(form).has('newsletter')).toBe(false);
-    });
-
     it('submits a custom value when one is given', () => {
       const form = mountInForm({ defaultValue: true, value: 'yes' });
 

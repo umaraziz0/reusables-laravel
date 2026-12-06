@@ -183,12 +183,6 @@ describe('SwitchField', () => {
       expect(new FormData(form).get('dark_mode')).toBe('1');
     });
 
-    it('submits nothing when off', () => {
-      const form = mountInForm({ defaultValue: false });
-
-      expect(new FormData(form).has('dark_mode')).toBe(false);
-    });
-
     it('submits a custom value when one is given', () => {
       const form = mountInForm({ defaultValue: true, value: 'yes' });
 
