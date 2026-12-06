@@ -1,24 +1,17 @@
 <script setup lang="ts">
-import type { ComboboxItemIndicatorProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
-import { reactiveOmit } from '@vueuse/core';
+import { ComboboxItemIndicator } from '@ui-sdk/vue/combobox';
 import { cn } from 'cn';
-import { ComboboxItemIndicator, useForwardProps } from 'reka-ui';
 
-const props = defineProps<
-  ComboboxItemIndicatorProps & { class?: HTMLAttributes['class'] }
->();
-
-const delegatedProps = reactiveOmit(props, 'class');
-
-const forwarded = useForwardProps(delegatedProps);
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
   <ComboboxItemIndicator
     data-slot="combobox-item-indicator"
-    v-bind="forwarded"
     :class="cn('ml-auto', props.class)"
   >
     <slot />

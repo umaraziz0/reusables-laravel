@@ -1,14 +1,7 @@
 import type { VueWrapper } from '@vue/test-utils';
 
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vite-plus/test';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import SearchSelectField from './SearchSelectField.vue';
 
@@ -34,8 +27,8 @@ const COUNTRY_OPTIONS = [
 const ALL_COUNTRY_LABELS = ['Australia', 'Austria', 'Brazil', 'Canada'];
 
 /**
- * Mounts a country field attached to the document, since Reka portals the
- * open list to the body.
+ * Mounts a country field attached to the document, where the open list
+ * renders.
  */
 function mountSearchSelectField(
   props: CountryFieldProps = {},
@@ -54,7 +47,7 @@ function mountSearchSelectField(
 }
 
 /**
- * Reka only renders the hidden input when the field sits in a form.
+ * Mounts the field inside a form, where its hidden control submits the value.
  */
 async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
   const wrapper = mount({
@@ -136,32 +129,6 @@ async function choose(label: string): Promise<void> {
 }
 
 enableAutoUnmount(afterEach);
-
-/**
- * happy-dom has no layout, so every element measures 0px tall and the
- * virtualizer renders no rows. Give the viewport and rows real heights. The
- * virtualizer reads the viewport's clientHeight and each row's offsetHeight.
- */
-/* oxlint-disable landmines/no-test-doubles -- happy-dom has no layout engine, so these getters stand in for the browser, not for code under test. */
-beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 32;
-    },
-  );
-
-  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 0;
-    },
-  );
-});
-
-/* oxlint-enable landmines/no-test-doubles */
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
 
 describe('SearchSelectField', () => {
   it('links the label to the trigger and shows the placeholder', () => {
@@ -288,6 +255,26 @@ describe('SearchSelectField', () => {
     expect(await openOptions(wrapper)).toEqual(ALL_COUNTRY_LABELS);
   });
 
+  it('renders only the rows near the top of a long list', async () => {
+    const options = Array.from({ length: 500 }, (_, index) => ({
+      value: `option-${index}`,
+      label: `Option ${index}`,
+    }));
+
+    const wrapper = mountSearchSelectField({ options });
+
+    const labels = await openOptions(wrapper);
+
+    expect(labels[0]).toBe('Option 0');
+    expect(labels.length).toBeLessThan(20);
+
+    expect(
+      document.body
+        .querySelector('[role="option"]')
+        ?.getAttribute('aria-setsize'),
+    ).toBe('500');
+  });
+
   it('submits the value with the form under its name and marks it required', async () => {
     const wrapper = await mountInForm('model-value="ca" required');
 
@@ -296,7 +283,8 @@ describe('SearchSelectField', () => {
     ).toBe('ca');
 
     expect(
-      wrapper.get<HTMLInputElement>('input[name="country"]').element.required,
+      wrapper.get<HTMLTextAreaElement>('[data-slot="combobox-form-input"]')
+        .element.required,
     ).toBe(true);
 
     expect(wrapper.get('label span').attributes('aria-hidden')).toBe('true');
@@ -318,7 +306,8 @@ describe('SearchSelectField', () => {
     expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
 
     expect(
-      wrapper.get<HTMLInputElement>('input[name="country"]').element.disabled,
+      wrapper.get<HTMLTextAreaElement>('[data-slot="combobox-form-input"]')
+        .element.disabled,
     ).toBe(true);
   });
 });

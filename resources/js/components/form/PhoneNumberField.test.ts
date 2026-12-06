@@ -2,14 +2,7 @@ import type { Country } from '@/lib/countries';
 import type { VueWrapper } from '@vue/test-utils';
 
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vite-plus/test';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import PhoneNumberField from './PhoneNumberField.vue';
 
@@ -35,8 +28,8 @@ const COUNTRIES: Array<Country> = [
 ];
 
 /**
- * Mounts a phone field attached to the document, since Reka portals the open
- * list to the body.
+ * Mounts a phone field attached to the document, where the open list
+ * renders.
  */
 function mountPhoneNumberField(
   props: PhoneFieldProps = {},
@@ -80,7 +73,7 @@ function submitted(wrapper: VueWrapper): FormData {
 }
 
 function trigger(wrapper: VueWrapper) {
-  return wrapper.get('[data-slot="phone-number-field-trigger"]');
+  return wrapper.get('[data-slot="combobox-trigger"]');
 }
 
 /**
@@ -136,31 +129,6 @@ async function choose(name: string): Promise<void> {
 }
 
 enableAutoUnmount(afterEach);
-
-/**
- * happy-dom has no layout, so every element measures 0px tall and the
- * virtualizer renders no rows. Give the viewport and rows real heights.
- */
-/* oxlint-disable landmines/no-test-doubles -- happy-dom has no layout engine, so these getters stand in for the browser, not for code under test. */
-beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 32;
-    },
-  );
-
-  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 0;
-    },
-  );
-});
-
-/* oxlint-enable landmines/no-test-doubles */
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
 
 describe('PhoneNumberField', () => {
   it('links the label to the number input and defaults to Indonesia', () => {

@@ -36,7 +36,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Styles
 
-- [shadcn/vue](https://www.shadcn-vue.com/) - base UI component library (built on [Reka UI](https://reka-ui.com/), [class-variance-authority](https://cva.style/) and [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css))
+- [shadcn/vue](https://www.shadcn-vue.com/) - base UI component styles, on [ui-sdk](https://ui-sdk.dev/) components (with [class-variance-authority](https://cva.style/) and [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css))
 - [Lucide](https://lucide.dev/) - icons
 - [vue-sonner](https://github.com/xiaoluoboding/vue-sonner) - toast notifications
 - [vue-input-otp](https://github.com/wobsoriano/vue-input-otp) - OTP input (2FA codes)

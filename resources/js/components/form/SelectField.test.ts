@@ -30,7 +30,7 @@ async function mountSelectField(props: PlanFieldProps = {}) {
 }
 
 /**
- * Reka only renders the hidden native select when the trigger sits in a form.
+ * Mounts the field inside a form, where its hidden control submits the value.
  */
 async function mountInForm(fieldAttributes: string) {
   const wrapper = mount({
@@ -191,7 +191,7 @@ describe('SelectField', () => {
   it('emits the chosen option through v-model', async () => {
     const wrapper = await mountSelectField({ modelValue: 'free' });
 
-    await wrapper.get('[role="combobox"]').trigger('keydown', { key: 'Enter' });
+    await wrapper.get('[role="combobox"]').trigger('click');
 
     await flushPromises();
 
@@ -201,9 +201,7 @@ describe('SelectField', () => {
 
     expect(proOption).toBeDefined();
 
-    proOption?.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
-    );
+    proOption?.click();
 
     await flushPromises();
 
@@ -213,9 +211,10 @@ describe('SelectField', () => {
   it('submits the value with the form under its name and marks it required', async () => {
     const wrapper = await mountInForm('required');
 
-    expect(wrapper.get<HTMLSelectElement>('select').element.required).toBe(
-      true,
-    );
+    expect(
+      wrapper.get<HTMLTextAreaElement>('[data-slot="select-form-input"]')
+        .element.required,
+    ).toBe(true);
 
     expect(
       new FormData(wrapper.get<HTMLFormElement>('form').element).get('plan'),
@@ -229,11 +228,11 @@ describe('SelectField', () => {
       'disabled',
     );
 
-    // happy-dom's FormData still includes disabled selects, so assert the flag
-    // browsers use to leave the control out of submission.
-    expect(wrapper.get<HTMLSelectElement>('select').element.disabled).toBe(
-      true,
-    );
+    // Assert the flag browsers use to leave the control out of submission.
+    expect(
+      wrapper.get<HTMLTextAreaElement>('[data-slot="select-form-input"]')
+        .element.disabled,
+    ).toBe(true);
   });
 
   it('omits aria-describedby when there is nothing to describe', () => {

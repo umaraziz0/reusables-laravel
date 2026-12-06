@@ -1,24 +1,25 @@
 <script setup lang="ts">
 import type { SelectFieldOption } from './SelectField.vue';
-import type { HTMLAttributes } from 'vue';
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
 import { Check, ChevronsUpDown } from '@lucide/vue';
 import { cn } from 'cn';
-import { ComboboxVirtualizer } from 'reka-ui';
 import { computed, ref } from 'vue';
 
 import {
   Combobox,
-  ComboboxAnchor,
+  ComboboxContent,
+  ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxTrigger,
-  ComboboxViewport,
+  ComboboxValue,
 } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { useFieldIds } from '@/composables/useFieldIds';
+import { useVirtualRows } from '@/composables/useVirtualRows';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -44,8 +45,8 @@ const props = withDefaults(
     disabled?: boolean;
     defaultValue?: string | number;
     /**
-     * Fixed row height in pixels. The virtualizer positions rows absolutely,
-     * so every option must render at this height.
+     * Fixed row height in pixels. Rows are positioned absolutely, so every
+     * option must render at this height.
      */
     itemHeight?: number;
     class?: HTMLAttributes['class'];
@@ -60,53 +61,28 @@ const props = withDefaults(
   },
 );
 
+/** Height of the scrolling list, which `max-h-72` sets in the template. */
+const LIST_HEIGHT = 288;
+
 // --- Refs --- //
 
-const searchTerm = ref('');
+const query = ref('');
+const trigger = ref<ComponentPublicInstance | null>(null);
 
 // --- Computed -- //
 
 const triggerId = computed(() => props.id ?? props.name);
 
-const optionsByValue = computed(
-  () => new Map(props.options.map((option) => [option.value, option])),
+const triggerElement = computed(
+  () => (trigger.value?.$el ?? null) as HTMLElement | null,
 );
-
-/**
- * Labels are lowercased once per options change rather than on every
- * keystroke, which keeps filtering large lists cheap.
- */
-const searchIndex = computed(() =>
-  props.options.map((option) => ({
-    value: option.value,
-    searchText: option.label.toLocaleLowerCase(),
-  })),
-);
-
-/**
- * Primitive values rather than option objects, so Reka can match the selected
- * model value and scroll to it when the list opens. Reka skips its own
- * filtering for virtualized lists, so matching happens here.
- */
-const filteredValues = computed(() => {
-  const term = searchTerm.value.toLocaleLowerCase();
-
-  return searchIndex.value
-    .filter((entry) => term === '' || entry.searchText.includes(term))
-    .map((entry) => entry.value);
-});
-
-/**
- * Without v-model, defineModel keeps the selection locally and Reka falls
- * back to defaultValue, so the trigger does the same.
- */
-const selectedLabel = computed(() => {
-  const selectedValue = model.value ?? props.defaultValue;
-
-  return selectedValue === undefined ? undefined : labelFor(selectedValue);
-});
 
 // --- Hooks --- //
+
+const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
+  rowHeight: () => props.itemHeight,
+  viewportHeight: LIST_HEIGHT,
+});
 
 const { descriptionId, errorId, describedBy } = useFieldIds({
   id: triggerId,
@@ -117,8 +93,22 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
 
 // --- Methods --- //
 
-function labelFor(value: string | number): string | undefined {
-  return optionsByValue.value.get(value)?.label;
+function onOpenChange(open: boolean): void {
+  if (open) {
+    query.value = '';
+
+    reset();
+  }
+}
+
+function revealRow(_value: unknown, { index }: { index: number }): void {
+  reveal(index);
+}
+
+function onOpenChangeComplete(open: boolean): void {
+  if (!open) {
+    triggerElement.value?.focus();
+  }
 }
 </script>
 
@@ -137,66 +127,86 @@ function labelFor(value: string | number): string | undefined {
 
     <Combobox
       v-model="model"
+      v-model:query="query"
+      :items="options"
+      :item-to-value="String"
       :name="name"
       :required="required"
       :disabled="disabled"
       :default-value="defaultValue"
+      @open-change="onOpenChange"
+      @open-change-complete="onOpenChangeComplete"
+      @highlight="revealRow"
     >
-      <ComboboxAnchor as-child :class="cn('w-full', triggerClass)">
-        <ComboboxTrigger
-          :id="triggerId"
-          :aria-label="undefined"
-          :aria-describedby="describedBy"
-          :aria-invalid="error ? 'true' : ariaInvalid"
-          :data-placeholder="selectedLabel === undefined ? '' : undefined"
-          class="flex h-9 items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40"
-          v-bind="$attrs"
-        >
-          <span class="truncate">{{ selectedLabel ?? placeholder }}</span>
-          <ChevronsUpDown class="size-4 shrink-0 opacity-50" />
-        </ComboboxTrigger>
-      </ComboboxAnchor>
+      <ComboboxTrigger
+        :id="triggerId"
+        ref="trigger"
+        :aria-describedby="describedBy"
+        :aria-invalid="error ? 'true' : ariaInvalid"
+        :class="
+          cn(
+            'flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40',
+            triggerClass,
+          )
+        "
+        v-bind="$attrs"
+      >
+        <ComboboxValue v-slot="{ state }">
+          <span
+            :class="cn('truncate', !state.label && 'text-muted-foreground')"
+            >{{ state.label || placeholder }}</span
+          >
+        </ComboboxValue>
+        <ChevronsUpDown class="size-4 shrink-0 opacity-50" aria-hidden="true" />
+      </ComboboxTrigger>
 
-      <ComboboxList class="w-(--reka-combobox-trigger-width)" align="start">
+      <ComboboxContent :anchor="triggerElement" align="start">
         <ComboboxInput
-          v-model="searchTerm"
-          :display-value="() => ''"
+          autofocus
           :placeholder="searchPlaceholder"
           :aria-label="label"
           :aria-describedby="describedBy"
         />
 
-        <!-- Reka's ComboboxEmpty counts mounted items, which a virtualized list
-        keeps at zero until rows are measured, so it would flash on open. -->
-        <div
-          v-if="filteredValues.length === 0"
-          class="py-6 text-center text-sm"
-          data-slot="combobox-empty"
-        >
-          {{ emptyText }}
-        </div>
+        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
 
-        <ComboboxViewport class="max-h-72 p-1">
-          <ComboboxVirtualizer
-            v-slot="{ option }"
-            :options="filteredValues"
-            :estimate-size="itemHeight"
-            :text-content="(value) => labelFor(value) ?? ''"
+        <div
+          ref="scroller"
+          class="max-h-72 overflow-y-auto p-1"
+          @scroll="onScroll"
+        >
+          <ComboboxList
+            v-slot="{ state }"
+            class="max-h-none overflow-visible p-0"
           >
-            <ComboboxItem
-              :value="option"
-              :disabled="optionsByValue.get(option)?.disabled"
-              :style="{ height: `${itemHeight}px` }"
-              class="w-full"
+            <div
+              class="relative"
+              :style="{ height: `${state.items.length * itemHeight}px` }"
             >
-              <span class="truncate">{{ labelFor(option) }}</span>
-              <ComboboxItemIndicator>
-                <Check />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          </ComboboxVirtualizer>
-        </ComboboxViewport>
-      </ComboboxList>
+              <ComboboxItem
+                v-for="{ item: option, index } in visibleRows(
+                  state.items as Array<SelectFieldOption>,
+                )"
+                :key="option.value"
+                :value="option.value"
+                :label="option.label"
+                :disabled="option.disabled"
+                :index="index"
+                class="absolute inset-x-0"
+                :style="{
+                  top: `${index * itemHeight}px`,
+                  height: `${itemHeight}px`,
+                }"
+              >
+                <span class="truncate">{{ option.label }}</span>
+                <ComboboxItemIndicator>
+                  <Check />
+                </ComboboxItemIndicator>
+              </ComboboxItem>
+            </div>
+          </ComboboxList>
+        </div>
+      </ComboboxContent>
     </Combobox>
 
     <FieldFeedback

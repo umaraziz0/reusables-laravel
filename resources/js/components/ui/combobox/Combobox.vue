@@ -1,16 +1,26 @@
 <script setup lang="ts">
-import type { ComboboxRootEmits, ComboboxRootProps } from 'reka-ui';
+import { Combobox } from '@ui-sdk/vue/combobox';
 
-import { ComboboxRoot, useForwardPropsEmits } from 'reka-ui';
+defineProps<{
+  modelValue?: unknown;
+  query?: string;
+}>();
 
-const props = defineProps<ComboboxRootProps>();
-const emits = defineEmits<ComboboxRootEmits>();
-
-const forwarded = useForwardPropsEmits(props, emits);
+const emits = defineEmits<{
+  'update:modelValue': [value: unknown];
+  'update:query': [query: string];
+}>();
 </script>
 
 <template>
-  <ComboboxRoot v-slot="slotProps" data-slot="combobox" v-bind="forwarded">
-    <slot v-bind="slotProps" />
-  </ComboboxRoot>
+  <Combobox
+    :value="modelValue"
+    :query="query"
+    @value-change="(value: unknown) => emits('update:modelValue', value)"
+    @query-change="(query: string) => emits('update:query', query)"
+  >
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Combobox>
 </template>

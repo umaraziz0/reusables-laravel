@@ -34,9 +34,8 @@ const props = defineProps<{
   name: string;
   label: string;
   /**
-   * Rendered as items unless the default slot supplies its own. Reka reserves
-   * an empty string for clearing, so leave the model undefined for "no
-   * selection" and use the placeholder instead.
+   * Rendered as items unless the default slot supplies its own. Leave the
+   * model undefined for "no selection", which shows the placeholder.
    */
   options?: Array<SelectFieldOption>;
   id?: string;

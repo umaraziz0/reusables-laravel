@@ -1,30 +1,31 @@
 <script setup lang="ts">
 import type { Country } from '@/lib/countries';
-import type { HTMLAttributes } from 'vue';
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
 import { Check, ChevronDown } from '@lucide/vue';
 import { cn } from 'cn';
-import { ComboboxVirtualizer } from 'reka-ui';
 import { computed, ref } from 'vue';
 
+import { buttonVariants } from '@/components/ui/button';
 import {
   Combobox,
-  ComboboxAnchor,
+  ComboboxContent,
+  ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxTrigger,
-  ComboboxViewport,
 } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
 import {
   InputGroup,
   InputGroupAddon,
-  InputGroupButton,
   InputGroupInput,
+  inputGroupButtonVariants,
 } from '@/components/ui/input-group';
 import { useFieldIds } from '@/composables/useFieldIds';
+import { useVirtualRows } from '@/composables/useVirtualRows';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
 
 import FieldFeedback from './FieldFeedback.vue';
@@ -63,8 +64,8 @@ const props = withDefaults(
     defaultDialCode?: string;
     countries?: ReadonlyArray<Country>;
     /**
-     * Fixed row height in pixels. The virtualizer positions rows absolutely,
-     * so every option must render at this height.
+     * Fixed row height in pixels. Rows are positioned absolutely, so every
+     * option must render at this height.
      */
     itemHeight?: number;
     class?: HTMLAttributes['class'];
@@ -82,9 +83,21 @@ const props = withDefaults(
   },
 );
 
+type CountryItem = {
+  value: string;
+  label: string;
+  keywords: Array<string>;
+  country: Country;
+};
+
+/** Height of the scrolling list, which `max-h-72` sets in the template. */
+const LIST_HEIGHT = 288;
+
 // --- Refs --- //
 
-const searchTerm = ref('');
+const query = ref('');
+const group = ref<ComponentPublicInstance | null>(null);
+const trigger = ref<ComponentPublicInstance | null>(null);
 
 /**
  * The country the user picked. Several countries share a dial code, so this
@@ -157,31 +170,32 @@ const triggerLabel = computed(() =>
 );
 
 /**
- * Search text is built once per countries change rather than on every
- * keystroke. It covers the name, ISO code and dial code, so "indo", "id",
- * "62" and "+62" all find Indonesia.
+ * Countries as list data, keyed by ISO code because dial codes are not
+ * unique. The keywords let "id", "62" and "+62" all find Indonesia.
  */
-const searchIndex = computed(() =>
+const countryItems = computed<Array<CountryItem>>(() =>
   props.countries.map((country) => ({
-    code: country.code,
-    searchText:
-      `${country.name} ${country.code} ${country.dialCode}`.toLocaleLowerCase(),
+    value: country.code,
+    label: country.name,
+    keywords: [country.code, country.dialCode],
+    country,
   })),
 );
 
-/**
- * Reka skips its own filtering for virtualized lists, so matching happens
- * here. Items are keyed by ISO code because dial codes are not unique.
- */
-const filteredCodes = computed(() => {
-  const term = searchTerm.value.trim().toLocaleLowerCase();
+const groupElement = computed(
+  () => (group.value?.$el ?? null) as HTMLElement | null,
+);
 
-  return searchIndex.value
-    .filter((entry) => term === '' || entry.searchText.includes(term))
-    .map((entry) => entry.code);
-});
+const triggerElement = computed(
+  () => (trigger.value?.$el ?? null) as HTMLElement | null,
+);
 
 // --- Hooks --- //
+
+const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
+  rowHeight: () => props.itemHeight,
+  viewportHeight: LIST_HEIGHT,
+});
 
 const { descriptionId, errorId, describedBy } = useFieldIds({
   id: inputId,
@@ -189,6 +203,26 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
   error: () => props.error,
   ariaDescribedby: () => props.ariaDescribedby,
 });
+
+// --- Methods --- //
+
+function revealRow(_value: unknown, { index }: { index: number }): void {
+  reveal(index);
+}
+
+function onOpenChange(open: boolean): void {
+  if (open) {
+    query.value = '';
+
+    reset();
+  }
+}
+
+function onOpenChangeComplete(open: boolean): void {
+  if (!open) {
+    triggerElement.value?.focus();
+  }
+}
 </script>
 
 <template>
@@ -204,92 +238,108 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       </span>
     </FieldLabel>
 
-    <Combobox v-model="selectedCountryCode" :disabled="disabled">
-      <ComboboxAnchor as-child :class="cn('w-full', groupClass)">
-        <InputGroup :data-disabled="disabled || undefined">
-          <InputGroupAddon align="inline-start">
-            <ComboboxTrigger as-child>
-              <InputGroupButton
-                :aria-label="triggerLabel"
-                :aria-describedby="describedBy"
-                :aria-invalid="error ? 'true' : ariaInvalid"
-                :disabled="disabled"
-                class="cursor-pointer text-foreground"
-                data-slot="phone-number-field-trigger"
-              >
-                <span v-if="selectedCountry" aria-hidden="true">
-                  {{ selectedCountry.flag }}
-                </span>
-                <span class="tabular-nums">{{ selectedDialCode }}</span>
-                <ChevronDown class="opacity-50" />
-              </InputGroupButton>
-            </ComboboxTrigger>
-          </InputGroupAddon>
-
-          <InputGroupInput
-            :id="inputId"
-            v-model="model"
-            :name="name"
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel-national"
-            :class="inputClass"
+    <Combobox
+      v-model="selectedCountryCode"
+      v-model:query="query"
+      :items="countryItems"
+      :disabled="disabled"
+      @open-change="onOpenChange"
+      @open-change-complete="onOpenChangeComplete"
+      @highlight="revealRow"
+    >
+      <InputGroup
+        ref="group"
+        :class="cn('w-full', groupClass)"
+        :data-disabled="disabled || undefined"
+      >
+        <InputGroupAddon align="inline-start">
+          <ComboboxTrigger
+            ref="trigger"
+            :aria-label="triggerLabel"
             :aria-describedby="describedBy"
             :aria-invalid="error ? 'true' : ariaInvalid"
-            :required="required"
-            :disabled="disabled"
-            :default-value="defaultValue"
-            v-bind="$attrs"
-          />
-        </InputGroup>
-      </ComboboxAnchor>
+            :class="
+              cn(
+                buttonVariants({ variant: 'ghost' }),
+                inputGroupButtonVariants({ size: 'xs' }),
+                'cursor-pointer text-foreground',
+              )
+            "
+          >
+            <span v-if="selectedCountry" aria-hidden="true">
+              {{ selectedCountry.flag }}
+            </span>
+            <span class="tabular-nums">{{ selectedDialCode }}</span>
+            <ChevronDown class="opacity-50" aria-hidden="true" />
+          </ComboboxTrigger>
+        </InputGroupAddon>
 
-      <ComboboxList class="w-(--reka-combobox-trigger-width)" align="start">
+        <InputGroupInput
+          :id="inputId"
+          v-model="model"
+          :name="name"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel-national"
+          :class="inputClass"
+          :aria-describedby="describedBy"
+          :aria-invalid="error ? 'true' : ariaInvalid"
+          :required="required"
+          :disabled="disabled"
+          :default-value="defaultValue"
+          v-bind="$attrs"
+        />
+      </InputGroup>
+
+      <ComboboxContent :anchor="groupElement" align="start">
         <ComboboxInput
-          v-model="searchTerm"
-          :display-value="() => ''"
+          autofocus
           :placeholder="searchPlaceholder"
           :aria-label="`${label} country code`"
         />
 
-        <!-- Reka's ComboboxEmpty counts mounted items, which a virtualized list
-        keeps at zero until rows are measured, so it would flash on open. -->
-        <div
-          v-if="filteredCodes.length === 0"
-          class="py-6 text-center text-sm"
-          data-slot="combobox-empty"
-        >
-          {{ emptyText }}
-        </div>
+        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
 
-        <ComboboxViewport class="max-h-72 p-1">
-          <ComboboxVirtualizer
-            v-slot="{ option }"
-            :options="filteredCodes"
-            :estimate-size="itemHeight"
-            :text-content="(code) => countriesByCode.get(code)?.name ?? ''"
+        <div
+          ref="scroller"
+          class="max-h-72 overflow-y-auto p-1"
+          @scroll="onScroll"
+        >
+          <ComboboxList
+            v-slot="{ state }"
+            class="max-h-none overflow-visible p-0"
           >
-            <ComboboxItem
-              :value="option"
-              :style="{ height: `${itemHeight}px` }"
-              class="w-full"
+            <div
+              class="relative"
+              :style="{ height: `${state.items.length * itemHeight}px` }"
             >
-              <span aria-hidden="true">
-                {{ countriesByCode.get(option)?.flag }}
-              </span>
-              <span class="flex-1 truncate">
-                {{ countriesByCode.get(option)?.name }}
-              </span>
-              <span class="text-muted-foreground tabular-nums">
-                {{ countriesByCode.get(option)?.dialCode }}
-              </span>
-              <ComboboxItemIndicator>
-                <Check />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          </ComboboxVirtualizer>
-        </ComboboxViewport>
-      </ComboboxList>
+              <ComboboxItem
+                v-for="{ item, index } in visibleRows(
+                  state.items as Array<CountryItem>,
+                )"
+                :key="item.value"
+                :value="item.value"
+                :label="item.label"
+                :index="index"
+                class="absolute inset-x-0"
+                :style="{
+                  top: `${index * itemHeight}px`,
+                  height: `${itemHeight}px`,
+                }"
+              >
+                <span aria-hidden="true">{{ item.country.flag }}</span>
+                <span class="flex-1 truncate">{{ item.country.name }}</span>
+                <span class="text-muted-foreground tabular-nums">
+                  {{ item.country.dialCode }}
+                </span>
+                <ComboboxItemIndicator>
+                  <Check />
+                </ComboboxItemIndicator>
+              </ComboboxItem>
+            </div>
+          </ComboboxList>
+        </div>
+      </ComboboxContent>
     </Combobox>
 
     <input
