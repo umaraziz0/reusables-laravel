@@ -126,7 +126,7 @@ Failed queue jobs send `App\Mail\FailedJobNotification` (template: `resources/vi
 #### AI Agent Tooling
 
 - [Laravel Boost](https://github.com/laravel/boost) - MCP server & skill management
-- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (pnpm, shadcn-vue, Vue, TypeScript, …)
+- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (Effect, ui-sdk, Vue, TypeScript, …)
 
 <br />
 
