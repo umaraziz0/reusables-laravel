@@ -46,7 +46,7 @@
     "@effect/tsgo": "0.74.1",
     "@interfere/landmines": "0.3.1",
     "@laravel/vite-plugin-wayfinder": "^0.1.11",
-    "@oxlint/plugins": "^1.95.0",
+    "@oxlint/plugins": "^1.96.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@vizejs/vite-plugin": "0.821.0",
