@@ -60,9 +60,10 @@ return [
 
     'stores' => [
 
+        // Serialize like Redis does, so a cached object can't be changed by a caller.
         'array' => [
             'driver'    => 'array',
-            'serialize' => false,
+            'serialize' => true,
         ],
 
         'database' => [
