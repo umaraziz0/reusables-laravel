@@ -43,7 +43,7 @@ Preconditions:
 ## Gotchas
 
 - `type()` replaces the field's value, so you don't need to clear it first.
-- The success toast (vue-sonner) disappears after a few seconds. Assert it right after `press`, and take its screenshot at the same point.
+- The success toast (ui-sdk Toast) disappears after a few seconds. Assert it right after `press`, and take its screenshot at the same point.
 - The delete trigger and the dialog's confirm button both read `Delete account`. Click the `data-test` hooks, not the text.
 - Deleting requires a verified email, so run it in its own drive, never after an email change.
 - Emails must be lowercase; an uppercase email fails validation.
