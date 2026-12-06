@@ -128,6 +128,7 @@ function onOpenChangeComplete(open: boolean): void {
     <Combobox
       v-model="model"
       v-model:query="query"
+      auto-highlight="always"
       :items="options"
       :item-to-value="String"
       :name="name"

@@ -241,6 +241,7 @@ function onOpenChangeComplete(open: boolean): void {
     <Combobox
       v-model="selectedCountryCode"
       v-model:query="query"
+      auto-highlight="always"
       :items="countryItems"
       :disabled="disabled"
       @open-change="onOpenChange"
