@@ -100,7 +100,7 @@ onMounted(async () => {
               ></div>
             </div>
             <template v-else>
-              <div v-for="(code, index) in recoveryCodesList" :key="index">
+              <div v-for="code in recoveryCodesList" :key="code">
                 {{ code }}
               </div>
             </template>

@@ -85,7 +85,7 @@ defineOptions({
     </h3>
     <div class="w-full max-w-md space-y-2">
       <Collapsible
-        v-for="(item, i) in [
+        v-for="item in [
           {
             question: 'How do I get started?',
             answer:
@@ -102,7 +102,7 @@ defineOptions({
               'We offer a 14-day free trial for new users. No credit card required to sign up.',
           },
         ]"
-        :key="i"
+        :key="item.question"
         class="overflow-hidden rounded-lg border border-border bg-card"
       >
         <CollapsibleTrigger

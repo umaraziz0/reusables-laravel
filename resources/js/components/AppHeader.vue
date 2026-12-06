@@ -165,8 +165,8 @@ const rightNavItems: Array<NavItem> = [
           <NavigationMenu class="ml-10 flex h-full items-stretch">
             <NavigationMenuList class="flex h-full items-stretch space-x-2">
               <NavigationMenuItem
-                v-for="(item, index) in mainNavItems"
-                :key="index"
+                v-for="item in mainNavItems"
+                :key="item.title"
                 class="relative flex h-full items-center"
               >
                 <Link

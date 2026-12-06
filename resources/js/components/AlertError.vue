@@ -22,7 +22,7 @@ const uniqueErrors = computed(() => [...new Set(props.errors)]);
     <AlertTitle>{{ title }}</AlertTitle>
     <AlertDescription>
       <ul class="list-inside list-disc text-sm">
-        <li v-for="(error, index) in uniqueErrors" :key="index">
+        <li v-for="error in uniqueErrors" :key="error">
           {{ error }}
         </li>
       </ul>

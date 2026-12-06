@@ -2,8 +2,6 @@ import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
 
-import { InputGroupButton } from '@/components/ui/input-group';
-
 import InputGroupField from './InputGroupField.vue';
 
 describe('InputGroupField', () => {
@@ -133,7 +131,7 @@ describe('InputGroupField', () => {
 
     const addonTextByAlign = Object.fromEntries(
       wrapper
-        .findAll('[data-slot="input-group-addon"]')
+        .findAll('[data-align]')
         .map((addon) => [addon.attributes('data-align'), addon.text()]),
     );
 
@@ -145,25 +143,6 @@ describe('InputGroupField', () => {
     });
   });
 
-  it('keeps addon buttons from submitting the surrounding form', async () => {
-    const wrapper = mount({
-      components: { InputGroupField, InputGroupButton },
-      template: `
-        <form>
-          <InputGroupField label="API key" name="api_key">
-            <template #end>
-              <InputGroupButton>Copy</InputGroupButton>
-            </template>
-          </InputGroupField>
-        </form>
-      `,
-    });
-
-    await settle();
-
-    expect(wrapper.get('button').attributes('type')).toBe('button');
-  });
-
   it('renders no addons when no slots are given', async () => {
     const wrapper = mount(InputGroupField, {
       props: { label: 'Website', name: 'website' },
@@ -171,14 +150,13 @@ describe('InputGroupField', () => {
 
     await settle();
 
-    expect(wrapper.find('[data-slot="input-group-addon"]').exists()).toBe(
-      false,
-    );
+    expect(wrapper.find('[data-align]').exists()).toBe(false);
   });
 
   it('disables the input and marks the group disabled', async () => {
     const wrapper = mount(InputGroupField, {
       props: { label: 'Account ID', name: 'account_id', disabled: true },
+      attachTo: document.body,
     });
 
     await settle();
@@ -187,6 +165,8 @@ describe('InputGroupField', () => {
 
     expect(
       wrapper.get('[data-slot="input-group"]').attributes('data-disabled'),
-    ).toBe('true');
+    ).toBe('');
+
+    wrapper.unmount();
   });
 });

@@ -5,11 +5,7 @@ import { cn } from 'cn';
 import { computed } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@/components/ui/input-group';
+import { Input, InputGroup } from '@/components/ui/input';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -27,9 +23,6 @@ const props = defineProps<{
   error?: string;
   hideLabel?: boolean;
   required?: boolean;
-  /**
-   * Also dims the addons, which a disabled attribute on the input cannot reach.
-   */
   disabled?: boolean;
   defaultValue?: string | number;
   class?: HTMLAttributes['class'];
@@ -44,6 +37,30 @@ const props = defineProps<{
 // --- Computed -- //
 
 const inputId = computed(() => props.id ?? props.name);
+
+// --- Constants --- //
+
+const ADDON_CLASS =
+  "flex cursor-text items-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-disabled/input-group:opacity-50 [&>button]:cursor-pointer [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4";
+
+const ADDON_ALIGN_CLASS = {
+  'inline-start': 'order-first pl-3 has-[>button]:pl-1.5',
+  'inline-end': 'order-last pr-3 has-[>button]:pr-1.5',
+  'block-start': 'order-first w-full px-3 pt-2.5',
+  'block-end': 'order-last w-full px-3 pb-2.5',
+} as const;
+
+type AddonAlign = keyof typeof ADDON_ALIGN_CLASS;
+
+const ADDON_SLOTS: Array<{
+  slot: 'start' | 'end' | 'block-start' | 'block-end';
+  align: AddonAlign;
+}> = [
+  { slot: 'block-start', align: 'block-start' },
+  { slot: 'start', align: 'inline-start' },
+  { slot: 'end', align: 'inline-end' },
+  { slot: 'block-end', align: 'block-end' },
+];
 </script>
 
 <template>
@@ -59,8 +76,8 @@ const inputId = computed(() => props.id ?? props.name);
       </span>
     </FieldLabel>
 
-    <InputGroup :class="groupClass" :data-disabled="disabled || undefined">
-      <InputGroupInput
+    <InputGroup :class="groupClass">
+      <Input
         :id="inputId"
         v-model="model"
         :name="name"
@@ -74,21 +91,15 @@ const inputId = computed(() => props.id ?? props.name);
         v-bind="$attrs"
       />
 
-      <InputGroupAddon v-if="$slots['block-start']" align="block-start">
-        <slot name="block-start" />
-      </InputGroupAddon>
-
-      <InputGroupAddon v-if="$slots.start" align="inline-start">
-        <slot name="start" />
-      </InputGroupAddon>
-
-      <InputGroupAddon v-if="$slots.end" align="inline-end">
-        <slot name="end" />
-      </InputGroupAddon>
-
-      <InputGroupAddon v-if="$slots['block-end']" align="block-end">
-        <slot name="block-end" />
-      </InputGroupAddon>
+      <template v-for="addon in ADDON_SLOTS" :key="addon.slot">
+        <span
+          v-if="$slots[addon.slot]"
+          :data-align="addon.align"
+          :class="cn(ADDON_CLASS, ADDON_ALIGN_CLASS[addon.align])"
+        >
+          <slot :name="addon.slot" />
+        </span>
+      </template>
     </InputGroup>
 
     <FieldFeedback :id="inputId" :description="description" :error="error" />

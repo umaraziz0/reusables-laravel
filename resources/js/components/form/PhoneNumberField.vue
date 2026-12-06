@@ -18,12 +18,7 @@ import {
   ComboboxTrigger,
 } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  inputGroupButtonVariants,
-} from '@/components/ui/input-group';
+import { Input, InputGroup } from '@/components/ui/input';
 import { useFieldIds } from '@/composables/useFieldIds';
 import { useVirtualRows } from '@/composables/useVirtualRows';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
@@ -248,12 +243,11 @@ function onOpenChangeComplete(open: boolean): void {
       @open-change-complete="onOpenChangeComplete"
       @highlight="revealRow"
     >
-      <InputGroup
-        ref="group"
-        :class="cn('w-full', groupClass)"
-        :data-disabled="disabled || undefined"
-      >
-        <InputGroupAddon align="inline-start">
+      <InputGroup ref="group" :class="cn('w-full', groupClass)">
+        <span
+          data-align="inline-start"
+          class="order-first flex items-center pl-1.5"
+        >
           <ComboboxTrigger
             ref="trigger"
             :aria-label="triggerLabel"
@@ -261,9 +255,8 @@ function onOpenChangeComplete(open: boolean): void {
             :aria-invalid="error ? 'true' : ariaInvalid"
             :class="
               cn(
-                buttonVariants({ variant: 'ghost' }),
-                inputGroupButtonVariants({ size: 'xs' }),
-                'cursor-pointer text-foreground',
+                buttonVariants({ variant: 'ghost', size: 'xs' }),
+                'cursor-pointer text-sm text-foreground',
               )
             "
           >
@@ -273,9 +266,9 @@ function onOpenChangeComplete(open: boolean): void {
             <span class="tabular-nums">{{ selectedDialCode }}</span>
             <ChevronDown class="opacity-50" aria-hidden="true" />
           </ComboboxTrigger>
-        </InputGroupAddon>
+        </span>
 
-        <InputGroupInput
+        <Input
           :id="inputId"
           v-model="model"
           :name="name"
