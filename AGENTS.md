@@ -26,6 +26,12 @@ Fix a failing test by fixing the code, or by correcting what the test asserts an
 
 Rule descriptions: `docs/agents/sloppy-rules.md`.
 
+=== .ai/ui-sdk rules ===
+
+# ui-sdk
+
+Before working with ui-sdk, follow the `ui-sdk` skill and read `node_modules/@ui-sdk/vue/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/vue/docs/core.md` by heading and read `rendering.md` next to it.
+
 === .ai/vite-plus rules ===
 
 # Vite+

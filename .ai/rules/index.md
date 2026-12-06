@@ -13,3 +13,4 @@ Before planning or editing, check every row for a glob matching the file's path 
 | app/Jobs/** | .ai/rules/jobs.md |
 | database/migrations/** | .ai/rules/migrations.md |
 | tests/** | .ai/rules/tests.md |
+| resources/js/components/ui/** | .ai/rules/ui.md |
