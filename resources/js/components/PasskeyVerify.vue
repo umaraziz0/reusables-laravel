@@ -39,7 +39,6 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
   <div v-if="isSupported">
     <div class="grid gap-2">
       <Button
-        type="button"
         variant="outline"
         class="w-full"
         @click="verify"

@@ -116,7 +116,6 @@ async function copyApiKey(): Promise<void> {
       >
         <template #end>
           <Button
-            type="button"
             variant="ghost"
             size="icon-xs"
             :aria-label="isApiKeyCopied ? 'Copied' : 'Copy API key'"

@@ -10,13 +10,14 @@ import {
   Search,
   X,
 } from '@lucide/vue';
+import { cn } from 'cn';
 import { computed } from 'vue';
 
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Drawer,
   DrawerBackdrop,
@@ -208,29 +209,26 @@ const rightNavItems: Array<NavItem> = [
                 <Tooltip>
                   <TooltipTrigger>
                     <template #render="{ props: triggerProps }">
-                      <Button
+                      <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
+                      <a
                         v-bind="triggerProps"
-                        variant="ghost"
-                        size="icon"
-                        class="group h-9 w-9 cursor-pointer"
+                        :href="toUrl(item.href)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        :class="
+                          cn(
+                            buttonVariants({ variant: 'ghost', size: 'icon' }),
+                            'group h-9 w-9 cursor-pointer',
+                          )
+                        "
                       >
-                        <template #render="{ props: linkProps }">
-                          <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
-                          <a
-                            v-bind="linkProps"
-                            :href="toUrl(item.href)"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <span class="sr-only">{{ item.title }}</span>
-                            <component
-                              :is="item.icon"
-                              class="size-5 opacity-80 group-hover:opacity-100"
-                            />
-                          </a>
-                          <!-- oxlint-enable vue/no-unsafe-url -->
-                        </template>
-                      </Button>
+                        <span class="sr-only">{{ item.title }}</span>
+                        <component
+                          :is="item.icon"
+                          class="size-5 opacity-80 group-hover:opacity-100"
+                        />
+                      </a>
+                      <!-- oxlint-enable vue/no-unsafe-url -->
                     </template>
                   </TooltipTrigger>
                   <TooltipContent>
