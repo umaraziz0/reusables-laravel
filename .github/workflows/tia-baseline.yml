@@ -12,6 +12,7 @@ permissions:
 jobs:
   tia-baseline:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:18
