@@ -1,4 +1,3 @@
-// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Inertia auth payloads may contain server-provided user attributes.
 export type User = {
   id: number;
   name: string;
@@ -8,11 +7,9 @@ export type User = {
   two_factor_enabled?: boolean;
   created_at: string;
   updated_at: string;
-  [key: string]: unknown;
 };
 
 export type Auth = {
-  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Auth carries the server-provided user payload.
   user: User;
 };
 

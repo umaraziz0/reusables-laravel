@@ -22,21 +22,17 @@ type Props = {
 
 const props = defineProps<Props>();
 
-/* oxlint-disable quality/no-conditional-empty-object-spread -- The SDK accepts an optional routes configuration. */
 const { verify, isLoading, error, isSupported } = usePasskeyVerify({
-  ...(props.routes
+  routes: props.routes
     ? {
-        routes: {
-          options: props.routes.options.url,
-          submit: props.routes.submit.url,
-        },
+        options: props.routes.options.url,
+        submit: props.routes.submit.url,
       }
-    : {}),
+    : undefined,
   onSuccess: (response: { redirect?: string }) => {
     router.visit(response.redirect ?? '/dashboard');
   },
 });
-/* oxlint-enable quality/no-conditional-empty-object-spread */
 </script>
 
 <template>
