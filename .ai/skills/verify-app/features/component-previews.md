@@ -1,14 +1,15 @@
 # Component previews
 
-Superadmins browse 16 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews (Form items in a collapsible group), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 18 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews (Form items in a collapsible group), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
 - `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 16 pages render with a heading that matches the breadcrumb and no JS errors:
-  - `alert`, `badges`, `breadcrumbs`, `buttons`, `collapsible`, `pagination`, `table`;
+- `preview-pages`: these 18 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `alert`, `badges`, `breadcrumbs`, `buttons`, `collapsible`, `data-fetching`, `pagination`, `skeleton`, `table`;
   - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`.
+- `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
 - `preview-nav`: sidebar links switch pages without remounting the layout.
 - `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
 - `preview-disabled`: with previews disabled, `/components/*` returns 404 for everyone.
@@ -34,7 +35,16 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 16 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and dump `[header crumb, h2]` with `document.querySelector("header [data-slot=breadcrumb-page]")` and `document.querySelector("h2")`. Each pair reads the same.
+- **Every page.** Loop over the 18 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and dump `[header crumb, h2]` with `document.querySelector("header [data-slot=breadcrumb-page]")` and `document.querySelector("h2")`. Each pair reads the same.
+- **Data fetching.** Run:
+  ```php
+  $d = visit("/components/data-fetching")->assertSee("Showing 1–10 of")->assertNoJavaScriptErrors();
+  $d->click("[data-slot=pagination] >> text=2")->assertSee("Showing 11–20 of");
+  $d->click("Empty")->assertSee("No users found.");
+  $d->click("Invalid response")->assertSee("The response did not match the users page schema.");
+  $d->click("Server error")->assertSee("Users could not be retrieved (status 500)");
+  ```
+  The drive prelude seeds 27 users, so page 1 reads `Showing 1–10 of 27`.
 - **Form group.** Run `$page->click("Form")->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
 - **Mobile header.** Run:
   ```php
