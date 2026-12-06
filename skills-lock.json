@@ -7,14 +7,6 @@
       "source": "kitlangton/skills",
       "sourceType": "github"
     },
-    "starter-kit-upgrade": {
-      "commit": "2542656831cc3ad0fc84deb5e2cf22cec795e904",
-      "computedHash": "afd2b836cf8b0ca1cb6add3b8886f634bf9a5f7c520244be13857094e9bc89cd",
-      "ref": "main",
-      "skillPath": "laravel/skills/starter-kit-upgrade/SKILL.md",
-      "source": "laravel/agent-skills",
-      "sourceType": "github"
-    },
     "typescript-best-practices": {
       "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
       "computedHash": "fb35e49d1b6a48fa42d81fff0e4e9834b8f98e0ebcf188203680f1f4265df690",
