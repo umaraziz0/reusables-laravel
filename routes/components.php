@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\ComponentPreviewController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,9 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('breadcrumbs', [ComponentPreviewController::class, 'breadcrumbs'])->name('components.breadcrumbs');
         Route::get('buttons', [ComponentPreviewController::class, 'buttons'])->name('components.buttons');
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
+        Route::get('data-fetching', [ComponentPreviewController::class, 'dataFetching'])->name('components.data-fetching');
+        Route::get('data-fetching/users', [UserController::class, 'index'])
+            ->name('components.data-fetching.users');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');
         Route::get('table', [ComponentPreviewController::class, 'table'])->name('components.table');

@@ -53,8 +53,8 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Data Fetching
 
-- [ky](https://github.com/sindresorhus/ky) - promise-based HTTP client
-- [TanStack Query](https://tanstack.com/query/latest) - data fetching library, with devtools
+- [Effect](https://effect.website) - typed HTTP client and schema validation for requests and responses
+- [TanStack Query](https://tanstack.com/query/latest) - data fetching library, with devtools (see the Data Fetching component preview)
 
 #### Components
 

@@ -56,7 +56,7 @@ pre-commit:
           - name: Check FE (Vite+)
             tags:
               - frontend
-            run: pnpm exec vp staged
+            run: pnpm exec effect-tsgo vp staged
             glob: '**/*.{js,ts,vue,css,md,yml,yaml,json}'
             stage_fixed: true
 

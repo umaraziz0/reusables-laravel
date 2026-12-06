@@ -40,6 +40,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Collapsible');
     }
 
+    public function dataFetching(): Response
+    {
+        return Inertia::render('components/DataFetching');
+    }
+
     public function pagination(): Response
     {
         return Inertia::render('components/Pagination');
