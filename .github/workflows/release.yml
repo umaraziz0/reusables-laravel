@@ -13,6 +13,7 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - name: Create release app token
         id: app-token
