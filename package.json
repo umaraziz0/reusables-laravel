@@ -10,12 +10,11 @@
     "build:ssr": "vp build --ssr",
     "preview": "vp preview",
     "dev": "vp dev",
-    "check": "vp fmt --check && vize-vp-task lint",
-    "check:fix": "vp fmt && vize-vp-task lint:fix",
-    "types:check": "tsrs --runExternalCode --noEmit -p tsconfig.types.json",
+    "check": "vp fmt --check && effect-tsgo vp exec vize-vp-task lint",
+    "check:fix": "vp fmt && effect-tsgo vp exec vize-vp-task lint:fix",
+    "types:check": "effect-tsgo tsrs --runExternalCode --noEmit -p tsconfig.types.json",
     "test": "vp test",
-    "preinstall": "npx only-allow pnpm",
-    "prepare": "effect-tsgo patch --no-typescript --tsrs --oxlint"
+    "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
     "@inertiajs/vite": "^3.11.0",
