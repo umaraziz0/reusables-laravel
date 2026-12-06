@@ -1,4 +1,5 @@
-import { flushPromises, mount } from '@vue/test-utils';
+import { settle } from '@ui-sdk/core/testing';
+import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
 
 import SelectField from './SelectField.vue';
@@ -24,7 +25,7 @@ async function mountSelectField(props: PlanFieldProps = {}) {
     props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS, ...props },
   });
 
-  await flushPromises();
+  await settle();
 
   return wrapper;
 }
@@ -49,7 +50,7 @@ async function mountInForm(fieldAttributes: string) {
     `,
   });
 
-  await flushPromises();
+  await settle();
 
   return wrapper;
 }
@@ -193,7 +194,7 @@ describe('SelectField', () => {
 
     await wrapper.get('[role="combobox"]').trigger('click');
 
-    await flushPromises();
+    await settle();
 
     const proOption = [
       ...document.body.querySelectorAll<HTMLElement>('[role="option"]'),
@@ -203,7 +204,7 @@ describe('SelectField', () => {
 
     proOption?.click();
 
-    await flushPromises();
+    await settle();
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['pro']]);
   });

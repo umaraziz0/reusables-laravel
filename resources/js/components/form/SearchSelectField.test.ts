@@ -1,6 +1,7 @@
 import type { VueWrapper } from '@vue/test-utils';
 
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+import { settle } from '@ui-sdk/core/testing';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import SearchSelectField from './SearchSelectField.vue';
@@ -65,7 +66,7 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
     `,
   });
 
-  await flushPromises();
+  await settle();
 
   return wrapper;
 }
@@ -85,7 +86,7 @@ function renderedLabels(): Array<string> {
 async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
   await wrapper.get('button').trigger('click');
 
-  await flushPromises();
+  await settle();
 
   return renderedLabels();
 }
@@ -106,7 +107,7 @@ async function search(term: string): Promise<Array<string>> {
 
   input.dispatchEvent(new Event('input', { bubbles: true }));
 
-  await flushPromises();
+  await settle();
 
   return renderedLabels();
 }
@@ -125,7 +126,7 @@ async function choose(label: string): Promise<void> {
 
   option.click();
 
-  await flushPromises();
+  await settle();
 }
 
 enableAutoUnmount(afterEach);
@@ -248,7 +249,7 @@ describe('SearchSelectField', () => {
         new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
       );
 
-    await flushPromises();
+    await settle();
 
     expect(renderedLabels()).toEqual([]);
 

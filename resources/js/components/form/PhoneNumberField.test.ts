@@ -1,7 +1,8 @@
 import type { Country } from '@/lib/countries';
 import type { VueWrapper } from '@vue/test-utils';
 
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
+import { settle } from '@ui-sdk/core/testing';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import PhoneNumberField from './PhoneNumberField.vue';
@@ -63,7 +64,7 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
     `,
   });
 
-  await flushPromises();
+  await settle();
 
   return wrapper;
 }
@@ -88,7 +89,7 @@ function renderedNames(): Array<string> {
 async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
   await trigger(wrapper).trigger('click');
 
-  await flushPromises();
+  await settle();
 
   return renderedNames();
 }
@@ -109,7 +110,7 @@ async function search(term: string): Promise<Array<string>> {
 
   input.dispatchEvent(new Event('input', { bubbles: true }));
 
-  await flushPromises();
+  await settle();
 
   return renderedNames();
 }
@@ -125,7 +126,7 @@ async function choose(name: string): Promise<void> {
 
   option.click();
 
-  await flushPromises();
+  await settle();
 }
 
 enableAutoUnmount(afterEach);
@@ -270,7 +271,7 @@ describe('PhoneNumberField', () => {
       { attachTo: document.body },
     );
 
-    await flushPromises();
+    await settle();
 
     expect(submitted(wrapper).get('phone')).toBe('5550100');
     expect(submitted(wrapper).get('phone_dial_code')).toBe('+1');

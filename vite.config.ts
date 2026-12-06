@@ -292,6 +292,7 @@ export default defineConfig(
       test: {
         environment: 'happy-dom',
         include: ['resources/js/**/*.test.ts'],
+        setupFiles: ['resources/js/vitest.setup.ts'],
       },
     },
     vizeIntegration,
