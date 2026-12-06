@@ -40,7 +40,7 @@ defineOptions({
       class="w-full max-w-md overflow-hidden rounded-lg border border-border bg-card"
     >
       <CollapsibleTrigger
-        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-state=open]>svg]:rotate-180"
+        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
       >
         <span>What is a collapsible?</span>
         <ChevronDown class="size-4 shrink-0 transition-transform" />
@@ -64,7 +64,7 @@ defineOptions({
       class="w-full max-w-md overflow-hidden rounded-lg border border-border bg-card"
     >
       <CollapsibleTrigger
-        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-state=open]>svg]:rotate-180"
+        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
       >
         <span>Click to collapse</span>
         <ChevronDown class="size-4 shrink-0 transition-transform" />
@@ -106,7 +106,7 @@ defineOptions({
         class="overflow-hidden rounded-lg border border-border bg-card"
       >
         <CollapsibleTrigger
-          class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-state=open]>svg]:rotate-180"
+          class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
         >
           <span>{{ item.question }}</span>
           <ChevronDown class="size-4 shrink-0 transition-transform" />

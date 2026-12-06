@@ -5,6 +5,8 @@ import type { HTMLAttributes, VNode } from 'vue';
 import { cn } from 'cn';
 import { computed, useAttrs } from 'vue';
 
+import { singleRoot } from '@/lib/renderSlot';
+
 import { badgeVariants } from '.';
 
 defineOptions({
@@ -30,7 +32,7 @@ const rendered = computed(() => ({
 }));
 
 // Renders the caller's element as this component's root element.
-const Render = () => slots.render?.({ props: rendered.value });
+const Render = () => singleRoot(slots.render?.({ props: rendered.value }));
 </script>
 
 <template>

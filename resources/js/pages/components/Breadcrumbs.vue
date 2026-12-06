@@ -71,26 +71,33 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
       Basic with Inertia links
     </h3>
     <p class="text-sm text-muted-foreground">
-      Wrap an Inertia <code>Link</code> in <code>BreadcrumbLink as-child</code>
-      so navigation stays client-side.
+      Render an Inertia <code>Link</code> through the
+      <code>BreadcrumbLink</code> <code>render</code> slot so navigation stays
+      client-side.
     </p>
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="componentsIndex()">Components</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="componentsIndex()">Components</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="formInputField()">Form</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="formInputField()">Form</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -106,24 +113,30 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="componentsIndex()">Components</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="componentsIndex()">Components</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="formInputField()">Form</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="formInputField()">Form</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
@@ -143,8 +156,10 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
+          <BreadcrumbLink>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
+            </template>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -160,9 +175,10 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
               <DropdownMenuItem
                 v-for="item in collapsedItems"
                 :key="item.title"
-                as-child
               >
-                <Link :href="item.href">{{ item.title }}</Link>
+                <template #render="{ props }">
+                  <Link v-bind="props" :href="item.href">{{ item.title }}</Link>
+                </template>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
