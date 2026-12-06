@@ -65,7 +65,7 @@
     "tsrs": "7.1.0-beta.tsrs5",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vize": "0.815.0"
+    "vize": "0.821.0"
   },
   "optionalDependencies": {
     "@laravel/multiplex": "^0.4.5",
