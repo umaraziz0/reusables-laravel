@@ -4,9 +4,9 @@ A signed-in user manages sign-in security under Settings → Security: they chan
 
 ## Sub-features
 
-- `security-gate`: `/settings/security` redirects to `/user/confirm-password` until the password is confirmed. That page offers `Confirm with passkey` or a password.
+- `security-gate`: `/settings/security` redirects to `/user/confirm-password` until the password is confirmed. That page asks for the password, and offers `Confirm with passkey` when the browser supports WebAuthn.
 - `password-update`: `Current password`, `New password` and `Confirm password`, then `Save password`. Success shows a `Password updated.` toast.
-- `two-factor`: `Enable 2FA` opens a setup modal with a QR code and recovery codes. Once on, a destructive button turns it off.
+- `two-factor`: `Enable 2FA` opens a setup dialog with a QR code and a manual setup key. `Continue` moves to `Verify authentication code`, where a 6-digit code and `Confirm` turn it on. Once on, `Disable 2FA` turns it off and a `2FA Recovery Codes` card shows the recovery codes. A setup that was started but not confirmed shows `Continue setup` instead of `Enable 2FA`.
 - `passkeys`: `Add passkey` asks for a passkey name and registers one. The list starts at `No passkeys yet`.
 
 ## How to get to it (user POV)
@@ -33,11 +33,22 @@ Preconditions:
   dump(\Illuminate\Support\Facades\Hash::check("Zx7!kQm9@pL2#vR", \App\Models\User::query()->where("email", "test@example.com")->value("password")));
   ```
   The dump prints `true`.
+- **Enable 2FA.** On the same page, run:
+  ```php
+  $s->click("Enable 2FA")->click("[role=dialog] >> text=Continue")->assertSee("Verify authentication code");
+  $u = \App\Models\User::query()->where("email", "test@example.com")->first();
+  $s->type("#otp", app(\PragmaRX\Google2FA\Google2FA::class)->getCurrentOtp(decrypt($u->two_factor_secret)));
+  $s->click("[role=dialog] >> text=Confirm")->wait(2)->assertSee("Disable 2FA")->assertSee("2FA Recovery Codes");
+  dump(\App\Models\User::query()->where("email", "test@example.com")->value("two_factor_confirmed_at") !== null);
+  ```
+  The dump prints `true`.
 - **Gate.** Without the `withSession` line, `visit("/settings/security")` lands on `/user/confirm-password` with `Confirm password`.
 
 ## Gotchas
 
 - The new password must pass `Password::defaults()`, like registration. `Zx7!kQm9@pL2#vR` is the known-good password.
 - Password updates are throttled to 6 a minute. The array cache resets on every drive.
-- Passkeys need a WebAuthn authenticator, which headless Chromium lacks. Prove passkeys with feature tests and report the browser journey as unreachable.
-- Verified on 2026-12-01: the gate, the page, and the password change with its `Password updated.` toast.
+- Passkeys need a WebAuthn authenticator, which headless Chromium lacks, even though it shows `Add passkey`. Prove passkeys with feature tests and report the browser journey as unreachable.
+- The OTP field is one real input with `id="otp"` behind six display-only slots. Type into `#otp`. The `code` field is hidden and holds the submitted value.
+- The setup dialog's buttons share text with the page (`Continue`, `Confirm`). Scope clicks to `[role=dialog]`.
+- Verified on 2026-12-06: the gate, the page, the password change with its `Password updated.` toast, and enabling 2FA through the dialog and OTP field.

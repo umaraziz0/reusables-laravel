@@ -58,8 +58,10 @@ Preconditions:
 
 ## Gotchas
 
-- The `Form` sidebar group starts collapsed. `assertSee("Input Field")` fails on non-Form pages.
+- The `Form` sidebar group starts collapsed on non-Form pages, so `assertSee("Input Field")` fails there. On `/components/form/*` pages it starts open. Its open state is `data-open` on the `collapsible-trigger`.
+- `[data-slot=sidebar]` exists only on desktop. At 390 px the sidebar is not in the DOM until opened.
 - At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
 - The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
 - The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
 - A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
+- Verified on 2026-12-06: navigation with the layout kept, all 18 pages, data fetching, the Form group, the mobile header, access for guest and user, and disabled previews.

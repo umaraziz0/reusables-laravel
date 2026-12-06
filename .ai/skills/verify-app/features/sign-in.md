@@ -7,7 +7,7 @@ A registered user signs in with email and password and lands on the dashboard. A
 - `login-ok`: valid credentials redirect to `/dashboard`.
 - `login-fail`: a wrong password shows `These credentials do not match our records.`
 - `password-toggle`: the eye button (`Show password`, then `Hide password`) shows and hides the password.
-- `remember-me`: the `#remember` checkbox.
+- `remember-me`: the `#remember` checkbox. It is a `<button role="checkbox">`, so read `aria-checked`, not `checked`.
 - `forgot-password`: the `Forgot your password?` link opens `/forgot-password`.
 - `passkey-login`: the passkey sign-in block on the login page. Headless Chromium has no authenticator, so it is not driven.
 - `two-factor-challenge`: users with 2FA enabled go to `/two-factor-challenge` after the password step. It needs a 2FA secret and a form submission, so prove it with `tests/Feature/Auth/AuthenticationTest.php`.
@@ -44,4 +44,4 @@ Preconditions:
 - At 390 px the sidebar is off-canvas, so `sidebar-menu-button` is hidden until the sidebar opens. Drive logout at desktop width, or open the sidebar first with its trigger.
 - The test cache is an in-memory array, so login throttling resets on every drive.
 - `/dashboard` also requires a verified email. The seeded users are verified.
-- Verified in the browser on 2026-12-01: the home page `Log in` link, the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link, then logging in to `/dashboard`, logging out to `/`, and the wrong-password error.
+- Verified in the browser on 2026-12-06: the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link, then logging in to `/dashboard`, logging out to `/`, and the wrong-password error.

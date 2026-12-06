@@ -44,7 +44,7 @@ Preconditions:
 
 - `type()` replaces the field's value, so you don't need to clear it first.
 - The success toast (ui-sdk Toast) disappears after a few seconds. Assert it right after `press`, and take its screenshot at the same point.
-- The delete trigger and the dialog's confirm button both read `Delete account`. Click the `data-test` hooks, not the text.
+- The section heading, the delete trigger and the dialog's confirm button all read `Delete account`. Click the `data-test` hooks, not the text.
 - Deleting requires a verified email, so run it in its own drive, never after an email change.
 - Emails must be lowercase; an uppercase email fails validation.
-- Verified in the browser on 2026-12-01: `Save` shows `Profile updated.` and stores the name; delete removes the row.
+- Verified in the browser on 2026-12-06: `Save` shows `Profile updated.` and stores the name, a taken email is rejected, and delete removes the row and lands on `/`.

@@ -71,7 +71,8 @@ Stable handles:
 
 - **Form fields:** `id`/`name` attributes (`email`, `password`, `name`, `password_confirmation`).
 - **Test hooks:** `data-test` attributes: `login-button`, `register-user-button`, `update-profile-button`, `update-password-button`, `delete-user-button`, `confirm-delete-user-button`, `sidebar-menu-button`, `logout-button`.
-- **shadcn slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar`.
+- **shadcn slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar` (desktop only).
+- **Component state:** ui-sdk components expose state as `data-open`, `data-checked`, `data-disabled` and ARIA attributes such as `aria-checked`, not `data-state`.
 - **Routes:** `php artisan route:list --except-vendor` lists app routes. Fortify adds `/login`, `/register`, `/forgot-password` and `/email/verify`.
 
 ## Evidence
@@ -105,7 +106,7 @@ Inertia form submissions complete in drives: the redirect is followed, the flash
 
 - **Production builds:** `/components` returns 404 under `APP_ENV=production`, and a production build leaves the preview pages out. `launch.sh` builds with `.env`'s `APP_ENV=local`. Don't build with `APP_ENV=production` before driving previews.
 - **Mobile sidebar:** at 390 px the sidebar is off-canvas, so `querySelectorAll` index lists change between viewports. The sidebar's "Form" group is itself a `collapsible-trigger`. Match elements by text, not index.
-- **Collapsed sidebar groups:** the Form group starts collapsed, so `assertSee("Input Field")` fails on a page where the item is only inside it.
+- **Collapsed sidebar groups:** the Form group starts collapsed except on `/components/form/*` pages, so `assertSee("Input Field")` fails elsewhere.
 - **Fresh context per visit:** every `visit()` opens a new browser context with no cookies or localStorage, so the theme and cookies don't carry over between calls. Click `Dark` on each page you check. Navigate within one page (`$page->navigate("/path")` or clicks) when state has to carry over.
 - **Dev server is ignored:** drives always load `public/build` (the prelude ignores `public/hot`). On 2026-11-19 the dev-server assets broke every AppLayout page with `No 'queryClient' found in Vue context`. `AppLayout.vue` renders `VueQueryDevtools` without `VueQueryPlugin` installed, and the devtools only run in dev builds. That is a product bug, not a harness one.
 - **Transitions:** chevrons and similar animate. Read computed `rotate` after `->wait(1)`, not right after the click.
