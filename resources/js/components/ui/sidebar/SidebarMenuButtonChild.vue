@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { SidebarMenuButtonVariants } from '.';
-import type { RenderSlotProps } from '@/types/ui';
 import type { HTMLAttributes, VNode } from 'vue';
 
 import { cn } from 'cn';
@@ -26,7 +25,7 @@ const props = withDefaults(defineProps<SidebarMenuButtonProps>(), {
 
 const slots = defineSlots<{
   default?: () => Array<VNode>;
-  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+  render?: (scope: { props: Record<string, unknown> }) => Array<VNode>;
 }>();
 
 const attrs = useAttrs();

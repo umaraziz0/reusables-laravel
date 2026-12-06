@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { RenderSlotProps } from '@/types/ui';
 import type { HTMLAttributes, VNode } from 'vue';
 
 import { cn } from 'cn';
@@ -16,7 +15,7 @@ const props = defineProps<{
 
 const slots = defineSlots<{
   default?: () => Array<VNode>;
-  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+  render?: (scope: { props: Record<string, unknown> }) => Array<VNode>;
 }>();
 
 const attrs = useAttrs();

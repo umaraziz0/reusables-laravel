@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { SidebarMenuButtonProps } from './SidebarMenuButtonChild.vue';
-import type { RenderSlotProps } from '@/types/ui';
 import type { Component, VNode } from 'vue';
 
 import { reactiveOmit } from '@vueuse/core';
@@ -33,7 +32,7 @@ const props = withDefaults(
 
 defineSlots<{
   default?: () => Array<VNode>;
-  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+  render?: (scope: { props: Record<string, unknown> }) => Array<VNode>;
 }>();
 
 const { isMobile, state } = useSidebar();

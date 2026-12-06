@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ButtonVariants } from '.';
-import type { RenderSlotProps } from '@/types/ui';
 import type { ButtonState } from '@ui-sdk/core/button';
 import type { FunctionalComponent, HTMLAttributes, VNode } from 'vue';
 
@@ -22,7 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 interface RenderScope {
-  props: RenderSlotProps;
+  props: Record<string, unknown>;
   state: ButtonState;
   children: FunctionalComponent;
 }

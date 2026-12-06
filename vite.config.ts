@@ -215,7 +215,12 @@ export default defineConfig(
             },
           },
           {
-            files: ['resources/js/types/global.d.ts'],
+            // Element attributes passed through `$attrs` and `render` slots
+            // have no fixed shape.
+            files: [
+              'resources/js/types/global.d.ts',
+              'resources/js/components/ui/**',
+            ],
             rules: {
               'quality/no-unsafe-dictionary-type': 'off',
             },
