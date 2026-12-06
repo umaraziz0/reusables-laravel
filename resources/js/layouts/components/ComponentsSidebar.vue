@@ -23,6 +23,12 @@ import {
   TextSearch,
   ToggleRight,
 } from '@lucide/vue';
+// --- Types --- //
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from '@ui-sdk/vue/collapsible';
 
 import {
   formCheckboxField,
@@ -35,12 +41,6 @@ import {
   formSwitchField,
   formTextareaField,
 } from '@/actions/App/Http/Controllers/ComponentPreviewController';
-// --- Types --- //
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
 // --- Components --- //
 import {
   Sidebar,

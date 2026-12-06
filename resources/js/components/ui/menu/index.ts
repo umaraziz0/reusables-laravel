@@ -1,4 +1,4 @@
-export { default as Menu } from './Menu.vue';
+export { Menu, MenuSub, MenuTrigger } from '@ui-sdk/vue/menu';
 
 export { default as MenuCheckboxItem } from './MenuCheckboxItem.vue';
 
@@ -18,10 +18,6 @@ export { default as MenuSeparator } from './MenuSeparator.vue';
 
 export { default as MenuShortcut } from './MenuShortcut.vue';
 
-export { default as MenuSub } from './MenuSub.vue';
-
 export { default as MenuSubContent } from './MenuSubContent.vue';
 
 export { default as MenuSubTrigger } from './MenuSubTrigger.vue';
-
-export { default as MenuTrigger } from './MenuTrigger.vue';

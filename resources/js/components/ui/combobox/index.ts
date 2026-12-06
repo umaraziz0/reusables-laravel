@@ -1,4 +1,4 @@
-export { default as Combobox } from './Combobox.vue';
+export { Combobox, ComboboxTrigger, ComboboxValue } from '@ui-sdk/vue/combobox';
 
 export { default as ComboboxContent } from './ComboboxContent.vue';
 
@@ -15,7 +15,3 @@ export { default as ComboboxItemIndicator } from './ComboboxItemIndicator.vue';
 export { default as ComboboxList } from './ComboboxList.vue';
 
 export { default as ComboboxSeparator } from './ComboboxSeparator.vue';
-
-export { default as ComboboxTrigger } from './ComboboxTrigger.vue';
-
-export { default as ComboboxValue } from './ComboboxValue.vue';

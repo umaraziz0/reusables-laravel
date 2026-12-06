@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { ChevronDown } from '@lucide/vue';
-
-import Heading from '@/components/Heading.vue';
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible';
+} from '@ui-sdk/vue/collapsible';
+
+import Heading from '@/components/Heading.vue';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { collapsible } from '@/routes/components';
 

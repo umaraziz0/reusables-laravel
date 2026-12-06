@@ -13,8 +13,8 @@ import SelectField from '@/components/form/SelectField.vue';
 import Heading from '@/components/Heading.vue';
 import {
   SelectGroup,
-  SelectItem,
   SelectGroupLabel,
+  SelectItem,
   SelectSeparator,
 } from '@/components/ui/select';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
