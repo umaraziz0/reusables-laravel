@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { Check } from '@lucide/vue';
 import { MenuCheckboxItem, MenuItemIndicator } from '@ui-sdk/vue/menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ value: string; class?: HTMLAttributes['class'] }>();
 </script>

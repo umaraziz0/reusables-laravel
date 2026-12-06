@@ -5,8 +5,7 @@ import type { ButtonState } from '@ui-sdk/core/button';
 import type { FunctionalComponent, HTMLAttributes, VNode } from 'vue';
 
 import { Button as ButtonRoot } from '@ui-sdk/vue/button';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import { buttonVariants } from '.';
 

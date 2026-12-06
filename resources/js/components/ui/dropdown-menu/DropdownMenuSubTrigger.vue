@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { ChevronRight } from '@lucide/vue';
 import { MenuSubTrigger } from '@ui-sdk/vue/menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{
   class?: HTMLAttributes['class'];

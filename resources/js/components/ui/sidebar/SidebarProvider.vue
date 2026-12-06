@@ -3,9 +3,8 @@ import type { HTMLAttributes, Ref } from 'vue';
 
 import { useShortcut } from '@ui-sdk/vue/shortcuts';
 import { defaultDocument, useMediaQuery, useVModel } from '@vueuse/core';
+import { cn } from 'cn';
 import { computed, ref } from 'vue';
-
-import { cn } from '@/lib/utils';
 
 import {
   provideSidebarContext,

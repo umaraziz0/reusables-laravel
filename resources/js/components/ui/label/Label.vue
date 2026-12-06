@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { Label } from '@ui-sdk/vue/label';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ for?: string; class?: HTMLAttributes['class'] }>();
 </script>

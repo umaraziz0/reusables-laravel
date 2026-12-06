@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { TooltipArrow, TooltipContent } from '@ui-sdk/vue/tooltip';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = withDefaults(
   defineProps<{ sideOffset?: number; class?: HTMLAttributes['class'] }>(),

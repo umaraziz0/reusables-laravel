@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { ChevronDown } from '@lucide/vue';
 import { SelectScrollDownArrow } from '@ui-sdk/vue/select';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>

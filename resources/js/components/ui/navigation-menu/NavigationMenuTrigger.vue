@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { ChevronDown } from '@lucide/vue';
 import { NavigationMenuTrigger } from '@ui-sdk/vue/navigation-menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import { navigationMenuTriggerStyle } from '.';
 

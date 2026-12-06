@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { Avatar as AvatarRoot } from '@ui-sdk/vue/avatar';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{
   class?: HTMLAttributes['class'];

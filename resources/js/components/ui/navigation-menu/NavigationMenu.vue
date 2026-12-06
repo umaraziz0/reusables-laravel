@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { NavigationMenu } from '@ui-sdk/vue/navigation-menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import NavigationMenuViewport from './NavigationMenuViewport.vue';
 

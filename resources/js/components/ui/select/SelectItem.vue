@@ -7,8 +7,7 @@ import {
   SelectItemIndicator,
   SelectItemText,
 } from '@ui-sdk/vue/select';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{
   value: unknown;

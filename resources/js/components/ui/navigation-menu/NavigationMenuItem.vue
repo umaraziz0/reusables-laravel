@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { NavigationMenuItem } from '@ui-sdk/vue/navigation-menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>

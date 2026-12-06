@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { OTPInput } from '@ui-sdk/vue/otp-input';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{
   modelValue?: string;

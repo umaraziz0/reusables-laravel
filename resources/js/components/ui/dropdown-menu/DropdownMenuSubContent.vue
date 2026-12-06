@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { MenuSubContent } from '@ui-sdk/vue/menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>

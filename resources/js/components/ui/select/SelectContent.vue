@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { SelectContent, SelectList } from '@ui-sdk/vue/select';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import { SelectScrollDownButton, SelectScrollUpButton } from '.';
 

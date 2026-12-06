@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { X } from '@lucide/vue';
 import { DialogClose, DialogContent } from '@ui-sdk/vue/dialog';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 import DialogOverlay from './DialogOverlay.vue';
 

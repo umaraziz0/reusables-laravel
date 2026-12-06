@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { Input } from '@ui-sdk/vue/input';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{
   defaultValue?: string | number;

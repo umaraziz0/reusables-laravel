@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { MenuContent } from '@ui-sdk/vue/menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = withDefaults(
   defineProps<{ sideOffset?: number; class?: HTMLAttributes['class'] }>(),

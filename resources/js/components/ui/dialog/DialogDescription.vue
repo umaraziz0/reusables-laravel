@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { DialogDescription } from '@ui-sdk/vue/dialog';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>

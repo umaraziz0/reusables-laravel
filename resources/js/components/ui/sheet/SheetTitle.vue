@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { DrawerTitle } from '@ui-sdk/vue/drawer';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>

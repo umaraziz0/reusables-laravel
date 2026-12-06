@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
+import { cn } from 'cn';
+
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 import DialogClose from './DialogClose.vue';
 

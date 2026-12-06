@@ -2,9 +2,8 @@
 import type { RenderSlotProps } from '@/types/ui';
 import type { HTMLAttributes, VNode } from 'vue';
 
+import { cn } from 'cn';
 import { computed, useAttrs } from 'vue';
-
-import { cn } from '@/lib/utils';
 
 defineOptions({
   inheritAttrs: false,

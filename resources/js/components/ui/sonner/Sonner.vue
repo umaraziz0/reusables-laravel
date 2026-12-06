@@ -16,8 +16,7 @@ import {
   ToastRegion,
   ToastTitle,
 } from '@ui-sdk/vue/toast';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = withDefaults(
   defineProps<{

@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { Check } from '@lucide/vue';
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/vue/checkbox';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 type CheckedState = boolean | 'indeterminate';
 

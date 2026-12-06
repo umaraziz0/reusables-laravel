@@ -3,8 +3,7 @@ import type { HTMLAttributes } from 'vue';
 
 import { Circle } from '@lucide/vue';
 import { MenuItemIndicator, MenuRadioItem } from '@ui-sdk/vue/menu';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ value: string; class?: HTMLAttributes['class'] }>();
 </script>

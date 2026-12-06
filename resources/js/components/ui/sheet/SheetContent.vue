@@ -4,9 +4,8 @@ import type { HTMLAttributes } from 'vue';
 
 import { X } from '@lucide/vue';
 import { DrawerClose, DrawerContent } from '@ui-sdk/vue/drawer';
+import { cn } from 'cn';
 import { inject, ref } from 'vue';
-
-import { cn } from '@/lib/utils';
 
 import { SheetSideKey } from '.';
 import SheetOverlay from './SheetOverlay.vue';

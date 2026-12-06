@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { OTPInputSlot } from '@ui-sdk/vue/otp-input';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ index: number; class?: HTMLAttributes['class'] }>();
 </script>

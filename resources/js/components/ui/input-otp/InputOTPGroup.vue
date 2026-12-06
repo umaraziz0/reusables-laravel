@@ -2,8 +2,7 @@
 import type { HTMLAttributes } from 'vue';
 
 import { OTPInputGroup } from '@ui-sdk/vue/otp-input';
-
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
