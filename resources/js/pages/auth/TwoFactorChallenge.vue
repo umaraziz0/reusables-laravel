@@ -72,7 +72,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
             <OTPInput
               id="otp"
               v-model="code"
-              :maxlength="6"
+              :max-length="6"
               :disabled="processing"
               autofocus
             >

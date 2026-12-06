@@ -13,7 +13,7 @@ import FieldFeedback from './FieldFeedback.vue';
 
 defineOptions({ inheritAttrs: false });
 
-const model = defineModel<string | number>();
+const model = defineModel<string>();
 
 const props = defineProps<{
   name: string;
@@ -24,7 +24,7 @@ const props = defineProps<{
   hideLabel?: boolean;
   required?: boolean;
   disabled?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string;
   class?: HTMLAttributes['class'];
   /** Styles the group itself. Set widths on `class`: Field forces its children to full width. */
   groupClass?: HTMLAttributes['class'];

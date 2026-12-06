@@ -65,7 +65,7 @@ const sortOrderOptions: Array<RadioFieldOption> = [
   { value: 'desc', label: 'Descending' },
 ];
 
-const selectedPlan = ref<string | number>();
+const selectedPlan = ref<string>();
 </script>
 
 <template>

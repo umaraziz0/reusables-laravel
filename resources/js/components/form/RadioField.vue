@@ -13,7 +13,7 @@ import FieldFeedback from './FieldFeedback.vue';
 // --- Types --- //
 
 export interface RadioFieldOption {
-  value: string | number;
+  value: string;
   label: string;
   description?: string;
   disabled?: boolean;
@@ -23,7 +23,7 @@ export interface RadioFieldOption {
 
 defineOptions({ inheritAttrs: false });
 
-const model = defineModel<string | number>();
+const model = defineModel<string>();
 
 const props = defineProps<{
   name: string;
@@ -41,7 +41,7 @@ const props = defineProps<{
   hideLabel?: boolean;
   required?: boolean;
   disabled?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string;
   /** Lays the options out and sets the arrow keys that move between them. */
   orientation?: 'vertical' | 'horizontal';
   class?: HTMLAttributes['class'];

@@ -14,7 +14,7 @@ import FieldFeedback from './FieldFeedback.vue';
 
 defineOptions({ inheritAttrs: false });
 
-const model = defineModel<string | number>();
+const model = defineModel<string>();
 
 const props = defineProps<{
   name: string;
@@ -25,7 +25,7 @@ const props = defineProps<{
   hideLabel?: boolean;
   required?: boolean;
   disabled?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string;
   class?: HTMLAttributes['class'];
   /** Styles the textarea itself. Set widths on `class`: Field forces its children to full width. */
   textareaClass?: HTMLAttributes['class'];
@@ -49,7 +49,7 @@ const remainingAnnouncement = ref('');
 const textareaId = computed(() => props.id ?? props.name);
 
 const characterCount = computed(
-  () => String(model.value ?? props.defaultValue ?? '').length,
+  () => (model.value ?? props.defaultValue ?? '').length,
 );
 
 // --- Methods --- //

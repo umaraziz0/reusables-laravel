@@ -62,7 +62,7 @@ const switchId = computed(() => props.id ?? props.name);
       :id="switchId"
       v-model="model"
       :name="name"
-      :default-value="defaultValue"
+      :default-checked="defaultValue"
       :value="value ?? '1'"
       :class="switchClass"
       :aria-describedby="ariaDescribedby"

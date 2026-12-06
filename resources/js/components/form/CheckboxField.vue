@@ -51,7 +51,7 @@ const checkboxId = computed(() => props.id ?? props.name);
       :id="checkboxId"
       v-model="model"
       :name="name"
-      :default-value="defaultValue"
+      :default-checked="defaultValue"
       :value="value ?? '1'"
       :class="checkboxClass"
       :aria-describedby="ariaDescribedby"
