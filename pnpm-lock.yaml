@@ -207,8 +207,8 @@ importers:
         specifier: ^0.4.1
         version: 0.4.1(react@19.3.1)(vue@3.5.46)
       '@lucide/vue':
-        specifier: ^1.83.0
-        version: 1.83.0(vue@3.5.46)
+        specifier: ^1.85.0
+        version: 1.85.0(vue@3.5.46)
       '@tanstack/vue-query':
         specifier: ^5.108.4
         version: 5.108.4(vue@3.5.46)
@@ -736,8 +736,8 @@ packages:
   '@laravel/vite-plugin-wayfinder@0.1.11':
     resolution: {integrity: sha512-KU7g7+2aVs3OzvdD9RtZaIwh2Bydk/bCzjFDz8G+G6QfloTJpmgF9jTJrrlyqGspi8DhgNYGzSReMwHQKY2OCg==}
 
-  '@lucide/vue@1.83.0':
-    resolution: {integrity: sha512-L8i4Dq7u/9+txYu9jvrxoOG+DXHoQn2wl+B1Uc1WYyNjPLCkJHl+bZ115b0cFoW9TzGLx6ok/zqtgLceCVJR7w==}
+  '@lucide/vue@1.85.0':
+    resolution: {integrity: sha512-y8KW08BgJqxE0TZOWihjWB8Ku5M/m/Odto2q7rdhXsxb7OhJrMWkNKYcz3zb4xZE0S+U2cOHFwZ/NYER/W5Crg==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -3904,7 +3904,7 @@ snapshots:
 
   '@laravel/vite-plugin-wayfinder@0.1.11': {}
 
-  '@lucide/vue@1.83.0(vue@3.5.46)':
+  '@lucide/vue@1.85.0(vue@3.5.46)':
     dependencies:
       vue: 3.5.46
 

@@ -20,7 +20,7 @@
     "@inertiajs/vite": "^3.11.0",
     "@inertiajs/vue3": "^3.11.0",
     "@laravel/passkeys": "^0.4.1",
-    "@lucide/vue": "^1.83.0",
+    "@lucide/vue": "^1.85.0",
     "@tanstack/vue-query": "^5.108.4",
     "@tanstack/vue-query-devtools": "^6.4.7",
     "@vueuse/core": "^15.1.0",
