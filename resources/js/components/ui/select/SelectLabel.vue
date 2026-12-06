@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import type { SelectLabelProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { cn } from "cn"
-import { SelectLabel } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<SelectLabelProps & { class?: HTMLAttributes["class"] }>()
+import { SelectGroupLabel } from '@ui-sdk/vue/select';
+
+import { cn } from '@/lib/utils';
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <SelectLabel
-    data-slot="select-label"
-    :class="cn('text-muted-foreground px-2 py-1.5 text-xs', props.class)"
+  <SelectGroupLabel
+    :class="cn('px-2 py-1.5 text-xs text-muted-foreground', props.class)"
   >
-    <slot />
-  </SelectLabel>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </SelectGroupLabel>
 </template>

@@ -14,9 +14,9 @@ import UserInfo from '@/components/UserInfo.vue';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
 
-interface Props {
+type Props = {
   user: User;
-}
+};
 
 const handleLogout = () => {
   router.flushAll();
@@ -33,24 +33,34 @@ defineProps<Props>();
   </DropdownMenuLabel>
   <DropdownMenuSeparator />
   <DropdownMenuGroup>
-    <DropdownMenuItem :as-child="true">
-      <Link class="block w-full" :href="edit()" prefetch as="button">
-        <Settings class="mr-2 h-4 w-4" />
-        Settings
-      </Link>
+    <DropdownMenuItem>
+      <template #render="{ props }">
+        <Link
+          v-bind="props"
+          class="block w-full cursor-pointer"
+          :href="edit()"
+          prefetch
+        >
+          <Settings class="mr-2 h-4 w-4" />
+          Settings
+        </Link>
+      </template>
     </DropdownMenuItem>
   </DropdownMenuGroup>
   <DropdownMenuSeparator />
-  <DropdownMenuItem :as-child="true">
-    <Link
-      class="block w-full"
-      :href="logout()"
-      @click="handleLogout"
-      as="button"
-      data-test="logout-button"
-    >
-      <LogOut class="mr-2 h-4 w-4" />
-      Log out
-    </Link>
+  <DropdownMenuItem>
+    <template #render="{ props }">
+      <Link
+        v-bind="props"
+        class="block w-full cursor-pointer"
+        :href="logout()"
+        @click="handleLogout"
+        as="button"
+        data-test="logout-button"
+      >
+        <LogOut class="mr-2 h-4 w-4" />
+        Log out
+      </Link>
+    </template>
   </DropdownMenuItem>
 </template>

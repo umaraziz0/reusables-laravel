@@ -1,19 +1,22 @@
 <script setup lang="ts">
-import type { SelectRootEmits, SelectRootProps } from "reka-ui"
-import { SelectRoot, useForwardPropsEmits } from "reka-ui"
+import { Select } from '@ui-sdk/vue/select';
 
-const props = defineProps<SelectRootProps>()
-const emits = defineEmits<SelectRootEmits>()
+defineProps<{
+  modelValue?: unknown;
+}>();
 
-const forwarded = useForwardPropsEmits(props, emits)
+const emits = defineEmits<{
+  'update:modelValue': [value: unknown];
+}>();
 </script>
 
 <template>
-  <SelectRoot
-    v-slot="slotProps"
-    data-slot="select"
-    v-bind="forwarded"
+  <Select
+    :value="modelValue"
+    @value-change="(value: unknown) => emits('update:modelValue', value)"
   >
-    <slot v-bind="slotProps" />
-  </SelectRoot>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Select>
 </template>

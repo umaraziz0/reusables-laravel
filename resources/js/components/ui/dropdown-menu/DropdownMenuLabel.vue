@@ -1,23 +1,22 @@
 <script setup lang="ts">
-import type { DropdownMenuLabelProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { DropdownMenuLabel, useForwardProps } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<DropdownMenuLabelProps & { class?: HTMLAttributes["class"], inset?: boolean }>()
+import { cn } from '@/lib/utils';
 
-const delegatedProps = reactiveOmit(props, "class", "inset")
-const forwardedProps = useForwardProps(delegatedProps)
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+  inset?: boolean;
+}>();
 </script>
 
 <template>
-  <DropdownMenuLabel
+  <div
     data-slot="dropdown-menu-label"
     :data-inset="inset ? '' : undefined"
-    v-bind="forwardedProps"
-    :class="cn('px-2 py-1.5 text-sm font-medium data-[inset]:pl-8', props.class)"
+    :class="
+      cn('px-2 py-1.5 text-sm font-medium data-[inset]:pl-8', props.class)
+    "
   >
     <slot />
-  </DropdownMenuLabel>
+  </div>
 </template>

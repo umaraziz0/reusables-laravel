@@ -1,36 +1,56 @@
 <script setup lang="ts">
-import type { PrimitiveProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import type { SidebarMenuButtonVariants } from "."
-import { cn } from "cn"
-import { Primitive } from "reka-ui"
-import { sidebarMenuButtonVariants } from "."
+import type { SidebarMenuButtonVariants } from '.';
+import type { RenderSlotProps } from '@/types/ui';
+import type { HTMLAttributes, VNode } from 'vue';
 
-export interface SidebarMenuButtonProps extends PrimitiveProps {
-  variant?: SidebarMenuButtonVariants["variant"]
-  size?: SidebarMenuButtonVariants["size"]
-  isActive?: boolean
-  class?: HTMLAttributes["class"]
+import { computed, useAttrs } from 'vue';
+
+import { cn } from '@/lib/utils';
+
+import { sidebarMenuButtonVariants } from '.';
+
+export interface SidebarMenuButtonProps {
+  variant?: SidebarMenuButtonVariants['variant'];
+  size?: SidebarMenuButtonVariants['size'];
+  isActive?: boolean;
+  class?: HTMLAttributes['class'];
 }
 
+defineOptions({
+  inheritAttrs: false,
+});
+
 const props = withDefaults(defineProps<SidebarMenuButtonProps>(), {
-  as: "button",
-  variant: "default",
-  size: "default",
-})
+  variant: 'default',
+  size: 'default',
+});
+
+const slots = defineSlots<{
+  default?: () => Array<VNode>;
+  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+}>();
+
+const attrs = useAttrs();
+
+const rendered = computed(() => ({
+  ...attrs,
+  'data-slot': 'sidebar-menu-button',
+  'data-sidebar': 'menu-button',
+  'data-size': props.size,
+  'data-active': props.isActive,
+  class: cn(
+    sidebarMenuButtonVariants({ variant: props.variant, size: props.size }),
+    props.class,
+  ),
+}));
+
+// Renders the caller's element as this component's root element.
+const Render = () => slots.render?.({ props: rendered.value });
 </script>
 
 <template>
-  <Primitive
-    data-slot="sidebar-menu-button"
-    data-sidebar="menu-button"
-    :data-size="size"
-    :data-active="isActive"
-    :class="cn(sidebarMenuButtonVariants({ variant, size }), props.class)"
-    :as="as"
-    :as-child="asChild"
-    v-bind="$attrs"
-  >
+  <Render v-if="$slots.render" />
+  <button v-else v-bind="rendered">
     <slot />
-  </Primitive>
+  </button>
 </template>

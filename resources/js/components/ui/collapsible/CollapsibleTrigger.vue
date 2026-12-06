@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { CollapsibleTriggerProps } from "reka-ui"
-import { CollapsibleTrigger } from "reka-ui"
-
-const props = defineProps<CollapsibleTriggerProps>()
+import { CollapsibleTrigger } from '@ui-sdk/vue/collapsible';
 </script>
 
 <template>
-  <CollapsibleTrigger
-    data-slot="collapsible-trigger"
-    v-bind="props"
-  >
-    <slot />
+  <CollapsibleTrigger>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </CollapsibleTrigger>
 </template>

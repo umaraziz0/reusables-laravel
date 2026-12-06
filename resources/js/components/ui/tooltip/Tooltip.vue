@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import type { TooltipRootEmits, TooltipRootProps } from "reka-ui"
-import { TooltipRoot, useForwardPropsEmits } from "reka-ui"
+import { Tooltip } from '@ui-sdk/vue/tooltip';
 
-const props = defineProps<TooltipRootProps>()
-const emits = defineEmits<TooltipRootEmits>()
-
-const forwarded = useForwardPropsEmits(props, emits)
+withDefaults(
+  defineProps<{
+    delay?: number;
+  }>(),
+  {
+    delay: 0,
+  },
+);
 </script>
 
 <template>
-  <TooltipRoot
-    v-slot="slotProps"
-    data-slot="tooltip"
-    v-bind="forwarded"
-  >
-    <slot v-bind="slotProps" />
-  </TooltipRoot>
+  <Tooltip :delay="delay">
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Tooltip>
 </template>

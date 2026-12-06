@@ -1,22 +1,17 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { useForwardProps } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>()
+import { OTPInputGroup } from '@ui-sdk/vue/otp-input';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
 
-const forwarded = useForwardProps(delegatedProps)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <div
-    data-slot="input-otp-group"
-    v-bind="forwarded"
-    :class="cn('flex items-center', props.class)"
-  >
-    <slot />
-  </div>
+  <OTPInputGroup :class="cn('flex items-center', props.class)">
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </OTPInputGroup>
 </template>

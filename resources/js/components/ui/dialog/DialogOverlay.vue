@@ -1,21 +1,20 @@
 <script setup lang="ts">
-import type { DialogOverlayProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { DialogOverlay } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<DialogOverlayProps & { class?: HTMLAttributes["class"] }>()
+import { DialogBackdrop } from '@ui-sdk/vue/dialog';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <DialogOverlay
-    data-slot="dialog-overlay"
-    v-bind="delegatedProps"
-    :class="cn('data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/80', props.class)"
-  >
-    <slot />
-  </DialogOverlay>
+  <DialogBackdrop
+    :class="
+      cn(
+        'fixed inset-0 z-50 m-0 bg-black/80 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards',
+        props.class,
+      )
+    "
+  />
 </template>

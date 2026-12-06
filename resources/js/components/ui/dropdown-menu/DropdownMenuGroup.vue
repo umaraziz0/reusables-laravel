@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import type { DropdownMenuGroupProps } from "reka-ui"
-import { DropdownMenuGroup } from "reka-ui"
-
-const props = defineProps<DropdownMenuGroupProps>()
+import { MenuGroup } from '@ui-sdk/vue/menu';
 </script>
 
 <template>
-  <DropdownMenuGroup
-    data-slot="dropdown-menu-group"
-    v-bind="props"
-  >
+  <MenuGroup>
     <slot />
-  </DropdownMenuGroup>
+  </MenuGroup>
 </template>

@@ -89,7 +89,7 @@ const user = computed(() => page.props.auth.user);
 
         <div
           v-if="page.props.status === 'verification-link-sent'"
-          class="mt-2 text-sm font-medium text-success"
+          class="text-success mt-2 text-sm font-medium"
         >
           A new verification link has been sent to your email address.
         </div>

@@ -63,15 +63,18 @@ const handleDelete = () => {
     </div>
 
     <Dialog>
-      <DialogTrigger as-child>
-        <Button
-          variant="ghost"
-          size="sm"
-          class="text-destructive hover:bg-destructive/10 hover:text-destructive"
-        >
-          <Trash2 class="h-4 w-4" />
-          <span class="sr-only">Remove</span>
-        </Button>
+      <DialogTrigger>
+        <template #render="{ props: triggerProps }">
+          <Button
+            v-bind="triggerProps"
+            variant="ghost"
+            size="sm"
+            class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+          >
+            <Trash2 class="h-4 w-4" />
+            <span class="sr-only">Remove</span>
+          </Button>
+        </template>
       </DialogTrigger>
 
       <DialogContent>
@@ -81,8 +84,10 @@ const handleDelete = () => {
           will no longer be able to use it to sign in.
         </DialogDescription>
         <DialogFooter class="gap-2">
-          <DialogClose as-child>
-            <Button variant="secondary">Cancel</Button>
+          <DialogClose>
+            <template #render="{ props: closeProps }">
+              <Button v-bind="closeProps" variant="secondary">Cancel</Button>
+            </template>
           </DialogClose>
           <Button
             variant="destructive"

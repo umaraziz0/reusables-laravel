@@ -1,26 +1,43 @@
 <script setup lang="ts">
-import type { PrimitiveProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import type { BadgeVariants } from "."
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { Primitive } from "reka-ui"
-import { badgeVariants } from "."
+import type { BadgeVariants } from '.';
+import type { RenderSlotProps } from '@/types/ui';
+import type { HTMLAttributes, VNode } from 'vue';
 
-const props = defineProps<PrimitiveProps & {
-  variant?: BadgeVariants["variant"]
-  class?: HTMLAttributes["class"]
-}>()
+import { computed, useAttrs } from 'vue';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
+
+import { badgeVariants } from '.';
+
+defineOptions({
+  inheritAttrs: false,
+});
+
+const props = defineProps<{
+  variant?: BadgeVariants['variant'];
+  class?: HTMLAttributes['class'];
+}>();
+
+const slots = defineSlots<{
+  default?: () => Array<VNode>;
+  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+}>();
+
+const attrs = useAttrs();
+
+const rendered = computed(() => ({
+  ...attrs,
+  'data-slot': 'badge',
+  class: cn(badgeVariants({ variant: props.variant }), props.class),
+}));
+
+// Renders the caller's element as this component's root element.
+const Render = () => slots.render?.({ props: rendered.value });
 </script>
 
 <template>
-  <Primitive
-    data-slot="badge"
-    :class="cn(badgeVariants({ variant }), props.class)"
-    v-bind="delegatedProps"
-  >
+  <Render v-if="$slots.render" />
+  <div v-else v-bind="rendered">
     <slot />
-  </Primitive>
+  </div>
 </template>

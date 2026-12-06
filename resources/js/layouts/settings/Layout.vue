@@ -48,12 +48,13 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
               'w-full justify-start',
               { 'bg-muted': isCurrentOrParentUrl(item.href) },
             ]"
-            as-child
           >
-            <Link :href="item.href">
-              <component :is="item.icon" class="h-4 w-4" />
-              {{ item.title }}
-            </Link>
+            <template #render="{ props }">
+              <Link v-bind="props" :href="item.href">
+                <component :is="item.icon" class="h-4 w-4" />
+                {{ item.title }}
+              </Link>
+            </template>
           </Button>
         </nav>
       </aside>

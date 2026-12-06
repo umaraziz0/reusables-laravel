@@ -25,14 +25,15 @@ const { isCurrentUrl } = useCurrentUrl();
     <SidebarMenu>
       <SidebarMenuItem v-for="item in items" :key="item.title">
         <SidebarMenuButton
-          as-child
           :is-active="isCurrentUrl(item.href)"
           :tooltip="item.title"
         >
-          <Link :href="item.href">
-            <component :is="item.icon" />
-            <span>{{ item.title }}</span>
-          </Link>
+          <template #render="{ props }">
+            <Link v-bind="props" :href="item.href">
+              <component :is="item.icon" />
+              <span>{{ item.title }}</span>
+            </Link>
+          </template>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

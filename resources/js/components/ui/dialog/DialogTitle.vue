@@ -1,23 +1,15 @@
 <script setup lang="ts">
-import type { DialogTitleProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { DialogTitle, useForwardProps } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<DialogTitleProps & { class?: HTMLAttributes["class"] }>()
+import { DialogTitle } from '@ui-sdk/vue/dialog';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
 
-const forwardedProps = useForwardProps(delegatedProps)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <DialogTitle
-    data-slot="dialog-title"
-    v-bind="forwardedProps"
-    :class="cn('text-lg leading-none font-semibold', props.class)"
-  >
+  <DialogTitle :class="cn('text-lg leading-none font-semibold', props.class)">
     <slot />
   </DialogTitle>
 </template>

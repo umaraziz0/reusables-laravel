@@ -1,19 +1,27 @@
 <script setup lang="ts">
-import type { DialogRootEmits, DialogRootProps } from "reka-ui"
-import { DialogRoot, useForwardPropsEmits } from "reka-ui"
+import type { SheetSide } from '.';
 
-const props = defineProps<DialogRootProps>()
-const emits = defineEmits<DialogRootEmits>()
+import { Drawer } from '@ui-sdk/vue/drawer';
+import { provide, toRef } from 'vue';
 
-const forwarded = useForwardPropsEmits(props, emits)
+import { SheetSideKey } from '.';
+
+const props = withDefaults(
+  defineProps<{
+    side?: SheetSide;
+  }>(),
+  {
+    side: 'right',
+  },
+);
+
+provide(SheetSideKey, toRef(props, 'side'));
 </script>
 
 <template>
-  <DialogRoot
-    v-slot="slotProps"
-    data-slot="sheet"
-    v-bind="forwarded"
-  >
-    <slot v-bind="slotProps" />
-  </DialogRoot>
+  <Drawer :side="side">
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Drawer>
 </template>

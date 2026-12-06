@@ -1,26 +1,22 @@
 <script setup lang="ts">
-import type { SelectScrollDownButtonProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { ChevronDown } from "@lucide/vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { SelectScrollDownButton, useForwardProps } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<SelectScrollDownButtonProps & { class?: HTMLAttributes["class"] }>()
+import { ChevronDown } from '@lucide/vue';
+import { SelectScrollDownArrow } from '@ui-sdk/vue/select';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
 
-const forwardedProps = useForwardProps(delegatedProps)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <SelectScrollDownButton
-    data-slot="select-scroll-down-button"
-    v-bind="forwardedProps"
-    :class="cn('flex cursor-default items-center justify-center py-1', props.class)"
+  <SelectScrollDownArrow
+    :class="
+      cn('flex cursor-default items-center justify-center py-1', props.class)
+    "
   >
     <slot>
       <ChevronDown class="size-4" />
     </slot>
-  </SelectScrollDownButton>
+  </SelectScrollDownArrow>
 </template>

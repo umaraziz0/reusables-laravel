@@ -12,22 +12,26 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 
-defineProps<{
+type Props = {
   breadcrumbs: Array<BreadcrumbItemType>;
-}>();
+};
+
+defineProps<Props>();
 </script>
 
 <template>
   <Breadcrumb>
     <BreadcrumbList>
-      <template v-for="(item, index) in breadcrumbs" :key="item.title">
+      <template v-for="(item, index) in breadcrumbs" :key="index">
         <BreadcrumbItem>
           <template v-if="index === breadcrumbs.length - 1">
             <BreadcrumbPage>{{ item.title }}</BreadcrumbPage>
           </template>
           <template v-else>
-            <BreadcrumbLink as-child>
-              <Link :href="item.href">{{ item.title }}</Link>
+            <BreadcrumbLink>
+              <template #render="{ props }">
+                <Link v-bind="props" :href="item.href">{{ item.title }}</Link>
+              </template>
             </BreadcrumbLink>
           </template>
         </BreadcrumbItem>

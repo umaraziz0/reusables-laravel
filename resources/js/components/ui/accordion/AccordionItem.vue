@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import type { AccordionItemProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { AccordionItem, useForwardProps } from "reka-ui"
+import type { AccordionItemProps } from 'reka-ui';
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<AccordionItemProps & { class?: HTMLAttributes["class"] }>()
+import { reactiveOmit } from '@vueuse/core';
+import { cn } from 'cn';
+import { AccordionItem, useForwardProps } from 'reka-ui';
 
-const delegatedProps = reactiveOmit(props, "class")
+const props = defineProps<
+  AccordionItemProps & { class?: HTMLAttributes['class'] }
+>();
 
-const forwardedProps = useForwardProps(delegatedProps)
+const delegatedProps = reactiveOmit(props, 'class');
+
+const forwardedProps = useForwardProps(delegatedProps);
 </script>
 
 <template>

@@ -1,21 +1,38 @@
 <script lang="ts" setup>
-import type { PrimitiveProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { cn } from "cn"
-import { Primitive } from "reka-ui"
+import type { RenderSlotProps } from '@/types/ui';
+import type { HTMLAttributes, VNode } from 'vue';
 
-const props = withDefaults(defineProps<PrimitiveProps & { class?: HTMLAttributes["class"] }>(), {
-  as: "a",
-})
+import { computed, useAttrs } from 'vue';
+
+import { cn } from '@/lib/utils';
+
+defineOptions({
+  inheritAttrs: false,
+});
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
+
+const slots = defineSlots<{
+  default?: () => Array<VNode>;
+  render?: (scope: { props: RenderSlotProps }) => Array<VNode>;
+}>();
+
+const attrs = useAttrs();
+
+const rendered = computed(() => ({
+  ...attrs,
+  'data-slot': 'breadcrumb-link',
+  class: cn('transition-colors hover:text-foreground', props.class),
+}));
+
+// Renders the caller's element as this component's root element.
+const Render = () => slots.render?.({ props: rendered.value });
 </script>
 
 <template>
-  <Primitive
-    data-slot="breadcrumb-link"
-    :as="as"
-    :as-child="asChild"
-    :class="cn('hover:text-foreground transition-colors', props.class)"
-  >
+  <Render v-if="$slots.render" />
+  <!-- oxlint-disable-next-line a11y/anchor-is-valid -- the caller passes `href` through `$attrs`, which `rendered` spreads. -->
+  <a v-else v-bind="rendered">
     <slot />
-  </Primitive>
+  </a>
 </template>

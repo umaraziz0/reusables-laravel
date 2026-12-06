@@ -1,31 +1,23 @@
 <script setup lang="ts">
-import type { NavigationMenuTriggerProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { ChevronDown } from "@lucide/vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import {
-  NavigationMenuTrigger,
-  useForwardProps,
-} from "reka-ui"
-import { navigationMenuTriggerStyle } from "."
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<NavigationMenuTriggerProps & { class?: HTMLAttributes["class"] }>()
+import { ChevronDown } from '@lucide/vue';
+import { NavigationMenuTrigger } from '@ui-sdk/vue/navigation-menu';
 
-const delegatedProps = reactiveOmit(props, "class")
+import { cn } from '@/lib/utils';
 
-const forwardedProps = useForwardProps(delegatedProps)
+import { navigationMenuTriggerStyle } from '.';
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
   <NavigationMenuTrigger
-    data-slot="navigation-menu-trigger"
-    v-bind="forwardedProps"
     :class="cn(navigationMenuTriggerStyle(), 'group', props.class)"
   >
     <slot />
     <ChevronDown
-      class="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
+      class="relative top-[1px] ml-1 size-3 transition duration-300 group-data-open:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuTrigger>

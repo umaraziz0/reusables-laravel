@@ -2,8 +2,9 @@
 import type { NavItem } from '@/types';
 
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from '@lucide/vue';
+import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
 
+import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -18,8 +19,6 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 
-import AppLogo from './AppLogo.vue';
-
 const mainNavItems: Array<NavItem> = [
   {
     title: 'Dashboard',
@@ -30,9 +29,9 @@ const mainNavItems: Array<NavItem> = [
 
 const footerNavItems: Array<NavItem> = [
   {
-    title: 'Github Repo',
+    title: 'Repository',
     href: 'https://github.com/laravel/vue-starter-kit',
-    icon: Folder,
+    icon: FolderGit2,
   },
   {
     title: 'Documentation',
@@ -47,10 +46,12 @@ const footerNavItems: Array<NavItem> = [
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg" as-child>
-            <Link :href="dashboard()">
-              <AppLogo />
-            </Link>
+          <SidebarMenuButton size="lg">
+            <template #render="{ props }">
+              <Link v-bind="props" :href="dashboard()">
+                <AppLogo />
+              </Link>
+            </template>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

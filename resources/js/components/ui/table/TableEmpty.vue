@@ -1,18 +1,23 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import TableCell from "./TableCell.vue"
-import TableRow from "./TableRow.vue"
+import type { HTMLAttributes } from 'vue';
 
-const props = withDefaults(defineProps<{
-  class?: HTMLAttributes["class"]
-  colspan?: number
-}>(), {
-  colspan: 1,
-})
+import { reactiveOmit } from '@vueuse/core';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class")
+import TableCell from './TableCell.vue';
+import TableRow from './TableRow.vue';
+
+const props = withDefaults(
+  defineProps<{
+    class?: HTMLAttributes['class'];
+    colspan?: number;
+  }>(),
+  {
+    colspan: 1,
+  },
+);
+
+const delegatedProps = reactiveOmit(props, 'class');
 </script>
 
 <template>
@@ -20,7 +25,7 @@ const delegatedProps = reactiveOmit(props, "class")
     <TableCell
       :class="
         cn(
-          'p-4 whitespace-nowrap align-middle text-sm text-foreground',
+          'p-4 align-middle text-sm whitespace-nowrap text-foreground',
           props.class,
         )
       "

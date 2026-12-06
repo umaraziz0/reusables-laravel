@@ -30,7 +30,7 @@ defineProps<{
 <template>
   <Head title="Log in" />
 
-  <div v-if="status" class="mb-4 text-center text-sm font-medium text-success">
+  <div v-if="status" class="text-success mb-4 text-center text-sm font-medium">
     {{ status }}
   </div>
 

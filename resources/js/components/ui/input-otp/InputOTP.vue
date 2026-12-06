@@ -1,28 +1,32 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import type { OTPInputEmits, OTPInputProps } from "vue-input-otp"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { useForwardPropsEmits } from "reka-ui"
-import { OTPInput } from "vue-input-otp"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<OTPInputProps & { class?: HTMLAttributes["class"] }>()
+import { OTPInput } from '@ui-sdk/vue/otp-input';
 
-const emits = defineEmits<OTPInputEmits>()
+import { cn } from '@/lib/utils';
 
-const delegatedProps = reactiveOmit(props, "class")
+const props = defineProps<{
+  modelValue?: string;
+  defaultValue?: string;
+  maxlength?: number;
+  class?: HTMLAttributes['class'];
+}>();
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const emits = defineEmits<{
+  'update:modelValue': [value: string];
+}>();
 </script>
 
 <template>
   <OTPInput
-    v-slot="slotProps"
-    v-bind="forwarded"
-    :container-class="cn('flex items-center gap-2 has-disabled:opacity-50', props.class)"
-    data-slot="input-otp"
-    class="disabled:cursor-not-allowed"
+    :value="modelValue"
+    :default-value="defaultValue"
+    :max-length="maxlength"
+    :class="cn('flex items-center gap-2 has-disabled:opacity-50', props.class)"
+    @value-change="(value: string) => emits('update:modelValue', value)"
   >
-    <slot v-bind="slotProps" />
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </OTPInput>
 </template>

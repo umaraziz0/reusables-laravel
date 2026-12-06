@@ -30,19 +30,24 @@ const passwordInput = useTemplateRef('passwordInput');
       description="Delete your account and all of its resources"
     />
     <div
-      class="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-4 dark:border-destructive/20 dark:bg-destructive/10"
+      class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10"
     >
-      <div class="relative space-y-0.5 text-destructive">
+      <div class="relative space-y-0.5 text-red-600 dark:text-red-100">
         <p class="font-medium">Warning</p>
         <p class="text-sm">
           Please proceed with caution, this cannot be undone.
         </p>
       </div>
       <Dialog>
-        <DialogTrigger as-child>
-          <Button variant="destructive" data-test="delete-user-button"
-            >Delete account</Button
-          >
+        <DialogTrigger>
+          <template #render="{ props }">
+            <Button
+              v-bind="props"
+              variant="destructive"
+              data-test="delete-user-button"
+              >Delete account</Button
+            >
+          </template>
         </DialogTrigger>
         <DialogContent>
           <Form
@@ -78,18 +83,21 @@ const passwordInput = useTemplateRef('passwordInput');
             </div>
 
             <DialogFooter class="gap-2">
-              <DialogClose as-child>
-                <Button
-                  variant="secondary"
-                  @click="
-                    () => {
-                      clearErrors();
-                      reset();
-                    }
-                  "
-                >
-                  Cancel
-                </Button>
+              <DialogClose>
+                <template #render="{ props }">
+                  <Button
+                    v-bind="props"
+                    variant="secondary"
+                    @click="
+                      () => {
+                        clearErrors();
+                        reset();
+                      }
+                    "
+                  >
+                    Cancel
+                  </Button>
+                </template>
               </DialogClose>
 
               <Button

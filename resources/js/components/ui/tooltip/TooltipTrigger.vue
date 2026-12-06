@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { TooltipTriggerProps } from "reka-ui"
-import { TooltipTrigger } from "reka-ui"
-
-const props = defineProps<TooltipTriggerProps>()
+import { TooltipTrigger } from '@ui-sdk/vue/tooltip';
 </script>
 
 <template>
-  <TooltipTrigger
-    data-slot="tooltip-trigger"
-    v-bind="props"
-  >
-    <slot />
+  <TooltipTrigger>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </TooltipTrigger>
 </template>
