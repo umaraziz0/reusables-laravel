@@ -10,7 +10,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group';
-import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -45,24 +44,15 @@ const props = defineProps<{
 // --- Computed -- //
 
 const inputId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: inputId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 </script>
 
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="inputId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
@@ -75,8 +65,8 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
         v-model="model"
         :name="name"
         :class="inputClass"
-        :aria-describedby="describedBy"
-        :aria-invalid="error ? 'true' : ariaInvalid"
+        :aria-describedby="ariaDescribedby"
+        :aria-invalid="ariaInvalid"
         :required="required"
         :disabled="disabled"
         :type="type"
@@ -101,11 +91,6 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       </InputGroupAddon>
     </InputGroup>
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="inputId" :description="description" :error="error" />
   </Field>
 </template>

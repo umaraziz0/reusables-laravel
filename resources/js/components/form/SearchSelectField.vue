@@ -17,7 +17,7 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from '@/components/ui/combobox';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field } from '@/components/ui/field';
 import { useFieldIds } from '@/composables/useFieldIds';
 import { useVirtualRows } from '@/composables/useVirtualRows';
 
@@ -84,7 +84,7 @@ const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
   viewportHeight: LIST_HEIGHT,
 });
 
-const { descriptionId, errorId, describedBy } = useFieldIds({
+const { describedBy } = useFieldIds({
   id: triggerId,
   description: () => props.description,
   error: () => props.error,
@@ -115,15 +115,25 @@ function onOpenChangeComplete(open: boolean): void {
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="triggerId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <!-- ui-sdk points a FieldLabel at the combobox's hidden form input, so the trigger keeps a plain label. -->
+    <label
+      :for="triggerId"
+      :class="
+        cn(
+          'flex w-fit items-center gap-1 text-sm leading-snug font-medium select-none',
+          disabled && 'cursor-not-allowed opacity-50',
+          hideLabel && 'sr-only',
+        )
+      "
+    >
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
       </span>
-    </FieldLabel>
+    </label>
 
     <Combobox
       v-model="model"
@@ -210,11 +220,6 @@ function onOpenChangeComplete(open: boolean): void {
       </ComboboxContent>
     </Combobox>
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="triggerId" :description="description" :error="error" />
   </Field>
 </template>

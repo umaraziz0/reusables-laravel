@@ -38,7 +38,7 @@ import {
 // --- Types --- //
 import {
   Collapsible,
-  CollapsibleContent,
+  CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 // --- Components --- //
@@ -220,7 +220,7 @@ function hasActiveSubItem(item: NavItem): boolean {
                 </template>
               </SidebarMenuButton>
 
-              <CollapsibleContent
+              <CollapsiblePanel
                 class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
               >
                 <SidebarMenuButton
@@ -235,7 +235,7 @@ function hasActiveSubItem(item: NavItem): boolean {
                     </Link>
                   </template>
                 </SidebarMenuButton>
-              </CollapsibleContent>
+              </CollapsiblePanel>
             </Collapsible>
 
             <!-- Menu Item -->

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import type { Passkey } from '@/types/auth';
 
-import { KeyRound, Trash2 } from '@lucide/vue';
+import { KeyRound, Trash2, X } from '@lucide/vue';
 import { ref } from 'vue';
 
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogBackdrop,
   DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
@@ -77,13 +77,14 @@ const handleDelete = () => {
         </template>
       </DialogTrigger>
 
+      <DialogBackdrop />
       <DialogContent>
         <DialogTitle>Remove passkey</DialogTitle>
         <DialogDescription>
           Are you sure you want to remove the "{{ passkey.name }}" passkey? You
           will no longer be able to use it to sign in.
         </DialogDescription>
-        <DialogFooter class="gap-2">
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <DialogClose>
             <template #render="{ props: closeProps }">
               <Button v-bind="closeProps" variant="secondary">Cancel</Button>
@@ -96,7 +97,13 @@ const handleDelete = () => {
           >
             {{ isDeleting ? 'Removing...' : 'Remove passkey' }}
           </Button>
-        </DialogFooter>
+        </div>
+        <DialogClose
+          aria-label="Close"
+          class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&_svg]:size-4"
+        >
+          <X aria-hidden="true" />
+        </DialogClose>
       </DialogContent>
     </Dialog>
   </div>

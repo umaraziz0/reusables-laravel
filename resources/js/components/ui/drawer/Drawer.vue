@@ -1,21 +1,14 @@
 <script setup lang="ts">
-import type { SheetSide } from '.';
-
 import { Drawer } from '@ui-sdk/vue/drawer';
-import { provide, toRef } from 'vue';
 
-import { SheetSideKey } from '.';
-
-const props = withDefaults(
+withDefaults(
   defineProps<{
-    side?: SheetSide;
+    side?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
   }>(),
   {
     side: 'right',
   },
 );
-
-provide(SheetSideKey, toRef(props, 'side'));
 </script>
 
 <template>

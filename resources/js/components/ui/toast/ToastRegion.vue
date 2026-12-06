@@ -39,7 +39,7 @@ const props = withDefaults(
     :expanded="expanded"
     :class="
       cn(
-        'toaster group m-6 h-(--toast-front-height) w-[356px] data-expanded:h-[calc(var(--toast-stack-height)_+_(var(--toast-count)_-_1)_*_14px)] max-sm:mx-4 max-sm:w-[calc(100vw_-_2rem)]',
+        'group m-6 h-(--toast-front-height) w-[356px] data-expanded:h-[calc(var(--toast-stack-height)_+_(var(--toast-count)_-_1)_*_14px)] max-sm:mx-4 max-sm:w-[calc(100vw_-_2rem)]',
         props.class,
       )
     "

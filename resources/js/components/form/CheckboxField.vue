@@ -5,8 +5,7 @@ import { cn } from 'cn';
 import { computed } from 'vue';
 
 import { Checkbox } from '@/components/ui/checkbox';
-import { Field, FieldContent, FieldLabel } from '@/components/ui/field';
-import { useFieldIds } from '@/composables/useFieldIds';
+import { Field, FieldLabel } from '@/components/ui/field';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -39,23 +38,14 @@ const props = defineProps<{
 // --- Computed -- //
 
 const checkboxId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: checkboxId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 </script>
 
 <template>
   <Field
     orientation="horizontal"
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
     <Checkbox
       :id="checkboxId"
@@ -64,18 +54,15 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       :default-value="defaultValue"
       :value="value ?? '1'"
       :class="checkboxClass"
-      :aria-describedby="describedBy"
-      :aria-invalid="error ? 'true' : ariaInvalid"
+      :aria-describedby="ariaDescribedby"
+      :aria-invalid="ariaInvalid"
       :required="required"
       :disabled="disabled"
       v-bind="$attrs"
     />
 
-    <FieldContent>
-      <FieldLabel
-        :for="checkboxId"
-        :class="cn('gap-1 font-normal', hideLabel && 'sr-only')"
-      >
+    <div class="flex flex-1 flex-col gap-1.5 leading-snug">
+      <FieldLabel :class="cn('gap-1 font-normal', hideLabel && 'sr-only')">
         {{ label }}
         <span v-if="required" aria-hidden="true" class="text-destructive">
           *
@@ -83,11 +70,10 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       </FieldLabel>
 
       <FieldFeedback
+        :id="checkboxId"
         :description="description"
-        :description-id="descriptionId"
         :error="error"
-        :error-id="errorId"
       />
-    </FieldContent>
+    </div>
   </Field>
 </template>

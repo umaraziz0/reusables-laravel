@@ -14,7 +14,7 @@ import Heading from '@/components/Heading.vue';
 import {
   SelectGroup,
   SelectItem,
-  SelectLabel,
+  SelectGroupLabel,
   SelectSeparator,
 } from '@/components/ui/select';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
@@ -194,13 +194,13 @@ const plan = ref<string | number>();
       <h3 class="text-sm font-medium text-muted-foreground">Grouped</h3>
       <SelectField label="Timezone" name="timezone" placeholder="Timezone…">
         <SelectGroup>
-          <SelectLabel>Europe</SelectLabel>
+          <SelectGroupLabel>Europe</SelectGroupLabel>
           <SelectItem value="Europe/London">London</SelectItem>
           <SelectItem value="Europe/Berlin">Berlin</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>Asia</SelectLabel>
+          <SelectGroupLabel>Asia</SelectGroupLabel>
           <SelectItem value="Asia/Karachi">Karachi</SelectItem>
           <SelectItem value="Asia/Tokyo">Tokyo</SelectItem>
         </SelectGroup>

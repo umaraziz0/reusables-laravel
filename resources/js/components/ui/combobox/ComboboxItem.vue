@@ -15,7 +15,6 @@ const props = defineProps<{
 
 <template>
   <ComboboxItem
-    data-slot="combobox-item"
     :value="value"
     :label="label"
     :disabled="disabled"

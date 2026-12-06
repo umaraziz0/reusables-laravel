@@ -66,8 +66,6 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
     `,
   });
 
-  await settle();
-
   return wrapper;
 }
 
@@ -86,8 +84,6 @@ function renderedLabels(): Array<string> {
 async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
   await wrapper.get('button').trigger('click');
 
-  await settle();
-
   return renderedLabels();
 }
 
@@ -103,7 +99,10 @@ async function search(term: string): Promise<Array<string>> {
     throw new Error('The search input is not rendered; open the list first.');
   }
 
-  input.value = term;
+  Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )?.set?.call(input, term);
 
   input.dispatchEvent(new Event('input', { bubbles: true }));
 
@@ -125,17 +124,17 @@ async function choose(label: string): Promise<void> {
   }
 
   option.click();
-
-  await settle();
 }
 
 enableAutoUnmount(afterEach);
 
 describe('SearchSelectField', () => {
-  it('links the label to the trigger and shows the placeholder', () => {
+  it('links the label to the trigger and shows the placeholder', async () => {
     const wrapper = mountSearchSelectField({
       placeholder: 'Choose a country…',
     });
+
+    await settle();
 
     const trigger = wrapper.get('button');
 
@@ -145,17 +144,21 @@ describe('SearchSelectField', () => {
     expect(wrapper.get('label').attributes('for')).toBe('country');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mountSearchSelectField({ hideLabel: true });
+
+    await settle();
 
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('passes extra attributes to the trigger rather than the wrapper', () => {
+  it('passes extra attributes to the trigger rather than the wrapper', async () => {
     const wrapper = mountSearchSelectField(
       {},
       { 'data-testid': 'country-select' },
     );
+
+    await settle();
 
     expect(wrapper.get('button').attributes('data-testid')).toBe(
       'country-select',
@@ -164,11 +167,13 @@ describe('SearchSelectField', () => {
     expect(wrapper.attributes('data-testid')).toBeUndefined();
   });
 
-  it('describes the trigger with the description and any extra ids', () => {
+  it('describes the trigger with the description and any extra ids', async () => {
     const wrapper = mountSearchSelectField({
       description: 'Where you pay tax.',
       ariaDescribedby: 'country-hint',
     });
+
+    await settle();
 
     expect(wrapper.get('button').attributes('aria-describedby')).toBe(
       'country-hint country-description',
@@ -179,22 +184,26 @@ describe('SearchSelectField', () => {
     );
   });
 
-  it('describes the trigger with the error and marks it invalid', () => {
+  it('describes the trigger with the error and marks it invalid', async () => {
     const wrapper = mountSearchSelectField({
       description: 'Where you pay tax.',
       error: 'Choose a country.',
     });
+
+    await settle();
 
     const trigger = wrapper.get('button');
 
     expect(trigger.attributes('aria-describedby')).toBe('country-error');
     expect(trigger.attributes('aria-invalid')).toBe('true');
     expect(wrapper.get('#country-error').text()).toBe('Choose a country.');
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
   it('emits the chosen option through v-model and shows its label', async () => {
     const wrapper = mountSearchSelectField();
+
+    await settle();
 
     await openOptions(wrapper);
 
@@ -209,6 +218,8 @@ describe('SearchSelectField', () => {
       emptyText: 'No countries found.',
     });
 
+    await settle();
+
     await openOptions(wrapper);
 
     expect(await search('zzz')).toEqual([]);
@@ -218,6 +229,8 @@ describe('SearchSelectField', () => {
 
   it('lists every option again when reopened after dismissing a search', async () => {
     const wrapper = mountSearchSelectField();
+
+    await settle();
 
     await openOptions(wrapper);
 
@@ -243,6 +256,8 @@ describe('SearchSelectField', () => {
     }));
 
     const wrapper = mountSearchSelectField({ options });
+
+    await settle();
 
     const labels = await openOptions(wrapper);
 

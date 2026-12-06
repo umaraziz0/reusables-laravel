@@ -8,10 +8,10 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from '@/components/ui/input-otp';
+  OTPInput,
+  OTPInputGroup,
+  OTPInputSlot,
+} from '@/components/ui/otp-input';
 import { store } from '@/routes/two-factor/login';
 
 const showRecoveryInput = ref<boolean>(false);
@@ -69,21 +69,21 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
           class="flex flex-col items-center justify-center space-y-3 text-center"
         >
           <div class="flex w-full items-center justify-center">
-            <InputOTP
+            <OTPInput
               id="otp"
               v-model="code"
               :maxlength="6"
               :disabled="processing"
               autofocus
             >
-              <InputOTPGroup>
-                <InputOTPSlot
+              <OTPInputGroup>
+                <OTPInputSlot
                   v-for="index in 6"
                   :key="index"
                   :index="index - 1"
                 />
-              </InputOTPGroup>
-            </InputOTP>
+              </OTPInputGroup>
+            </OTPInput>
           </div>
           <InputError :message="errors.code" />
         </div>

@@ -17,7 +17,6 @@ const props = withDefaults(
 
 <template>
   <ComboboxContent
-    data-slot="combobox-content"
     :side-offset="sideOffset"
     :class="
       cn(

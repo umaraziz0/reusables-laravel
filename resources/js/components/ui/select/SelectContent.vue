@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'vue';
 import { SelectContent, SelectList } from '@ui-sdk/vue/select';
 import { cn } from 'cn';
 
-import { SelectScrollDownButton, SelectScrollUpButton } from '.';
+import { SelectScrollDownArrow, SelectScrollUpArrow } from '.';
 
 defineOptions({
   inheritAttrs: false,
@@ -32,10 +32,10 @@ const props = withDefaults(
       )
     "
   >
-    <SelectScrollUpButton />
+    <SelectScrollUpArrow />
     <SelectList class="scroll-my-1 overflow-x-hidden overflow-y-auto p-1">
       <slot />
     </SelectList>
-    <SelectScrollDownButton />
+    <SelectScrollDownArrow />
   </SelectContent>
 </template>

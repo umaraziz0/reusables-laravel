@@ -7,7 +7,7 @@ import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
@@ -260,7 +260,7 @@ function goToPage(page: number): void {
         class="mx-0 w-auto"
         @update:page="goToPage"
       >
-        <PaginationContent v-slot="{ state }">
+        <PaginationList v-slot="{ state }">
           <PaginationItem>
             <PaginationPrevious />
           </PaginationItem>
@@ -271,7 +271,7 @@ function goToPage(page: number): void {
           <PaginationItem>
             <PaginationNext />
           </PaginationItem>
-        </PaginationContent>
+        </PaginationList>
       </Pagination>
     </div>
   </section>

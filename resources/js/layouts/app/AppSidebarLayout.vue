@@ -5,7 +5,7 @@ import AppContent from '@/components/AppContent.vue';
 import AppShell from '@/components/AppShell.vue';
 import AppSidebar from '@/components/AppSidebar.vue';
 import AppSidebarHeader from '@/components/AppSidebarHeader.vue';
-import { Toaster } from '@/components/ui/sonner';
+import { ToastRegion } from '@/components/ui/toast';
 
 type Props = {
   breadcrumbs?: Array<BreadcrumbItem>;
@@ -23,6 +23,6 @@ withDefaults(defineProps<Props>(), {
       <AppSidebarHeader :breadcrumbs="breadcrumbs" />
       <slot />
     </AppContent>
-    <Toaster />
+    <ToastRegion />
   </AppShell>
 </template>

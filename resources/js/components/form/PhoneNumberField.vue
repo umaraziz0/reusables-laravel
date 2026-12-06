@@ -197,7 +197,7 @@ const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
   viewportHeight: LIST_HEIGHT,
 });
 
-const { descriptionId, errorId, describedBy } = useFieldIds({
+const { describedBy } = useFieldIds({
   id: inputId,
   description: () => props.description,
   error: () => props.error,
@@ -228,10 +228,10 @@ function onOpenChangeComplete(open: boolean): void {
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="inputId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
@@ -283,8 +283,8 @@ function onOpenChangeComplete(open: boolean): void {
           inputmode="tel"
           autocomplete="tel-national"
           :class="inputClass"
-          :aria-describedby="describedBy"
-          :aria-invalid="error ? 'true' : ariaInvalid"
+          :aria-describedby="ariaDescribedby"
+          :aria-invalid="ariaInvalid"
           :required="required"
           :disabled="disabled"
           :default-value="defaultValue"
@@ -351,11 +351,6 @@ function onOpenChangeComplete(open: boolean): void {
       :form="$attrs.form as string | undefined"
     />
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="inputId" :description="description" :error="error" />
   </Field>
 </template>

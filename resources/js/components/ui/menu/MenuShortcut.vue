@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
+import { MenuShortcut } from '@ui-sdk/vue/menu';
 import { cn } from 'cn';
 
 const props = defineProps<{
@@ -9,15 +10,11 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div
-    data-slot="field-content"
+  <MenuShortcut
     :class="
-      cn(
-        'group/field-content flex flex-1 flex-col gap-1.5 leading-snug',
-        props.class,
-      )
+      cn('ml-auto text-xs tracking-widest text-muted-foreground', props.class)
     "
   >
     <slot />
-  </div>
+  </MenuShortcut>
 </template>

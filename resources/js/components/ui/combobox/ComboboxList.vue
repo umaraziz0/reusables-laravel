@@ -11,7 +11,6 @@ const props = defineProps<{
 
 <template>
   <ComboboxList
-    data-slot="combobox-list"
     :class="
       cn(
         'max-h-[min(300px,var(--list-height))] scroll-py-1 overflow-x-hidden overflow-y-auto p-1',

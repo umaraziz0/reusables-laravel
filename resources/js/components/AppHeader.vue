@@ -2,7 +2,14 @@
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from '@lucide/vue';
+import {
+  BookOpen,
+  Folder,
+  LayoutGrid,
+  Menu as MenuIcon,
+  Search,
+  X,
+} from '@lucide/vue';
 import { computed } from 'vue';
 
 import AppLogo from '@/components/AppLogo.vue';
@@ -11,23 +18,20 @@ import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+import { Menu, MenuContent, MenuTrigger } from '@/components/ui/menu';
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
 import {
   Tooltip,
   TooltipContent,
@@ -82,8 +86,8 @@ const rightNavItems: Array<NavItem> = [
       <div class="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
         <!-- Mobile Menu -->
         <div class="lg:hidden">
-          <Sheet side="left">
-            <SheetTrigger>
+          <Drawer side="left">
+            <DrawerTrigger>
               <template #render="{ props: triggerProps }">
                 <Button
                   v-bind="triggerProps"
@@ -91,17 +95,18 @@ const rightNavItems: Array<NavItem> = [
                   size="icon"
                   class="mr-2 h-9 w-9"
                 >
-                  <Menu class="h-5 w-5" />
+                  <MenuIcon class="h-5 w-5" />
                 </Button>
               </template>
-            </SheetTrigger>
-            <SheetContent class="w-[300px] p-6">
-              <SheetTitle class="sr-only">Navigation menu</SheetTitle>
-              <SheetHeader class="flex justify-start text-left">
+            </DrawerTrigger>
+            <DrawerBackdrop />
+            <DrawerContent class="w-[300px] p-6">
+              <DrawerTitle class="sr-only">Navigation menu</DrawerTitle>
+              <div class="flex justify-start text-left">
                 <AppLogoIcon
                   class="size-6 fill-current text-black dark:text-white"
                 />
-              </SheetHeader>
+              </div>
               <div
                 class="flex h-full flex-1 flex-col justify-between space-y-4 py-6"
               >
@@ -141,8 +146,14 @@ const rightNavItems: Array<NavItem> = [
                   <!-- oxlint-enable vue/no-unsafe-url -->
                 </div>
               </div>
-            </SheetContent>
-          </Sheet>
+              <DrawerClose
+                aria-label="Close"
+                class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&_svg]:size-4"
+              >
+                <X aria-hidden="true" />
+              </DrawerClose>
+            </DrawerContent>
+          </Drawer>
         </div>
 
         <Link :href="dashboard()" class="flex items-center gap-x-2">
@@ -230,8 +241,8 @@ const rightNavItems: Array<NavItem> = [
             </div>
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger>
+          <Menu>
+            <MenuTrigger>
               <template #render="{ props: triggerProps }">
                 <Button
                   v-bind="triggerProps"
@@ -253,11 +264,11 @@ const rightNavItems: Array<NavItem> = [
                   </Avatar>
                 </Button>
               </template>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" class="w-56">
+            </MenuTrigger>
+            <MenuContent align="end" class="w-56">
               <UserMenuContent :user="auth.user" />
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </MenuContent>
+          </Menu>
         </div>
       </div>
     </div>

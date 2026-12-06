@@ -3,7 +3,7 @@ import { PaginationItem } from '@ui-sdk/vue/pagination';
 </script>
 
 <template>
-  <PaginationItem data-slot="pagination-item">
+  <PaginationItem>
     <slot />
   </PaginationItem>
 </template>

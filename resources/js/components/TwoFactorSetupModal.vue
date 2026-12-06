@@ -2,7 +2,7 @@
 import type { TwoFactorConfigContent } from '@/types';
 
 import { Form } from '@inertiajs/vue3';
-import { Check, Copy, ScanLine } from '@lucide/vue';
+import { Check, Copy, ScanLine, X } from '@lucide/vue';
 import { useClipboard } from '@vueuse/core';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
@@ -11,16 +11,17 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogBackdrop,
+  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
 import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from '@/components/ui/input-otp';
+  OTPInput,
+  OTPInputGroup,
+  OTPInputSlot,
+} from '@/components/ui/otp-input';
 import { Spinner } from '@/components/ui/spinner';
 import { useAppearance } from '@/composables/useAppearance';
 import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
@@ -118,8 +119,9 @@ watch(
 
 <template>
   <Dialog :open="isOpen" @update:open="isOpen = $event">
+    <DialogBackdrop />
     <DialogContent class="sm:max-w-md">
-      <DialogHeader class="flex items-center justify-center">
+      <div class="flex flex-col items-center justify-center gap-2 text-center">
         <div
           class="mb-3 w-auto rounded-full border border-border bg-card p-0.5 shadow-sm"
         >
@@ -147,7 +149,7 @@ watch(
         <DialogDescription class="text-center">
           {{ modalConfig.description }}
         </DialogDescription>
-      </DialogHeader>
+      </div>
 
       <div
         class="relative flex w-auto flex-col items-center justify-center space-y-5"
@@ -242,21 +244,21 @@ watch(
               <div
                 class="flex w-full flex-col items-center justify-center space-y-3 py-2"
               >
-                <InputOTP
+                <OTPInput
                   id="otp"
                   v-model="code"
                   :maxlength="6"
                   :disabled="processing"
                   autofocus
                 >
-                  <InputOTPGroup>
-                    <InputOTPSlot
+                  <OTPInputGroup>
+                    <OTPInputSlot
                       v-for="index in 6"
                       :key="index"
                       :index="index - 1"
                     />
-                  </InputOTPGroup>
-                </InputOTP>
+                  </OTPInputGroup>
+                </OTPInput>
                 <InputError :message="formErrors?.code" />
               </div>
 
@@ -282,6 +284,13 @@ watch(
           </Form>
         </template>
       </div>
+
+      <DialogClose
+        aria-label="Close"
+        class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&_svg]:size-4"
+      >
+        <X aria-hidden="true" />
+      </DialogClose>
     </DialogContent>
   </Dialog>
 </template>

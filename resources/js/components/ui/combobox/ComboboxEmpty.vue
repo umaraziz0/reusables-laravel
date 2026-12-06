@@ -11,7 +11,6 @@ const props = defineProps<{
 
 <template>
   <ComboboxEmpty
-    data-slot="combobox-empty"
     :class="
       cn('text-center text-sm data-empty:py-6 data-loading:py-6', props.class)
     "

@@ -1,3 +1,4 @@
+import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 import { h } from 'vue';
@@ -27,10 +28,12 @@ function mountInForm(props: {
 }
 
 describe('CheckboxField', () => {
-  it('links the label to the checkbox using the name when no id is given', () => {
+  it('links the label to the checkbox using the name when no id is given', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="checkbox"]').attributes('id')).toBe(
       'newsletter',
@@ -45,6 +48,8 @@ describe('CheckboxField', () => {
       attachTo: document.body,
     });
 
+    await settle();
+
     await wrapper.get('label').trigger('click');
 
     expect(wrapper.get('[role="checkbox"]').attributes('aria-checked')).toBe(
@@ -54,20 +59,24 @@ describe('CheckboxField', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([[true]]);
   });
 
-  it('starts from the default value when no v-model is bound', () => {
+  it('starts from the default value when no v-model is bound', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter', defaultValue: true },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="checkbox"]').attributes('aria-checked')).toBe(
       'true',
     );
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter', id: 'signup-news' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="checkbox"]').attributes('id')).toBe(
       'signup-news',
@@ -76,16 +85,20 @@ describe('CheckboxField', () => {
     expect(wrapper.get('label').attributes('for')).toBe('signup-news');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Select row', name: 'row', hideLabel: true },
     });
 
+    await settle();
+
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('requires the checkbox with a decorative asterisk', () => {
+  it('requires the checkbox with a decorative asterisk', async () => {
     const form = mountInForm({ defaultValue: false, required: true });
+
+    await settle();
 
     expect(
       form.querySelector('[role="checkbox"]')?.getAttribute('aria-required'),
@@ -102,11 +115,13 @@ describe('CheckboxField', () => {
     );
   });
 
-  it('passes extra attributes to the checkbox rather than the wrapper', () => {
+  it('passes extra attributes to the checkbox rather than the wrapper', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter' },
       attrs: { 'data-test': 'newsletter-checkbox' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="checkbox"]').attributes('data-test')).toBe(
       'newsletter-checkbox',
@@ -115,19 +130,21 @@ describe('CheckboxField', () => {
     expect(wrapper.attributes('data-test')).toBeUndefined();
   });
 
-  it('disables the checkbox and marks the field disabled', () => {
+  it('disables the checkbox and marks the field disabled', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter', disabled: true },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="checkbox"]').attributes()).toHaveProperty(
       'disabled',
     );
 
-    expect(wrapper.attributes('data-disabled')).toBe('true');
+    expect(wrapper.attributes('data-disabled')).toBe('');
   });
 
-  it('describes the checkbox with the description and any extra ids', () => {
+  it('describes the checkbox with the description and any extra ids', async () => {
     const wrapper = mount(CheckboxField, {
       props: {
         label: 'Newsletter',
@@ -136,6 +153,8 @@ describe('CheckboxField', () => {
         ariaDescribedby: 'newsletter-hint',
       },
     });
+
+    await settle();
 
     expect(
       wrapper.get('[role="checkbox"]').attributes('aria-describedby'),
@@ -146,7 +165,7 @@ describe('CheckboxField', () => {
     );
   });
 
-  it('describes the checkbox with the error and marks it invalid', () => {
+  it('describes the checkbox with the error and marks it invalid', async () => {
     const wrapper = mount(CheckboxField, {
       props: {
         label: 'I accept the terms',
@@ -155,6 +174,8 @@ describe('CheckboxField', () => {
         error: 'You must accept the terms.',
       },
     });
+
+    await settle();
 
     const checkbox = wrapper.get('[role="checkbox"]');
 
@@ -165,13 +186,15 @@ describe('CheckboxField', () => {
       'You must accept the terms.',
     );
 
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter' },
     });
+
+    await settle();
 
     expect(
       wrapper.get('[role="checkbox"]').attributes('aria-describedby'),
@@ -181,14 +204,18 @@ describe('CheckboxField', () => {
   });
 
   describe('form submission', () => {
-    it('submits "1" under its name when checked', () => {
+    it('submits "1" under its name when checked', async () => {
       const form = mountInForm({ defaultValue: true });
+
+      await settle();
 
       expect(new FormData(form).get('newsletter')).toBe('1');
     });
 
-    it('submits a custom value when one is given', () => {
+    it('submits a custom value when one is given', async () => {
       const form = mountInForm({ defaultValue: true, value: 'yes' });
+
+      await settle();
 
       expect(new FormData(form).get('newsletter')).toBe('yes');
     });

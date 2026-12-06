@@ -12,7 +12,6 @@ const props = defineProps<{
 
 <template>
   <Separator
-    data-slot="sidebar-separator"
     data-sidebar="separator"
     :class="cn('mx-2 w-auto bg-sidebar-border', props.class)"
   >

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BreadcrumbItem } from '@/types';
 
-import { Toaster } from '@/components/ui/sonner';
+import { ToastRegion } from '@/components/ui/toast';
 import ComponentsContent from '@/layouts/components/ComponentsContent.vue';
 import ComponentsShell from '@/layouts/components/ComponentsShell.vue';
 import ComponentsSidebar from '@/layouts/components/ComponentsSidebar.vue';
@@ -22,6 +22,6 @@ const { breadcrumbs = [] } = defineProps<{
       <ComponentsSidebarHeader :breadcrumbs="breadcrumbs" />
       <slot />
     </ComponentsContent>
-    <Toaster />
+    <ToastRegion />
   </ComponentsShell>
 </template>

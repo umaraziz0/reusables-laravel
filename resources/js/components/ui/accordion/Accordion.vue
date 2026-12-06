@@ -12,7 +12,6 @@ const emits = defineEmits<{
 
 <template>
   <Accordion
-    data-slot="accordion"
     :value="modelValue"
     @value-change="(value: Array<string>) => emits('update:modelValue', value)"
   >

@@ -10,10 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <AccordionItem
-    data-slot="accordion-item"
-    :class="cn('border-b last:border-b-0', props.class)"
-  >
+  <AccordionItem :class="cn('border-b last:border-b-0', props.class)">
     <template v-for="(_, name) in $slots" #[name]="slotProps">
       <slot :name="name" v-bind="slotProps ?? {}" />
     </template>

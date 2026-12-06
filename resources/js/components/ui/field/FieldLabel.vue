@@ -1,27 +1,23 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
+import { FieldLabel } from '@ui-sdk/vue/field';
 import { cn } from 'cn';
 
-import { Label } from '@/components/ui/label';
-
-const props = defineProps<{
-  class?: HTMLAttributes['class'];
-}>();
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <Label
-    data-slot="field-label"
+  <FieldLabel
     :class="
       cn(
-        'group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50',
-        'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4',
-        'has-data-checked:border-primary has-data-checked:bg-primary/5 dark:has-data-checked:bg-primary/10',
+        'flex w-fit items-center gap-2 text-sm leading-snug font-medium select-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         props.class,
       )
     "
   >
-    <slot />
-  </Label>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </FieldLabel>
 </template>

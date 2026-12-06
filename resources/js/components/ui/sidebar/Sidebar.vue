@@ -3,10 +3,13 @@ import type { SidebarProps } from '.';
 
 import { cn } from 'cn';
 
-import { Sheet, SheetContent } from '@/components/ui/sheet';
-import SheetDescription from '@/components/ui/sheet/SheetDescription.vue';
-import SheetHeader from '@/components/ui/sheet/SheetHeader.vue';
-import SheetTitle from '@/components/ui/sheet/SheetTitle.vue';
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+} from '@/components/ui/drawer';
 
 import { SIDEBAR_WIDTH_MOBILE, useSidebar } from './utils';
 
@@ -38,30 +41,31 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
     <slot />
   </div>
 
-  <Sheet
+  <Drawer
     v-else-if="isMobile"
     :open="openMobile"
     :side="side"
     v-bind="$attrs"
     @update:open="setOpenMobile"
   >
-    <SheetContent
+    <DrawerBackdrop />
+    <DrawerContent
       data-sidebar="sidebar"
       data-mobile="true"
-      class="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+      class="bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-(--sidebar-width) data-[side=right]:w-(--sidebar-width)"
       :style="{
         '--sidebar-width': SIDEBAR_WIDTH_MOBILE,
       }"
     >
-      <SheetHeader class="sr-only">
-        <SheetTitle>Sidebar</SheetTitle>
-        <SheetDescription>Displays the mobile sidebar.</SheetDescription>
-      </SheetHeader>
+      <div class="sr-only">
+        <DrawerTitle>Sidebar</DrawerTitle>
+        <DrawerDescription>Displays the mobile sidebar.</DrawerDescription>
+      </div>
       <div class="flex h-full w-full flex-col">
         <slot />
       </div>
-    </SheetContent>
-  </Sheet>
+    </DrawerContent>
+  </Drawer>
 
   <div
     v-else

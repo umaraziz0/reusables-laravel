@@ -1,6 +1,7 @@
+import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vite-plus/test';
-import { h, ref } from 'vue';
+import { h, nextTick, ref } from 'vue';
 
 import TextareaField from './TextareaField.vue';
 
@@ -26,47 +27,75 @@ function mountWithVModel(initialValue: string) {
   return { wrapper, content };
 }
 
+/**
+ * Types into the textarea. ui-sdk treats a plain `value` assignment as a
+ * script change, so this sets the value the way typing does.
+ */
+async function typeInto(
+  element: HTMLTextAreaElement,
+  text: string,
+): Promise<void> {
+  Object.getOwnPropertyDescriptor(
+    HTMLTextAreaElement.prototype,
+    'value',
+  )?.set?.call(element, text);
+
+  element.dispatchEvent(new Event('input', { bubbles: true }));
+
+  await nextTick();
+}
+
 describe('TextareaField', () => {
-  it('links the label to the textarea using the name when no id is given', () => {
+  it('links the label to the textarea using the name when no id is given', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio' },
     });
+
+    await settle();
 
     expect(wrapper.get('textarea').attributes('id')).toBe('bio');
     expect(wrapper.get('label').attributes('for')).toBe('bio');
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio', id: 'profile-bio' },
     });
+
+    await settle();
 
     expect(wrapper.get('textarea').attributes('id')).toBe('profile-bio');
     expect(wrapper.get('label').attributes('for')).toBe('profile-bio');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Notes', name: 'notes', hideLabel: true },
     });
 
+    await settle();
+
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('marks the textarea required with a decorative asterisk', () => {
+  it('marks the textarea required with a decorative asterisk', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio', required: true },
     });
+
+    await settle();
 
     expect(wrapper.get('textarea').attributes()).toHaveProperty('required');
     expect(wrapper.get('label span').attributes('aria-hidden')).toBe('true');
   });
 
-  it('passes extra attributes to the textarea rather than the wrapper', () => {
+  it('passes extra attributes to the textarea rather than the wrapper', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio' },
       attrs: { placeholder: 'Tell us about yourself', rows: '6' },
     });
+
+    await settle();
 
     expect(wrapper.get('textarea').attributes('placeholder')).toBe(
       'Tell us about yourself',
@@ -76,7 +105,7 @@ describe('TextareaField', () => {
     expect(wrapper.attributes('placeholder')).toBeUndefined();
   });
 
-  it('describes the textarea with the description and any extra ids', () => {
+  it('describes the textarea with the description and any extra ids', async () => {
     const wrapper = mount(TextareaField, {
       props: {
         label: 'Bio',
@@ -85,6 +114,8 @@ describe('TextareaField', () => {
         ariaDescribedby: 'bio-hint',
       },
     });
+
+    await settle();
 
     expect(wrapper.get('textarea').attributes('aria-describedby')).toBe(
       'bio-hint bio-description',
@@ -95,7 +126,7 @@ describe('TextareaField', () => {
     );
   });
 
-  it('describes the textarea with the error and marks it invalid', () => {
+  it('describes the textarea with the error and marks it invalid', async () => {
     const wrapper = mount(TextareaField, {
       props: {
         label: 'Bio',
@@ -105,18 +136,22 @@ describe('TextareaField', () => {
       },
     });
 
+    await settle();
+
     const textarea = wrapper.get('textarea');
 
     expect(textarea.attributes('aria-describedby')).toBe('bio-error');
     expect(textarea.attributes('aria-invalid')).toBe('true');
     expect(wrapper.get('#bio-error').text()).toBe('Bio is required.');
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio' },
     });
+
+    await settle();
 
     expect(
       wrapper.get('textarea').attributes('aria-describedby'),
@@ -125,13 +160,15 @@ describe('TextareaField', () => {
     expect(wrapper.attributes('data-invalid')).toBeUndefined();
   });
 
-  it('disables the textarea and marks the field disabled', () => {
+  it('disables the textarea and marks the field disabled', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio', disabled: true },
     });
 
+    await settle();
+
     expect(wrapper.get('textarea').attributes()).toHaveProperty('disabled');
-    expect(wrapper.attributes('data-disabled')).toBe('true');
+    expect(wrapper.attributes('data-disabled')).toBe('');
   });
 
   it('emits typed values through v-model', async () => {
@@ -139,7 +176,12 @@ describe('TextareaField', () => {
       props: { label: 'Bio', name: 'bio', modelValue: '' },
     });
 
-    await wrapper.get('textarea').setValue('Hello');
+    await settle();
+
+    await typeInto(
+      wrapper.get<HTMLTextAreaElement>('textarea').element,
+      'Hello',
+    );
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['Hello']]);
   });
@@ -147,10 +189,12 @@ describe('TextareaField', () => {
   describe('character counter', () => {
     const counter = '[data-slot="field-counter"]';
 
-    it('is not shown without a maxlength', () => {
+    it('is not shown without a maxlength', async () => {
       const wrapper = mount(TextareaField, {
         props: { label: 'Bio', name: 'bio' },
       });
+
+      await settle();
 
       expect(wrapper.find(counter).exists()).toBe(false);
       expect(wrapper.get('textarea').attributes('maxlength')).toBeUndefined();
@@ -161,10 +205,15 @@ describe('TextareaField', () => {
         props: { label: 'Bio', name: 'bio', maxlength: 10 },
       });
 
+      await settle();
+
       expect(wrapper.get('textarea').attributes('maxlength')).toBe('10');
       expect(wrapper.get(counter).text()).toBe('0 / 10');
 
-      await wrapper.get('textarea').setValue('Hello');
+      await typeInto(
+        wrapper.get<HTMLTextAreaElement>('textarea').element,
+        'Hello',
+      );
 
       expect(wrapper.get(counter).text()).toBe('5 / 10');
     });
@@ -174,13 +223,16 @@ describe('TextareaField', () => {
 
       expect(wrapper.get(counter).text()).toBe('2 / 10');
 
-      await wrapper.get('textarea').setValue('Hi there');
+      await typeInto(
+        wrapper.get<HTMLTextAreaElement>('textarea').element,
+        'Hi there',
+      );
 
       expect(content.value).toBe('Hi there');
       expect(wrapper.get(counter).text()).toBe('8 / 10');
     });
 
-    it('starts from the default value', () => {
+    it('starts from the default value', async () => {
       const wrapper = mount(TextareaField, {
         props: {
           label: 'Bio',
@@ -190,10 +242,12 @@ describe('TextareaField', () => {
         },
       });
 
+      await settle();
+
       expect(wrapper.get(counter).text()).toBe('3 / 10');
     });
 
-    it('keeps the counter alongside an error', () => {
+    it('keeps the counter alongside an error', async () => {
       const wrapper = mount(TextareaField, {
         props: {
           label: 'Bio',
@@ -202,6 +256,8 @@ describe('TextareaField', () => {
           error: 'Bio is required.',
         },
       });
+
+      await settle();
 
       expect(wrapper.get('#bio-error').text()).toBe('Bio is required.');
       expect(wrapper.get(counter).text()).toBe('0 / 10');
@@ -219,9 +275,15 @@ describe('TextareaField', () => {
 
         expect(status.text()).toBe('');
 
-        await wrapper.get('textarea').setValue('Hel');
+        await typeInto(
+          wrapper.get<HTMLTextAreaElement>('textarea').element,
+          'Hel',
+        );
 
-        await wrapper.get('textarea').setValue('Hello');
+        await typeInto(
+          wrapper.get<HTMLTextAreaElement>('textarea').element,
+          'Hello',
+        );
 
         expect(status.text()).toBe('');
 
@@ -241,7 +303,10 @@ describe('TextareaField', () => {
           props: { label: 'Bio', name: 'bio', maxlength: 10 },
         });
 
-        await wrapper.get('textarea').setValue('123456789');
+        await typeInto(
+          wrapper.get<HTMLTextAreaElement>('textarea').element,
+          '123456789',
+        );
 
         await vi.runAllTimersAsync();
 

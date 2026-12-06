@@ -6,7 +6,6 @@ import { computed, ref } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -47,15 +46,6 @@ const emailSpellingListeners = computed(() =>
 );
 
 const inputId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: inputId,
-  description: () => emailSuggestion.value ?? props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 
 // --- Methods --- //
 
@@ -100,10 +90,10 @@ function applyEmailSuggestion(): void {
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="inputId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
@@ -115,8 +105,8 @@ function applyEmailSuggestion(): void {
       v-model="model"
       :name="name"
       :class="inputClass"
-      :aria-describedby="describedBy"
-      :aria-invalid="error ? 'true' : ariaInvalid"
+      :aria-describedby="ariaDescribedby"
+      :aria-invalid="ariaInvalid"
       :required="required"
       :disabled="disabled"
       :type="type"
@@ -125,12 +115,7 @@ function applyEmailSuggestion(): void {
       v-on="emailSpellingListeners"
     />
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    >
+    <FieldFeedback :id="inputId" :description="description" :error="error">
       <template v-if="emailSuggestion" #default>
         <span role="status">
           Did you mean

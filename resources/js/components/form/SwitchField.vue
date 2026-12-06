@@ -4,9 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { computed } from 'vue';
 
-import { Field, FieldContent, FieldLabel } from '@/components/ui/field';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Switch } from '@/components/ui/switch';
-import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -39,39 +38,25 @@ const props = defineProps<{
 // --- Computed -- //
 
 const switchId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: switchId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 </script>
 
 <template>
   <Field
     orientation="horizontal"
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldContent>
-      <FieldLabel :for="switchId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <div class="flex flex-1 flex-col gap-1.5 leading-snug">
+      <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
         {{ label }}
         <span v-if="required" aria-hidden="true" class="text-destructive">
           *
         </span>
       </FieldLabel>
 
-      <FieldFeedback
-        :description="description"
-        :description-id="descriptionId"
-        :error="error"
-        :error-id="errorId"
-      />
-    </FieldContent>
+      <FieldFeedback :id="switchId" :description="description" :error="error" />
+    </div>
 
     <Switch
       :id="switchId"
@@ -80,8 +65,8 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       :default-value="defaultValue"
       :value="value ?? '1'"
       :class="switchClass"
-      :aria-describedby="describedBy"
-      :aria-invalid="error ? 'true' : ariaInvalid"
+      :aria-describedby="ariaDescribedby"
+      :aria-invalid="ariaInvalid"
       :required="required"
       :disabled="disabled"
       v-bind="$attrs"

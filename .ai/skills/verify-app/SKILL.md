@@ -71,7 +71,7 @@ Stable handles:
 
 - **Form fields:** `id`/`name` attributes (`email`, `password`, `name`, `password_confirmation`).
 - **Test hooks:** `data-test` attributes: `login-button`, `register-user-button`, `update-profile-button`, `update-password-button`, `delete-user-button`, `confirm-delete-user-button`, `sidebar-menu-button`, `logout-button`.
-- **shadcn slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar` (desktop only).
+- **Slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar` (desktop only).
 - **Component state:** ui-sdk components expose state as `data-open`, `data-checked`, `data-disabled` and ARIA attributes such as `aria-checked`, not `data-state`.
 - **Routes:** `php artisan route:list --except-vendor` lists app routes. Fortify adds `/login`, `/register`, `/forgot-password` and `/email/verify`.
 

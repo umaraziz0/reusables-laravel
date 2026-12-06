@@ -5,7 +5,7 @@ import { ref } from 'vue';
 import Heading from '@/components/Heading.vue';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationFirst,
   PaginationItem,
@@ -53,7 +53,7 @@ const controlledPage = ref(3);
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Default</h3>
     <Pagination :total="100" :page-size="itemsPerPage" :default-page="2">
-      <PaginationContent v-slot="{ state }">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
@@ -64,7 +64,7 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationNext />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
   </section>
 
@@ -73,7 +73,7 @@ const controlledPage = ref(3);
       With first and last
     </h3>
     <Pagination :total="200" :page-size="itemsPerPage" :default-page="10">
-      <PaginationContent v-slot="{ state }" class="flex-wrap justify-center">
+      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
         <PaginationItem>
           <PaginationFirst />
         </PaginationItem>
@@ -90,7 +90,7 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationLast />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
   </section>
 
@@ -104,7 +104,7 @@ const controlledPage = ref(3);
       :default-page="25"
       :siblings="2"
     >
-      <PaginationContent v-slot="{ state }" class="flex-wrap justify-center">
+      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
@@ -115,14 +115,14 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationNext />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Few pages</h3>
     <Pagination :total="30" :page-size="itemsPerPage">
-      <PaginationContent v-slot="{ state }">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
@@ -133,7 +133,7 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationNext />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
   </section>
 
@@ -144,7 +144,7 @@ const controlledPage = ref(3);
       :total="controlledTotal"
       :page-size="itemsPerPage"
     >
-      <PaginationContent v-slot="{ state }">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
@@ -155,7 +155,7 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationNext />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
     <p class="text-center text-sm text-muted-foreground">
       Page {{ controlledPage }} of
@@ -166,7 +166,7 @@ const controlledPage = ref(3);
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Disabled</h3>
     <Pagination :total="100" :page-size="itemsPerPage" disabled>
-      <PaginationContent v-slot="{ state }">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
@@ -177,7 +177,7 @@ const controlledPage = ref(3);
         <PaginationItem>
           <PaginationNext />
         </PaginationItem>
-      </PaginationContent>
+      </PaginationList>
     </Pagination>
   </section>
 </template>

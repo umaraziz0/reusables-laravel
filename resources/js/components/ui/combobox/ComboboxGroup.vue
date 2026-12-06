@@ -12,7 +12,6 @@ const props = defineProps<{
 
 <template>
   <ComboboxGroup
-    data-slot="combobox-group"
     :class="cn('overflow-hidden p-1 text-foreground', props.class)"
   >
     <ComboboxGroupLabel

@@ -19,12 +19,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { dashboard } from '@/routes';
 import { breadcrumbs, index as componentsIndex } from '@/routes/components';
@@ -164,24 +159,21 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <DropdownMenu>
-            <DropdownMenuTrigger
+          <Menu>
+            <MenuTrigger
               class="flex items-center gap-1 rounded-md hover:text-foreground"
               aria-label="Show hidden breadcrumbs"
             >
               <BreadcrumbEllipsis class="size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem
-                v-for="item in collapsedItems"
-                :key="item.title"
-              >
+            </MenuTrigger>
+            <MenuContent align="start">
+              <MenuItem v-for="item in collapsedItems" :key="item.title">
                 <template #render="{ props }">
                   <Link v-bind="props" :href="item.href">{{ item.title }}</Link>
                 </template>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </MenuItem>
+            </MenuContent>
+          </Menu>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
-import { CircleIcon } from '@lucide/vue';
-import { Radio, RadioIndicator } from '@ui-sdk/vue/radio';
+import { Radio } from '@ui-sdk/vue/radio';
 import { cn } from 'cn';
 
 const props = defineProps<{
@@ -13,7 +12,6 @@ const props = defineProps<{
 
 <template>
   <Radio
-    data-slot="radio-group-item"
     :value="String(value)"
     :class="
       cn(
@@ -22,13 +20,6 @@ const props = defineProps<{
       )
     "
   >
-    <RadioIndicator
-      data-slot="radio-group-indicator"
-      class="absolute inset-0 flex items-center justify-center"
-    >
-      <slot>
-        <CircleIcon class="size-2 fill-primary" />
-      </slot>
-    </RadioIndicator>
+    <slot />
   </Radio>
 </template>

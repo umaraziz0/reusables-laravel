@@ -4,19 +4,21 @@ import { FieldDescription, FieldError } from '@/components/ui/field';
 // --- Props --- //
 
 defineProps<{
+  /** The control's id. The description and error take `${id}-description` and `${id}-error`. */
+  id: string;
   description?: string;
-  descriptionId?: string;
   error?: string;
-  errorId?: string;
 }>();
 </script>
 
 <template>
-  <FieldError v-if="error" :id="errorId">{{ error }}</FieldError>
+  <FieldError v-if="error" :id="`${id}-error`" role="alert" match>
+    {{ error }}
+  </FieldError>
 
   <FieldDescription
     v-else-if="description || $slots.default"
-    :id="descriptionId"
+    :id="`${id}-description`"
   >
     <slot>{{ description }}</slot>
   </FieldDescription>

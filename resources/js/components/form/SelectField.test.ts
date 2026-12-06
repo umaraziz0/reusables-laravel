@@ -25,8 +25,6 @@ async function mountSelectField(props: PlanFieldProps = {}) {
     props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS, ...props },
   });
 
-  await settle();
-
   return wrapper;
 }
 
@@ -50,22 +48,22 @@ async function mountInForm(fieldAttributes: string) {
     `,
   });
 
-  await settle();
-
   return wrapper;
 }
 
 describe('SelectField', () => {
-  it('links the label to the trigger using the name when no id is given', () => {
+  it('links the label to the trigger using the name when no id is given', async () => {
     const wrapper = mount(SelectField, {
       props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="combobox"]').attributes('id')).toBe('plan');
     expect(wrapper.get('label').attributes('for')).toBe('plan');
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -75,6 +73,8 @@ describe('SelectField', () => {
       },
     });
 
+    await settle();
+
     expect(wrapper.get('[role="combobox"]').attributes('id')).toBe(
       'billing-plan',
     );
@@ -82,7 +82,7 @@ describe('SelectField', () => {
     expect(wrapper.get('label').attributes('for')).toBe('billing-plan');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -92,10 +92,12 @@ describe('SelectField', () => {
       },
     });
 
+    await settle();
+
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('marks the trigger required with a decorative asterisk', () => {
+  it('marks the trigger required with a decorative asterisk', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -105,6 +107,8 @@ describe('SelectField', () => {
       },
     });
 
+    await settle();
+
     expect(wrapper.get('[role="combobox"]').attributes('aria-required')).toBe(
       'true',
     );
@@ -112,11 +116,13 @@ describe('SelectField', () => {
     expect(wrapper.get('label span').attributes('aria-hidden')).toBe('true');
   });
 
-  it('passes extra attributes to the trigger rather than the wrapper', () => {
+  it('passes extra attributes to the trigger rather than the wrapper', async () => {
     const wrapper = mount(SelectField, {
       props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS },
       attrs: { 'data-testid': 'plan-select' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="combobox"]').attributes('data-testid')).toBe(
       'plan-select',
@@ -125,7 +131,7 @@ describe('SelectField', () => {
     expect(wrapper.attributes('data-testid')).toBeUndefined();
   });
 
-  it('describes the trigger with the description and any extra ids', () => {
+  it('describes the trigger with the description and any extra ids', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -136,6 +142,8 @@ describe('SelectField', () => {
       },
     });
 
+    await settle();
+
     expect(
       wrapper.get('[role="combobox"]').attributes('aria-describedby'),
     ).toBe('plan-hint plan-description');
@@ -145,7 +153,7 @@ describe('SelectField', () => {
     );
   });
 
-  it('describes the trigger with the error and marks it invalid', () => {
+  it('describes the trigger with the error and marks it invalid', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -156,15 +164,17 @@ describe('SelectField', () => {
       },
     });
 
+    await settle();
+
     const trigger = wrapper.get('[role="combobox"]');
 
     expect(trigger.attributes('aria-describedby')).toBe('plan-error');
     expect(trigger.attributes('aria-invalid')).toBe('true');
     expect(wrapper.get('#plan-error').text()).toBe('Choose a plan.');
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('shows the placeholder until a value is chosen', () => {
+  it('shows the placeholder until a value is chosen', async () => {
     const wrapper = mount(SelectField, {
       props: {
         label: 'Plan',
@@ -173,6 +183,8 @@ describe('SelectField', () => {
         placeholder: 'Choose a plan…',
       },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="combobox"]').text()).toBe('Choose a plan…');
   });
@@ -233,10 +245,12 @@ describe('SelectField', () => {
     ).toBe(true);
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(SelectField, {
       props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS },
     });
+
+    await settle();
 
     expect(
       wrapper.get('[role="combobox"]').attributes('aria-describedby'),

@@ -21,7 +21,6 @@ const props = withDefaults(
 
 <template>
   <PaginationNext
-    data-slot="pagination-next"
     aria-label="Next page"
     :class="
       cn(

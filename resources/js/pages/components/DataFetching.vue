@@ -13,7 +13,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
@@ -263,7 +263,7 @@ function formatJoined(createdAt: string | null): string {
           :page-size="usersPage.meta.per_page"
           class="mx-0 w-auto"
         >
-          <PaginationContent v-slot="{ state }">
+          <PaginationList v-slot="{ state }">
             <PaginationItem>
               <PaginationPrevious />
             </PaginationItem>
@@ -274,7 +274,7 @@ function formatJoined(createdAt: string | null): string {
             <PaginationItem>
               <PaginationNext />
             </PaginationItem>
-          </PaginationContent>
+          </PaginationList>
         </Pagination>
       </div>
     </template>

@@ -21,7 +21,6 @@ const props = withDefaults(
 
 <template>
   <PaginationPrevious
-    data-slot="pagination-previous"
     aria-label="Previous page"
     :class="
       cn(

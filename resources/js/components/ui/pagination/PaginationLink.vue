@@ -21,7 +21,6 @@ const props = withDefaults(
 
 <template>
   <PaginationLink
-    data-slot="pagination-link"
     :page="page"
     :class="
       cn(

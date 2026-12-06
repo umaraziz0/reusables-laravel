@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
+import { MenuGroupLabel } from '@ui-sdk/vue/menu';
 import { cn } from 'cn';
 
 const props = defineProps<{
@@ -10,13 +11,12 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div
-    data-slot="dropdown-menu-label"
+  <MenuGroupLabel
     :data-inset="inset ? '' : undefined"
     :class="
       cn('px-2 py-1.5 text-sm font-medium data-[inset]:pl-8', props.class)
     "
   >
     <slot />
-  </div>
+  </MenuGroupLabel>
 </template>

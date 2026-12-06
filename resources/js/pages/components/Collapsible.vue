@@ -5,7 +5,7 @@ import { ChevronDown } from '@lucide/vue';
 import Heading from '@/components/Heading.vue';
 import {
   Collapsible,
-  CollapsibleContent,
+  CollapsiblePanel,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
@@ -45,7 +45,7 @@ defineOptions({
         <span>What is a collapsible?</span>
         <ChevronDown class="size-4 shrink-0 transition-transform" />
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsiblePanel>
         <div
           class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
         >
@@ -53,7 +53,7 @@ defineOptions({
           provides an accessible way to expand and collapse sections
           dynamically.
         </div>
-      </CollapsibleContent>
+      </CollapsiblePanel>
     </Collapsible>
   </section>
 
@@ -69,13 +69,13 @@ defineOptions({
         <span>Click to collapse</span>
         <ChevronDown class="size-4 shrink-0 transition-transform" />
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsiblePanel>
         <div
           class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
         >
           This content is visible by default. Click the trigger to hide it.
         </div>
-      </CollapsibleContent>
+      </CollapsiblePanel>
     </Collapsible>
   </section>
 
@@ -111,13 +111,13 @@ defineOptions({
           <span>{{ item.question }}</span>
           <ChevronDown class="size-4 shrink-0 transition-transform" />
         </CollapsibleTrigger>
-        <CollapsibleContent>
+        <CollapsiblePanel>
           <div
             class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
           >
             {{ item.answer }}
           </div>
-        </CollapsibleContent>
+        </CollapsiblePanel>
       </Collapsible>
     </div>
   </section>

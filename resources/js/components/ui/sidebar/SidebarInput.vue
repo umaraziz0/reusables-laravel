@@ -12,7 +12,6 @@ const props = defineProps<{
 
 <template>
   <Input
-    data-slot="sidebar-input"
     data-sidebar="input"
     :class="cn('h-8 w-full bg-background shadow-none', props.class)"
   >

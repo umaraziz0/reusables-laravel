@@ -21,7 +21,6 @@ const props = withDefaults(
 
 <template>
   <PaginationFirst
-    data-slot="pagination-first"
     aria-label="First page"
     :class="
       cn(

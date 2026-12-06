@@ -21,7 +21,6 @@ const props = withDefaults(
 
 <template>
   <PaginationLast
-    data-slot="pagination-last"
     aria-label="Last page"
     :class="
       cn(

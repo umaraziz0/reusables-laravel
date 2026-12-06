@@ -16,7 +16,6 @@ const emits = defineEmits<{
 
 <template>
   <Pagination
-    data-slot="pagination"
     aria-label="Pagination"
     :page="page"
     :class="cn('mx-auto flex w-full justify-center', props.class)"

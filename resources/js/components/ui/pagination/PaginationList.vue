@@ -10,10 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <PaginationList
-    data-slot="pagination-content"
-    :class="cn('flex flex-row items-center gap-1', props.class)"
-  >
+  <PaginationList :class="cn('flex flex-row items-center gap-1', props.class)">
     <template v-for="(_, name) in $slots" #[name]="slotProps">
       <slot :name="name" v-bind="slotProps ?? {}" />
     </template>

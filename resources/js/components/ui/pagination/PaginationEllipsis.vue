@@ -12,7 +12,6 @@ const props = defineProps<{
 
 <template>
   <PaginationEllipsis
-    data-slot="pagination-ellipsis"
     :class="cn('flex size-9 items-center justify-center', props.class)"
   >
     <slot>

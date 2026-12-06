@@ -22,7 +22,6 @@ const props = defineProps<{
     <SearchIcon class="size-4 shrink-0 opacity-50" aria-hidden="true" />
     <ComboboxInput
       v-bind="$attrs"
-      data-slot="combobox-input"
       :class="
         cn(
           'flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',

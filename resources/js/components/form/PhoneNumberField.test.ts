@@ -64,8 +64,6 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
     `,
   });
 
-  await settle();
-
   return wrapper;
 }
 
@@ -89,8 +87,6 @@ function renderedNames(): Array<string> {
 async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
   await trigger(wrapper).trigger('click');
 
-  await settle();
-
   return renderedNames();
 }
 
@@ -106,7 +102,10 @@ async function search(term: string): Promise<Array<string>> {
     throw new Error('The search input is not rendered; open the list first.');
   }
 
-  input.value = term;
+  Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )?.set?.call(input, term);
 
   input.dispatchEvent(new Event('input', { bubbles: true }));
 
@@ -125,15 +124,15 @@ async function choose(name: string): Promise<void> {
   }
 
   option.click();
-
-  await settle();
 }
 
 enableAutoUnmount(afterEach);
 
 describe('PhoneNumberField', () => {
-  it('links the label to the number input and defaults to Indonesia', () => {
+  it('links the label to the number input and defaults to Indonesia', async () => {
     const wrapper = mountPhoneNumberField();
+
+    await settle();
 
     const input = wrapper.get('input[type="tel"]');
 
@@ -147,11 +146,13 @@ describe('PhoneNumberField', () => {
     );
   });
 
-  it('passes extra attributes to the number input rather than the wrapper', () => {
+  it('passes extra attributes to the number input rather than the wrapper', async () => {
     const wrapper = mountPhoneNumberField(
       {},
       { placeholder: '812 3456 7890', autocomplete: 'tel' },
     );
+
+    await settle();
 
     const input = wrapper.get('input[type="tel"]');
 
@@ -160,11 +161,13 @@ describe('PhoneNumberField', () => {
     expect(wrapper.attributes('placeholder')).toBeUndefined();
   });
 
-  it('describes both controls with the error and marks them invalid', () => {
+  it('describes both controls with the error and marks them invalid', async () => {
     const wrapper = mountPhoneNumberField({
       description: 'We text the code here.',
       error: 'Enter a valid phone number.',
     });
+
+    await settle();
 
     for (const control of [
       wrapper.get('input[type="tel"]'),
@@ -178,11 +181,13 @@ describe('PhoneNumberField', () => {
       'Enter a valid phone number.',
     );
 
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('shows the primary country for a dial code several countries share', () => {
+  it('shows the primary country for a dial code several countries share', async () => {
     const wrapper = mountPhoneNumberField({ dialCode: '+44' });
+
+    await settle();
 
     expect(trigger(wrapper).attributes('aria-label')).toBe(
       'Country code: United Kingdom +44',
@@ -191,6 +196,8 @@ describe('PhoneNumberField', () => {
 
   it('emits the dial code and keeps the flag of the country the user picked', async () => {
     const wrapper = mountPhoneNumberField();
+
+    await settle();
 
     await openOptions(wrapper);
 
@@ -212,6 +219,8 @@ describe('PhoneNumberField', () => {
   ])('finds countries by %s', async (_, term, expected) => {
     const wrapper = mountPhoneNumberField();
 
+    await settle();
+
     await openOptions(wrapper);
 
     expect(await search(term)).toEqual(expected);
@@ -219,6 +228,8 @@ describe('PhoneNumberField', () => {
 
   it('shows the empty text when nothing matches', async () => {
     const wrapper = mountPhoneNumberField({ emptyText: 'Nothing here.' });
+
+    await settle();
 
     await openOptions(wrapper);
 

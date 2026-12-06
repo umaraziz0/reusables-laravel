@@ -10,10 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <ComboboxItemIndicator
-    data-slot="combobox-item-indicator"
-    :class="cn('ml-auto', props.class)"
-  >
+  <ComboboxItemIndicator :class="cn('ml-auto', props.class)">
     <slot />
   </ComboboxItemIndicator>
 </template>

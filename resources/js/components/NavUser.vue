@@ -3,11 +3,7 @@ import { usePage } from '@inertiajs/vue3';
 import { ChevronsUpDown } from '@lucide/vue';
 import { computed } from 'vue';
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Menu, MenuContent, MenuTrigger } from '@/components/ui/menu';
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -25,8 +21,8 @@ const { isMobile, state } = useSidebar();
 <template>
   <SidebarMenu>
     <SidebarMenuItem>
-      <DropdownMenu>
-        <DropdownMenuTrigger>
+      <Menu>
+        <MenuTrigger>
           <template #render="{ props }">
             <SidebarMenuButton
               v-bind="props"
@@ -38,8 +34,8 @@ const { isMobile, state } = useSidebar();
               <ChevronsUpDown class="ml-auto size-4" />
             </SidebarMenuButton>
           </template>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+        </MenuTrigger>
+        <MenuContent
           class="w-(--anchor-width) min-w-56 rounded-lg"
           :side="
             isMobile ? 'bottom' : state === 'collapsed' ? 'left' : 'bottom'
@@ -48,8 +44,8 @@ const { isMobile, state } = useSidebar();
           :side-offset="4"
         >
           <UserMenuContent :user="user" />
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuContent>
+      </Menu>
     </SidebarMenuItem>
   </SidebarMenu>
 </template>

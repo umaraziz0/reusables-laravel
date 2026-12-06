@@ -7,7 +7,6 @@ import { computed, ref } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
-import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -53,15 +52,6 @@ const characterCount = computed(
   () => String(model.value ?? props.defaultValue ?? '').length,
 );
 
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: textareaId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
-
 // --- Methods --- //
 
 const announceRemaining = useDebounceFn((): void => {
@@ -78,10 +68,10 @@ const announceRemaining = useDebounceFn((): void => {
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="textareaId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
@@ -93,8 +83,8 @@ const announceRemaining = useDebounceFn((): void => {
       v-model="model"
       :name="name"
       :class="textareaClass"
-      :aria-describedby="describedBy"
-      :aria-invalid="error ? 'true' : ariaInvalid"
+      :aria-describedby="ariaDescribedby"
+      :aria-invalid="ariaInvalid"
       :required="required"
       :disabled="disabled"
       :default-value="defaultValue"
@@ -108,10 +98,9 @@ const announceRemaining = useDebounceFn((): void => {
       class="flex items-start justify-between gap-3"
     >
       <FieldFeedback
+        :id="textareaId"
         :description="description"
-        :description-id="descriptionId"
         :error="error"
-        :error-id="errorId"
       />
 
       <template v-if="maxlength !== undefined">

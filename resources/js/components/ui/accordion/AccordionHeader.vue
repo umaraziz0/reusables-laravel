@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
+import { AccordionHeader } from '@ui-sdk/vue/accordion';
 import { cn } from 'cn';
 
 const props = defineProps<{
@@ -9,12 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <span
-    data-slot="dropdown-menu-shortcut"
-    :class="
-      cn('ml-auto text-xs tracking-widest text-muted-foreground', props.class)
-    "
-  >
+  <AccordionHeader :class="cn('flex', props.class)">
     <slot />
-  </span>
+  </AccordionHeader>
 </template>

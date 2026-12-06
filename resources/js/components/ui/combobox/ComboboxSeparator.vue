@@ -10,8 +10,5 @@ const props = defineProps<{
 </script>
 
 <template>
-  <ComboboxSeparator
-    data-slot="combobox-separator"
-    :class="cn('-mx-1 h-px bg-border', props.class)"
-  />
+  <ComboboxSeparator :class="cn('-mx-1 h-px bg-border', props.class)" />
 </template>

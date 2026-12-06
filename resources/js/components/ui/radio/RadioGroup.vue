@@ -30,7 +30,6 @@ function toRadioValue(value: RadioValue): string | null {
 
 <template>
   <RadioGroup
-    data-slot="radio-group"
     :value="modelValue === undefined ? undefined : toRadioValue(modelValue)"
     :default-value="
       defaultValue === undefined ? undefined : toRadioValue(defaultValue)
