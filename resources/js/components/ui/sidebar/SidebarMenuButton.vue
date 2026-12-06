@@ -3,7 +3,6 @@ import type { SidebarMenuButtonProps } from './SidebarMenuButtonChild.vue';
 import type { Component, VNode } from 'vue';
 
 import { reactiveOmit } from '@vueuse/core';
-import { mergeProps } from 'vue';
 
 import {
   Tooltip,
@@ -55,7 +54,8 @@ const delegatedProps = reactiveOmit(props, 'tooltip');
     <TooltipTrigger>
       <template #render="{ props: triggerProps }">
         <SidebarMenuButtonChild
-          v-bind="mergeProps(delegatedProps, $attrs, triggerProps)"
+          v-bind="{ ...delegatedProps, ...$attrs }"
+          :trigger-props="triggerProps"
         >
           <template v-if="$slots.render" #render="{ props: renderProps }">
             <slot name="render" :props="renderProps" />
