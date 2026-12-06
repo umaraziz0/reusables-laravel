@@ -1,7 +1,8 @@
 import type { InputTypeHTMLAttribute } from 'vue';
 
 import { flushPromises, mount } from '@vue/test-utils';
-import { beforeAll, describe, expect, it, vi } from 'vite-plus/test';
+import '@zootools/email-spell-checker';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import InputField from './InputField.vue';
 
@@ -141,14 +142,6 @@ describe('InputField', () => {
   });
 
   describe('email suggestion', () => {
-    /**
-     * Loads the spell checker the field imports lazily, so the negative tests
-     * below only wait for its cached import, not a cold module load.
-     */
-    beforeAll(async () => {
-      await import('@zootools/email-spell-checker');
-    });
-
     it('suggests a correction when a misspelled email loses focus', async () => {
       const wrapper = mountEmailField();
 
