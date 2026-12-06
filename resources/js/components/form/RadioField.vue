@@ -114,7 +114,7 @@ function optionDescriptionId(option: RadioFieldOption): string | undefined {
       :default-value="defaultValue"
       :required="required"
       :disabled="disabled"
-      :orientation="orientation"
+      :aria-orientation="orientation"
       :class="cn(isHorizontal && 'flex flex-wrap gap-x-6', groupClass)"
       :aria-describedby="describedBy"
       :aria-invalid="error ? 'true' : ariaInvalid"

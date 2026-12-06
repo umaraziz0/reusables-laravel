@@ -1,16 +1,23 @@
 <script setup lang="ts">
-import type { AccordionRootEmits, AccordionRootProps } from 'reka-ui';
+import { Accordion } from '@ui-sdk/vue/accordion';
 
-import { AccordionRoot, useForwardPropsEmits } from 'reka-ui';
+defineProps<{
+  modelValue?: Array<string>;
+}>();
 
-const props = defineProps<AccordionRootProps>();
-const emits = defineEmits<AccordionRootEmits>();
-
-const forwarded = useForwardPropsEmits(props, emits);
+const emits = defineEmits<{
+  'update:modelValue': [value: Array<string>];
+}>();
 </script>
 
 <template>
-  <AccordionRoot v-slot="slotProps" data-slot="accordion" v-bind="forwarded">
-    <slot v-bind="slotProps" />
-  </AccordionRoot>
+  <Accordion
+    data-slot="accordion"
+    :value="modelValue"
+    @value-change="(value: Array<string>) => emits('update:modelValue', value)"
+  >
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Accordion>
 </template>

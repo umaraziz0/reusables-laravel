@@ -1,29 +1,45 @@
 <script setup lang="ts">
-import type { RadioGroupRootEmits, RadioGroupRootProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
-import { reactiveOmit } from '@vueuse/core';
+import { RadioGroup } from '@ui-sdk/vue/radio';
 import { cn } from 'cn';
-import { RadioGroupRoot, useForwardPropsEmits } from 'reka-ui';
 
-const props = defineProps<
-  RadioGroupRootProps & { class?: HTMLAttributes['class'] }
->();
+type RadioValue = string | number | null;
 
-const emits = defineEmits<RadioGroupRootEmits>();
+const props = withDefaults(
+  defineProps<{
+    modelValue?: RadioValue;
+    defaultValue?: RadioValue;
+    class?: HTMLAttributes['class'];
+  }>(),
+  {
+    modelValue: undefined,
+    defaultValue: undefined,
+  },
+);
 
-const delegatedProps = reactiveOmit(props, 'class');
+const emits = defineEmits<{
+  'update:modelValue': [value: string | null];
+}>();
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+/** ui-sdk radios hold string values, so numeric values are compared as text. */
+function toRadioValue(value: RadioValue): string | null {
+  return value === null ? null : String(value);
+}
 </script>
 
 <template>
-  <RadioGroupRoot
-    v-slot="slotProps"
+  <RadioGroup
     data-slot="radio-group"
+    :value="modelValue === undefined ? undefined : toRadioValue(modelValue)"
+    :default-value="
+      defaultValue === undefined ? undefined : toRadioValue(defaultValue)
+    "
     :class="cn('grid gap-3', props.class)"
-    v-bind="forwarded"
+    @value-change="(value: string | null) => emits('update:modelValue', value)"
   >
-    <slot v-bind="slotProps" />
-  </RadioGroupRoot>
+    <template #default="slotProps">
+      <slot v-bind="slotProps" />
+    </template>
+  </RadioGroup>
 </template>

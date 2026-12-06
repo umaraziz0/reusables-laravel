@@ -1,27 +1,21 @@
 <script setup lang="ts">
-import type { AccordionItemProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
-import { reactiveOmit } from '@vueuse/core';
+import { AccordionItem } from '@ui-sdk/vue/accordion';
 import { cn } from 'cn';
-import { AccordionItem, useForwardProps } from 'reka-ui';
 
-const props = defineProps<
-  AccordionItemProps & { class?: HTMLAttributes['class'] }
->();
-
-const delegatedProps = reactiveOmit(props, 'class');
-
-const forwardedProps = useForwardProps(delegatedProps);
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
   <AccordionItem
-    v-slot="slotProps"
     data-slot="accordion-item"
-    v-bind="forwardedProps"
     :class="cn('border-b last:border-b-0', props.class)"
   >
-    <slot v-bind="slotProps" />
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </AccordionItem>
 </template>

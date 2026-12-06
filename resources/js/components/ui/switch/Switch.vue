@@ -1,43 +1,44 @@
 <script setup lang="ts">
-import type { SwitchRootEmits, SwitchRootProps } from 'reka-ui';
 import type { HTMLAttributes } from 'vue';
 
-import { reactiveOmit } from '@vueuse/core';
+import { Switch, SwitchThumb } from '@ui-sdk/vue/switch';
 import { cn } from 'cn';
-import { SwitchRoot, SwitchThumb, useForwardPropsEmits } from 'reka-ui';
 
-const props = defineProps<
-  SwitchRootProps & { class?: HTMLAttributes['class'] }
->();
+const props = withDefaults(
+  defineProps<{
+    modelValue?: boolean;
+    defaultValue?: boolean;
+    class?: HTMLAttributes['class'];
+  }>(),
+  {
+    modelValue: undefined,
+    defaultValue: undefined,
+  },
+);
 
-const emits = defineEmits<SwitchRootEmits>();
-
-const delegatedProps = reactiveOmit(props, 'class');
-
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const emits = defineEmits<{
+  'update:modelValue': [value: boolean];
+}>();
 </script>
 
 <template>
-  <SwitchRoot
-    v-slot="slotProps"
-    data-slot="switch"
-    v-bind="forwarded"
+  <Switch
+    :checked="modelValue"
+    :default-checked="defaultValue"
     :class="
       cn(
-        'peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:aria-invalid:ring-destructive/40 dark:data-[state=unchecked]:bg-input/80',
+        'peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent bg-input shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/80 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary dark:data-checked:bg-primary',
         props.class,
       )
     "
+    @checked-change="(value: boolean) => emits('update:modelValue', value)"
   >
-    <SwitchThumb
-      data-slot="switch-thumb"
-      :class="
-        cn(
-          'pointer-events-none block size-4 rounded-full bg-background ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0 dark:data-[state=checked]:bg-primary-foreground dark:data-[state=unchecked]:bg-foreground',
-        )
-      "
-    >
-      <slot name="thumb" v-bind="slotProps" />
-    </SwitchThumb>
-  </SwitchRoot>
+    <template #default="{ state }">
+      <SwitchThumb
+        class="pointer-events-none block size-4 translate-x-0 rounded-full bg-background ring-0 transition-transform dark:bg-foreground data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground"
+      >
+        <slot name="thumb" :state="state" />
+      </SwitchThumb>
+    </template>
+  </Switch>
 </template>
