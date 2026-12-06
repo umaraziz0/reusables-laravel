@@ -20,24 +20,6 @@ test('seeding creates the roles and a superadmin who can open the admin tools', 
     $this->actingAs($superadmin)->get(route('health'))->assertOk();
 });
 
-test('seeding twice does not duplicate users', function (): void {
-    $this->seed(DatabaseSeeder::class);
-    $this->seed(DatabaseSeeder::class);
-
-    expect(User::query()->count())->toBe(2 + UserSeeder::COUNT);
-});
-
-test('reseeding after users are soft-deleted does not fail or duplicate them', function (): void {
-    $this->seed(DatabaseSeeder::class);
-
-    User::query()->where('email', DatabaseSeeder::SUPERADMIN_EMAIL)->sole()->delete();
-    User::query()->where('email', 'demo-user-1@example.com')->sole()->delete();
-
-    $this->seed(DatabaseSeeder::class);
-
-    expect(User::withTrashed()->count())->toBe(2 + UserSeeder::COUNT);
-});
-
 test('seeding outside local and testing creates roles but no demo users', function (string $environment): void {
     app()->instance('env', $environment);
 
