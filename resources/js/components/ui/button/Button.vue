@@ -6,6 +6,8 @@ import type { FunctionalComponent, HTMLAttributes, VNode } from 'vue';
 import { Button as ButtonRoot } from '@ui-sdk/vue/button';
 import { cn } from 'cn';
 
+import { singleRoot } from '@/lib/renderSlot';
+
 import { buttonVariants } from '.';
 
 interface Props {
@@ -33,7 +35,7 @@ const slots = defineSlots<{
 
 // Renders the caller's element as the button's root element.
 function Render(scope: RenderScope) {
-  return slots.render?.(scope);
+  return singleRoot(slots.render?.(scope));
 }
 </script>
 
