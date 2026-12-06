@@ -25,7 +25,7 @@ defineProps<{
 <template>
   <Head title="Forgot password" />
 
-  <div v-if="status" class="text-success mb-4 text-center text-sm font-medium">
+  <div v-if="status" class="mb-4 text-center text-sm font-medium text-success">
     {{ status }}
   </div>
 
