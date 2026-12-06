@@ -344,8 +344,8 @@ importers:
         specifier: ^0.4.5
         version: 0.4.5
       '@rollup/rollup-linux-x64-gnu':
-        specifier: ^4.68.9
-        version: 4.68.9
+        specifier: ^4.69.2
+        version: 4.69.2
       '@rollup/rollup-win32-x64-msvc':
         specifier: ^4.68.9
         version: 4.68.9
@@ -1276,8 +1276,8 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  '@rollup/rollup-linux-x64-gnu@4.68.9':
-    resolution: {integrity: sha512-oagkVYyesngXT4SmFKcGigT1rOZm/uYYowzg7JPP2k9wngF8cw8Kaunzn+HjejJl+Ec2ZD1F68hiXw2FB4cHYA==}
+  '@rollup/rollup-linux-x64-gnu@4.69.2':
+    resolution: {integrity: sha512-f6r8/c2UkIDBKlw5qutZRjLMIlsBdb8auSvZODyG7+DX4dG8abi91IqnGxntj0K0PJTjLk1y6Z0An3noMOF7dw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -4182,7 +4182,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@rollup/rollup-linux-x64-gnu@4.68.9':
+  '@rollup/rollup-linux-x64-gnu@4.69.2':
     optional: true
 
   '@rollup/rollup-win32-x64-msvc@4.68.9':
