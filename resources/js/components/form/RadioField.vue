@@ -4,15 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { computed } from 'vue';
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '@/components/ui/field';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { FieldLegend, FieldSet } from '@/components/ui/field';
+import { Radio, RadioGroup, RadioIndicator } from '@/components/ui/radio';
 import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
@@ -20,7 +13,7 @@ import FieldFeedback from './FieldFeedback.vue';
 // --- Types --- //
 
 export interface RadioFieldOption {
-  value: string | number;
+  value: string;
   label: string;
   description?: string;
   disabled?: boolean;
@@ -30,7 +23,7 @@ export interface RadioFieldOption {
 
 defineOptions({ inheritAttrs: false });
 
-const model = defineModel<string | number>();
+const model = defineModel<string>();
 
 const props = defineProps<{
   name: string;
@@ -48,7 +41,7 @@ const props = defineProps<{
   hideLabel?: boolean;
   required?: boolean;
   disabled?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string;
   /** Lays the options out and sets the arrow keys that move between them. */
   orientation?: 'vertical' | 'horizontal';
   class?: HTMLAttributes['class'];
@@ -66,7 +59,7 @@ const isHorizontal = computed(() => props.orientation === 'horizontal');
 
 // --- Hooks --- //
 
-const { descriptionId, errorId, describedBy } = useFieldIds({
+const { describedBy } = useFieldIds({
   id: groupId,
   description: () => props.description,
   error: () => props.error,
@@ -87,18 +80,13 @@ function optionDescriptionId(option: RadioFieldOption): string | undefined {
 <template>
   <FieldSet
     :class="cn('gap-3', props.class)"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :data-invalid="error ? '' : undefined"
+    :disabled="disabled"
   >
     <FieldLegend
       variant="label"
       :class="
-        cn(
-          'flex gap-1',
-          error && 'text-destructive',
-          disabled && 'opacity-50',
-          hideLabel && 'sr-only',
-        )
+        cn('flex gap-1', error && 'text-destructive', hideLabel && 'sr-only')
       "
     >
       {{ label }}
@@ -114,49 +102,54 @@ function optionDescriptionId(option: RadioFieldOption): string | undefined {
       :default-value="defaultValue"
       :required="required"
       :disabled="disabled"
-      :orientation="orientation"
+      :aria-orientation="orientation"
       :class="cn(isHorizontal && 'flex flex-wrap gap-x-6', groupClass)"
       :aria-describedby="describedBy"
       :aria-invalid="error ? 'true' : ariaInvalid"
       v-bind="$attrs"
     >
       <slot>
-        <Field
+        <div
           v-for="option in options"
           :key="option.value"
-          orientation="horizontal"
-          :class="isHorizontal && 'w-auto'"
           :data-disabled="disabled || option.disabled ? true : undefined"
+          :class="
+            cn(
+              'flex items-start gap-3 data-disabled:opacity-50',
+              isHorizontal && 'w-auto',
+            )
+          "
         >
-          <RadioGroupItem
+          <Radio
             :id="optionId(option)"
             :value="option.value"
             :disabled="option.disabled"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="optionDescriptionId(option)"
-          />
+            class="mt-px"
+          >
+            <RadioIndicator />
+          </Radio>
 
-          <FieldContent v-if="option.description">
-            <FieldLabel :for="optionId(option)" class="font-normal">
+          <div class="flex flex-1 flex-col gap-1.5 leading-snug">
+            <label
+              :for="optionId(option)"
+              class="w-fit text-sm leading-snug select-none"
+            >
               {{ option.label }}
-            </FieldLabel>
-            <FieldDescription :id="optionDescriptionId(option)">
+            </label>
+            <p
+              v-if="option.description"
+              :id="optionDescriptionId(option)"
+              class="text-sm text-muted-foreground"
+            >
               {{ option.description }}
-            </FieldDescription>
-          </FieldContent>
-
-          <FieldLabel v-else :for="optionId(option)" class="font-normal">
-            {{ option.label }}
-          </FieldLabel>
-        </Field>
+            </p>
+          </div>
+        </div>
       </slot>
     </RadioGroup>
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="groupId" :description="description" :error="error" />
   </FieldSet>
 </template>

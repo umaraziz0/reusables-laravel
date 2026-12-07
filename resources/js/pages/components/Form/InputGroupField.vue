@@ -7,7 +7,8 @@ import { formInputGroupField } from '@/actions/App/Http/Controllers/ComponentPre
 // --- Components --- //
 import InputGroupField from '@/components/form/InputGroupField.vue';
 import Heading from '@/components/Heading.vue';
-import { InputGroupButton, InputGroupText } from '@/components/ui/input-group';
+import { Button } from '@/components/ui/button';
+import { InputClear } from '@/components/ui/input';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 
 // --- Props --- //
@@ -82,6 +83,9 @@ async function copyApiKey(): Promise<void> {
         <template #start>
           <Search />
         </template>
+        <template #end>
+          <InputClear aria-label="Clear search" />
+        </template>
       </InputGroupField>
     </div>
 
@@ -96,12 +100,8 @@ async function copyApiKey(): Promise<void> {
         placeholder="example"
         autocomplete="off"
       >
-        <template #start>
-          <InputGroupText>https://</InputGroupText>
-        </template>
-        <template #end>
-          <InputGroupText>.com</InputGroupText>
-        </template>
+        <template #start> https:// </template>
+        <template #end> .com </template>
       </InputGroupField>
     </div>
 
@@ -115,14 +115,15 @@ async function copyApiKey(): Promise<void> {
         readonly
       >
         <template #end>
-          <InputGroupButton
+          <Button
+            variant="ghost"
             size="icon-xs"
             :aria-label="isApiKeyCopied ? 'Copied' : 'Copy API key'"
             @click="copyApiKey"
           >
             <Check v-if="isApiKeyCopied" />
             <Copy v-else />
-          </InputGroupButton>
+          </Button>
         </template>
       </InputGroupField>
     </div>
@@ -157,9 +158,7 @@ async function copyApiKey(): Promise<void> {
         placeholder="Tell us about yourself"
       >
         <template #block-end>
-          <InputGroupText class="ml-auto">
-            {{ bioLength }}/{{ BIO_MAX_LENGTH }}
-          </InputGroupText>
+          <span class="ml-auto">{{ bioLength }}/{{ BIO_MAX_LENGTH }}</span>
         </template>
       </InputGroupField>
     </div>
@@ -190,9 +189,7 @@ async function copyApiKey(): Promise<void> {
         default-value="acct_01HZXD8QX9K2P4"
         disabled
       >
-        <template #start>
-          <InputGroupText>ID</InputGroupText>
-        </template>
+        <template #start> ID </template>
       </InputGroupField>
     </div>
 

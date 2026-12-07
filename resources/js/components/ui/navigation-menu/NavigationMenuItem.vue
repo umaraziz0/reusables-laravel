@@ -1,21 +1,16 @@
 <script setup lang="ts">
-import type { NavigationMenuItemProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { NavigationMenuItem } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<NavigationMenuItemProps & { class?: HTMLAttributes["class"] }>()
+import { NavigationMenuItem } from '@ui-sdk/vue/navigation-menu';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class")
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <NavigationMenuItem
-    data-slot="navigation-menu-item"
-    v-bind="delegatedProps"
-    :class="cn('relative', props.class)"
-  >
-    <slot />
+  <NavigationMenuItem :class="cn('relative', props.class)">
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </NavigationMenuItem>
 </template>

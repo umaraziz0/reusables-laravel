@@ -1,38 +1,29 @@
 <script setup lang="ts">
-import type { SwitchRootEmits, SwitchRootProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import {
-  SwitchRoot,
-  SwitchThumb,
-  useForwardPropsEmits,
-} from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<SwitchRootProps & { class?: HTMLAttributes["class"] }>()
+import { Switch, SwitchThumb } from '@ui-sdk/vue/switch';
+import { cn } from 'cn';
 
-const emits = defineEmits<SwitchRootEmits>()
-
-const delegatedProps = reactiveOmit(props, "class")
-
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
-  <SwitchRoot
-    v-slot="slotProps"
-    data-slot="switch"
-    v-bind="forwarded"
-    :class="cn(
-      'peer data-[state=checked]:bg-primary data-[state=unchecked]:bg-input focus-visible:border-ring focus-visible:ring-ring/50 dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 disabled:cursor-not-allowed disabled:opacity-50',
-      props.class,
-    )"
+  <Switch
+    :class="
+      cn(
+        'peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent bg-input shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/80 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary dark:data-checked:bg-primary',
+        props.class,
+      )
+    "
   >
-    <SwitchThumb
-      data-slot="switch-thumb"
-      :class="cn('bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0')"
-    >
-      <slot name="thumb" v-bind="slotProps" />
-    </SwitchThumb>
-  </SwitchRoot>
+    <template #default="{ state }">
+      <SwitchThumb
+        class="pointer-events-none block size-4 translate-x-0 rounded-full bg-background ring-0 transition-transform dark:bg-foreground data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground"
+      >
+        <slot name="thumb" :state="state" />
+      </SwitchThumb>
+    </template>
+  </Switch>
 </template>

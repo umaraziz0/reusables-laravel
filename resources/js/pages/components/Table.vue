@@ -7,9 +7,10 @@ import Heading from '@/components/Heading.vue';
 import { Badge } from '@/components/ui/badge';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationItem,
+  PaginationLink,
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
@@ -253,30 +254,24 @@ function goToPage(page: number): void {
         <template v-else>No invoices on this page</template>
       </p>
       <Pagination
-        v-slot="{ page }"
         :page="props.invoices.current_page"
         :total="props.invoices.total"
-        :items-per-page="props.invoices.per_page"
+        :page-size="props.invoices.per_page"
         class="mx-0 w-auto"
         @update:page="goToPage"
       >
-        <PaginationContent v-slot="{ items }">
-          <PaginationPrevious />
-          <template
-            v-for="(item, index) in items"
-            :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-          >
-            <PaginationItem
-              v-if="item.type === 'page'"
-              :value="item.value"
-              :is-active="item.value === page"
-            >
-              {{ item.value }}
-            </PaginationItem>
-            <PaginationEllipsis v-else :index="index" />
-          </template>
-          <PaginationNext />
-        </PaginationContent>
+        <PaginationList v-slot="{ state }">
+          <PaginationItem>
+            <PaginationPrevious />
+          </PaginationItem>
+          <PaginationItem v-for="item in state.items" :key="item">
+            <PaginationLink v-if="typeof item === 'number'" :page="item" />
+            <PaginationEllipsis v-else />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationNext />
+          </PaginationItem>
+        </PaginationList>
       </Pagination>
     </div>
   </section>

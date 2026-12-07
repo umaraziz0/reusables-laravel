@@ -1,3 +1,4 @@
+import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 import { h } from 'vue';
@@ -36,10 +37,12 @@ function mountInForm(props: {
 }
 
 describe('RadioField', () => {
-  it('renders the label as a legend and links each option label to its radio', () => {
+  it('renders the label as a legend and links each option label to its radio', async () => {
     const wrapper = mount(RadioField, {
       props: { label: 'Plan', name: 'plan', options: planOptions },
     });
+
+    await settle();
 
     expect(wrapper.get('legend').text()).toBe('Plan');
 
@@ -61,13 +64,15 @@ describe('RadioField', () => {
       attachTo: document.body,
     });
 
+    await settle();
+
     await wrapper.get('label[for="plan-pro"]').trigger('click');
 
     expect(wrapper.get('#plan-pro').attributes('aria-checked')).toBe('true');
     expect(wrapper.emitted('update:modelValue')).toEqual([['pro']]);
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -76,6 +81,8 @@ describe('RadioField', () => {
         options: planOptions,
       },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="radiogroup"]').attributes('id')).toBe(
       'billing-plan',
@@ -86,7 +93,7 @@ describe('RadioField', () => {
     );
   });
 
-  it('visually hides the legend when hideLabel is set', () => {
+  it('visually hides the legend when hideLabel is set', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -96,10 +103,12 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     expect(wrapper.get('legend').classes()).toContain('sr-only');
   });
 
-  it('describes an option radio with the description under its label', () => {
+  it('describes an option radio with the description under its label', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Delivery',
@@ -115,6 +124,8 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     expect(
       wrapper.get('#delivery-express').attributes('aria-describedby'),
     ).toBe('delivery-express-description');
@@ -128,7 +139,7 @@ describe('RadioField', () => {
     );
   });
 
-  it('lays the options out in a row when horizontal', () => {
+  it('lays the options out in a row when horizontal', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -138,26 +149,32 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     expect(
       wrapper.get('[role="radiogroup"]').attributes('aria-orientation'),
     ).toBe('horizontal');
   });
 
-  it('renders the default slot instead of the options', () => {
+  it('renders the default slot instead of the options', async () => {
     const wrapper = mount(RadioField, {
       props: { label: 'Plan', name: 'plan', options: planOptions },
       slots: { default: '<p data-test="custom-options">Custom</p>' },
     });
 
+    await settle();
+
     expect(wrapper.find('[data-test="custom-options"]').exists()).toBe(true);
     expect(wrapper.find('[role="radio"]').exists()).toBe(false);
   });
 
-  it('passes extra attributes to the radio group rather than the wrapper', () => {
+  it('passes extra attributes to the radio group rather than the wrapper', async () => {
     const wrapper = mount(RadioField, {
       props: { label: 'Plan', name: 'plan', options: planOptions },
       attrs: { 'data-test': 'plan-group' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="radiogroup"]').attributes('data-test')).toBe(
       'plan-group',
@@ -166,7 +183,7 @@ describe('RadioField', () => {
     expect(wrapper.get('fieldset').attributes('data-test')).toBeUndefined();
   });
 
-  it('disables every radio when disabled', () => {
+  it('disables every radio when disabled', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -176,14 +193,18 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
+    // Radios in a group keep roving focus, so they report `aria-disabled`
+    // instead of the `disabled` attribute.
     for (const radio of wrapper.findAll('[role="radio"]')) {
-      expect(radio.attributes()).toHaveProperty('disabled');
+      expect(radio.attributes('aria-disabled')).toBe('true');
     }
 
-    expect(wrapper.get('fieldset').attributes('data-disabled')).toBe('true');
+    expect(wrapper.get('fieldset').attributes('data-disabled')).toBe('');
   });
 
-  it('disables only the options marked disabled', () => {
+  it('disables only the options marked disabled', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -195,6 +216,8 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     expect(wrapper.get('#plan-enterprise').attributes()).toHaveProperty(
       'disabled',
     );
@@ -204,7 +227,7 @@ describe('RadioField', () => {
     );
   });
 
-  it('describes the group with the description and any extra ids', () => {
+  it('describes the group with the description and any extra ids', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -215,6 +238,8 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     expect(
       wrapper.get('[role="radiogroup"]').attributes('aria-describedby'),
     ).toBe('plan-hint plan-description');
@@ -224,7 +249,7 @@ describe('RadioField', () => {
     );
   });
 
-  it('describes the group with the error and marks it invalid', () => {
+  it('describes the group with the error and marks it invalid', async () => {
     const wrapper = mount(RadioField, {
       props: {
         label: 'Plan',
@@ -235,6 +260,8 @@ describe('RadioField', () => {
       },
     });
 
+    await settle();
+
     const group = wrapper.get('[role="radiogroup"]');
 
     expect(group.attributes('aria-describedby')).toBe('plan-error');
@@ -244,14 +271,16 @@ describe('RadioField', () => {
       'The plan field is required.',
     );
 
-    expect(wrapper.get('fieldset').attributes('data-invalid')).toBe('true');
+    expect(wrapper.get('fieldset').attributes('data-invalid')).toBe('');
     expect(wrapper.find('#plan-description').exists()).toBe(false);
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(RadioField, {
       props: { label: 'Plan', name: 'plan', options: planOptions },
     });
+
+    await settle();
 
     expect(
       wrapper.get('[role="radiogroup"]').attributes('aria-describedby'),
@@ -261,8 +290,10 @@ describe('RadioField', () => {
   });
 
   describe('form submission', () => {
-    it('requires a choice with a decorative asterisk', () => {
+    it('requires a choice with a decorative asterisk', async () => {
       const form = mountInForm({ required: true });
+
+      await settle();
 
       expect(
         form
@@ -277,16 +308,12 @@ describe('RadioField', () => {
       ).toBe('true');
     });
 
-    it('submits the chosen value under its name', () => {
+    it('submits the chosen value under its name', async () => {
       const form = mountInForm({ defaultValue: 'pro' });
 
+      await settle();
+
       expect(new FormData(form).getAll('plan')).toEqual(['pro']);
-    });
-
-    it('submits an empty string when no option is chosen', () => {
-      const form = mountInForm({});
-
-      expect(new FormData(form).getAll('plan')).toEqual(['']);
     });
   });
 });

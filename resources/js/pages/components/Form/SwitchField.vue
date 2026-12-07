@@ -13,9 +13,9 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLegend,
-  FieldSeparator,
   FieldSet,
 } from '@/components/ui/field';
+import { Separator } from '@/components/ui/separator';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 
 // --- Props --- //
@@ -145,13 +145,13 @@ const isDarkMode = ref(false);
             name="notify_comments"
             description="When someone replies to something you wrote."
           />
-          <FieldSeparator />
+          <Separator />
           <SwitchField
             label="New followers"
             name="notify_followers"
             description="When someone starts following you."
           />
-          <FieldSeparator />
+          <Separator />
           <SwitchField
             label="Security alerts"
             name="notify_security"

@@ -1,48 +1,40 @@
 {
-  "version": 2,
   "skills": {
     "effect": {
-      "source": "kitlangton/skills",
       "commit": "71195e36024ebd2e66c5beac946e81eafd5abc43",
-      "sourceType": "github",
+      "computedHash": "08df6d7dd3d3f3d5a6658c17b90f6b776912fd566d15c85ac6140030fafc1a9c",
       "skillPath": "skills/effect/SKILL.md",
-      "computedHash": "08df6d7dd3d3f3d5a6658c17b90f6b776912fd566d15c85ac6140030fafc1a9c"
-    },
-    "shadcn-vue": {
-      "source": "unovue/shadcn-vue",
-      "sourceType": "github",
-      "skillPath": "skills/shadcn-vue/SKILL.md",
-      "computedHash": "a5a9b576670e98117b103e966dccb833386d4a616cd7e42d338ea8fa7c3f32fe",
-      "commit": "eba11c3b87259a46826c6372bb794ef7fcc98127"
-    },
-    "starter-kit-upgrade": {
-      "source": "laravel/agent-skills",
-      "ref": "main",
-      "sourceType": "github",
-      "skillPath": "laravel/skills/starter-kit-upgrade/SKILL.md",
-      "computedHash": "afd2b836cf8b0ca1cb6add3b8886f634bf9a5f7c520244be13857094e9bc89cd",
-      "commit": "2542656831cc3ad0fc84deb5e2cf22cec795e904"
+      "source": "kitlangton/skills",
+      "sourceType": "github"
     },
     "typescript-best-practices": {
-      "source": "cursor/plugins",
-      "sourceType": "github",
-      "skillPath": "pstack/skills/typescript-best-practices/SKILL.md",
+      "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
       "computedHash": "fb35e49d1b6a48fa42d81fff0e4e9834b8f98e0ebcf188203680f1f4265df690",
-      "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4"
+      "skillPath": "pstack/skills/typescript-best-practices/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "ui-sdk": {
+      "commit": "fc21eb1fe5c418a7b10177fd116787262696dc64",
+      "computedHash": "1528778f4a86bf0550a44ccb18d69b2ecbbaef0f6ca528e5a23bbd77f2a7c87e",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
     },
     "vue-best-practices": {
-      "source": "vuejs-ai/skills",
-      "sourceType": "github",
-      "skillPath": "skills/vue-best-practices/SKILL.md",
+      "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
       "computedHash": "2b4ee45c8b9d77d99896c510ca1c0ecb56914b7bdda84dcbd872f3941d3b9f54",
-      "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
+      "skillPath": "skills/vue-best-practices/SKILL.md",
+      "source": "vuejs-ai/skills",
+      "sourceType": "github"
     },
     "vue-debug-guides": {
-      "source": "hyf0/vue-skills",
-      "sourceType": "github",
-      "skillPath": "skills/vue-debug-guides/SKILL.md",
+      "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
       "computedHash": "ede183882859cc9abf9425590a8adc66823879dd70484d0ea197cfcf6b3fbba4",
-      "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
+      "skillPath": "skills/vue-debug-guides/SKILL.md",
+      "source": "hyf0/vue-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

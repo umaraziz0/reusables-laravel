@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NavItem } from '@/types';
 
-import { Link } from '@inertiajs/vue3';
 import {
   AlertCircle,
   ChevronDown,
@@ -23,6 +22,12 @@ import {
   TextSearch,
   ToggleRight,
 } from '@lucide/vue';
+// --- Types --- //
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from '@ui-sdk/vue/collapsible';
 
 import {
   formCheckboxField,
@@ -35,12 +40,6 @@ import {
   formSwitchField,
   formTextareaField,
 } from '@/actions/App/Http/Controllers/ComponentPreviewController';
-// --- Types --- //
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
 // --- Components --- //
 import {
   Sidebar,
@@ -184,12 +183,8 @@ function hasActiveSubItem(item: NavItem): boolean {
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg" as-child>
-            <Link :href="buttons()">
-              <span class="ml-1 truncate text-sm font-semibold"
-                >Components</span
-              >
-            </Link>
+          <SidebarMenuButton size="lg" :href="buttons()">
+            <span class="ml-1 truncate text-sm font-semibold">Components</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
@@ -206,44 +201,42 @@ function hasActiveSubItem(item: NavItem): boolean {
               :default-open="hasActiveSubItem(item)"
               class="group/collapsible"
             >
-              <CollapsibleTrigger as-child>
-                <SidebarMenuButton class="cursor-pointer" :tooltip="item.title">
-                  <component :is="item.icon" />
-                  <span>{{ item.title }}</span>
-                  <ChevronDown
-                    class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180"
-                  />
-                </SidebarMenuButton>
-              </CollapsibleTrigger>
+              <SidebarMenuButton class="cursor-pointer" :tooltip="item.title">
+                <template #render="{ props }">
+                  <CollapsibleTrigger v-bind="props">
+                    <component :is="item.icon" />
+                    <span>{{ item.title }}</span>
+                    <ChevronDown
+                      class="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-180"
+                    />
+                  </CollapsibleTrigger>
+                </template>
+              </SidebarMenuButton>
 
-              <CollapsibleContent
+              <CollapsiblePanel
                 class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
               >
                 <SidebarMenuButton
-                  as-child
                   v-for="subItem in item.subItems"
                   :is-active="isCurrentUrl(subItem.href)"
                   :key="subItem.title"
+                  :href="subItem.href"
                 >
-                  <Link :href="subItem.href">
-                    <component :is="subItem.icon" />
-                    <span>{{ subItem.title }}</span>
-                  </Link>
+                  <component :is="subItem.icon" />
+                  <span>{{ subItem.title }}</span>
                 </SidebarMenuButton>
-              </CollapsibleContent>
+              </CollapsiblePanel>
             </Collapsible>
 
             <!-- Menu Item -->
             <SidebarMenuButton
               v-else
-              as-child
               :is-active="isCurrentUrl(item.href)"
               :tooltip="item.title"
+              :href="item.href"
             >
-              <Link :href="item.href">
-                <component :is="item.icon" />
-                <span>{{ item.title }}</span>
-              </Link>
+              <component :is="item.icon" />
+              <span>{{ item.title }}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

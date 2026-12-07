@@ -1,15 +1,9 @@
 import type { Country } from '@/lib/countries';
 import type { VueWrapper } from '@vue/test-utils';
 
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vite-plus/test';
+import { settle } from '@ui-sdk/core/testing';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import PhoneNumberField from './PhoneNumberField.vue';
 
@@ -35,8 +29,8 @@ const COUNTRIES: Array<Country> = [
 ];
 
 /**
- * Mounts a phone field attached to the document, since Reka portals the open
- * list to the body.
+ * Mounts a phone field attached to the document, where the open list
+ * renders.
  */
 function mountPhoneNumberField(
   props: PhoneFieldProps = {},
@@ -70,8 +64,6 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
     `,
   });
 
-  await flushPromises();
-
   return wrapper;
 }
 
@@ -80,7 +72,7 @@ function submitted(wrapper: VueWrapper): FormData {
 }
 
 function trigger(wrapper: VueWrapper) {
-  return wrapper.get('[data-slot="phone-number-field-trigger"]');
+  return wrapper.get('[data-slot="combobox-trigger"]');
 }
 
 /**
@@ -94,8 +86,6 @@ function renderedNames(): Array<string> {
 
 async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
   await trigger(wrapper).trigger('click');
-
-  await flushPromises();
 
   return renderedNames();
 }
@@ -112,11 +102,14 @@ async function search(term: string): Promise<Array<string>> {
     throw new Error('The search input is not rendered; open the list first.');
   }
 
-  input.value = term;
+  Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )?.set?.call(input, term);
 
   input.dispatchEvent(new Event('input', { bubbles: true }));
 
-  await flushPromises();
+  await settle();
 
   return renderedNames();
 }
@@ -131,40 +124,15 @@ async function choose(name: string): Promise<void> {
   }
 
   option.click();
-
-  await flushPromises();
 }
 
 enableAutoUnmount(afterEach);
 
-/**
- * happy-dom has no layout, so every element measures 0px tall and the
- * virtualizer renders no rows. Give the viewport and rows real heights.
- */
-/* oxlint-disable landmines/no-test-doubles -- happy-dom has no layout engine, so these getters stand in for the browser, not for code under test. */
-beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 32;
-    },
-  );
-
-  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(
-    function (this: HTMLElement) {
-      return this.dataset.slot === 'combobox-viewport' ? 288 : 0;
-    },
-  );
-});
-
-/* oxlint-enable landmines/no-test-doubles */
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
 describe('PhoneNumberField', () => {
-  it('links the label to the number input and defaults to Indonesia', () => {
+  it('links the label to the number input and defaults to Indonesia', async () => {
     const wrapper = mountPhoneNumberField();
+
+    await settle();
 
     const input = wrapper.get('input[type="tel"]');
 
@@ -178,11 +146,13 @@ describe('PhoneNumberField', () => {
     );
   });
 
-  it('passes extra attributes to the number input rather than the wrapper', () => {
+  it('passes extra attributes to the number input rather than the wrapper', async () => {
     const wrapper = mountPhoneNumberField(
       {},
       { placeholder: '812 3456 7890', autocomplete: 'tel' },
     );
+
+    await settle();
 
     const input = wrapper.get('input[type="tel"]');
 
@@ -191,11 +161,13 @@ describe('PhoneNumberField', () => {
     expect(wrapper.attributes('placeholder')).toBeUndefined();
   });
 
-  it('describes both controls with the error and marks them invalid', () => {
+  it('describes both controls with the error and marks them invalid', async () => {
     const wrapper = mountPhoneNumberField({
       description: 'We text the code here.',
       error: 'Enter a valid phone number.',
     });
+
+    await settle();
 
     for (const control of [
       wrapper.get('input[type="tel"]'),
@@ -209,11 +181,13 @@ describe('PhoneNumberField', () => {
       'Enter a valid phone number.',
     );
 
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('shows the primary country for a dial code several countries share', () => {
+  it('shows the primary country for a dial code several countries share', async () => {
     const wrapper = mountPhoneNumberField({ dialCode: '+44' });
+
+    await settle();
 
     expect(trigger(wrapper).attributes('aria-label')).toBe(
       'Country code: United Kingdom +44',
@@ -222,6 +196,8 @@ describe('PhoneNumberField', () => {
 
   it('emits the dial code and keeps the flag of the country the user picked', async () => {
     const wrapper = mountPhoneNumberField();
+
+    await settle();
 
     await openOptions(wrapper);
 
@@ -243,6 +219,8 @@ describe('PhoneNumberField', () => {
   ])('finds countries by %s', async (_, term, expected) => {
     const wrapper = mountPhoneNumberField();
 
+    await settle();
+
     await openOptions(wrapper);
 
     expect(await search(term)).toEqual(expected);
@@ -250,6 +228,8 @@ describe('PhoneNumberField', () => {
 
   it('shows the empty text when nothing matches', async () => {
     const wrapper = mountPhoneNumberField({ emptyText: 'Nothing here.' });
+
+    await settle();
 
     await openOptions(wrapper);
 
@@ -302,7 +282,7 @@ describe('PhoneNumberField', () => {
       { attachTo: document.body },
     );
 
-    await flushPromises();
+    await settle();
 
     expect(submitted(wrapper).get('phone')).toBe('5550100');
     expect(submitted(wrapper).get('phone_dial_code')).toBe('+1');

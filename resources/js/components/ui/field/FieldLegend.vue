@@ -1,24 +1,27 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import { cn } from "cn"
+import type { HTMLAttributes } from 'vue';
+
+import { FieldLegend } from '@ui-sdk/vue/field';
+import { cn } from 'cn';
 
 const props = defineProps<{
-  class?: HTMLAttributes["class"]
-  variant?: "legend" | "label"
-}>()
+  variant?: 'legend' | 'label';
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
-  <legend
-    data-slot="field-legend"
+  <FieldLegend
     :data-variant="variant"
-    :class="cn(
-      'mb-3 font-medium',
-      'data-[variant=legend]:text-base',
-      'data-[variant=label]:text-sm',
-      props.class,
-    )"
+    :class="
+      cn(
+        'mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base data-disabled:opacity-50',
+        props.class,
+      )
+    "
   >
-    <slot />
-  </legend>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </FieldLegend>
 </template>

@@ -36,10 +36,9 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Styles
 
-- [shadcn/vue](https://www.shadcn-vue.com/) - base UI component library (built on [Reka UI](https://reka-ui.com/), [class-variance-authority](https://cva.style/) and [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css))
+- [ui-sdk](https://ui-sdk.dev/) - unstyled component behavior: keyboard, focus, ARIA and popups
+- [shadcn/ui](https://ui.shadcn.com/) - component styles, from the php-vue kit in [shadcn/laravel-starter-kits](https://github.com/shadcn/laravel-starter-kits) (with [class-variance-authority](https://cva.style/), [cn](https://github.com/shadcn-ui/cn) and [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css))
 - [Lucide](https://lucide.dev/) - icons
-- [vue-sonner](https://github.com/xiaoluoboding/vue-sonner) - toast notifications
-- [vue-input-otp](https://github.com/wobsoriano/vue-input-otp) - OTP input (2FA codes)
 
 #### Utilities
 
@@ -128,7 +127,7 @@ Failed queue jobs send `App\Mail\FailedJobNotification` (template: `resources/vi
 #### AI Agent Tooling
 
 - [Laravel Boost](https://github.com/laravel/boost) - MCP server & skill management
-- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (pnpm, shadcn-vue, Vue, TypeScript, …)
+- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (Effect, ui-sdk, Vue, TypeScript, …)
 
 <br />
 

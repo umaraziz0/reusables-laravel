@@ -13,9 +13,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationItem,
+  PaginationLink,
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
@@ -257,29 +258,23 @@ function formatJoined(createdAt: string | null): string {
           <template v-else>No users on this page</template>
         </p>
         <Pagination
-          v-slot="{ page: currentPage }"
           v-model:page="page"
           :total="usersPage.meta.total"
-          :items-per-page="usersPage.meta.per_page"
+          :page-size="usersPage.meta.per_page"
           class="mx-0 w-auto"
         >
-          <PaginationContent v-slot="{ items }">
-            <PaginationPrevious />
-            <template
-              v-for="(item, index) in items"
-              :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-            >
-              <PaginationItem
-                v-if="item.type === 'page'"
-                :value="item.value"
-                :is-active="item.value === currentPage"
-              >
-                {{ item.value }}
-              </PaginationItem>
-              <PaginationEllipsis v-else :index="index" />
-            </template>
-            <PaginationNext />
-          </PaginationContent>
+          <PaginationList v-slot="{ state }">
+            <PaginationItem>
+              <PaginationPrevious />
+            </PaginationItem>
+            <PaginationItem v-for="item in state.items" :key="item">
+              <PaginationLink v-if="typeof item === 'number'" :page="item" />
+              <PaginationEllipsis v-else />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext />
+            </PaginationItem>
+          </PaginationList>
         </Pagination>
       </div>
     </template>

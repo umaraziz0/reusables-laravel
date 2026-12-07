@@ -5,10 +5,11 @@ import { ref } from 'vue';
 import Heading from '@/components/Heading.vue';
 import {
   Pagination,
-  PaginationContent,
+  PaginationList,
   PaginationEllipsis,
   PaginationFirst,
   PaginationItem,
+  PaginationLink,
   PaginationLast,
   PaginationNext,
   PaginationPrevious,
@@ -51,29 +52,19 @@ const controlledPage = ref(3);
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Default</h3>
-    <Pagination
-      v-slot="{ page }"
-      :total="100"
-      :items-per-page="itemsPerPage"
-      :default-page="2"
-    >
-      <PaginationContent v-slot="{ items }">
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-          <PaginationEllipsis v-else :index="index" />
-        </template>
-        <PaginationNext />
-      </PaginationContent>
+    <Pagination :total="100" :page-size="itemsPerPage" :default-page="2">
+      <PaginationList v-slot="{ state }">
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
   </section>
 
@@ -81,31 +72,25 @@ const controlledPage = ref(3);
     <h3 class="text-sm font-medium text-muted-foreground">
       With first and last
     </h3>
-    <Pagination
-      v-slot="{ page }"
-      :total="200"
-      :items-per-page="itemsPerPage"
-      :default-page="10"
-    >
-      <PaginationContent v-slot="{ items }" class="flex-wrap justify-center">
-        <PaginationFirst />
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-          <PaginationEllipsis v-else :index="index" />
-        </template>
-        <PaginationNext />
-        <PaginationLast />
-      </PaginationContent>
+    <Pagination :total="200" :page-size="itemsPerPage" :default-page="10">
+      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
+        <PaginationItem>
+          <PaginationFirst />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLast />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
   </section>
 
@@ -114,80 +99,63 @@ const controlledPage = ref(3);
       Show edges with more siblings
     </h3>
     <Pagination
-      v-slot="{ page }"
       :total="500"
-      :items-per-page="itemsPerPage"
+      :page-size="itemsPerPage"
       :default-page="25"
-      :sibling-count="2"
-      show-edges
+      :siblings="2"
     >
-      <PaginationContent v-slot="{ items }" class="flex-wrap justify-center">
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-          <PaginationEllipsis v-else :index="index" />
-        </template>
-        <PaginationNext />
-      </PaginationContent>
+      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Few pages</h3>
-    <Pagination v-slot="{ page }" :total="30" :items-per-page="itemsPerPage">
-      <PaginationContent v-slot="{ items }">
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-        </template>
-        <PaginationNext />
-      </PaginationContent>
+    <Pagination :total="30" :page-size="itemsPerPage">
+      <PaginationList v-slot="{ state }">
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Controlled</h3>
     <Pagination
-      v-slot="{ page }"
       v-model:page="controlledPage"
       :total="controlledTotal"
-      :items-per-page="itemsPerPage"
+      :page-size="itemsPerPage"
     >
-      <PaginationContent v-slot="{ items }">
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-          <PaginationEllipsis v-else :index="index" />
-        </template>
-        <PaginationNext />
-      </PaginationContent>
+      <PaginationList v-slot="{ state }">
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
     <p class="text-center text-sm text-muted-foreground">
       Page {{ controlledPage }} of
@@ -197,29 +165,19 @@ const controlledPage = ref(3);
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Disabled</h3>
-    <Pagination
-      v-slot="{ page }"
-      :total="100"
-      :items-per-page="itemsPerPage"
-      disabled
-    >
-      <PaginationContent v-slot="{ items }">
-        <PaginationPrevious />
-        <template
-          v-for="(item, index) in items"
-          :key="item.type === 'page' ? item.value : `ellipsis-${index}`"
-        >
-          <PaginationItem
-            v-if="item.type === 'page'"
-            :value="item.value"
-            :is-active="item.value === page"
-          >
-            {{ item.value }}
-          </PaginationItem>
-          <PaginationEllipsis v-else :index="index" />
-        </template>
-        <PaginationNext />
-      </PaginationContent>
+    <Pagination :total="100" :page-size="itemsPerPage" disabled>
+      <PaginationList v-slot="{ state }">
+        <PaginationItem>
+          <PaginationPrevious />
+        </PaginationItem>
+        <PaginationItem v-for="item in state.items" :key="item">
+          <PaginationLink v-if="typeof item === 'number'" :page="item" />
+          <PaginationEllipsis v-else />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext />
+        </PaginationItem>
+      </PaginationList>
     </Pagination>
   </section>
 </template>

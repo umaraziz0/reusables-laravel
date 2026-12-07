@@ -129,7 +129,6 @@ export default defineConfig(
           'bootstrap/ssr/**',
           'tailwind.config.js',
           'resources/js/actions/**',
-          'resources/js/components/ui/**',
           'resources/js/routes/**',
           'resources/js/wayfinder/**',
           'reports/**',
@@ -216,7 +215,12 @@ export default defineConfig(
             },
           },
           {
-            files: ['resources/js/types/global.d.ts'],
+            // Element attributes passed through `$attrs` and `render` slots
+            // have no fixed shape.
+            files: [
+              'resources/js/types/global.d.ts',
+              'resources/js/components/ui/**',
+            ],
             rules: {
               'quality/no-unsafe-dictionary-type': 'off',
             },
@@ -259,7 +263,6 @@ export default defineConfig(
           'bootstrap/ssr/**',
           'tailwind.config.js',
           'resources/js/actions/**',
-          'resources/js/components/ui/**',
           'resources/js/routes/**',
           'resources/js/wayfinder/**',
           'resources/views/mail/**',
@@ -289,6 +292,7 @@ export default defineConfig(
       test: {
         environment: 'happy-dom',
         include: ['resources/js/**/*.test.ts'],
+        setupFiles: ['resources/js/vitest.setup.ts'],
       },
     },
     vizeIntegration,

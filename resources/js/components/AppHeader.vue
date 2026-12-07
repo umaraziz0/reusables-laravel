@@ -2,19 +2,24 @@
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from '@lucide/vue';
+import { House, LayoutGrid, Menu as MenuIcon, Search, X } from '@lucide/vue';
+import { cn } from 'cn';
 import { computed } from 'vue';
 
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
+import { Menu, MenuContent, MenuTrigger } from '@/components/ui/menu';
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -22,36 +27,25 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
-import { toUrl } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard, home } from '@/routes';
 
-interface Props {
+type Props = {
   breadcrumbs?: Array<BreadcrumbItem>;
-}
+};
 
 const props = withDefaults(defineProps<Props>(), {
   breadcrumbs: () => [],
 });
 
 const page = usePage();
-
 const auth = computed(() => page.props.auth);
-
 const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
 
 const activeItemStyles =
@@ -67,14 +61,9 @@ const mainNavItems: Array<NavItem> = [
 
 const rightNavItems: Array<NavItem> = [
   {
-    title: 'Repository',
-    href: 'https://github.com/laravel/vue-starter-kit',
-    icon: Folder,
-  },
-  {
-    title: 'Documentation',
-    href: 'https://laravel.com/docs/starter-kits#vue',
-    icon: BookOpen,
+    title: 'Home',
+    href: home(),
+    icon: House,
   },
 ];
 </script>
@@ -85,19 +74,27 @@ const rightNavItems: Array<NavItem> = [
       <div class="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
         <!-- Mobile Menu -->
         <div class="lg:hidden">
-          <Sheet>
-            <SheetTrigger :as-child="true">
-              <Button variant="ghost" size="icon" class="mr-2 h-9 w-9">
-                <Menu class="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" class="w-[300px] p-6">
-              <SheetTitle class="sr-only">Navigation Menu</SheetTitle>
-              <SheetHeader class="flex justify-start text-left">
+          <Drawer side="left">
+            <DrawerTrigger>
+              <template #render="{ props: triggerProps }">
+                <Button
+                  v-bind="triggerProps"
+                  variant="ghost"
+                  size="icon"
+                  class="mr-2 h-9 w-9"
+                >
+                  <MenuIcon class="h-5 w-5" />
+                </Button>
+              </template>
+            </DrawerTrigger>
+            <DrawerBackdrop />
+            <DrawerContent class="w-[300px] p-6">
+              <DrawerTitle class="sr-only">Navigation menu</DrawerTitle>
+              <div class="flex justify-start text-left">
                 <AppLogoIcon
                   class="size-6 fill-current text-black dark:text-white"
                 />
-              </SheetHeader>
+              </div>
               <div
                 class="flex h-full flex-1 flex-col justify-between space-y-4 py-6"
               >
@@ -118,13 +115,10 @@ const rightNavItems: Array<NavItem> = [
                   </Link>
                 </nav>
                 <div class="flex flex-col space-y-4">
-                  <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
-                  <a
+                  <Link
                     v-for="item in rightNavItems"
                     :key="item.title"
-                    :href="toUrl(item.href)"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    :href="item.href"
                     class="flex items-center space-x-2 text-sm font-medium"
                   >
                     <component
@@ -133,12 +127,17 @@ const rightNavItems: Array<NavItem> = [
                       class="h-5 w-5"
                     />
                     <span>{{ item.title }}</span>
-                  </a>
-                  <!-- oxlint-enable vue/no-unsafe-url -->
+                  </Link>
                 </div>
               </div>
-            </SheetContent>
-          </Sheet>
+              <DrawerClose
+                aria-label="Close"
+                class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&_svg]:size-4"
+              >
+                <X aria-hidden="true" />
+              </DrawerClose>
+            </DrawerContent>
+          </Drawer>
         </div>
 
         <Link :href="dashboard()" class="flex items-center gap-x-2">
@@ -150,8 +149,8 @@ const rightNavItems: Array<NavItem> = [
           <NavigationMenu class="ml-10 flex h-full items-stretch">
             <NavigationMenuList class="flex h-full items-stretch space-x-2">
               <NavigationMenuItem
-                v-for="(item, index) in mainNavItems"
-                :key="index"
+                v-for="item in mainNavItems"
+                :key="item.title"
                 class="relative flex h-full items-center"
               >
                 <Link
@@ -188,66 +187,65 @@ const rightNavItems: Array<NavItem> = [
               <Search class="size-5 opacity-80 group-hover:opacity-100" />
             </Button>
 
-            <div class="hidden space-x-1 lg:flex">
+            <div class="hidden gap-1 lg:flex">
               <template v-for="item in rightNavItems" :key="item.title">
-                <TooltipProvider :delay-duration="0">
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        as-child
-                        class="group h-9 w-9 cursor-pointer"
+                <Tooltip>
+                  <TooltipTrigger>
+                    <template #render="{ props: triggerProps }">
+                      <Link
+                        v-bind="triggerProps"
+                        :href="item.href"
+                        :class="
+                          cn(
+                            buttonVariants({ variant: 'ghost', size: 'icon' }),
+                            'group h-9 w-9 cursor-pointer',
+                          )
+                        "
                       >
-                        <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
-                        <a
-                          :href="toUrl(item.href)"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span class="sr-only">{{ item.title }}</span>
-                          <component
-                            :is="item.icon"
-                            class="size-5 opacity-80 group-hover:opacity-100"
-                          />
-                        </a>
-                        <!-- oxlint-enable vue/no-unsafe-url -->
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>{{ item.title }}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                        <span class="sr-only">{{ item.title }}</span>
+                        <component
+                          :is="item.icon"
+                          class="size-5 opacity-80 group-hover:opacity-100"
+                        />
+                      </Link>
+                    </template>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{{ item.title }}</p>
+                  </TooltipContent>
+                </Tooltip>
               </template>
             </div>
           </div>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger :as-child="true">
-              <Button
-                variant="ghost"
-                size="icon"
-                class="relative size-10 w-auto rounded-full p-1 focus-within:ring-2 focus-within:ring-primary"
-              >
-                <Avatar class="size-8 overflow-hidden rounded-full">
-                  <AvatarImage
-                    v-if="auth.user.avatar"
-                    :src="auth.user.avatar"
-                    :alt="auth.user.name"
-                  />
-                  <AvatarFallback
-                    class="rounded-lg bg-secondary font-semibold text-black dark:bg-secondary dark:text-white"
-                  >
-                    {{ getInitials(auth.user?.name) }}
-                  </AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" class="w-56">
+          <Menu>
+            <MenuTrigger>
+              <template #render="{ props: triggerProps }">
+                <Button
+                  v-bind="triggerProps"
+                  variant="ghost"
+                  size="icon"
+                  class="relative size-10 w-auto rounded-full p-1 focus-within:ring-2 focus-within:ring-primary"
+                >
+                  <Avatar class="size-8 overflow-hidden rounded-full">
+                    <AvatarImage
+                      v-if="auth.user.avatar"
+                      :src="auth.user.avatar"
+                      :alt="auth.user.name"
+                    />
+                    <AvatarFallback
+                      class="rounded-lg bg-neutral-200 font-semibold text-black dark:bg-neutral-700 dark:text-white"
+                    >
+                      {{ getInitials(auth.user?.name) }}
+                    </AvatarFallback>
+                  </Avatar>
+                </Button>
+              </template>
+            </MenuTrigger>
+            <MenuContent align="end" class="w-56">
               <UserMenuContent :user="auth.user" />
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </MenuContent>
+          </Menu>
         </div>
       </div>
     </div>
@@ -257,7 +255,7 @@ const rightNavItems: Array<NavItem> = [
       class="flex w-full border-b border-sidebar-border/70"
     >
       <div
-        class="mx-auto flex h-12 w-full items-center justify-start px-4 text-muted-foreground md:max-w-7xl"
+        class="mx-auto flex h-12 w-full items-center justify-start px-4 text-neutral-500 md:max-w-7xl"
       >
         <Breadcrumbs :breadcrumbs="breadcrumbs" />
       </div>

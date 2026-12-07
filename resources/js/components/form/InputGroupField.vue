@@ -5,12 +5,7 @@ import { cn } from 'cn';
 import { computed } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@/components/ui/input-group';
-import { useFieldIds } from '@/composables/useFieldIds';
+import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -18,7 +13,7 @@ import FieldFeedback from './FieldFeedback.vue';
 
 defineOptions({ inheritAttrs: false });
 
-const model = defineModel<string | number>();
+const model = defineModel<string>();
 
 const props = defineProps<{
   name: string;
@@ -28,11 +23,8 @@ const props = defineProps<{
   error?: string;
   hideLabel?: boolean;
   required?: boolean;
-  /**
-   * Also dims the addons, which a disabled attribute on the input cannot reach.
-   */
   disabled?: boolean;
-  defaultValue?: string | number;
+  defaultValue?: string;
   class?: HTMLAttributes['class'];
   /** Styles the group itself. Set widths on `class`: Field forces its children to full width. */
   groupClass?: HTMLAttributes['class'];
@@ -45,38 +37,29 @@ const props = defineProps<{
 // --- Computed -- //
 
 const inputId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: inputId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 </script>
 
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="inputId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
       </span>
     </FieldLabel>
 
-    <InputGroup :class="groupClass" :data-disabled="disabled || undefined">
-      <InputGroupInput
+    <InputGroup :class="groupClass">
+      <Input
         :id="inputId"
         v-model="model"
         :name="name"
         :class="inputClass"
-        :aria-describedby="describedBy"
-        :aria-invalid="error ? 'true' : ariaInvalid"
+        :aria-describedby="ariaDescribedby"
+        :aria-invalid="ariaInvalid"
         :required="required"
         :disabled="disabled"
         :type="type"
@@ -87,25 +70,17 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       <InputGroupAddon v-if="$slots['block-start']" align="block-start">
         <slot name="block-start" />
       </InputGroupAddon>
-
       <InputGroupAddon v-if="$slots.start" align="inline-start">
         <slot name="start" />
       </InputGroupAddon>
-
       <InputGroupAddon v-if="$slots.end" align="inline-end">
         <slot name="end" />
       </InputGroupAddon>
-
       <InputGroupAddon v-if="$slots['block-end']" align="block-end">
         <slot name="block-end" />
       </InputGroupAddon>
     </InputGroup>
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="inputId" :description="description" :error="error" />
   </Field>
 </template>

@@ -1,20 +1,24 @@
 <script setup lang="ts">
-import type { AvatarFallbackProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { AvatarFallback } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<AvatarFallbackProps & { class?: HTMLAttributes["class"] }>()
+import { AvatarFallback } from '@ui-sdk/vue/avatar';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class")
+const props = defineProps<{
+  delay?: number;
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
   <AvatarFallback
-    data-slot="avatar-fallback"
-    v-bind="delegatedProps"
-    :class="cn('bg-muted flex size-full items-center justify-center rounded-full', props.class)"
+    :delay="delay"
+    :class="
+      cn(
+        'flex size-full items-center justify-center rounded-full bg-muted',
+        props.class,
+      )
+    "
   >
     <slot />
   </AvatarFallback>

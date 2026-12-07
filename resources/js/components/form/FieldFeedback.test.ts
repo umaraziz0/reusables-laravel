@@ -5,7 +5,7 @@ import FieldFeedback from './FieldFeedback.vue';
 
 describe('FieldFeedback', () => {
   it('renders nothing without a description, error, or slot', () => {
-    const wrapper = mount(FieldFeedback);
+    const wrapper = mount(FieldFeedback, { props: { id: 'token' } });
 
     expect(wrapper.find('[data-slot]').exists()).toBe(false);
   });
@@ -13,8 +13,8 @@ describe('FieldFeedback', () => {
   it('renders the description with its id', () => {
     const wrapper = mount(FieldFeedback, {
       props: {
+        id: 'token',
         description: 'Shown only once.',
-        descriptionId: 'token-description',
       },
     });
 
@@ -28,10 +28,9 @@ describe('FieldFeedback', () => {
   it('shows the error as an alert instead of the description', () => {
     const wrapper = mount(FieldFeedback, {
       props: {
+        id: 'token',
         description: 'Shown only once.',
-        descriptionId: 'token-description',
         error: 'Token is required.',
-        errorId: 'token-error',
       },
     });
 
@@ -44,7 +43,7 @@ describe('FieldFeedback', () => {
 
   it('renders slot content in place of the description', () => {
     const wrapper = mount(FieldFeedback, {
-      props: { description: 'Plain text', descriptionId: 'email-description' },
+      props: { id: 'email', description: 'Plain text' },
       slots: { default: '<strong>Rich text</strong>' },
     });
 
@@ -56,6 +55,7 @@ describe('FieldFeedback', () => {
 
   it('renders slot content without a description', () => {
     const wrapper = mount(FieldFeedback, {
+      props: { id: 'email' },
       slots: { default: 'Slot only' },
     });
 

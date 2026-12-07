@@ -1,31 +1,27 @@
 <script setup lang="ts">
-import type { PrimitiveProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import type { ButtonVariants } from "."
-import { cn } from "cn"
-import { Primitive } from "reka-ui"
-import { buttonVariants } from "."
+import type { ButtonVariants } from '.';
+import type { HTMLAttributes } from 'vue';
 
-interface Props extends PrimitiveProps {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: HTMLAttributes["class"]
-}
+import { Button } from '@ui-sdk/vue/button';
+import { cn } from 'cn';
 
-const props = withDefaults(defineProps<Props>(), {
-  as: "button",
-})
+import { buttonVariants } from '.';
+
+const props = defineProps<{
+  variant?: ButtonVariants['variant'];
+  size?: ButtonVariants['size'];
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
-  <Primitive
-    data-slot="button"
+  <Button
     :data-variant="variant"
     :data-size="size"
-    :as="as"
-    :as-child="asChild"
     :class="cn(buttonVariants({ variant, size }), props.class)"
   >
-    <slot />
-  </Primitive>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Button>
 </template>

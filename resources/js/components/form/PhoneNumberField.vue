@@ -1,29 +1,25 @@
 <script setup lang="ts">
 import type { Country } from '@/lib/countries';
-import type { HTMLAttributes } from 'vue';
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
 import { Check, ChevronDown } from '@lucide/vue';
+import { unrefElement } from '@vueuse/core';
 import { cn } from 'cn';
-import { ComboboxVirtualizer } from 'reka-ui';
 import { computed, ref } from 'vue';
 
+import { buttonVariants } from '@/components/ui/button';
 import {
   Combobox,
-  ComboboxAnchor,
+  ComboboxContent,
+  ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
   ComboboxTrigger,
-  ComboboxViewport,
 } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from '@/components/ui/input-group';
+import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
 import { useFieldIds } from '@/composables/useFieldIds';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
 
@@ -33,14 +29,10 @@ import FieldFeedback from './FieldFeedback.vue';
 
 defineOptions({ inheritAttrs: false });
 
-/**
- * The national number, without the dial code.
- */
+// The national number, without the dial code.
 const model = defineModel<string>();
 
-/**
- * The selected dial code, e.g. `+62`.
- */
+// The selected dial code, e.g. `+62`.
 const dialCode = defineModel<string>('dialCode');
 
 const props = withDefaults(
@@ -62,11 +54,6 @@ const props = withDefaults(
     defaultValue?: string;
     defaultDialCode?: string;
     countries?: ReadonlyArray<Country>;
-    /**
-     * Fixed row height in pixels. The virtualizer positions rows absolutely,
-     * so every option must render at this height.
-     */
-    itemHeight?: number;
     class?: HTMLAttributes['class'];
     groupClass?: HTMLAttributes['class'];
     inputClass?: HTMLAttributes['class'];
@@ -76,20 +63,25 @@ const props = withDefaults(
   {
     defaultDialCode: '+62',
     countries: () => COUNTRIES,
-    itemHeight: 32,
     searchPlaceholder: 'Search country or code…',
     emptyText: 'No countries found.',
   },
 );
 
+type CountryItem = {
+  value: string;
+  label: string;
+  keywords: Array<string>;
+};
+
 // --- Refs --- //
 
-const searchTerm = ref('');
+const query = ref('');
+const group = ref<ComponentPublicInstance | null>(null);
+const trigger = ref<ComponentPublicInstance | null>(null);
 
-/**
- * The country the user picked. Several countries share a dial code, so this
- * keeps the flag the user chose while the dial code still matches.
- */
+// The country the user picked. Several countries share a dial code, so this
+// keeps the flag the user chose while the dial code still matches.
 const pickedCountryCode = ref<string>();
 
 // --- Computed -- //
@@ -104,10 +96,6 @@ const countriesByCode = computed(
   () => new Map(props.countries.map((country) => [country.code, country])),
 );
 
-/**
- * Without v-model:dial-code, defineModel keeps the selection locally and the
- * field falls back to defaultDialCode.
- */
 const selectedDialCode = computed(
   () => dialCode.value ?? props.defaultDialCode,
 );
@@ -131,10 +119,6 @@ const selectedCountry = computed(() => {
   );
 });
 
-/**
- * Picking a country stores it so the flag stays put, and emits only its dial
- * code.
- */
 const selectedCountryCode = computed({
   get: () => selectedCountry.value?.code,
   set: (code) => {
@@ -156,34 +140,27 @@ const triggerLabel = computed(() =>
     : 'Country code',
 );
 
-/**
- * Search text is built once per countries change rather than on every
- * keystroke. It covers the name, ISO code and dial code, so "indo", "id",
- * "62" and "+62" all find Indonesia.
- */
-const searchIndex = computed(() =>
+// Countries as list data, keyed by ISO code because dial codes are not unique.
+// The keywords let "id", "62" and "+62" all find Indonesia.
+const countryItems = computed<Array<CountryItem>>(() =>
   props.countries.map((country) => ({
-    code: country.code,
-    searchText:
-      `${country.name} ${country.code} ${country.dialCode}`.toLocaleLowerCase(),
+    value: country.code,
+    label: country.name,
+    keywords: [country.code, country.dialCode],
   })),
 );
 
-/**
- * Reka skips its own filtering for virtualized lists, so matching happens
- * here. Items are keyed by ISO code because dial codes are not unique.
- */
-const filteredCodes = computed(() => {
-  const term = searchTerm.value.trim().toLocaleLowerCase();
+function countryOf(item: { value: string | number }): Country {
+  return countriesByCode.value.get(String(item.value)) as Country;
+}
 
-  return searchIndex.value
-    .filter((entry) => term === '' || entry.searchText.includes(term))
-    .map((entry) => entry.code);
-});
+const triggerElement = computed(() => unrefElement(trigger));
+
+const groupElement = computed(() => unrefElement(group));
 
 // --- Hooks --- //
 
-const { descriptionId, errorId, describedBy } = useFieldIds({
+const { describedBy } = useFieldIds({
   id: inputId,
   description: () => props.description,
   error: () => props.error,
@@ -194,102 +171,93 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="inputId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
       </span>
     </FieldLabel>
 
-    <Combobox v-model="selectedCountryCode" :disabled="disabled">
-      <ComboboxAnchor as-child :class="cn('w-full', groupClass)">
-        <InputGroup :data-disabled="disabled || undefined">
-          <InputGroupAddon align="inline-start">
-            <ComboboxTrigger as-child>
-              <InputGroupButton
-                :aria-label="triggerLabel"
-                :aria-describedby="describedBy"
-                :aria-invalid="error ? 'true' : ariaInvalid"
-                :disabled="disabled"
-                class="cursor-pointer text-foreground"
-                data-slot="phone-number-field-trigger"
-              >
-                <span v-if="selectedCountry" aria-hidden="true">
-                  {{ selectedCountry.flag }}
-                </span>
-                <span class="tabular-nums">{{ selectedDialCode }}</span>
-                <ChevronDown class="opacity-50" />
-              </InputGroupButton>
-            </ComboboxTrigger>
-          </InputGroupAddon>
-
-          <InputGroupInput
-            :id="inputId"
-            v-model="model"
-            :name="name"
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel-national"
-            :class="inputClass"
+    <Combobox
+      v-model="selectedCountryCode"
+      v-model:query="query"
+      auto-highlight="always"
+      :items="countryItems"
+      :disabled="disabled"
+      @open-change="(open: boolean) => open && (query = '')"
+      @open-change-complete="
+        (open: boolean) => !open && triggerElement?.focus()
+      "
+    >
+      <InputGroup ref="group" :class="cn('w-full', groupClass)">
+        <InputGroupAddon align="inline-start">
+          <ComboboxTrigger
+            ref="trigger"
+            :aria-label="triggerLabel"
             :aria-describedby="describedBy"
             :aria-invalid="error ? 'true' : ariaInvalid"
-            :required="required"
-            :disabled="disabled"
-            :default-value="defaultValue"
-            v-bind="$attrs"
-          />
-        </InputGroup>
-      </ComboboxAnchor>
+            :class="
+              cn(
+                buttonVariants({ variant: 'ghost', size: 'xs' }),
+                'cursor-pointer text-sm text-foreground',
+              )
+            "
+          >
+            <span v-if="selectedCountry" aria-hidden="true">
+              {{ selectedCountry.flag }}
+            </span>
+            <span class="tabular-nums">{{ selectedDialCode }}</span>
+            <ChevronDown class="opacity-50" aria-hidden="true" />
+          </ComboboxTrigger>
+        </InputGroupAddon>
 
-      <ComboboxList class="w-(--reka-combobox-trigger-width)" align="start">
+        <Input
+          :id="inputId"
+          v-model="model"
+          :name="name"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel-national"
+          :class="inputClass"
+          :aria-describedby="ariaDescribedby"
+          :aria-invalid="ariaInvalid"
+          :required="required"
+          :disabled="disabled"
+          :default-value="defaultValue"
+          v-bind="$attrs"
+        />
+      </InputGroup>
+
+      <ComboboxContent :anchor="groupElement" align="start">
         <ComboboxInput
-          v-model="searchTerm"
-          :display-value="() => ''"
+          autofocus
           :placeholder="searchPlaceholder"
           :aria-label="`${label} country code`"
         />
 
-        <!-- Reka's ComboboxEmpty counts mounted items, which a virtualized list
-        keeps at zero until rows are measured, so it would flash on open. -->
-        <div
-          v-if="filteredCodes.length === 0"
-          class="py-6 text-center text-sm"
-          data-slot="combobox-empty"
-        >
-          {{ emptyText }}
-        </div>
+        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
 
-        <ComboboxViewport class="max-h-72 p-1">
-          <ComboboxVirtualizer
-            v-slot="{ option }"
-            :options="filteredCodes"
-            :estimate-size="itemHeight"
-            :text-content="(code) => countriesByCode.get(code)?.name ?? ''"
+        <ComboboxList v-slot="{ state }">
+          <ComboboxItem
+            v-for="item in state.items as Array<CountryItem>"
+            :key="item.value"
+            :value="item.value"
+            :label="item.label"
           >
-            <ComboboxItem
-              :value="option"
-              :style="{ height: `${itemHeight}px` }"
-              class="w-full"
-            >
-              <span aria-hidden="true">
-                {{ countriesByCode.get(option)?.flag }}
-              </span>
-              <span class="flex-1 truncate">
-                {{ countriesByCode.get(option)?.name }}
-              </span>
-              <span class="text-muted-foreground tabular-nums">
-                {{ countriesByCode.get(option)?.dialCode }}
-              </span>
-              <ComboboxItemIndicator>
-                <Check />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          </ComboboxVirtualizer>
-        </ComboboxViewport>
-      </ComboboxList>
+            <span aria-hidden="true">{{ countryOf(item).flag }}</span>
+            <span class="flex-1 truncate">{{ item.label }}</span>
+            <span class="text-muted-foreground tabular-nums">
+              {{ countryOf(item).dialCode }}
+            </span>
+            <ComboboxItemIndicator>
+              <Check />
+            </ComboboxItemIndicator>
+          </ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
     </Combobox>
 
     <input
@@ -300,11 +268,6 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       :form="$attrs.form as string | undefined"
     />
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="inputId" :description="description" :error="error" />
   </Field>
 </template>

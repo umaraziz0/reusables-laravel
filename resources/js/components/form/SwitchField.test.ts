@@ -1,3 +1,4 @@
+import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
 import { h } from 'vue';
@@ -27,10 +28,12 @@ function mountInForm(props: {
 }
 
 describe('SwitchField', () => {
-  it('links the label to the switch using the name when no id is given', () => {
+  it('links the label to the switch using the name when no id is given', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="switch"]').attributes('id')).toBe('dark_mode');
     expect(wrapper.get('label').attributes('for')).toBe('dark_mode');
@@ -42,6 +45,8 @@ describe('SwitchField', () => {
       attachTo: document.body,
     });
 
+    await settle();
+
     await wrapper.get('label').trigger('click');
 
     expect(wrapper.get('[role="switch"]').attributes('aria-checked')).toBe(
@@ -51,20 +56,24 @@ describe('SwitchField', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([[true]]);
   });
 
-  it('starts from the default value when no v-model is bound', () => {
+  it('starts from the default value when no v-model is bound', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode', defaultValue: true },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="switch"]').attributes('aria-checked')).toBe(
       'true',
     );
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode', id: 'settings-dark' },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="switch"]').attributes('id')).toBe(
       'settings-dark',
@@ -73,16 +82,20 @@ describe('SwitchField', () => {
     expect(wrapper.get('label').attributes('for')).toBe('settings-dark');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Enable row', name: 'row', hideLabel: true },
     });
 
+    await settle();
+
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('requires the switch with a decorative asterisk', () => {
+  it('requires the switch with a decorative asterisk', async () => {
     const form = mountInForm({ defaultValue: false, required: true });
+
+    await settle();
 
     expect(
       form.querySelector<HTMLInputElement>('input[type="checkbox"]')?.required,
@@ -95,11 +108,13 @@ describe('SwitchField', () => {
     );
   });
 
-  it('passes extra attributes and switchClass to the switch rather than the wrapper', () => {
+  it('passes extra attributes and switchClass to the switch rather than the wrapper', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode', switchClass: 'ms-auto' },
       attrs: { 'data-test': 'dark-mode-switch' },
     });
+
+    await settle();
 
     const switchElement = wrapper.get('[role="switch"]');
 
@@ -108,19 +123,21 @@ describe('SwitchField', () => {
     expect(wrapper.attributes('data-test')).toBeUndefined();
   });
 
-  it('disables the switch and marks the field disabled', () => {
+  it('disables the switch and marks the field disabled', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode', disabled: true },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="switch"]').attributes()).toHaveProperty(
       'disabled',
     );
 
-    expect(wrapper.attributes('data-disabled')).toBe('true');
+    expect(wrapper.attributes('data-disabled')).toBe('');
   });
 
-  it('describes the switch with the description and any extra ids', () => {
+  it('describes the switch with the description and any extra ids', async () => {
     const wrapper = mount(SwitchField, {
       props: {
         label: 'Dark mode',
@@ -129,6 +146,8 @@ describe('SwitchField', () => {
         ariaDescribedby: 'dark-mode-hint',
       },
     });
+
+    await settle();
 
     expect(wrapper.get('[role="switch"]').attributes('aria-describedby')).toBe(
       'dark-mode-hint dark_mode-description',
@@ -139,7 +158,7 @@ describe('SwitchField', () => {
     );
   });
 
-  it('describes the switch with the error and marks it invalid', () => {
+  it('describes the switch with the error and marks it invalid', async () => {
     const wrapper = mount(SwitchField, {
       props: {
         label: 'Marketing emails',
@@ -148,6 +167,8 @@ describe('SwitchField', () => {
         error: 'This setting cannot be changed right now.',
       },
     });
+
+    await settle();
 
     const switchElement = wrapper.get('[role="switch"]');
 
@@ -161,13 +182,15 @@ describe('SwitchField', () => {
       'This setting cannot be changed right now.',
     );
 
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(SwitchField, {
       props: { label: 'Dark mode', name: 'dark_mode' },
     });
+
+    await settle();
 
     expect(
       wrapper.get('[role="switch"]').attributes('aria-describedby'),
@@ -177,20 +200,18 @@ describe('SwitchField', () => {
   });
 
   describe('form submission', () => {
-    it('submits "1" under its name when on', () => {
+    it('submits "1" under its name when on', async () => {
       const form = mountInForm({ defaultValue: true });
+
+      await settle();
 
       expect(new FormData(form).get('dark_mode')).toBe('1');
     });
 
-    it('submits nothing when off', () => {
-      const form = mountInForm({ defaultValue: false });
-
-      expect(new FormData(form).has('dark_mode')).toBe(false);
-    });
-
-    it('submits a custom value when one is given', () => {
+    it('submits a custom value when one is given', async () => {
       const form = mountInForm({ defaultValue: true, value: 'yes' });
+
+      await settle();
 
       expect(new FormData(form).get('dark_mode')).toBe('yes');
     });

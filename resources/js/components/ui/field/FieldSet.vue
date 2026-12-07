@@ -1,21 +1,27 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import { cn } from "cn"
+import type { HTMLAttributes } from 'vue';
+
+import { FieldSet } from '@ui-sdk/vue/field';
+import { cn } from 'cn';
 
 const props = defineProps<{
-  class?: HTMLAttributes["class"]
-}>()
+  disabled?: boolean;
+  class?: HTMLAttributes['class'];
+}>();
 </script>
 
 <template>
-  <fieldset
-    data-slot="field-set"
-    :class="cn(
-      'flex flex-col gap-6',
-      'has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3',
-      props.class,
-    )"
+  <FieldSet
+    :disabled="disabled"
+    :class="
+      cn(
+        'flex flex-col gap-6 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3',
+        props.class,
+      )
+    "
   >
-    <slot />
-  </fieldset>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </FieldSet>
 </template>

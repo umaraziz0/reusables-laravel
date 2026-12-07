@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
+import { toast } from '@ui-sdk/vue/toast';
 
 export function initializeFlashToast(): void {
   router.on('flash', (event) => {

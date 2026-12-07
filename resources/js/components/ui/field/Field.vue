@@ -1,25 +1,34 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
-import type { FieldVariants } from "."
-import { cn } from "cn"
-import { fieldVariants } from "."
+import type { FieldVariants } from '.';
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<{
-  class?: HTMLAttributes["class"]
-  orientation?: FieldVariants["orientation"]
-}>()
+import { Field } from '@ui-sdk/vue/field';
+import { cn } from 'cn';
+
+import { fieldVariants } from '.';
+
+const props = withDefaults(
+  defineProps<{
+    name?: string;
+    disabled?: boolean;
+    invalid?: boolean;
+    orientation?: FieldVariants['orientation'];
+    class?: HTMLAttributes['class'];
+  }>(),
+  { invalid: undefined },
+);
 </script>
 
 <template>
-  <div
-    role="group"
-    data-slot="field"
+  <Field
+    :name="name"
+    :disabled="disabled"
+    :invalid="invalid"
     :data-orientation="orientation"
-    :class="cn(
-      fieldVariants({ orientation }),
-      props.class,
-    )"
+    :class="cn(fieldVariants({ orientation }), props.class)"
   >
-    <slot />
-  </div>
+    <template v-for="(_, slotName) in $slots" #[slotName]="slotProps">
+      <slot :name="slotName" v-bind="slotProps ?? {}" />
+    </template>
+  </Field>
 </template>

@@ -1,29 +1,34 @@
 <script setup lang="ts">
-import type { PaginationNextProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import type { ButtonVariants } from '@/components/ui/button'
-import { ChevronRightIcon } from "@lucide/vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { PaginationNext, useForwardProps } from "reka-ui"
-import { buttonVariants } from '@/components/ui/button'
+import type { ButtonVariants } from '@/components/ui/button';
+import type { HTMLAttributes } from 'vue';
 
-const props = withDefaults(defineProps<PaginationNextProps & {
-  size?: ButtonVariants["size"]
-  class?: HTMLAttributes["class"]
-}>(), {
-  size: "default",
-})
+import { ChevronRightIcon } from '@lucide/vue';
+import { PaginationNext } from '@ui-sdk/vue/pagination';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class", "size")
-const forwarded = useForwardProps(delegatedProps)
+import { buttonVariants } from '@/components/ui/button';
+
+const props = withDefaults(
+  defineProps<{
+    size?: ButtonVariants['size'];
+    class?: HTMLAttributes['class'];
+  }>(),
+  {
+    size: 'default',
+  },
+);
 </script>
 
 <template>
   <PaginationNext
-    data-slot="pagination-next"
-    :class="cn(buttonVariants({ variant: 'ghost', size }), 'gap-1 px-2.5 sm:pr-2.5', props.class)"
-    v-bind="forwarded"
+    aria-label="Next page"
+    :class="
+      cn(
+        buttonVariants({ variant: 'ghost', size }),
+        'gap-1 px-2.5 sm:pr-2.5 data-disabled:pointer-events-none data-disabled:opacity-50',
+        props.class,
+      )
+    "
   >
     <slot>
       <span class="hidden sm:block">Next</span>

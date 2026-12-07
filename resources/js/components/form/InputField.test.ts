@@ -1,5 +1,6 @@
 import type { InputTypeHTMLAttribute } from 'vue';
 
+import { settle } from '@ui-sdk/core/testing';
 import { flushPromises, mount } from '@vue/test-utils';
 import '@zootools/email-spell-checker';
 import { describe, expect, it, vi } from 'vite-plus/test';
@@ -35,53 +36,63 @@ async function blurWithValue(
 }
 
 describe('InputField', () => {
-  it('links the label to the input using the name when no id is given', () => {
+  it('links the label to the input using the name when no id is given', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Full name', name: 'full_name' },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes('id')).toBe('full_name');
     expect(wrapper.get('label').attributes('for')).toBe('full_name');
   });
 
-  it('prefers an explicit id over the name', () => {
+  it('prefers an explicit id over the name', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Full name', name: 'full_name', id: 'profile-name' },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes('id')).toBe('profile-name');
     expect(wrapper.get('label').attributes('for')).toBe('profile-name');
   });
 
-  it('visually hides the label when hideLabel is set', () => {
+  it('visually hides the label when hideLabel is set', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Notes', name: 'notes', hideLabel: true },
     });
 
+    await settle();
+
     expect(wrapper.get('label').classes()).toContain('sr-only');
   });
 
-  it('marks the input required with a decorative asterisk', () => {
+  it('marks the input required with a decorative asterisk', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Full name', name: 'full_name', required: true },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes()).toHaveProperty('required');
     expect(wrapper.get('label span').attributes('aria-hidden')).toBe('true');
   });
 
-  it('passes extra attributes to the input rather than the wrapper', () => {
+  it('passes extra attributes to the input rather than the wrapper', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Name', name: 'name' },
       attrs: { placeholder: 'Jane Doe', autocomplete: 'name' },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes('placeholder')).toBe('Jane Doe');
     expect(wrapper.get('input').attributes('autocomplete')).toBe('name');
     expect(wrapper.attributes('placeholder')).toBeUndefined();
   });
 
-  it('describes the input with the description and any extra ids', () => {
+  it('describes the input with the description and any extra ids', async () => {
     const wrapper = mount(InputField, {
       props: {
         label: 'API token',
@@ -90,6 +101,8 @@ describe('InputField', () => {
         ariaDescribedby: 'token-hint',
       },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes('aria-describedby')).toBe(
       'token-hint api_token-description',
@@ -100,7 +113,7 @@ describe('InputField', () => {
     );
   });
 
-  it('describes the input with the error and marks it invalid', () => {
+  it('describes the input with the error and marks it invalid', async () => {
     const wrapper = mount(InputField, {
       props: {
         label: 'Username',
@@ -109,6 +122,8 @@ describe('InputField', () => {
         error: 'Username must be at least 3 characters.',
       },
     });
+
+    await settle();
 
     const input = wrapper.get('input');
 
@@ -119,13 +134,15 @@ describe('InputField', () => {
       'Username must be at least 3 characters.',
     );
 
-    expect(wrapper.attributes('data-invalid')).toBe('true');
+    expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', () => {
+  it('omits aria-describedby when there is nothing to describe', async () => {
     const wrapper = mount(InputField, {
       props: { label: 'Name', name: 'name' },
     });
+
+    await settle();
 
     expect(wrapper.get('input').attributes('aria-describedby')).toBeUndefined();
     expect(wrapper.attributes('data-invalid')).toBeUndefined();
@@ -136,6 +153,8 @@ describe('InputField', () => {
       props: { label: 'Name', name: 'name', modelValue: '' },
     });
 
+    await settle();
+
     await wrapper.get('input').setValue('Jane');
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['Jane']]);
@@ -144,6 +163,8 @@ describe('InputField', () => {
   describe('email suggestion', () => {
     it('suggests a correction when a misspelled email loses focus', async () => {
       const wrapper = mountEmailField();
+
+      await settle();
 
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 
@@ -161,6 +182,8 @@ describe('InputField', () => {
     it('emits the suggestion through v-model when clicked', async () => {
       const wrapper = mountEmailField({ modelValue: '' });
 
+      await settle();
+
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 
       await vi.waitFor(() => wrapper.get('[role="status"] button'));
@@ -177,6 +200,8 @@ describe('InputField', () => {
     it('applies the suggestion without v-model bound', async () => {
       const wrapper = mountEmailField();
 
+      await settle();
+
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 
       await vi.waitFor(() => wrapper.get('[role="status"] button'));
@@ -188,6 +213,8 @@ describe('InputField', () => {
 
     it('restores the description once the user types again', async () => {
       const wrapper = mountEmailField({ description: 'We never share it.' });
+
+      await settle();
 
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 
@@ -205,6 +232,8 @@ describe('InputField', () => {
     it('shows the error instead of the suggestion', async () => {
       const wrapper = mountEmailField({ error: 'Email is taken.' });
 
+      await settle();
+
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 
       await vi.waitFor(() => {
@@ -217,6 +246,8 @@ describe('InputField', () => {
     it('does not suggest anything for a correctly spelled email', async () => {
       const wrapper = mountEmailField();
 
+      await settle();
+
       await blurWithValue(wrapper, CORRECTED_EMAIL);
 
       await flushPromises();
@@ -226,6 +257,8 @@ describe('InputField', () => {
 
     it('does not suggest anything for non-email inputs', async () => {
       const wrapper = mountEmailField({ type: 'text' });
+
+      await settle();
 
       await blurWithValue(wrapper, MISSPELLED_EMAIL);
 

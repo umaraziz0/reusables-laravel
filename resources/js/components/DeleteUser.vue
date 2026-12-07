@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
+import { X } from '@lucide/vue';
 import { useTemplateRef } from 'vue';
 
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
@@ -9,11 +10,10 @@ import PasswordInput from '@/components/PasswordInput.vue';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogBackdrop,
   DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
-  DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
@@ -30,20 +30,26 @@ const passwordInput = useTemplateRef('passwordInput');
       description="Delete your account and all of its resources"
     />
     <div
-      class="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-4 dark:border-destructive/20 dark:bg-destructive/10"
+      class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10"
     >
-      <div class="relative space-y-0.5 text-destructive">
+      <div class="relative space-y-0.5 text-red-600 dark:text-red-100">
         <p class="font-medium">Warning</p>
         <p class="text-sm">
           Please proceed with caution, this cannot be undone.
         </p>
       </div>
       <Dialog>
-        <DialogTrigger as-child>
-          <Button variant="destructive" data-test="delete-user-button"
-            >Delete account</Button
-          >
+        <DialogTrigger>
+          <template #render="{ props }">
+            <Button
+              v-bind="props"
+              variant="destructive"
+              data-test="delete-user-button"
+              >Delete account</Button
+            >
+          </template>
         </DialogTrigger>
+        <DialogBackdrop />
         <DialogContent>
           <Form
             v-bind="ProfileController.destroy.form()"
@@ -55,7 +61,7 @@ const passwordInput = useTemplateRef('passwordInput');
             class="space-y-6"
             v-slot="{ errors, processing, reset, clearErrors }"
           >
-            <DialogHeader class="space-y-3">
+            <div class="flex flex-col gap-3 text-center sm:text-left">
               <DialogTitle
                 >Are you sure you want to delete your account?</DialogTitle
               >
@@ -64,7 +70,7 @@ const passwordInput = useTemplateRef('passwordInput');
                 also be permanently deleted. Please enter your password to
                 confirm you would like to permanently delete your account.
               </DialogDescription>
-            </DialogHeader>
+            </div>
 
             <div class="grid gap-2">
               <Label for="password" class="sr-only">Password</Label>
@@ -77,19 +83,22 @@ const passwordInput = useTemplateRef('passwordInput');
               <InputError :message="errors.password" />
             </div>
 
-            <DialogFooter class="gap-2">
-              <DialogClose as-child>
-                <Button
-                  variant="secondary"
-                  @click="
-                    () => {
-                      clearErrors();
-                      reset();
-                    }
-                  "
-                >
-                  Cancel
-                </Button>
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <DialogClose>
+                <template #render="{ props }">
+                  <Button
+                    v-bind="props"
+                    variant="secondary"
+                    @click="
+                      () => {
+                        clearErrors();
+                        reset();
+                      }
+                    "
+                  >
+                    Cancel
+                  </Button>
+                </template>
               </DialogClose>
 
               <Button
@@ -100,8 +109,15 @@ const passwordInput = useTemplateRef('passwordInput');
               >
                 Delete account
               </Button>
-            </DialogFooter>
+            </div>
           </Form>
+
+          <DialogClose
+            aria-label="Close"
+            class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden [&_svg]:size-4"
+          >
+            <X aria-hidden="true" />
+          </DialogClose>
         </DialogContent>
       </Dialog>
     </div>

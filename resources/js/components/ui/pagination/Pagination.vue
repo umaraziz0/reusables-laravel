@@ -1,26 +1,19 @@
 <script setup lang="ts">
-import type { PaginationRootEmits, PaginationRootProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { PaginationRoot, useForwardPropsEmits } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<PaginationRootProps & {
-  class?: HTMLAttributes["class"]
-}>()
-const emits = defineEmits<PaginationRootEmits>()
+import { Pagination } from '@ui-sdk/vue/pagination';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class")
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <PaginationRoot
-    v-slot="slotProps"
-    data-slot="pagination"
-    v-bind="forwarded"
+  <Pagination
+    aria-label="Pagination"
     :class="cn('mx-auto flex w-full justify-center', props.class)"
   >
-    <slot v-bind="slotProps" />
-  </PaginationRoot>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Pagination>
 </template>

@@ -4,7 +4,7 @@ import type { BreadcrumbItem } from '@/types';
 import AppContent from '@/components/AppContent.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppShell from '@/components/AppShell.vue';
-import { Toaster } from '@/components/ui/sonner';
+import { ToastRegion } from '@/components/ui/toast';
 
 type Props = {
   breadcrumbs?: Array<BreadcrumbItem>;
@@ -21,6 +21,6 @@ withDefaults(defineProps<Props>(), {
     <AppContent variant="header">
       <slot />
     </AppContent>
-    <Toaster />
+    <ToastRegion />
   </AppShell>
 </template>

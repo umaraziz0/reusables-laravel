@@ -1,21 +1,14 @@
 <script setup lang="ts">
-import type { NavigationMenuListProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { NavigationMenuList, useForwardProps } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<NavigationMenuListProps & { class?: HTMLAttributes["class"] }>()
+import { NavigationMenuList } from '@ui-sdk/vue/navigation-menu';
+import { cn } from 'cn';
 
-const delegatedProps = reactiveOmit(props, "class")
-
-const forwardedProps = useForwardProps(delegatedProps)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
   <NavigationMenuList
-    data-slot="navigation-menu-list"
-    v-bind="forwardedProps"
     :class="
       cn(
         'group flex flex-1 list-none items-center justify-center gap-1',
@@ -23,6 +16,8 @@ const forwardedProps = useForwardProps(delegatedProps)
       )
     "
   >
-    <slot />
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
   </NavigationMenuList>
 </template>

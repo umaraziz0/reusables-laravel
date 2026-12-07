@@ -19,12 +19,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { dashboard } from '@/routes';
 import { breadcrumbs, index as componentsIndex } from '@/routes/components';
@@ -71,27 +66,21 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
       Basic with Inertia links
     </h3>
     <p class="text-sm text-muted-foreground">
-      Wrap an Inertia <code>Link</code> in <code>BreadcrumbLink as-child</code>
-      so navigation stays client-side.
+      <code>BreadcrumbLink</code> renders an Inertia <code>Link</code>, so
+      navigation stays client-side.
     </p>
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="componentsIndex()">Components</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="componentsIndex()">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="formInputField()">Form</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="formInputField()">Form</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -106,25 +95,19 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="componentsIndex()">Components</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="componentsIndex()">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="formInputField()">Form</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="formInputField()">Form</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
@@ -143,29 +126,25 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink as-child>
-            <Link :href="dashboard()">Dashboard</Link>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <DropdownMenu>
-            <DropdownMenuTrigger
+          <Menu>
+            <MenuTrigger
               class="flex items-center gap-1 rounded-md hover:text-foreground"
               aria-label="Show hidden breadcrumbs"
             >
               <BreadcrumbEllipsis class="size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem
-                v-for="item in collapsedItems"
-                :key="item.title"
-                as-child
-              >
-                <Link :href="item.href">{{ item.title }}</Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </MenuTrigger>
+            <MenuContent align="start">
+              <MenuItem v-for="item in collapsedItems" :key="item.title">
+                <template #render="{ props }">
+                  <Link v-bind="props" :href="item.href">{{ item.title }}</Link>
+                </template>
+              </MenuItem>
+            </MenuContent>
+          </Menu>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

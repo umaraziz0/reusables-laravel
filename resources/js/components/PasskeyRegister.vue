@@ -105,9 +105,7 @@ const handleCancel = () => {
       <Button type="submit" :disabled="isLoading || !name.trim()">
         {{ isLoading ? 'Registering...' : 'Register passkey' }}
       </Button>
-      <Button type="button" variant="ghost" @click="handleCancel">
-        Cancel
-      </Button>
+      <Button variant="ghost" @click="handleCancel"> Cancel </Button>
     </div>
   </form>
 </template>

@@ -1,34 +1,34 @@
 <script setup lang="ts">
-import type { TooltipContentEmits, TooltipContentProps } from "reka-ui"
-import type { HTMLAttributes } from "vue"
-import { reactiveOmit } from "@vueuse/core"
-import { cn } from "cn"
-import { TooltipArrow, TooltipContent, TooltipPortal, useForwardPropsEmits } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-defineOptions({
-  inheritAttrs: false,
-})
+import { TooltipArrow, TooltipContent } from '@ui-sdk/vue/tooltip';
+import { cn } from 'cn';
 
-const props = withDefaults(defineProps<TooltipContentProps & { class?: HTMLAttributes["class"] }>(), {
-  sideOffset: 4,
-})
+const props = withDefaults(
+  defineProps<{ sideOffset?: number; class?: HTMLAttributes['class'] }>(),
+  {
+    sideOffset: 4,
+  },
+);
 
-const emits = defineEmits<TooltipContentEmits>()
-
-const delegatedProps = reactiveOmit(props, "class")
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+// The gap is measured from the arrow, which is 10px tall.
+const ARROW_SIZE = 10;
 </script>
 
 <template>
-  <TooltipPortal>
-    <TooltipContent
-      data-slot="tooltip-content"
-      v-bind="{ ...forwarded, ...$attrs }"
-      :class="cn('bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit rounded-md px-3 py-1.5 text-xs text-balance', props.class)"
-    >
-      <slot />
+  <TooltipContent
+    :side-offset="sideOffset + ARROW_SIZE"
+    :class="
+      cn(
+        'z-50 w-fit origin-(--transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95',
+        props.class,
+      )
+    "
+  >
+    <slot />
 
-      <TooltipArrow class="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]" />
-    </TooltipContent>
-  </TooltipPortal>
+    <TooltipArrow
+      class="z-50 size-2.5 rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-0 data-[side=bottom]:-translate-y-[calc(50%_-_2px)] data-[side=left]:right-0 data-[side=left]:translate-x-[calc(50%_-_2px)] data-[side=right]:left-0 data-[side=right]:-translate-x-[calc(50%_-_2px)] data-[side=top]:bottom-0 data-[side=top]:translate-y-[calc(50%_-_2px)]"
+    />
+  </TooltipContent>
 </template>

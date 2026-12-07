@@ -12,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -34,9 +33,8 @@ const props = defineProps<{
   name: string;
   label: string;
   /**
-   * Rendered as items unless the default slot supplies its own. Reka reserves
-   * an empty string for clearing, so leave the model undefined for "no
-   * selection" and use the placeholder instead.
+   * Rendered as items unless the default slot supplies its own. Leave the
+   * model undefined for "no selection", which shows the placeholder.
    */
   options?: Array<SelectFieldOption>;
   id?: string;
@@ -57,24 +55,15 @@ const props = defineProps<{
 // --- Computed -- //
 
 const selectId = computed(() => props.id ?? props.name);
-
-// --- Hooks --- //
-
-const { descriptionId, errorId, describedBy } = useFieldIds({
-  id: selectId,
-  description: () => props.description,
-  error: () => props.error,
-  ariaDescribedby: () => props.ariaDescribedby,
-});
 </script>
 
 <template>
   <Field
     :class="props.class"
-    :data-invalid="error ? true : undefined"
-    :data-disabled="disabled ? true : undefined"
+    :invalid="error ? true : undefined"
+    :disabled="disabled"
   >
-    <FieldLabel :for="selectId" :class="cn('gap-1', hideLabel && 'sr-only')">
+    <FieldLabel :class="cn('gap-1', hideLabel && 'sr-only')">
       {{ label }}
       <span v-if="required" aria-hidden="true" class="text-destructive">
         *
@@ -91,8 +80,8 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       <SelectTrigger
         :id="selectId"
         :class="cn('w-full', triggerClass)"
-        :aria-describedby="describedBy"
-        :aria-invalid="error ? 'true' : ariaInvalid"
+        :aria-describedby="ariaDescribedby"
+        :aria-invalid="ariaInvalid"
         v-bind="$attrs"
       >
         <SelectValue :placeholder="placeholder" />
@@ -112,11 +101,6 @@ const { descriptionId, errorId, describedBy } = useFieldIds({
       </SelectContent>
     </Select>
 
-    <FieldFeedback
-      :description="description"
-      :description-id="descriptionId"
-      :error="error"
-      :error-id="errorId"
-    />
+    <FieldFeedback :id="selectId" :description="description" :error="error" />
   </Field>
 </template>

@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import type { CollapsibleRootEmits, CollapsibleRootProps } from "reka-ui"
-import { CollapsibleRoot, useForwardPropsEmits } from "reka-ui"
+import type { HTMLAttributes } from 'vue';
 
-const props = defineProps<CollapsibleRootProps>()
-const emits = defineEmits<CollapsibleRootEmits>()
+import { Collapsible } from '@ui-sdk/vue/collapsible';
+import { cn } from 'cn';
 
-const forwarded = useForwardPropsEmits(props, emits)
+const props = defineProps<{ class?: HTMLAttributes['class'] }>();
 </script>
 
 <template>
-  <CollapsibleRoot
-    v-slot="slotProps"
-    data-slot="collapsible"
-    v-bind="forwarded"
+  <Collapsible
+    :class="
+      cn('overflow-hidden rounded-lg border border-border bg-card', props.class)
+    "
   >
-    <slot v-bind="slotProps" />
-  </CollapsibleRoot>
+    <template v-for="(_, name) in $slots" #[name]="slotProps">
+      <slot :name="name" v-bind="slotProps ?? {}" />
+    </template>
+  </Collapsible>
 </template>
