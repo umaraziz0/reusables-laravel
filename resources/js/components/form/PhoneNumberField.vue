@@ -18,7 +18,7 @@ import {
   ComboboxTrigger,
 } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { Input, InputGroup } from '@/components/ui/input';
+import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
 import { useFieldIds } from '@/composables/useFieldIds';
 import { useVirtualRows } from '@/composables/useVirtualRows';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
@@ -244,10 +244,7 @@ function onOpenChangeComplete(open: boolean): void {
       @highlight="revealRow"
     >
       <InputGroup ref="group" :class="cn('w-full', groupClass)">
-        <span
-          data-align="inline-start"
-          class="order-first flex items-center pl-1.5"
-        >
+        <InputGroupAddon align="inline-start">
           <ComboboxTrigger
             ref="trigger"
             :aria-label="triggerLabel"
@@ -266,7 +263,7 @@ function onOpenChangeComplete(open: boolean): void {
             <span class="tabular-nums">{{ selectedDialCode }}</span>
             <ChevronDown class="opacity-50" aria-hidden="true" />
           </ComboboxTrigger>
-        </span>
+        </InputGroupAddon>
 
         <Input
           :id="inputId"
