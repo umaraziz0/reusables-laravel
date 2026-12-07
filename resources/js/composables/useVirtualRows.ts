@@ -25,21 +25,31 @@ export function useVirtualRows(
   rowHeight: MaybeRefOrGetter<number>,
 ): UseVirtualRowsReturn {
   let scroller: Element | null = null;
+  let observer: ResizeObserver | undefined;
   const scrollTop = ref(0);
   const height = ref(0);
 
-  function measure(): void {
+  function onScroll(): void {
     scrollTop.value = scroller?.scrollTop ?? 0;
-
-    height.value = scroller?.clientHeight ?? 0;
   }
 
   function setScroller(
     element: Element | ComponentPublicInstance | null,
   ): void {
+    observer?.disconnect();
+
     scroller = element && !('$el' in element) ? element : null;
 
-    measure();
+    onScroll();
+
+    if (scroller) {
+      // The popup lays out after the scroller mounts, so its height arrives later.
+      observer ??= new ResizeObserver(() => {
+        height.value = scroller?.clientHeight ?? 0;
+      });
+
+      observer.observe(scroller);
+    }
   }
 
   function visibleRows<T>(items: ReadonlyArray<T>): Array<VirtualRow<T>> {
@@ -58,19 +68,21 @@ export function useVirtualRows(
 
   // Scrolls to a row that may not be rendered yet.
   function reveal(index: number): void {
-    if (!scroller || index < 0) {
+    const element = scroller;
+
+    if (!element || index < 0) {
       return;
     }
 
     const row = toValue(rowHeight);
     const top = index * row;
 
-    if (top < scroller.scrollTop) {
-      scroller.scrollTop = top;
-    } else if (top + row > scroller.scrollTop + scroller.clientHeight) {
-      scroller.scrollTop = top + row - scroller.clientHeight;
+    if (top < element.scrollTop) {
+      element.scrollTop = top;
+    } else if (top + row > element.scrollTop + element.clientHeight) {
+      element.scrollTop = top + row - element.clientHeight;
     }
   }
 
-  return { setScroller, onScroll: measure, visibleRows, reveal };
+  return { setScroller, onScroll, visibleRows, reveal };
 }
