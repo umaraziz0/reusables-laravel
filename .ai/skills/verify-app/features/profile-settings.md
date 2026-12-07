@@ -6,7 +6,7 @@ A signed-in user changes their name and email under Settings → Profile. Saving
 
 - `profile-update`: save a new name, and the toast confirms it.
 - `profile-email`: a new email is saved and marked unverified.
-- `profile-invalid`: an empty name or a taken email shows inline errors.
+- `profile-invalid`: a taken email shows an inline error. An empty name or email never reaches the server, because both fields are `required` and the browser blocks the submit.
 - `profile-delete`: delete the account after password confirmation, then land on `/`.
 
 ## How to get to it (user POV)
@@ -38,13 +38,14 @@ Preconditions:
   dump(\App\Models\User::query()->where("email", "test@example.com")->exists());
   ```
   The dump prints `false`.
-- **Taken email.** Type `superadmin@example.com` into `email` and press `Save`. An email error appears and the stored email is unchanged.
+- **Taken email.** Type `superadmin@example.com` into `email` and press `Save`. `The email has already been taken.` appears and the stored email is unchanged.
+- **Empty name.** Type `""` into `name`, press `Save`, then dump `document.querySelector("#name").validity.valueMissing`. It is `true`, and the stored name is unchanged.
 
 ## Gotchas
 
 - `type()` replaces the field's value, so you don't need to clear it first.
 - The success toast (ui-sdk Toast) disappears after a few seconds. Assert it right after `press`, and take its screenshot at the same point.
 - The section heading, the delete trigger and the dialog's confirm button all read `Delete account`. Click the `data-test` hooks, not the text.
-- Deleting requires a verified email, so run it in its own drive, never after an email change.
+- Deleting requires a verified email, so never run it after an email change in the same drive. After a name change it works.
 - Emails must be lowercase; an uppercase email fails validation.
-- Verified in the browser on 2026-12-06: `Save` shows `Profile updated.` and stores the name, a taken email is rejected, and delete removes the row and lands on `/`.
+- Verified in the browser on 2026-12-07: `/settings` redirects to the profile, `Save` shows `Profile updated.` and stores the name, a taken email is rejected, an empty name is blocked by the browser, a new email is stored unverified, and delete removes the row and lands on `/`.

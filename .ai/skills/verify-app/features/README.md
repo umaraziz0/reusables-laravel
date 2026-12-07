@@ -41,6 +41,7 @@ Keep implementation details out of the map.
 
 - [Sign in and out](./sign-in.md): log in, a failed login, the password toggle, remember me, forgot password, log out.
 - [Registration](./registration.md): create an account, validation errors, the email-verification notice.
+- [App navigation](./app-navigation.md): the app sidebar links, the user menu, the mobile drawer.
 - [Profile settings](./profile-settings.md): update name and email, validation, delete account.
 - [Security settings](./security.md): the password-confirmation gate, change password, two-factor authentication, passkeys.
 - [Appearance](./appearance.md): light, dark and system theme from settings and from the components header.

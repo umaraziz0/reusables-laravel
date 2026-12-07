@@ -1,15 +1,16 @@
 # Component previews
 
-Superadmins browse 18 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews (Form items in a collapsible group), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 30 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
 - `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 18 pages render with a heading that matches the breadcrumb and no JS errors:
-  - `alert`, `badges`, `breadcrumbs`, `buttons`, `collapsible`, `data-fetching`, `pagination`, `skeleton`, `table`;
+- `preview-pages`: these 30 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `separator`, `skeleton`, `spinner`, `table`, `toast`, `tooltip`;
   - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`.
 - `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
+- `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows and a tooltip appears on hover.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
 - `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
 - `preview-disabled`: with previews disabled, `/components/*` returns 404 for everyone.
@@ -35,7 +36,19 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 18 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and dump `[header crumb, h2]` with `document.querySelector("header [data-slot=breadcrumb-page]")` and `document.querySelector("h2")`. Each pair reads the same.
+- **Every page.** Loop over the 30 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
+- **Interactions.** Run:
+  ```php
+  visit("/components/accordion")->click("How long does shipping take?")->assertSee("Standard orders arrive in 3 to 5 business days.");
+  visit("/components/dialog")->click("Open dialog")->assertSee("Welcome")->screenshot(fullPage: false, filename: "previews-dialog-open");
+  visit("/components/drawer")->click("Right")->assertSee("Right drawer");
+  visit("/components/menu")->click("Actions")->assertSee("Duplicate");
+  visit("/components/navigation-menu")->click("Products")->assertSee("Analytics");
+  visit("/components/otp-input")->type("[aria-label=\"One-time code\"]", "123456")->assertSee("Value: 123456");
+  visit("/components/toast")->click("Success")->assertSee("Changes saved");
+  visit("/components/tooltip")->hover("button:has-text(\"Top\")")->assertSee("Opens on the top");
+  ```
+  The static pages need no action: `avatar` shows `JD`, `card` shows `Project overview`, `separator` shows `Account settings` and `spinner` shows `Saving…`.
 - **Data fetching.** Run:
   ```php
   $d = visit("/components/data-fetching")->assertSee("Showing 1–10 of")->assertNoJavaScriptErrors();
@@ -45,7 +58,7 @@ Preconditions:
   $d->click("Server error")->assertSee("Users could not be retrieved (status 500)");
   ```
   The drive prelude seeds 27 users, so page 1 reads `Showing 1–10 of 27`.
-- **Form group.** Run `$page->click("Form")->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
+- **Form group.** Run `$page->click("Form")->wait(1)->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
 - **Mobile header.** Run:
   ```php
   $m = visit("/components/form/phone-number-field")->resize(390, 844);
@@ -58,10 +71,10 @@ Preconditions:
 
 ## Gotchas
 
-- The `Form` sidebar group starts collapsed on non-Form pages, so `assertSee("Input Field")` fails there. On `/components/form/*` pages it starts open. Its open state is `data-open` on the `collapsible-trigger`.
+- The `Form` sidebar group starts collapsed on non-Form pages, so `assertSee("Input Field")` fails there. On `/components/form/*` pages it starts open. Its open state is `data-open` on the `collapsible-trigger`. Opening and closing animate the panel's height, so `->wait(1)` before reading its layout.
 - `[data-slot=sidebar]` exists only on desktop. At 390 px the sidebar is not in the DOM until opened.
 - At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
 - The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
 - The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
 - A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
-- Verified on 2026-12-06: navigation with the layout kept, all 18 pages, data fetching, the Form group, the mobile header, access for guest and user, and disabled previews.
+- Verified on 2026-12-07: navigation with the layout kept, all 30 pages, the interactions above, data fetching, the Form group, the mobile header, access for guest and user, and disabled previews.

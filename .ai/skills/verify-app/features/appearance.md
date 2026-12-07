@@ -38,3 +38,4 @@ Preconditions:
 
 - Each button also sets an `appearance` cookie, but the theme still does not carry over between `visit()` calls (reconfirmed 2026-12-01). Click the tab on each page you check.
 - `System` follows the headless browser's colour scheme, which is light.
+- Verified on 2026-12-07: Dark, System and Light in settings, with the stored value and the cookie; Dark from the components header; and the compact tabs at 390 px and 1440 px.

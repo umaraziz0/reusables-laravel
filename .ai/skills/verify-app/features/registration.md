@@ -30,7 +30,8 @@ Preconditions:
   The dump shows `verified => null`, and the verification notification was sent.
 - **Weak password.** Register with `password` and `password` as the confirmation. The page stays on `/register` and shows the password error.
 - **Taken email.** Register with `test@example.com`. The page stays on `/register` with an email error.
-- **Form and links, no submission.** Run `visit("/")->click("Register")->assertPathIs("/register")->assertSee("Create account");` and `visit("/login")->click("Sign up")->assertPathIs("/register");`, then dump the `id|name` of each `form input`. Verified on 2026-12-06, along with the taken-email error and a full registration to `/email/verify`.
+- **Resend the verification email.** After the register step, on the same page, run `$page->press("Resend verification email")->assertSee("A new verification link has been sent");`. With `Notification::fake()` still active, `Notification::assertSentToTimes($user, \Illuminate\Auth\Notifications\VerifyEmail::class, 2)` passes.
+- **Form and links, no submission.** Run `visit("/")->click("Register")->assertPathIs("/register")->assertSee("Create account");` and `visit("/login")->click("Sign up")->assertPathIs("/register");`, then dump the `id|name` of each `form input`. Verified on 2026-12-07, along with the taken-email and weak-password errors, a full registration to `/email/verify`, and the resend.
 
 ## Gotchas
 

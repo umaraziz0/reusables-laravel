@@ -5,7 +5,7 @@ description: Drive this project's web app (Laravel + Inertia + Vue) in a real he
 
 # Verify the app
 
-The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard, settings (profile, security, appearance), and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
+The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard and app sidebar, settings (profile, security, appearance), and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
 
 Paths below are relative to the repo root. `$S` is `.ai/skills/verify-app/scripts`.
 
@@ -70,8 +70,9 @@ Browser API, verified in this repo:
 Stable handles:
 
 - **Form fields:** `id`/`name` attributes (`email`, `password`, `name`, `password_confirmation`).
-- **Test hooks:** `data-test` attributes: `login-button`, `register-user-button`, `update-profile-button`, `update-password-button`, `delete-user-button`, `confirm-delete-user-button`, `sidebar-menu-button`, `logout-button`.
+- **Test hooks:** `data-test` attributes: `login-button`, `register-user-button`, `update-profile-button`, `update-password-button`, `delete-user-button`, `confirm-delete-user-button`, `confirm-password-button`, `sidebar-menu-button`, `logout-button`.
 - **Slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar` (desktop only).
+- **Sidebar:** `[data-sidebar="trigger"]` opens the sidebar. On mobile the open drawer is `[data-mobile="true"]`.
 - **Component state:** ui-sdk components expose state as `data-open`, `data-checked`, `data-disabled` and ARIA attributes such as `aria-checked`, not `data-state`.
 - **Routes:** `php artisan route:list --except-vendor` lists app routes. Fortify adds `/login`, `/register`, `/forgot-password` and `/email/verify`.
 
