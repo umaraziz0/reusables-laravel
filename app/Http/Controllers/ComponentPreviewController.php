@@ -179,4 +179,14 @@ class ComponentPreviewController extends Controller
     {
         return Inertia::render('components/Form/SwitchField');
     }
+
+    public function formDatePickerField(): Response
+    {
+        return Inertia::render('components/Form/DatePickerField');
+    }
+
+    public function formDateRangePickerField(): Response
+    {
+        return Inertia::render('components/Form/DateRangePickerField');
+    }
 }

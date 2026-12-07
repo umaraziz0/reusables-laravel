@@ -4,6 +4,8 @@ import type { NavItem } from '@/types';
 import {
   AlertCircle,
   AppWindow,
+  CalendarDays,
+  CalendarRange,
   ChevronDown,
   ChevronsRight,
   ChevronsUpDown,
@@ -43,6 +45,8 @@ import {
 
 import {
   formCheckboxField,
+  formDatePickerField,
+  formDateRangePickerField,
   formInputField,
   formInputGroupField,
   formPhoneNumberField,
@@ -196,6 +200,16 @@ const componentNavItems: Array<NavItem> = [
         title: 'Switch Field',
         href: formSwitchField(),
         icon: ToggleRight,
+      },
+      {
+        title: 'Date Picker Field',
+        href: formDatePickerField(),
+        icon: CalendarDays,
+      },
+      {
+        title: 'Date Range Picker Field',
+        href: formDateRangePickerField(),
+        icon: CalendarRange,
       },
     ],
   },
