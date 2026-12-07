@@ -11,7 +11,7 @@ const props = defineProps<{ class?: HTMLAttributes['class'] }>();
   <DialogBackdrop
     :class="
       cn(
-        'fixed inset-0 z-50 m-0 bg-black/80 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards',
+        'fixed inset-0 z-50 m-0 bg-black/80 duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-open:animate-in data-open:fade-in-0',
         props.class,
       )
     "

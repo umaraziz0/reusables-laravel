@@ -25,7 +25,7 @@ const props = withDefaults(
     :class="
       cn(
         buttonVariants({ variant: 'ghost', size }),
-        'data-current:border data-current:bg-background data-current:shadow-xs dark:data-current:border-input dark:data-current:bg-input/30 data-disabled:pointer-events-none data-disabled:opacity-50',
+        'data-current:border data-current:bg-background data-current:shadow-xs data-disabled:pointer-events-none data-disabled:opacity-50 dark:data-current:border-input dark:data-current:bg-input/30',
         props.class,
       )
     "

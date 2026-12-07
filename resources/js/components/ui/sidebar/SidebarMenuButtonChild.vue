@@ -47,7 +47,7 @@ const rendered = computed(() =>
     'data-slot': 'sidebar-menu-button',
     'data-sidebar': 'menu-button',
     'data-size': size,
-    'data-active': isActive,
+    'data-active': isActive || undefined,
     class: cn(sidebarMenuButtonVariants({ variant, size }), className),
   }),
 );
