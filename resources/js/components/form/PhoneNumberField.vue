@@ -21,14 +21,10 @@ import FieldFeedback from './FieldFeedback.vue';
 
 defineOptions({ inheritAttrs: false });
 
-/**
- * The national number, without the dial code.
- */
+// The national number, without the dial code.
 const model = defineModel<string>();
 
-/**
- * The selected dial code, e.g. `+62`.
- */
+// The selected dial code, e.g. `+62`.
 const dialCode = defineModel<string>('dialCode');
 
 const props = withDefaults(
@@ -80,10 +76,8 @@ type CountryItem = {
 
 const group = ref<ComponentPublicInstance | null>(null);
 
-/**
- * The country the user picked. Several countries share a dial code, so this
- * keeps the flag the user chose while the dial code still matches.
- */
+// The country the user picked. Several countries share a dial code, so this
+// keeps the flag the user chose while the dial code still matches.
 const pickedCountryCode = ref<string>();
 
 // --- Computed -- //
@@ -98,10 +92,6 @@ const countriesByCode = computed(
   () => new Map(props.countries.map((country) => [country.code, country])),
 );
 
-/**
- * Without v-model:dial-code, defineModel keeps the selection locally and the
- * field falls back to defaultDialCode.
- */
 const selectedDialCode = computed(
   () => dialCode.value ?? props.defaultDialCode,
 );
@@ -125,10 +115,6 @@ const selectedCountry = computed(() => {
   );
 });
 
-/**
- * Picking a country stores it so the flag stays put, and emits only its dial
- * code.
- */
 const selectedCountryCode = computed({
   get: () => selectedCountry.value?.code,
   set: (code) => {
@@ -150,10 +136,8 @@ const triggerLabel = computed(() =>
     : 'Country code',
 );
 
-/**
- * Countries as list data, keyed by ISO code because dial codes are not
- * unique. The keywords let "id", "62" and "+62" all find Indonesia.
- */
+// Countries as list data, keyed by ISO code because dial codes are not unique.
+// The keywords let "id", "62" and "+62" all find Indonesia.
 const countryItems = computed<Array<CountryItem>>(() =>
   props.countries.map((country) => ({
     value: country.code,
