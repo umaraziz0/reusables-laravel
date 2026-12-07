@@ -41,8 +41,7 @@ import {
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
-import { toUrl } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard, home } from '@/routes';
 
 type Props = {
   breadcrumbs?: Array<BreadcrumbItem>;
@@ -70,12 +69,12 @@ const mainNavItems: Array<NavItem> = [
 const rightNavItems: Array<NavItem> = [
   {
     title: 'Repository',
-    href: 'https://github.com/laravel/vue-starter-kit',
+    href: home(),
     icon: Folder,
   },
   {
     title: 'Documentation',
-    href: 'https://laravel.com/docs/starter-kits#vue',
+    href: home(),
     icon: BookOpen,
   },
 ];
@@ -128,13 +127,10 @@ const rightNavItems: Array<NavItem> = [
                   </Link>
                 </nav>
                 <div class="flex flex-col space-y-4">
-                  <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
-                  <a
+                  <Link
                     v-for="item in rightNavItems"
                     :key="item.title"
-                    :href="toUrl(item.href)"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    :href="item.href"
                     class="flex items-center space-x-2 text-sm font-medium"
                   >
                     <component
@@ -143,8 +139,7 @@ const rightNavItems: Array<NavItem> = [
                       class="h-5 w-5"
                     />
                     <span>{{ item.title }}</span>
-                  </a>
-                  <!-- oxlint-enable vue/no-unsafe-url -->
+                  </Link>
                 </div>
               </div>
               <DrawerClose
@@ -209,12 +204,9 @@ const rightNavItems: Array<NavItem> = [
                 <Tooltip>
                   <TooltipTrigger>
                     <template #render="{ props: triggerProps }">
-                      <!-- oxlint-disable vue/no-unsafe-url -- `rightNavItems` are hard-coded links, not user input. -->
-                      <a
+                      <Link
                         v-bind="triggerProps"
-                        :href="toUrl(item.href)"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        :href="item.href"
                         :class="
                           cn(
                             buttonVariants({ variant: 'ghost', size: 'icon' }),
@@ -227,8 +219,7 @@ const rightNavItems: Array<NavItem> = [
                           :is="item.icon"
                           class="size-5 opacity-80 group-hover:opacity-100"
                         />
-                      </a>
-                      <!-- oxlint-enable vue/no-unsafe-url -->
+                      </Link>
                     </template>
                   </TooltipTrigger>
                   <TooltipContent>
