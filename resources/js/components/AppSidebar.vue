@@ -16,7 +16,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, home } from '@/routes';
 
 const mainNavItems: Array<NavItem> = [
   {
@@ -29,12 +29,12 @@ const mainNavItems: Array<NavItem> = [
 const footerNavItems: Array<NavItem> = [
   {
     title: 'Repository',
-    href: 'https://github.com/laravel/vue-starter-kit',
+    href: home(),
     icon: FolderGit2,
   },
   {
     title: 'Documentation',
-    href: 'https://laravel.com/docs/starter-kits#vue',
+    href: home(),
     icon: BookOpen,
   },
 ];
