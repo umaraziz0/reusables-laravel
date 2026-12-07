@@ -1,26 +1,21 @@
 <script setup lang="ts">
 import type { SelectFieldOption } from './SelectField.vue';
-import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
+import type { HTMLAttributes } from 'vue';
 
-import { Check, ChevronsUpDown } from '@lucide/vue';
+import { ChevronsUpDown } from '@lucide/vue';
 import { cn } from 'cn';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 
 import {
   Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
 } from '@/components/ui/combobox';
 import { Field } from '@/components/ui/field';
+import { useComboboxPopup } from '@/composables/useComboboxPopup';
 import { useFieldIds } from '@/composables/useFieldIds';
-import { useVirtualRows } from '@/composables/useVirtualRows';
 
+import ComboboxSearchPopup from './ComboboxSearchPopup.vue';
 import FieldFeedback from './FieldFeedback.vue';
 
 // --- Props --- //
@@ -61,27 +56,14 @@ const props = withDefaults(
   },
 );
 
-/** Height of the scrolling list, which `max-h-72` sets in the template. */
-const LIST_HEIGHT = 288;
-
-// --- Refs --- //
-
-const query = ref('');
-const trigger = ref<ComponentPublicInstance | null>(null);
-
 // --- Computed -- //
 
 const triggerId = computed(() => props.id ?? props.name);
 
-const triggerElement = computed(
-  () => (trigger.value?.$el ?? null) as HTMLElement | null,
-);
-
 // --- Hooks --- //
 
-const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
-  rowHeight: () => props.itemHeight,
-  viewportHeight: LIST_HEIGHT,
+const { query, trigger, triggerElement, rows, listeners } = useComboboxPopup({
+  itemHeight: () => props.itemHeight,
 });
 
 const { describedBy } = useFieldIds({
@@ -90,26 +72,6 @@ const { describedBy } = useFieldIds({
   error: () => props.error,
   ariaDescribedby: () => props.ariaDescribedby,
 });
-
-// --- Methods --- //
-
-function onOpenChange(open: boolean): void {
-  if (open) {
-    query.value = '';
-
-    reset();
-  }
-}
-
-function revealRow(_value: unknown, { index }: { index: number }): void {
-  reveal(index);
-}
-
-function onOpenChangeComplete(open: boolean): void {
-  if (!open) {
-    triggerElement.value?.focus();
-  }
-}
 </script>
 
 <template>
@@ -145,9 +107,7 @@ function onOpenChangeComplete(open: boolean): void {
       :required="required"
       :disabled="disabled"
       :default-value="defaultValue"
-      @open-change="onOpenChange"
-      @open-change-complete="onOpenChangeComplete"
-      @highlight="revealRow"
+      v-on="listeners"
     >
       <ComboboxTrigger
         :id="triggerId"
@@ -171,53 +131,18 @@ function onOpenChangeComplete(open: boolean): void {
         <ChevronsUpDown class="size-4 shrink-0 opacity-50" aria-hidden="true" />
       </ComboboxTrigger>
 
-      <ComboboxContent :anchor="triggerElement" align="start">
-        <ComboboxInput
-          autofocus
-          :placeholder="searchPlaceholder"
-          :aria-label="label"
-          :aria-describedby="describedBy"
-        />
-
-        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
-
-        <div
-          ref="scroller"
-          class="max-h-72 overflow-y-auto p-1"
-          @scroll="onScroll"
-        >
-          <ComboboxList
-            v-slot="{ state }"
-            class="max-h-none overflow-visible p-0"
-          >
-            <div
-              class="relative"
-              :style="{ height: `${state.items.length * itemHeight}px` }"
-            >
-              <ComboboxItem
-                v-for="{ item: option, index } in visibleRows(
-                  state.items as Array<SelectFieldOption>,
-                )"
-                :key="option.value"
-                :value="option.value"
-                :label="option.label"
-                :disabled="option.disabled"
-                :index="index"
-                class="absolute inset-x-0"
-                :style="{
-                  top: `${index * itemHeight}px`,
-                  height: `${itemHeight}px`,
-                }"
-              >
-                <span class="truncate">{{ option.label }}</span>
-                <ComboboxItemIndicator>
-                  <Check />
-                </ComboboxItemIndicator>
-              </ComboboxItem>
-            </div>
-          </ComboboxList>
-        </div>
-      </ComboboxContent>
+      <ComboboxSearchPopup
+        v-slot="{ item }"
+        :anchor="triggerElement"
+        :rows="rows"
+        :item-height="itemHeight"
+        :search-label="label"
+        :search-placeholder="searchPlaceholder"
+        :search-describedby="describedBy"
+        :empty-text="emptyText"
+      >
+        <span class="truncate">{{ item.label }}</span>
+      </ComboboxSearchPopup>
     </Combobox>
 
     <FieldFeedback :id="triggerId" :description="description" :error="error" />

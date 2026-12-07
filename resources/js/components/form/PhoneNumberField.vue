@@ -2,27 +2,19 @@
 import type { Country } from '@/lib/countries';
 import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
-import { Check, ChevronDown } from '@lucide/vue';
+import { ChevronDown } from '@lucide/vue';
 import { cn } from 'cn';
 import { computed, ref } from 'vue';
 
 import { buttonVariants } from '@/components/ui/button';
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxList,
-  ComboboxTrigger,
-} from '@/components/ui/combobox';
+import { Combobox, ComboboxTrigger } from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
+import { useComboboxPopup } from '@/composables/useComboboxPopup';
 import { useFieldIds } from '@/composables/useFieldIds';
-import { useVirtualRows } from '@/composables/useVirtualRows';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
 
+import ComboboxSearchPopup from './ComboboxSearchPopup.vue';
 import FieldFeedback from './FieldFeedback.vue';
 
 // --- Props --- //
@@ -82,17 +74,11 @@ type CountryItem = {
   value: string;
   label: string;
   keywords: Array<string>;
-  country: Country;
 };
-
-/** Height of the scrolling list, which `max-h-72` sets in the template. */
-const LIST_HEIGHT = 288;
 
 // --- Refs --- //
 
-const query = ref('');
 const group = ref<ComponentPublicInstance | null>(null);
-const trigger = ref<ComponentPublicInstance | null>(null);
 
 /**
  * The country the user picked. Several countries share a dial code, so this
@@ -173,23 +159,21 @@ const countryItems = computed<Array<CountryItem>>(() =>
     value: country.code,
     label: country.name,
     keywords: [country.code, country.dialCode],
-    country,
   })),
 );
+
+function countryOf(item: { value: string | number }): Country {
+  return countriesByCode.value.get(String(item.value)) as Country;
+}
 
 const groupElement = computed(
   () => (group.value?.$el ?? null) as HTMLElement | null,
 );
 
-const triggerElement = computed(
-  () => (trigger.value?.$el ?? null) as HTMLElement | null,
-);
-
 // --- Hooks --- //
 
-const { scroller, visibleRows, onScroll, reveal, reset } = useVirtualRows({
-  rowHeight: () => props.itemHeight,
-  viewportHeight: LIST_HEIGHT,
+const { query, trigger, rows, listeners } = useComboboxPopup({
+  itemHeight: () => props.itemHeight,
 });
 
 const { describedBy } = useFieldIds({
@@ -198,26 +182,6 @@ const { describedBy } = useFieldIds({
   error: () => props.error,
   ariaDescribedby: () => props.ariaDescribedby,
 });
-
-// --- Methods --- //
-
-function revealRow(_value: unknown, { index }: { index: number }): void {
-  reveal(index);
-}
-
-function onOpenChange(open: boolean): void {
-  if (open) {
-    query.value = '';
-
-    reset();
-  }
-}
-
-function onOpenChangeComplete(open: boolean): void {
-  if (!open) {
-    triggerElement.value?.focus();
-  }
-}
 </script>
 
 <template>
@@ -239,9 +203,7 @@ function onOpenChangeComplete(open: boolean): void {
       auto-highlight="always"
       :items="countryItems"
       :disabled="disabled"
-      @open-change="onOpenChange"
-      @open-change-complete="onOpenChangeComplete"
-      @highlight="revealRow"
+      v-on="listeners"
     >
       <InputGroup ref="group" :class="cn('w-full', groupClass)">
         <InputGroupAddon align="inline-start">
@@ -282,55 +244,21 @@ function onOpenChangeComplete(open: boolean): void {
         />
       </InputGroup>
 
-      <ComboboxContent :anchor="groupElement" align="start">
-        <ComboboxInput
-          autofocus
-          :placeholder="searchPlaceholder"
-          :aria-label="`${label} country code`"
-        />
-
-        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
-
-        <div
-          ref="scroller"
-          class="max-h-72 overflow-y-auto p-1"
-          @scroll="onScroll"
-        >
-          <ComboboxList
-            v-slot="{ state }"
-            class="max-h-none overflow-visible p-0"
-          >
-            <div
-              class="relative"
-              :style="{ height: `${state.items.length * itemHeight}px` }"
-            >
-              <ComboboxItem
-                v-for="{ item, index } in visibleRows(
-                  state.items as Array<CountryItem>,
-                )"
-                :key="item.value"
-                :value="item.value"
-                :label="item.label"
-                :index="index"
-                class="absolute inset-x-0"
-                :style="{
-                  top: `${index * itemHeight}px`,
-                  height: `${itemHeight}px`,
-                }"
-              >
-                <span aria-hidden="true">{{ item.country.flag }}</span>
-                <span class="flex-1 truncate">{{ item.country.name }}</span>
-                <span class="text-muted-foreground tabular-nums">
-                  {{ item.country.dialCode }}
-                </span>
-                <ComboboxItemIndicator>
-                  <Check />
-                </ComboboxItemIndicator>
-              </ComboboxItem>
-            </div>
-          </ComboboxList>
-        </div>
-      </ComboboxContent>
+      <ComboboxSearchPopup
+        v-slot="{ item }"
+        :anchor="groupElement"
+        :rows="rows"
+        :item-height="itemHeight"
+        :search-label="`${label} country code`"
+        :search-placeholder="searchPlaceholder"
+        :empty-text="emptyText"
+      >
+        <span aria-hidden="true">{{ countryOf(item).flag }}</span>
+        <span class="flex-1 truncate">{{ item.label }}</span>
+        <span class="text-muted-foreground tabular-nums">
+          {{ countryOf(item).dialCode }}
+        </span>
+      </ComboboxSearchPopup>
     </Combobox>
 
     <input

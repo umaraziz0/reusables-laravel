@@ -1,4 +1,4 @@
-import type { MaybeRefOrGetter, Ref } from 'vue';
+import type { ComponentPublicInstance, MaybeRefOrGetter } from 'vue';
 
 import { ref, toValue } from 'vue';
 
@@ -18,7 +18,8 @@ export type VirtualRow<T> = {
 };
 
 export type UseVirtualRowsReturn = {
-  scroller: Ref<HTMLElement | null>;
+  // Pass to the scroller's function ref, `:ref="setScroller"`.
+  setScroller: (element: Element | ComponentPublicInstance | null) => void;
   visibleRows: <T>(items: ReadonlyArray<T>) => Array<VirtualRow<T>>;
   onScroll: () => void;
   reveal: (index: number) => void;
@@ -33,7 +34,7 @@ export function useVirtualRows(
   options: UseVirtualRowsOptions,
 ): UseVirtualRowsReturn {
   const overscan = options.overscan ?? 4;
-  const scroller = ref<HTMLElement | null>(null);
+  const scroller = ref<Element | null>(null);
   const scrollTop = ref(0);
 
   function visibleRows<T>(items: ReadonlyArray<T>): Array<VirtualRow<T>> {
@@ -83,5 +84,11 @@ export function useVirtualRows(
     scrollTop.value = 0;
   }
 
-  return { scroller, visibleRows, onScroll, reveal, reset };
+  function setScroller(
+    element: Element | ComponentPublicInstance | null,
+  ): void {
+    scroller.value = element && !('$el' in element) ? element : null;
+  }
+
+  return { setScroller, visibleRows, onScroll, reveal, reset };
 }
