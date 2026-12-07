@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { ChevronDown } from '@lucide/vue';
+
+import Heading from '@/components/Heading.vue';
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
-} from '@ui-sdk/vue/collapsible';
-
-import Heading from '@/components/Heading.vue';
+} from '@/components/ui/collapsible';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { collapsible } from '@/routes/components';
 
@@ -36,45 +35,25 @@ defineOptions({
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Default (closed)</h3>
-    <Collapsible
-      class="w-full max-w-md overflow-hidden rounded-lg border border-border bg-card"
-    >
-      <CollapsibleTrigger
-        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
-      >
+    <Collapsible class="w-full max-w-md">
+      <CollapsibleTrigger>
         <span>What is a collapsible?</span>
-        <ChevronDown class="size-4 shrink-0 transition-transform" />
       </CollapsibleTrigger>
       <CollapsiblePanel>
-        <div
-          class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
-        >
-          A collapsible lets you show or hide content with a single click. It
-          provides an accessible way to expand and collapse sections
-          dynamically.
-        </div>
+        A collapsible lets you show or hide content with a single click. It
+        provides an accessible way to expand and collapse sections dynamically.
       </CollapsiblePanel>
     </Collapsible>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Default open</h3>
-    <Collapsible
-      default-open
-      class="w-full max-w-md overflow-hidden rounded-lg border border-border bg-card"
-    >
-      <CollapsibleTrigger
-        class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
-      >
+    <Collapsible default-open class="w-full max-w-md">
+      <CollapsibleTrigger>
         <span>Click to collapse</span>
-        <ChevronDown class="size-4 shrink-0 transition-transform" />
       </CollapsibleTrigger>
       <CollapsiblePanel>
-        <div
-          class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
-        >
-          This content is visible by default. Click the trigger to hide it.
-        </div>
+        This content is visible by default. Click the trigger to hide it.
       </CollapsiblePanel>
     </Collapsible>
   </section>
@@ -103,20 +82,12 @@ defineOptions({
           },
         ]"
         :key="item.question"
-        class="overflow-hidden rounded-lg border border-border bg-card"
       >
-        <CollapsibleTrigger
-          class="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium hover:bg-accent hover:text-accent-foreground [&[data-open]>svg]:rotate-180"
-        >
+        <CollapsibleTrigger>
           <span>{{ item.question }}</span>
-          <ChevronDown class="size-4 shrink-0 transition-transform" />
         </CollapsibleTrigger>
         <CollapsiblePanel>
-          <div
-            class="border-t border-border px-4 py-3 text-sm text-muted-foreground"
-          >
-            {{ item.answer }}
-          </div>
+          {{ item.answer }}
         </CollapsiblePanel>
       </Collapsible>
     </div>
