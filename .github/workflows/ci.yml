@@ -205,6 +205,9 @@ jobs:
       - name: Build Frontend Assets (browser tests)
         run: pnpm run build
 
+      - name: Check bundle budgets
+        run: pnpm run bundle:check
+
       # The runner image already ships Chrome's system libraries, so skip
       # `--with-deps`: its apt font downloads took up to 9 minutes on slow mirrors.
       # Browser tests run headless, so the headless shell is all they need.

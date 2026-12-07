@@ -8,6 +8,7 @@
     "commitlint": "commitlint",
     "build": "vp build && vp build --ssr",
     "build:ssr": "vp build --ssr",
+    "bundle:check": "vpx .github/scripts/check-bundle-budget.ts",
     "preview": "vp preview",
     "dev": "vp dev",
     "check": "vp fmt --check && effect-tsgo vp exec vize-vp-task lint",
