@@ -1,4 +1,4 @@
-export { default as Accordion } from './Accordion.vue';
+export { Accordion } from '@ui-sdk/vue/accordion';
 
 export { default as AccordionHeader } from './AccordionHeader.vue';
 
