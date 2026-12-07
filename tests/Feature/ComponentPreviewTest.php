@@ -13,6 +13,40 @@ beforeEach(function (): void {
     );
 });
 
+dataset('component preview routes', [
+    'accordion'                => 'components.accordion',
+    'alert'                    => 'components.alert',
+    'avatar'                   => 'components.avatar',
+    'badges'                   => 'components.badges',
+    'breadcrumbs'              => 'components.breadcrumbs',
+    'buttons'                  => 'components.buttons',
+    'card'                     => 'components.card',
+    'collapsible'              => 'components.collapsible',
+    'data fetching'            => 'components.data-fetching',
+    'data fetching users'      => 'components.data-fetching.users',
+    'dialog'                   => 'components.dialog',
+    'drawer'                   => 'components.drawer',
+    'menu'                     => 'components.menu',
+    'navigation menu'          => 'components.navigation-menu',
+    'otp input'                => 'components.otp-input',
+    'pagination'               => 'components.pagination',
+    'separator'                => 'components.separator',
+    'skeleton'                 => 'components.skeleton',
+    'spinner'                  => 'components.spinner',
+    'table'                    => 'components.table',
+    'toast'                    => 'components.toast',
+    'tooltip'                  => 'components.tooltip',
+    'form input field'         => 'components.form.input-field',
+    'form input group field'   => 'components.form.input-group-field',
+    'form phone number field'  => 'components.form.phone-number-field',
+    'form select field'        => 'components.form.select-field',
+    'form search select field' => 'components.form.search-select-field',
+    'form textarea field'      => 'components.form.textarea-field',
+    'form checkbox field'      => 'components.form.checkbox-field',
+    'form radio field'         => 'components.form.radio-field',
+    'form switch field'        => 'components.form.switch-field',
+]);
+
 test('component preview index requires authentication', function (): void {
     $response = $this->get(route('components.index'));
 
@@ -40,27 +74,7 @@ test('component preview pages require authentication', function (string $routeNa
     $response = $this->get(route($routeName));
 
     $response->assertRedirect(route('login', absolute: false));
-})->with([
-    'alert'                    => 'components.alert',
-    'badges'                   => 'components.badges',
-    'breadcrumbs'              => 'components.breadcrumbs',
-    'buttons'                  => 'components.buttons',
-    'collapsible'              => 'components.collapsible',
-    'data fetching'            => 'components.data-fetching',
-    'data fetching users'      => 'components.data-fetching.users',
-    'pagination'               => 'components.pagination',
-    'skeleton'                 => 'components.skeleton',
-    'table'                    => 'components.table',
-    'form input field'         => 'components.form.input-field',
-    'form input group field'   => 'components.form.input-group-field',
-    'form phone number field'  => 'components.form.phone-number-field',
-    'form select field'        => 'components.form.select-field',
-    'form search select field' => 'components.form.search-select-field',
-    'form textarea field'      => 'components.form.textarea-field',
-    'form checkbox field'      => 'components.form.checkbox-field',
-    'form radio field'         => 'components.form.radio-field',
-    'form switch field'        => 'components.form.switch-field',
-]);
+})->with('component preview routes');
 
 test('component preview pages require superadmin role', function (string $routeName): void {
     $user = User::factory()->create();
@@ -68,27 +82,7 @@ test('component preview pages require superadmin role', function (string $routeN
     $response = $this->actingAs($user)->get(route($routeName));
 
     $response->assertForbidden();
-})->with([
-    'alert'                    => 'components.alert',
-    'badges'                   => 'components.badges',
-    'breadcrumbs'              => 'components.breadcrumbs',
-    'buttons'                  => 'components.buttons',
-    'collapsible'              => 'components.collapsible',
-    'data fetching'            => 'components.data-fetching',
-    'data fetching users'      => 'components.data-fetching.users',
-    'pagination'               => 'components.pagination',
-    'skeleton'                 => 'components.skeleton',
-    'table'                    => 'components.table',
-    'form input field'         => 'components.form.input-field',
-    'form input group field'   => 'components.form.input-group-field',
-    'form phone number field'  => 'components.form.phone-number-field',
-    'form select field'        => 'components.form.select-field',
-    'form search select field' => 'components.form.search-select-field',
-    'form textarea field'      => 'components.form.textarea-field',
-    'form checkbox field'      => 'components.form.checkbox-field',
-    'form radio field'         => 'components.form.radio-field',
-    'form switch field'        => 'components.form.switch-field',
-]);
+})->with('component preview routes');
 
 test('superadmin can view component preview pages', function (string $routeName): void {
     $user = User::factory()->create();
@@ -97,27 +91,7 @@ test('superadmin can view component preview pages', function (string $routeName)
     $response = $this->actingAs($user)->get(route($routeName));
 
     $response->assertSuccessful();
-})->with([
-    'alert'                    => 'components.alert',
-    'badges'                   => 'components.badges',
-    'breadcrumbs'              => 'components.breadcrumbs',
-    'buttons'                  => 'components.buttons',
-    'collapsible'              => 'components.collapsible',
-    'data fetching'            => 'components.data-fetching',
-    'data fetching users'      => 'components.data-fetching.users',
-    'pagination'               => 'components.pagination',
-    'skeleton'                 => 'components.skeleton',
-    'table'                    => 'components.table',
-    'form input field'         => 'components.form.input-field',
-    'form input group field'   => 'components.form.input-group-field',
-    'form phone number field'  => 'components.form.phone-number-field',
-    'form select field'        => 'components.form.select-field',
-    'form search select field' => 'components.form.search-select-field',
-    'form textarea field'      => 'components.form.textarea-field',
-    'form checkbox field'      => 'components.form.checkbox-field',
-    'form radio field'         => 'components.form.radio-field',
-    'form switch field'        => 'components.form.switch-field',
-]);
+})->with('component preview routes');
 
 test('table preview paginates hardcoded invoices', function (): void {
     $user = User::factory()->create();
