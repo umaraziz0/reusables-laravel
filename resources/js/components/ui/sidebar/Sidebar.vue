@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { SidebarProps } from '.';
 
+import { router } from '@inertiajs/vue3';
 import { cn } from 'cn';
+import { onUnmounted } from 'vue';
 
 import {
   Drawer,
@@ -24,6 +26,8 @@ const props = withDefaults(defineProps<SidebarProps>(), {
 });
 
 const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+
+onUnmounted(router.on('navigate', () => setOpenMobile(false)));
 </script>
 
 <template>
