@@ -66,34 +66,21 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
       Basic with Inertia links
     </h3>
     <p class="text-sm text-muted-foreground">
-      Render an Inertia <code>Link</code> through the
-      <code>BreadcrumbLink</code> <code>render</code> slot so navigation stays
-      client-side.
+      <code>BreadcrumbLink</code> renders an Inertia <code>Link</code>, so
+      navigation stays client-side.
     </p>
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="componentsIndex()">Components</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="componentsIndex()">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="formInputField()">Form</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="formInputField()">Form</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -108,31 +95,19 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="componentsIndex()">Components</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="componentsIndex()">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="formInputField()">Form</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="formInputField()">Form</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <Slash />
@@ -151,11 +126,7 @@ const dataDrivenItems: Array<BreadcrumbItemType> = [
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink>
-            <template #render="{ props }">
-              <Link v-bind="props" :href="dashboard()">Dashboard</Link>
-            </template>
-          </BreadcrumbLink>
+          <BreadcrumbLink :href="dashboard()">Dashboard</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
