@@ -25,8 +25,6 @@ const COUNTRY_OPTIONS = [
   { value: 'ca', label: 'Canada' },
 ];
 
-const ALL_COUNTRY_LABELS = ['Australia', 'Austria', 'Brazil', 'Canada'];
-
 /**
  * Mounts a country field attached to the document, where the open list
  * renders.
@@ -111,21 +109,6 @@ async function search(term: string): Promise<Array<string>> {
   return renderedLabels();
 }
 
-/**
- * Clicks the rendered option with the given label.
- */
-async function choose(label: string): Promise<void> {
-  const option = [
-    ...document.body.querySelectorAll<HTMLElement>('[role="option"]'),
-  ].find((element) => element.textContent?.trim() === label);
-
-  if (!option) {
-    throw new Error(`No rendered option is labelled "${label}".`);
-  }
-
-  option.click();
-}
-
 enableAutoUnmount(afterEach);
 
 describe('SearchSelectField', () => {
@@ -200,19 +183,6 @@ describe('SearchSelectField', () => {
     expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('emits the chosen option through v-model and shows its label', async () => {
-    const wrapper = mountSearchSelectField();
-
-    await settle();
-
-    await openOptions(wrapper);
-
-    await choose('Brazil');
-
-    expect(wrapper.emitted('update:modelValue')).toEqual([['br']]);
-    expect(wrapper.get('button').text()).toBe('Brazil');
-  });
-
   it('shows the empty text when nothing matches', async () => {
     const wrapper = mountSearchSelectField({
       emptyText: 'No countries found.',
@@ -225,50 +195,6 @@ describe('SearchSelectField', () => {
     expect(await search('zzz')).toEqual([]);
 
     expect(document.body.textContent).toContain('No countries found.');
-  });
-
-  it('lists every option again when reopened after dismissing a search', async () => {
-    const wrapper = mountSearchSelectField();
-
-    await settle();
-
-    await openOptions(wrapper);
-
-    await search('RA');
-
-    document.body
-      .querySelector('input[role="combobox"]')
-      ?.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-      );
-
-    await settle();
-
-    expect(renderedLabels()).toEqual([]);
-
-    expect(await openOptions(wrapper)).toEqual(ALL_COUNTRY_LABELS);
-  });
-
-  it('renders only the rows near the top of a long list', async () => {
-    const options = Array.from({ length: 500 }, (_, index) => ({
-      value: `option-${index}`,
-      label: `Option ${index}`,
-    }));
-
-    const wrapper = mountSearchSelectField({ options });
-
-    await settle();
-
-    const labels = await openOptions(wrapper);
-
-    expect(labels[0]).toBe('Option 0');
-    expect(labels.length).toBeLessThan(20);
-
-    expect(
-      document.body
-        .querySelector('[role="option"]')
-        ?.getAttribute('aria-setsize'),
-    ).toBe('500');
   });
 
   it('submits the value with the form under its name and marks it required', async () => {

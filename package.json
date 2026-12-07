@@ -23,6 +23,7 @@
     "@lucide/vue": "^1.88.0",
     "@tanstack/vue-query": "^5.108.4",
     "@tanstack/vue-query-devtools": "^6.4.7",
+    "@tanstack/vue-virtual": "^3.13.54",
     "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/vue": "0.1.0-beta.24",
     "@vueuse/core": "^15.1.0",
