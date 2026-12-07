@@ -1,16 +1,18 @@
-export { Menu, MenuSub, MenuTrigger } from '@ui-sdk/vue/menu';
+export {
+  Menu,
+  MenuGroup,
+  MenuRadioGroup,
+  MenuSub,
+  MenuTrigger,
+} from '@ui-sdk/vue/menu';
 
 export { default as MenuCheckboxItem } from './MenuCheckboxItem.vue';
 
 export { default as MenuContent } from './MenuContent.vue';
 
-export { default as MenuGroup } from './MenuGroup.vue';
-
 export { default as MenuGroupLabel } from './MenuGroupLabel.vue';
 
 export { default as MenuItem } from './MenuItem.vue';
-
-export { default as MenuRadioGroup } from './MenuRadioGroup.vue';
 
 export { default as MenuRadioItem } from './MenuRadioItem.vue';
 

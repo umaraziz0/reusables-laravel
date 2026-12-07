@@ -1,10 +1,10 @@
+export { PaginationItem } from '@ui-sdk/vue/pagination';
+
 export { default as Pagination } from './Pagination.vue';
 
 export { default as PaginationEllipsis } from './PaginationEllipsis.vue';
 
 export { default as PaginationFirst } from './PaginationFirst.vue';
-
-export { default as PaginationItem } from './PaginationItem.vue';
 
 export { default as PaginationLast } from './PaginationLast.vue';
 
