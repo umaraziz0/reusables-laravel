@@ -298,17 +298,21 @@ function hasActiveSubItem(item: NavItem): boolean {
               </SidebarMenuButton>
 
               <CollapsiblePanel
-                class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
+                class="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
               >
-                <SidebarMenuButton
-                  v-for="subItem in item.subItems"
-                  :is-active="isCurrentUrl(subItem.href)"
-                  :key="subItem.title"
-                  :href="subItem.href"
+                <div
+                  class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
                 >
-                  <component :is="subItem.icon" />
-                  <span>{{ subItem.title }}</span>
-                </SidebarMenuButton>
+                  <SidebarMenuButton
+                    v-for="subItem in item.subItems"
+                    :is-active="isCurrentUrl(subItem.href)"
+                    :key="subItem.title"
+                    :href="subItem.href"
+                  >
+                    <component :is="subItem.icon" />
+                    <span>{{ subItem.title }}</span>
+                  </SidebarMenuButton>
+                </div>
               </CollapsiblePanel>
             </Collapsible>
 
