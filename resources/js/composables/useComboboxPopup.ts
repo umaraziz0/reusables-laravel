@@ -6,9 +6,6 @@ import { computed, ref } from 'vue';
 
 import { useVirtualRows } from '@/composables/useVirtualRows';
 
-// Matches the scroller's `max-h-72` in ComboboxSearchPopup.vue.
-const LIST_HEIGHT = 288;
-
 export type UseComboboxPopupReturn = {
   query: Ref<string>;
   trigger: Ref<ComponentPublicInstance | null>;
@@ -32,10 +29,7 @@ export function useComboboxPopup(options: {
 
   const triggerElement = computed(() => unrefElement(trigger) ?? null);
 
-  const rows = useVirtualRows({
-    rowHeight: options.itemHeight,
-    viewportHeight: LIST_HEIGHT,
-  });
+  const rows = useVirtualRows(options.itemHeight);
 
   return {
     query,
@@ -46,8 +40,6 @@ export function useComboboxPopup(options: {
       openChange: (open) => {
         if (open) {
           query.value = '';
-
-          rows.reset();
         }
       },
       openChangeComplete: (open) => {
