@@ -50,108 +50,118 @@ defineOptions({
     <h3 class="text-sm font-medium text-muted-foreground">
       Items with icons and shortcuts
     </h3>
-    <Menu>
-      <MenuTrigger>
-        <template #render="{ props }">
-          <Button v-bind="props" variant="outline">Actions</Button>
-        </template>
-      </MenuTrigger>
-      <MenuContent class="w-48">
-        <MenuItem value="edit">
-          <Pencil />
-          Edit
-          <MenuShortcut>⌘E</MenuShortcut>
-        </MenuItem>
-        <MenuItem value="duplicate">
-          <Copy />
-          Duplicate
-          <MenuShortcut>⌘D</MenuShortcut>
-        </MenuItem>
-        <MenuSeparator />
-        <MenuItem value="delete" variant="destructive">
-          <Trash2 />
-          Delete
-          <MenuShortcut>⌫</MenuShortcut>
-        </MenuItem>
-      </MenuContent>
-    </Menu>
+    <div>
+      <Menu>
+        <MenuTrigger>
+          <template #render="{ props }">
+            <Button v-bind="props" variant="outline">Actions</Button>
+          </template>
+        </MenuTrigger>
+        <MenuContent class="w-48">
+          <MenuItem value="edit">
+            <Pencil />
+            Edit
+            <MenuShortcut>⌘E</MenuShortcut>
+          </MenuItem>
+          <MenuItem value="duplicate">
+            <Copy />
+            Duplicate
+            <MenuShortcut>⌘D</MenuShortcut>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem value="delete" variant="destructive">
+            <Trash2 />
+            Delete
+            <MenuShortcut>⌫</MenuShortcut>
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+    </div>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Groups and labels</h3>
-    <Menu>
-      <MenuTrigger>
-        <template #render="{ props }">
-          <Button v-bind="props" variant="outline">My account</Button>
-        </template>
-      </MenuTrigger>
-      <MenuContent class="w-48">
-        <MenuGroup>
-          <MenuGroupLabel>Account</MenuGroupLabel>
-          <MenuItem value="profile">
-            <User />
-            Profile
+    <div>
+      <Menu>
+        <MenuTrigger>
+          <template #render="{ props }">
+            <Button v-bind="props" variant="outline">My account</Button>
+          </template>
+        </MenuTrigger>
+        <MenuContent class="w-48">
+          <MenuGroup>
+            <MenuGroupLabel>Account</MenuGroupLabel>
+            <MenuItem value="profile">
+              <User />
+              Profile
+            </MenuItem>
+            <MenuItem value="settings">
+              <Settings />
+              Settings
+            </MenuItem>
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuItem value="log-out">
+            <LogOut />
+            Log out
           </MenuItem>
-          <MenuItem value="settings">
-            <Settings />
-            Settings
-          </MenuItem>
-        </MenuGroup>
-        <MenuSeparator />
-        <MenuItem value="log-out">
-          <LogOut />
-          Log out
-        </MenuItem>
-      </MenuContent>
-    </Menu>
+        </MenuContent>
+      </Menu>
+    </div>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">
       Checkbox and radio items
     </h3>
-    <Menu>
-      <MenuTrigger>
-        <template #render="{ props }">
-          <Button v-bind="props" variant="outline">View</Button>
-        </template>
-      </MenuTrigger>
-      <MenuContent class="w-48">
-        <MenuGroup>
-          <MenuGroupLabel>Show</MenuGroupLabel>
-          <MenuCheckboxItem value="status-bar" default-checked>
-            Status bar
-          </MenuCheckboxItem>
-          <MenuCheckboxItem value="line-numbers">Line numbers</MenuCheckboxItem>
-        </MenuGroup>
-        <MenuSeparator />
-        <MenuRadioGroup default-value="comfortable">
-          <MenuGroupLabel>Density</MenuGroupLabel>
-          <MenuRadioItem value="compact">Compact</MenuRadioItem>
-          <MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
-        </MenuRadioGroup>
-      </MenuContent>
-    </Menu>
+    <div>
+      <Menu>
+        <MenuTrigger>
+          <template #render="{ props }">
+            <Button v-bind="props" variant="outline">View</Button>
+          </template>
+        </MenuTrigger>
+        <MenuContent class="w-48">
+          <MenuGroup>
+            <MenuGroupLabel>Show</MenuGroupLabel>
+            <MenuCheckboxItem value="status-bar" default-checked>
+              Status bar
+            </MenuCheckboxItem>
+            <MenuCheckboxItem value="line-numbers"
+              >Line numbers</MenuCheckboxItem
+            >
+          </MenuGroup>
+          <MenuSeparator />
+          <MenuRadioGroup default-value="comfortable">
+            <MenuGroupLabel>Density</MenuGroupLabel>
+            <MenuRadioItem value="compact">Compact</MenuRadioItem>
+            <MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuContent>
+      </Menu>
+    </div>
   </section>
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Submenu</h3>
-    <Menu>
-      <MenuTrigger>
-        <template #render="{ props }">
-          <Button v-bind="props" variant="outline">Share</Button>
-        </template>
-      </MenuTrigger>
-      <MenuContent class="w-48">
-        <MenuItem value="copy-link">Copy link</MenuItem>
-        <MenuSub>
-          <MenuSubTrigger>Send to</MenuSubTrigger>
-          <MenuSubContent class="w-40">
-            <MenuItem value="email">Email</MenuItem>
-            <MenuItem value="message">Message</MenuItem>
-          </MenuSubContent>
-        </MenuSub>
-      </MenuContent>
-    </Menu>
+    <div>
+      <Menu>
+        <MenuTrigger>
+          <template #render="{ props }">
+            <Button v-bind="props" variant="outline">Share</Button>
+          </template>
+        </MenuTrigger>
+        <MenuContent class="w-48">
+          <MenuItem value="copy-link">Copy link</MenuItem>
+          <MenuSub>
+            <MenuSubTrigger>Send to</MenuSubTrigger>
+            <MenuSubContent class="w-40">
+              <MenuItem value="email">Email</MenuItem>
+              <MenuItem value="message">Message</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuContent>
+      </Menu>
+    </div>
   </section>
 </template>
