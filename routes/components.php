@@ -11,17 +11,29 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
     ->prefix('components')
     ->group(function (): void {
         Route::get('/', [ComponentPreviewController::class, 'index'])->name('components.index');
+        Route::get('accordion', [ComponentPreviewController::class, 'accordion'])->name('components.accordion');
         Route::get('alert', [ComponentPreviewController::class, 'alert'])->name('components.alert');
+        Route::get('avatar', [ComponentPreviewController::class, 'avatar'])->name('components.avatar');
         Route::get('badges', [ComponentPreviewController::class, 'badges'])->name('components.badges');
         Route::get('breadcrumbs', [ComponentPreviewController::class, 'breadcrumbs'])->name('components.breadcrumbs');
         Route::get('buttons', [ComponentPreviewController::class, 'buttons'])->name('components.buttons');
+        Route::get('card', [ComponentPreviewController::class, 'card'])->name('components.card');
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
         Route::get('data-fetching', [ComponentPreviewController::class, 'dataFetching'])->name('components.data-fetching');
         Route::get('data-fetching/users', [UserController::class, 'index'])
             ->name('components.data-fetching.users');
+        Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');
+        Route::get('drawer', [ComponentPreviewController::class, 'drawer'])->name('components.drawer');
+        Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');
+        Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
+        Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
+        Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');
+        Route::get('spinner', [ComponentPreviewController::class, 'spinner'])->name('components.spinner');
         Route::get('table', [ComponentPreviewController::class, 'table'])->name('components.table');
+        Route::get('toast', [ComponentPreviewController::class, 'toast'])->name('components.toast');
+        Route::get('tooltip', [ComponentPreviewController::class, 'tooltip'])->name('components.tooltip');
 
         Route::prefix('form')->group(function (): void {
             Route::get('input-field', [ComponentPreviewController::class, 'formInputField'])

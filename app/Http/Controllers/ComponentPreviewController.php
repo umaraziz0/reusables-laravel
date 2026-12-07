@@ -15,9 +15,19 @@ class ComponentPreviewController extends Controller
         return to_route('components.buttons');
     }
 
+    public function accordion(): Response
+    {
+        return Inertia::render('components/Accordion');
+    }
+
     public function alert(): Response
     {
         return Inertia::render('components/Alert');
+    }
+
+    public function avatar(): Response
+    {
+        return Inertia::render('components/Avatar');
     }
 
     public function badges(): Response
@@ -35,6 +45,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Buttons');
     }
 
+    public function card(): Response
+    {
+        return Inertia::render('components/Card');
+    }
+
     public function collapsible(): Response
     {
         return Inertia::render('components/Collapsible');
@@ -45,14 +60,49 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/DataFetching');
     }
 
+    public function dialog(): Response
+    {
+        return Inertia::render('components/Dialog');
+    }
+
+    public function drawer(): Response
+    {
+        return Inertia::render('components/Drawer');
+    }
+
+    public function menu(): Response
+    {
+        return Inertia::render('components/Menu');
+    }
+
+    public function navigationMenu(): Response
+    {
+        return Inertia::render('components/NavigationMenu');
+    }
+
+    public function otpInput(): Response
+    {
+        return Inertia::render('components/OtpInput');
+    }
+
     public function pagination(): Response
     {
         return Inertia::render('components/Pagination');
     }
 
+    public function separator(): Response
+    {
+        return Inertia::render('components/Separator');
+    }
+
     public function skeleton(): Response
     {
         return Inertia::render('components/Skeleton');
+    }
+
+    public function spinner(): Response
+    {
+        return Inertia::render('components/Spinner');
     }
 
     public function table(): Response
@@ -71,6 +121,16 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Table', [
             'invoices' => $invoices->paginate(10),
         ]);
+    }
+
+    public function toast(): Response
+    {
+        return Inertia::render('components/Toast');
+    }
+
+    public function tooltip(): Response
+    {
+        return Inertia::render('components/Tooltip');
     }
 
     // --- Form Components --- //

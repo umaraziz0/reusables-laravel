@@ -79,10 +79,12 @@ onUnmounted(() => clearTwoFactorAuthData());
       <TwoFactorRecoveryCodes />
     </div>
 
-    <TwoFactorSetupModal
-      v-model:is-open="showSetupModal"
-      :requires-confirmation="requiresConfirmation"
-      :two-factor-enabled="twoFactorEnabled"
-    />
+    <div>
+      <TwoFactorSetupModal
+        v-model:is-open="showSetupModal"
+        :requires-confirmation="requiresConfirmation"
+        :two-factor-enabled="twoFactorEnabled"
+      />
+    </div>
   </div>
 </template>

@@ -3,17 +3,29 @@ import type { NavItem } from '@/types';
 
 import {
   AlertCircle,
+  AppWindow,
   ChevronDown,
   ChevronsRight,
   ChevronsUpDown,
   CircleDot,
+  CircleUserRound,
   CloudDownload,
+  CreditCard,
   Ellipsis,
   FormInput,
+  KeyRound,
   LetterText,
   ListChevronsUpDown,
+  ListCollapse,
+  LoaderCircle,
+  Menu,
+  MessageSquare,
+  MessageSquareText,
+  Navigation,
+  PanelRight,
   Phone,
   RectangleEllipsis,
+  SeparatorHorizontal,
   SquareCheckBig,
   SquarePower,
   Table,
@@ -53,24 +65,46 @@ import {
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import {
+  accordion,
   alert,
+  avatar,
   badges,
   breadcrumbs,
   buttons,
+  card,
   collapsible,
   dataFetching,
+  dialog,
+  drawer,
+  menu,
+  navigationMenu,
+  otpInput,
   pagination,
+  separator,
   skeleton,
+  spinner,
   table,
+  toast,
+  tooltip,
 } from '@/routes/components';
 
 // --- Constants --- //
 
 const componentNavItems: Array<NavItem> = [
   {
+    title: 'Accordion',
+    href: accordion(),
+    icon: ListCollapse,
+  },
+  {
     title: 'Alert',
     href: alert(),
     icon: AlertCircle,
+  },
+  {
+    title: 'Avatar',
+    href: avatar(),
+    icon: CircleUserRound,
   },
   {
     title: 'Badges',
@@ -88,6 +122,11 @@ const componentNavItems: Array<NavItem> = [
     icon: SquarePower,
   },
   {
+    title: 'Card',
+    href: card(),
+    icon: CreditCard,
+  },
+  {
     title: 'Collapsible',
     href: collapsible(),
     icon: ChevronsUpDown,
@@ -96,6 +135,16 @@ const componentNavItems: Array<NavItem> = [
     title: 'Data Fetching',
     href: dataFetching(),
     icon: CloudDownload,
+  },
+  {
+    title: 'Dialog',
+    href: dialog(),
+    icon: AppWindow,
+  },
+  {
+    title: 'Drawer',
+    href: drawer(),
+    icon: PanelRight,
   },
   {
     title: 'Form',
@@ -151,9 +200,29 @@ const componentNavItems: Array<NavItem> = [
     ],
   },
   {
+    title: 'Menu',
+    href: menu(),
+    icon: Menu,
+  },
+  {
+    title: 'Navigation Menu',
+    href: navigationMenu(),
+    icon: Navigation,
+  },
+  {
+    title: 'OTP Input',
+    href: otpInput(),
+    icon: KeyRound,
+  },
+  {
     title: 'Pagination',
     href: pagination(),
     icon: Ellipsis,
+  },
+  {
+    title: 'Separator',
+    href: separator(),
+    icon: SeparatorHorizontal,
   },
   {
     title: 'Skeleton',
@@ -161,9 +230,24 @@ const componentNavItems: Array<NavItem> = [
     icon: RectangleEllipsis,
   },
   {
+    title: 'Spinner',
+    href: spinner(),
+    icon: LoaderCircle,
+  },
+  {
     title: 'Table',
     href: table(),
     icon: Table,
+  },
+  {
+    title: 'Toast',
+    href: toast(),
+    icon: MessageSquare,
+  },
+  {
+    title: 'Tooltip',
+    href: tooltip(),
+    icon: MessageSquareText,
   },
 ];
 
@@ -214,17 +298,21 @@ function hasActiveSubItem(item: NavItem): boolean {
               </SidebarMenuButton>
 
               <CollapsiblePanel
-                class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
+                class="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
               >
-                <SidebarMenuButton
-                  v-for="subItem in item.subItems"
-                  :is-active="isCurrentUrl(subItem.href)"
-                  :key="subItem.title"
-                  :href="subItem.href"
+                <div
+                  class="flex flex-col gap-1 py-1 pl-4 group-data-[collapsible=icon]:pl-0"
                 >
-                  <component :is="subItem.icon" />
-                  <span>{{ subItem.title }}</span>
-                </SidebarMenuButton>
+                  <SidebarMenuButton
+                    v-for="subItem in item.subItems"
+                    :is-active="isCurrentUrl(subItem.href)"
+                    :key="subItem.title"
+                    :href="subItem.href"
+                  >
+                    <component :is="subItem.icon" />
+                    <span>{{ subItem.title }}</span>
+                  </SidebarMenuButton>
+                </div>
               </CollapsiblePanel>
             </Collapsible>
 
