@@ -74,8 +74,8 @@ export function useVirtualRows(
 
     if (top < element.scrollTop) {
       element.scrollTop = top;
-    } else if (top + rowHeight > element.scrollTop + options.viewportHeight) {
-      element.scrollTop = top + rowHeight - options.viewportHeight;
+    } else if (top + rowHeight > element.scrollTop + element.clientHeight) {
+      element.scrollTop = top + rowHeight - element.clientHeight;
     }
   }
 
