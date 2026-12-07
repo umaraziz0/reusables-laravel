@@ -1,21 +1,27 @@
 <script setup lang="ts">
 import type { SelectFieldOption } from './SelectField.vue';
-import type { HTMLAttributes } from 'vue';
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
-import { ChevronsUpDown } from '@lucide/vue';
+import { Check, ChevronsUpDown } from '@lucide/vue';
+import { unrefElement } from '@vueuse/core';
 import { cn } from 'cn';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 import {
   Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
   ComboboxTrigger,
   ComboboxValue,
 } from '@/components/ui/combobox';
 import { Field } from '@/components/ui/field';
-import { useComboboxPopup } from '@/composables/useComboboxPopup';
 import { useFieldIds } from '@/composables/useFieldIds';
+import { useVirtualRows } from '@/composables/useVirtualRows';
 
-import ComboboxSearchPopup from './ComboboxSearchPopup.vue';
 import FieldFeedback from './FieldFeedback.vue';
 
 // --- Props --- //
@@ -58,13 +64,18 @@ const props = withDefaults(
 
 // --- Computed -- //
 
+const query = ref('');
+const trigger = ref<ComponentPublicInstance | null>(null);
+
 const triggerId = computed(() => props.id ?? props.name);
+
+const triggerElement = computed(() => unrefElement(trigger));
 
 // --- Hooks --- //
 
-const { query, trigger, triggerElement, rows, listeners } = useComboboxPopup({
-  itemHeight: () => props.itemHeight,
-});
+const { setScroller, onScroll, visibleRows, reveal } = useVirtualRows(
+  () => props.itemHeight,
+);
 
 const { describedBy } = useFieldIds({
   id: triggerId,
@@ -107,7 +118,13 @@ const { describedBy } = useFieldIds({
       :required="required"
       :disabled="disabled"
       :default-value="defaultValue"
-      v-on="listeners"
+      @open-change="(open: boolean) => open && (query = '')"
+      @open-change-complete="
+        (open: boolean) => !open && triggerElement?.focus()
+      "
+      @highlight="
+        (_value: unknown, { index }: { index: number }) => reveal(index)
+      "
     >
       <ComboboxTrigger
         :id="triggerId"
@@ -131,18 +148,53 @@ const { describedBy } = useFieldIds({
         <ChevronsUpDown class="size-4 shrink-0 opacity-50" aria-hidden="true" />
       </ComboboxTrigger>
 
-      <ComboboxSearchPopup
-        v-slot="{ item }"
-        :anchor="triggerElement"
-        :rows="rows"
-        :item-height="itemHeight"
-        :search-label="label"
-        :search-placeholder="searchPlaceholder"
-        :search-describedby="describedBy"
-        :empty-text="emptyText"
-      >
-        <span class="truncate">{{ item.label }}</span>
-      </ComboboxSearchPopup>
+      <ComboboxContent :anchor="triggerElement" align="start">
+        <ComboboxInput
+          autofocus
+          :placeholder="searchPlaceholder"
+          :aria-label="label"
+          :aria-describedby="describedBy"
+        />
+
+        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
+
+        <div
+          :ref="setScroller"
+          class="max-h-72 overflow-y-auto p-1"
+          @scroll="onScroll"
+        >
+          <ComboboxList
+            v-slot="{ state }"
+            class="max-h-none overflow-visible p-0"
+          >
+            <div
+              class="relative"
+              :style="{ height: `${state.items.length * itemHeight}px` }"
+            >
+              <ComboboxItem
+                v-for="{ item: option, index } in visibleRows(
+                  state.items as Array<SelectFieldOption>,
+                )"
+                :key="option.value"
+                :value="option.value"
+                :label="option.label"
+                :disabled="option.disabled"
+                :index="index"
+                class="absolute inset-x-0"
+                :style="{
+                  top: `${index * itemHeight}px`,
+                  height: `${itemHeight}px`,
+                }"
+              >
+                <span class="truncate">{{ option.label }}</span>
+                <ComboboxItemIndicator>
+                  <Check />
+                </ComboboxItemIndicator>
+              </ComboboxItem>
+            </div>
+          </ComboboxList>
+        </div>
+      </ComboboxContent>
     </Combobox>
 
     <FieldFeedback :id="triggerId" :description="description" :error="error" />

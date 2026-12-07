@@ -2,19 +2,27 @@
 import type { Country } from '@/lib/countries';
 import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
-import { ChevronDown } from '@lucide/vue';
+import { Check, ChevronDown } from '@lucide/vue';
+import { unrefElement } from '@vueuse/core';
 import { cn } from 'cn';
 import { computed, ref } from 'vue';
 
 import { buttonVariants } from '@/components/ui/button';
-import { Combobox, ComboboxTrigger } from '@/components/ui/combobox';
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxTrigger,
+} from '@/components/ui/combobox';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
-import { useComboboxPopup } from '@/composables/useComboboxPopup';
 import { useFieldIds } from '@/composables/useFieldIds';
 import { COUNTRIES, PRIMARY_COUNTRY_BY_DIAL_CODE } from '@/lib/countries';
 
-import ComboboxSearchPopup from './ComboboxSearchPopup.vue';
 import FieldFeedback from './FieldFeedback.vue';
 
 // --- Props --- //
@@ -46,11 +54,6 @@ const props = withDefaults(
     defaultValue?: string;
     defaultDialCode?: string;
     countries?: ReadonlyArray<Country>;
-    /**
-     * Fixed row height in pixels. Rows are positioned absolutely, so every
-     * option must render at this height.
-     */
-    itemHeight?: number;
     class?: HTMLAttributes['class'];
     groupClass?: HTMLAttributes['class'];
     inputClass?: HTMLAttributes['class'];
@@ -60,7 +63,6 @@ const props = withDefaults(
   {
     defaultDialCode: '+62',
     countries: () => COUNTRIES,
-    itemHeight: 32,
     searchPlaceholder: 'Search country or code…',
     emptyText: 'No countries found.',
   },
@@ -74,7 +76,9 @@ type CountryItem = {
 
 // --- Refs --- //
 
+const query = ref('');
 const group = ref<ComponentPublicInstance | null>(null);
+const trigger = ref<ComponentPublicInstance | null>(null);
 
 // The country the user picked. Several countries share a dial code, so this
 // keeps the flag the user chose while the dial code still matches.
@@ -150,15 +154,11 @@ function countryOf(item: { value: string | number }): Country {
   return countriesByCode.value.get(String(item.value)) as Country;
 }
 
-const groupElement = computed(
-  () => (group.value?.$el ?? null) as HTMLElement | null,
-);
+const triggerElement = computed(() => unrefElement(trigger));
+
+const groupElement = computed(() => unrefElement(group));
 
 // --- Hooks --- //
-
-const { query, trigger, rows, listeners } = useComboboxPopup({
-  itemHeight: () => props.itemHeight,
-});
 
 const { describedBy } = useFieldIds({
   id: inputId,
@@ -187,7 +187,10 @@ const { describedBy } = useFieldIds({
       auto-highlight="always"
       :items="countryItems"
       :disabled="disabled"
-      v-on="listeners"
+      @open-change="(open: boolean) => open && (query = '')"
+      @open-change-complete="
+        (open: boolean) => !open && triggerElement?.focus()
+      "
     >
       <InputGroup ref="group" :class="cn('w-full', groupClass)">
         <InputGroupAddon align="inline-start">
@@ -228,21 +231,33 @@ const { describedBy } = useFieldIds({
         />
       </InputGroup>
 
-      <ComboboxSearchPopup
-        v-slot="{ item }"
-        :anchor="groupElement"
-        :rows="rows"
-        :item-height="itemHeight"
-        :search-label="`${label} country code`"
-        :search-placeholder="searchPlaceholder"
-        :empty-text="emptyText"
-      >
-        <span aria-hidden="true">{{ countryOf(item).flag }}</span>
-        <span class="flex-1 truncate">{{ item.label }}</span>
-        <span class="text-muted-foreground tabular-nums">
-          {{ countryOf(item).dialCode }}
-        </span>
-      </ComboboxSearchPopup>
+      <ComboboxContent :anchor="groupElement" align="start">
+        <ComboboxInput
+          autofocus
+          :placeholder="searchPlaceholder"
+          :aria-label="`${label} country code`"
+        />
+
+        <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
+
+        <ComboboxList v-slot="{ state }">
+          <ComboboxItem
+            v-for="item in state.items as Array<CountryItem>"
+            :key="item.value"
+            :value="item.value"
+            :label="item.label"
+          >
+            <span aria-hidden="true">{{ countryOf(item).flag }}</span>
+            <span class="flex-1 truncate">{{ item.label }}</span>
+            <span class="text-muted-foreground tabular-nums">
+              {{ countryOf(item).dialCode }}
+            </span>
+            <ComboboxItemIndicator>
+              <Check />
+            </ComboboxItemIndicator>
+          </ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
     </Combobox>
 
     <input
