@@ -1,5 +1,104 @@
 # Changelog
 
+## [0.15.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.14.0...reusables-laravel-v0.15.0) (2026-12-07)
+
+
+### Features
+
+* **api:** add effect-based API client and users fetcher ([0bf33d7](https://github.com/umaraziz0/reusables-laravel/commit/0bf33d738311832a30f59c20c888d47f91223a59))
+* **api:** classify API client failures by reason ([d97bbed](https://github.com/umaraziz0/reusables-laravel/commit/d97bbedcea5f38374ace4edbe0387a84204b32af))
+* **components:** add data fetching preview with TanStack Query and Effect ([98617bf](https://github.com/umaraziz0/reusables-laravel/commit/98617bf83982140375856dd23db1704422ed9565))
+* **components:** add Data Fetching showcase page ([8a2b495](https://github.com/umaraziz0/reusables-laravel/commit/8a2b49576fcb154476ed51e51a114c7003707b3c)), closes [#188](https://github.com/umaraziz0/reusables-laravel/issues/188)
+* **components:** add showcase pages for the remaining ui components ([db5e68e](https://github.com/umaraziz0/reusables-laravel/commit/db5e68e63d340117f2dcf386a9264b976d881b78))
+* **components:** add showcase pages for the remaining ui components ([f9c09d4](https://github.com/umaraziz0/reusables-laravel/commit/f9c09d438e808bbe309784f85efa9bed3cf53631))
+* **components:** add Skeleton showcase page ([88fea10](https://github.com/umaraziz0/reusables-laravel/commit/88fea1003093bd0685af9c75ea02be586dbf4d02))
+* **components:** add Skeleton showcase page ([271694f](https://github.com/umaraziz0/reusables-laravel/commit/271694f28f2e62c19ff968b97423c6ae2ab17bb2)), closes [#187](https://github.com/umaraziz0/reusables-laravel/issues/187)
+* **components:** add styled Collapsible wrappers ([e070857](https://github.com/umaraziz0/reusables-laravel/commit/e0708576672822a453dcfb654ae797e73fd51467))
+* **seeders:** seed demo users with Indonesian phone numbers ([92a6949](https://github.com/umaraziz0/reusables-laravel/commit/92a694949cf490d34f775ef10aed8375ecdcd945))
+* **users:** add paginated users endpoint for the data fetching preview ([3205672](https://github.com/umaraziz0/reusables-laravel/commit/320567292998e1070a2aeb1cb28f0bf8c2ac4c37))
+
+
+### Bug Fixes
+
+* **cache:** serialize the array cache store like redis ([5e0f2fc](https://github.com/umaraziz0/reusables-laravel/commit/5e0f2fc7d881356821858a00075b24a003611dd2))
+* **components:** animate the components sidebar Form group ([576b8da](https://github.com/umaraziz0/reusables-laravel/commit/576b8da6c545a5f94c298b4e6ca413ef95f5148c))
+* **components:** give a rendered Button a single element root ([5f8eb84](https://github.com/umaraziz0/reusables-laravel/commit/5f8eb8402c5432c3950385c1b2f1e31d366f452f))
+* **components:** keep the combobox popup inside the available height ([a3baa0e](https://github.com/umaraziz0/reusables-laravel/commit/a3baa0e89af9a858c51f041456414b18f3ff700d))
+* **components:** open comboboxes at the selected item ([2b6b434](https://github.com/umaraziz0/reusables-laravel/commit/2b6b43489ac84eb190febcac938376544bbe00b7))
+* **components:** replace leftover reka-ui patterns on migrated parts ([6ff5821](https://github.com/umaraziz0/reusables-laravel/commit/6ff58212f1a83a761a3056091ec7ea78cb1ff759))
+* **components:** stop open dialogs and menus shifting the layout ([c6c6c1b](https://github.com/umaraziz0/reusables-laravel/commit/c6c6c1b8e9199d8029b3d4a4470b5de03da304d9))
+* **composables:** track the scroller height with a ResizeObserver ([2738214](https://github.com/umaraziz0/reusables-laravel/commit/27382140c749d75232965f2c54f708cc3221fc71))
+* **lint:** run effect lint rules through the effect-tsgo wrapper ([d6d507b](https://github.com/umaraziz0/reusables-laravel/commit/d6d507b55dbe18a46b41b936c36632eb30c4c120))
+* **seeders:** guard demo users by environment and survive soft deletes ([6e40d32](https://github.com/umaraziz0/reusables-laravel/commit/6e40d32dfb50408d0555df8449a41c521d221ff7))
+* **sidebar:** close the mobile drawer on Inertia navigation ([9fdc38e](https://github.com/umaraziz0/reusables-laravel/commit/9fdc38e40d6dd99b66ecc574531f28b08deb55cb))
+* **sidebar:** close the mobile drawer on Inertia navigation ([98cf5f9](https://github.com/umaraziz0/reusables-laravel/commit/98cf5f95006449a399cc0549a6c88ac774dcb563)), closes [#211](https://github.com/umaraziz0/reusables-laravel/issues/211)
+* **styles:** restore project tokens lost in the ui-sdk migration ([c3bf7f2](https://github.com/umaraziz0/reusables-laravel/commit/c3bf7f2b3ea4a4a0eee24b281e2d6bfa7cbaf641))
+
+
+### Code Refactoring
+
+* **api:** build the response envelope in one ApiResponse class ([0591922](https://github.com/umaraziz0/reusables-laravel/commit/05919223e8081590166f0867aa09a1851bf13441))
+* **api:** keep simulated latency out of the API client ([597c858](https://github.com/umaraziz0/reusables-laravel/commit/597c858b0df344df1e1a32d4b15cb1391c633b5c))
+* **api:** read the error envelope with Effect.option ([084dbf0](https://github.com/umaraziz0/reusables-laravel/commit/084dbf07e56618213181454740d8c482596cfc73))
+* **api:** run queries on a shared ManagedRuntime ([a47e6b9](https://github.com/umaraziz0/reusables-laravel/commit/a47e6b905e106742faeb3791b3e5098ac9310d5f))
+* **components:** bind TableEmpty's colspan directly ([352d078](https://github.com/umaraziz0/reusables-laravel/commit/352d0785952cc6a1ab4f5b6671f320327d3906d4))
+* **components:** bind v-model straight to ui-sdk ([8fef338](https://github.com/umaraziz0/reusables-laravel/commit/8fef338ace3dcee2fe4f49b25073e5773b28413c))
+* **components:** build input groups on ui-sdk InputGroup ([f6f787d](https://github.com/umaraziz0/reusables-laravel/commit/f6f787d34c9535163aefa05d6d8a722d83ae1ccf))
+* **components:** drop the singleRoot helper and unused render slots ([03d20b4](https://github.com/umaraziz0/reusables-laravel/commit/03d20b4a2f30e85c7a6b270fb05232849b970c75))
+* **components:** drop virtualization from PhoneNumberField ([b8f243d](https://github.com/umaraziz0/reusables-laravel/commit/b8f243dc9e5b923f3974d825901e306794b6e8b8))
+* **components:** follow ui-sdk part names and composition trees ([789e94c](https://github.com/umaraziz0/reusables-laravel/commit/789e94c04c1f249dde20f825fbfd4a4560be14d6))
+* **components:** forward Button slots in the template and keep ui-sdk's type default ([d0f8c1e](https://github.com/umaraziz0/reusables-laravel/commit/d0f8c1e485f4a21fcf061685e1e1d736b753db68))
+* **components:** give SidebarMenuButton an href that renders an Inertia Link ([73e8cfe](https://github.com/umaraziz0/reusables-laravel/commit/73e8cfea2b9b8d10f1118a2b1e0d497e05b61ba7))
+* **components:** import `cn` from the `cn` package ([95ef177](https://github.com/umaraziz0/reusables-laravel/commit/95ef17769b42c5dc85548882dea9a82ddc4c8262))
+* **components:** let Pagination's page pass through to ui-sdk ([e5f2802](https://github.com/umaraziz0/reusables-laravel/commit/e5f280258c04f7c239183a0d6ee87bcc5ab32fc3))
+* **components:** migrate base components to `@ui-sdk/vue` ([29a8fb6](https://github.com/umaraziz0/reusables-laravel/commit/29a8fb6f60fee10790bd122d22a6eef39464293a)), closes [#192](https://github.com/umaraziz0/reusables-laravel/issues/192)
+* **components:** move combobox to ui-sdk and drop reka-ui ([f801253](https://github.com/umaraziz0/reusables-laravel/commit/f80125379e880a513bc09f970689239a0a28009c))
+* **components:** move input group addon styles into an InputGroupAddon part ([b958814](https://github.com/umaraziz0/reusables-laravel/commit/b9588143f6beb8de56eeaa8aebc48641d9b8b64f))
+* **components:** move pagination to ui-sdk ([97bdf4e](https://github.com/umaraziz0/reusables-laravel/commit/97bdf4e955e66dd374bb00c9c11855943e8b1d37)), closes [#192](https://github.com/umaraziz0/reusables-laravel/issues/192)
+* **components:** move switch, radio group and accordion to ui-sdk ([02c4d41](https://github.com/umaraziz0/reusables-laravel/commit/02c4d4114d98f065797db5d8760a79ede5dc6bac)), closes [#192](https://github.com/umaraziz0/reusables-laravel/issues/192)
+* **components:** point the header's right nav links at the homepage ([362c9ef](https://github.com/umaraziz0/reusables-laravel/commit/362c9ef70dbbba75b2f6940a78b1181ee7fcaae7))
+* **components:** point the sidebar footer links at the homepage ([a0ae77e](https://github.com/umaraziz0/reusables-laravel/commit/a0ae77edcf670371dd001532bf12bb55b8d4ad33))
+* **components:** re-export MenuGroup, MenuRadioGroup and PaginationItem from ui-sdk ([fdb581f](https://github.com/umaraziz0/reusables-laravel/commit/fdb581f09aa22896cbf40719e01a97524908f421))
+* **components:** render BreadcrumbLink as an Inertia Link and update the ui rule ([a0d2428](https://github.com/umaraziz0/reusables-laravel/commit/a0d24281b7fc378e540b691a92a998e711b50f77))
+* **components:** replace the footer and header resource links with one Home link ([599ad4f](https://github.com/umaraziz0/reusables-laravel/commit/599ad4fc8f11f03617142327f180a387c94e69a1))
+* **components:** share the searchable combobox popup ([f352a03](https://github.com/umaraziz0/reusables-laravel/commit/f352a035e17af16c7e1c8d4dece0d02e5d3b40ab))
+* **components:** use ui-sdk parts directly where our wrapper added nothing ([f45a7ee](https://github.com/umaraziz0/reusables-laravel/commit/f45a7ee006d990d40966c5564b691deef74a182e))
+* **components:** use ui-sdk's Accordion root directly ([5460f52](https://github.com/umaraziz0/reusables-laravel/commit/5460f522c1869af432ecb39e1700a5829940ef13))
+* **components:** virtualize SearchSelectField with TanStack Virtual ([a28ed0a](https://github.com/umaraziz0/reusables-laravel/commit/a28ed0a451c6fd8b244253a46bc133063723f88d))
+* **composables:** measure the scroller in useVirtualRows ([338e0eb](https://github.com/umaraziz0/reusables-laravel/commit/338e0eb1328f1d09470b711dcd44c2a857facd1e))
+* remove lint workarounds in `User` and `PasskeyVerify` ([f87eec6](https://github.com/umaraziz0/reusables-laravel/commit/f87eec6acdcc6366b2723254d5f1c68302f6daf3))
+* **types:** model API responses and pagination as effect schemas ([3cf8527](https://github.com/umaraziz0/reusables-laravel/commit/3cf852741281a42a01b99a8716d100defa9dd459))
+* **types:** simplify API response schemas ([5f6bc1f](https://github.com/umaraziz0/reusables-laravel/commit/5f6bc1faa276027065997d64e3f816012d5abca1))
+
+
+### Build System
+
+* **deps-dev:** bump @interfere/landmines from 0.3.1 to 0.4.0 ([32fbfce](https://github.com/umaraziz0/reusables-laravel/commit/32fbfce4cf4a2fb1d7338b55fe66530f9b80f723))
+* **deps-dev:** bump @interfere/landmines from 0.3.1 to 0.4.0 ([400eb40](https://github.com/umaraziz0/reusables-laravel/commit/400eb40a6eb2febcab55634cd37c5ad50f9e44a4))
+* **deps-dev:** bump @oxlint/plugins from 1.95.0 to 1.96.0 ([e39476d](https://github.com/umaraziz0/reusables-laravel/commit/e39476db34ca9b126588116341bd49e38b246095))
+* **deps-dev:** bump @oxlint/plugins from 1.95.0 to 1.96.0 ([9708aa0](https://github.com/umaraziz0/reusables-laravel/commit/9708aa0a893083a45072beff6d53014620878784))
+* **deps-dev:** bump @vizejs/vite-plugin from 0.815.0 to 0.821.0 ([8502997](https://github.com/umaraziz0/reusables-laravel/commit/85029975eab320b2d3ca2abb0d8c772fe20cd656))
+* **deps-dev:** bump @vizejs/vite-plugin from 0.815.0 to 0.821.0 ([a1f0ef1](https://github.com/umaraziz0/reusables-laravel/commit/a1f0ef1c110bf765b6dfa02a062644b42a2f3365))
+* **deps-dev:** bump laravel/boost from 2.10.4 to 2.11.0 ([d4af1ad](https://github.com/umaraziz0/reusables-laravel/commit/d4af1ad3129c29332a5107a6ef7d830890f268b6))
+* **deps-dev:** bump laravel/boost from 2.10.4 to 2.11.0 ([a9d5da0](https://github.com/umaraziz0/reusables-laravel/commit/a9d5da060a33d7efa4c06fe2baa901c82cb03aa2))
+* **deps-dev:** bump tsrs from 7.1.0-beta.tsrs5 to 7.1.0-beta.tsrs7 ([644c237](https://github.com/umaraziz0/reusables-laravel/commit/644c237473c6a618159259d43718ff5fc9f29f3f))
+* **deps-dev:** bump tsrs from 7.1.0-beta.tsrs5 to 7.1.0-beta.tsrs7 ([6b4d816](https://github.com/umaraziz0/reusables-laravel/commit/6b4d816c0a1e87b4ed924d63044cae0b537ae000))
+* **deps-dev:** bump vize from 0.815.0 to 0.821.0 ([927ac79](https://github.com/umaraziz0/reusables-laravel/commit/927ac791e805198269f40bf5b59c584c369c68ba))
+* **deps-dev:** bump vize from 0.815.0 to 0.821.0 ([c701eb7](https://github.com/umaraziz0/reusables-laravel/commit/c701eb7efa0f44d682c791a2f3787fd501a236e0))
+* **deps:** bump @lucide/vue from 1.83.0 to 1.85.0 ([d28f076](https://github.com/umaraziz0/reusables-laravel/commit/d28f07614b4bea821112755cdedd0170d4ca7bba))
+* **deps:** bump @lucide/vue from 1.83.0 to 1.85.0 ([7ca3af0](https://github.com/umaraziz0/reusables-laravel/commit/7ca3af00ca8b75d6401f3d3f9cfa4aabcf67bd38))
+* **deps:** bump @rollup/rollup-linux-x64-gnu from 4.68.9 to 4.69.2 ([692ae7d](https://github.com/umaraziz0/reusables-laravel/commit/692ae7d9ff2f47a0f9d413045e6da07f5b99d3c2))
+* **deps:** bump @rollup/rollup-linux-x64-gnu from 4.68.9 to 4.69.2 ([27a3430](https://github.com/umaraziz0/reusables-laravel/commit/27a343085e93834182ec3b9913fba553a9bf7314))
+* **deps:** bump @rollup/rollup-win32-x64-msvc from 4.68.9 to 4.69.2 ([e009646](https://github.com/umaraziz0/reusables-laravel/commit/e009646314bfbc4b110bdf4a7937e806b56924fd))
+* **deps:** bump @rollup/rollup-win32-x64-msvc from 4.68.9 to 4.69.2 ([eb5d850](https://github.com/umaraziz0/reusables-laravel/commit/eb5d85053e17a8c1e56c28e9c3f9d4da48be09a6))
+* **deps:** bump laravel/nightwatch from 1.30.6 to 1.30.7 ([7cbc2bc](https://github.com/umaraziz0/reusables-laravel/commit/7cbc2bcb081b1f3da3ff1a553d82b853c6d1bdb9))
+* **deps:** bump laravel/nightwatch from 1.30.6 to 1.30.7 ([35cedc6](https://github.com/umaraziz0/reusables-laravel/commit/35cedc69ed10cd309d0ad6f06a13331bdf8cb150))
+* **deps:** bump spatie/laravel-activitylog from 5.1.5 to 5.1.6 ([69f826c](https://github.com/umaraziz0/reusables-laravel/commit/69f826cdf8be78b5baaaa05c576336156fac10e2))
+* **deps:** bump spatie/laravel-activitylog from 5.1.5 to 5.1.6 ([bd0b0b4](https://github.com/umaraziz0/reusables-laravel/commit/bd0b0b46ed09aa48247b33bce48aa910ba04864d))
+* **deps:** bump spatie/laravel-permission from 8.5.1 to 8.5.2 ([dcc4e35](https://github.com/umaraziz0/reusables-laravel/commit/dcc4e356e09cb5068f2dfd874726bf0ae7d595a0))
+* **deps:** bump spatie/laravel-permission from 8.5.1 to 8.5.2 ([9ef0fac](https://github.com/umaraziz0/reusables-laravel/commit/9ef0fac55675b2df34de7305f274c32b7b2b8bf5))
+* **deps:** drop shadcn and define the data-state variants in app.css ([dc189d9](https://github.com/umaraziz0/reusables-laravel/commit/dc189d985e4747159c29b160a76b9ae419b4d7b9))
+
 ## [0.14.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.13.1...reusables-laravel-v0.14.0) (2026-12-01)
 
 
