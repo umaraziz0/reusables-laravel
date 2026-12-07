@@ -2,8 +2,6 @@
 import type { SidebarMenuButtonProps } from './SidebarMenuButtonChild.vue';
 import type { Component, VNode } from 'vue';
 
-import { reactiveOmit } from '@vueuse/core';
-
 import {
   Tooltip,
   TooltipContent,
@@ -17,17 +15,11 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const props = withDefaults(
-  defineProps<
-    SidebarMenuButtonProps & {
-      tooltip?: string | Component;
-    }
-  >(),
-  {
-    variant: 'default',
-    size: 'default',
-  },
-);
+const props = defineProps<
+  SidebarMenuButtonProps & {
+    tooltip?: string | Component;
+  }
+>();
 
 defineSlots<{
   default?: () => Array<VNode>;
@@ -35,14 +27,17 @@ defineSlots<{
 }>();
 
 const { isMobile, state } = useSidebar();
-
-const delegatedProps = reactiveOmit(props, 'tooltip');
 </script>
 
 <template>
   <SidebarMenuButtonChild
     v-if="!tooltip"
-    v-bind="{ ...delegatedProps, ...$attrs }"
+    v-bind="$attrs"
+    :variant="variant"
+    :size="size"
+    :is-active="isActive"
+    :href="href"
+    :class="props.class"
   >
     <template v-if="$slots.render" #render="{ props: renderProps }">
       <slot name="render" :props="renderProps" />
@@ -54,7 +49,12 @@ const delegatedProps = reactiveOmit(props, 'tooltip');
     <TooltipTrigger>
       <template #render="{ props: triggerProps }">
         <SidebarMenuButtonChild
-          v-bind="{ ...delegatedProps, ...$attrs }"
+          v-bind="$attrs"
+          :variant="variant"
+          :size="size"
+          :is-active="isActive"
+          :href="href"
+          :class="props.class"
           :trigger-props="triggerProps"
         >
           <template v-if="$slots.render" #render="{ props: renderProps }">

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NavItem } from '@/types';
 
-import { Link } from '@inertiajs/vue3';
 import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
 
 import AppLogo from '@/components/AppLogo.vue';
@@ -46,12 +45,8 @@ const footerNavItems: Array<NavItem> = [
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg">
-            <template #render="{ props }">
-              <Link v-bind="props" :href="dashboard()">
-                <AppLogo />
-              </Link>
-            </template>
+          <SidebarMenuButton size="lg" :href="dashboard()">
+            <AppLogo />
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

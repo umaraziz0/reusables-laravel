@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NavItem } from '@/types';
 
-import { Link } from '@inertiajs/vue3';
 import {
   AlertCircle,
   ChevronDown,
@@ -184,14 +183,8 @@ function hasActiveSubItem(item: NavItem): boolean {
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg">
-            <template #render="{ props }">
-              <Link v-bind="props" :href="buttons()">
-                <span class="ml-1 truncate text-sm font-semibold"
-                  >Components</span
-                >
-              </Link>
-            </template>
+          <SidebarMenuButton size="lg" :href="buttons()">
+            <span class="ml-1 truncate text-sm font-semibold">Components</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
@@ -227,13 +220,10 @@ function hasActiveSubItem(item: NavItem): boolean {
                   v-for="subItem in item.subItems"
                   :is-active="isCurrentUrl(subItem.href)"
                   :key="subItem.title"
+                  :href="subItem.href"
                 >
-                  <template #render="{ props }">
-                    <Link v-bind="props" :href="subItem.href">
-                      <component :is="subItem.icon" />
-                      <span>{{ subItem.title }}</span>
-                    </Link>
-                  </template>
+                  <component :is="subItem.icon" />
+                  <span>{{ subItem.title }}</span>
                 </SidebarMenuButton>
               </CollapsiblePanel>
             </Collapsible>
@@ -243,13 +233,10 @@ function hasActiveSubItem(item: NavItem): boolean {
               v-else
               :is-active="isCurrentUrl(item.href)"
               :tooltip="item.title"
+              :href="item.href"
             >
-              <template #render="{ props }">
-                <Link v-bind="props" :href="item.href">
-                  <component :is="item.icon" />
-                  <span>{{ item.title }}</span>
-                </Link>
-              </template>
+              <component :is="item.icon" />
+              <span>{{ item.title }}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

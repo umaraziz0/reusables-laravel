@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { NavItem } from '@/types';
 
-import { Link } from '@inertiajs/vue3';
-
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -27,13 +25,10 @@ const { isCurrentUrl } = useCurrentUrl();
         <SidebarMenuButton
           :is-active="isCurrentUrl(item.href)"
           :tooltip="item.title"
+          :href="item.href"
         >
-          <template #render="{ props }">
-            <Link v-bind="props" :href="item.href">
-              <component :is="item.icon" />
-              <span>{{ item.title }}</span>
-            </Link>
-          </template>
+          <component :is="item.icon" />
+          <span>{{ item.title }}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>
