@@ -2,14 +2,7 @@
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 import { Link, usePage } from '@inertiajs/vue3';
-import {
-  BookOpen,
-  Folder,
-  LayoutGrid,
-  Menu as MenuIcon,
-  Search,
-  X,
-} from '@lucide/vue';
+import { House, LayoutGrid, Menu as MenuIcon, Search, X } from '@lucide/vue';
 import { cn } from 'cn';
 import { computed } from 'vue';
 
@@ -68,14 +61,9 @@ const mainNavItems: Array<NavItem> = [
 
 const rightNavItems: Array<NavItem> = [
   {
-    title: 'Repository',
+    title: 'Home',
     href: home(),
-    icon: Folder,
-  },
-  {
-    title: 'Documentation',
-    href: home(),
-    icon: BookOpen,
+    icon: House,
   },
 ];
 </script>

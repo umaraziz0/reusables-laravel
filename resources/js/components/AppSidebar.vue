@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NavItem } from '@/types';
 
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { House, LayoutGrid } from '@lucide/vue';
 
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
@@ -28,14 +28,9 @@ const mainNavItems: Array<NavItem> = [
 
 const footerNavItems: Array<NavItem> = [
   {
-    title: 'Repository',
+    title: 'Home',
     href: home(),
-    icon: FolderGit2,
-  },
-  {
-    title: 'Documentation',
-    href: home(),
-    icon: BookOpen,
+    icon: House,
   },
 ];
 </script>
