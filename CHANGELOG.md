@@ -1,5 +1,69 @@
 # Changelog
 
+## [0.16.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.15.0...reusables-laravel-v0.16.0) (2026-12-08)
+
+
+### Features
+
+* add Scorecard component and showcase page ([c9a4b7f](https://github.com/umaraziz0/reusables-laravel/commit/c9a4b7f81a05e317a90edfabe8a04b6ffe65e654))
+* **components:** add a label slot to CheckboxField for rich content such as links ([d1c4e19](https://github.com/umaraziz0/reusables-laravel/commit/d1c4e19ebb000ff0d73b81a08f9d72477ffa1800))
+* **components:** add a label slot to CheckboxField for rich content such as links ([a5e2ac8](https://github.com/umaraziz0/reusables-laravel/commit/a5e2ac87ac8f8fa27fb8f1c29a31baf11d5db44d))
+* **components:** add Captcha Field showcase page ([38795dd](https://github.com/umaraziz0/reusables-laravel/commit/38795dde80eb03620965294484e3fe4b5f2a556a)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **components:** add CaptchaField with Cloudflare Turnstile ([8798e61](https://github.com/umaraziz0/reusables-laravel/commit/8798e613d95c2e87b8ea1851c5337cfd3d8c68b8))
+* **components:** add Data Mutation example with Inertia forms ([f137d14](https://github.com/umaraziz0/reusables-laravel/commit/f137d149a68d62e91f151711d86700d54fc8e482))
+* **components:** add Data Mutation showcase page ([cb17eaf](https://github.com/umaraziz0/reusables-laravel/commit/cb17eaf214eb50df31b983f5d26f26745b83e5b5)), closes [#220](https://github.com/umaraziz0/reusables-laravel/issues/220)
+* **components:** add date picker and date range picker fields ([ebe5f2c](https://github.com/umaraziz0/reusables-laravel/commit/ebe5f2ca561eebc96e96fbfbe02b460b1fa135e3))
+* **components:** add date picker field showcase pages ([def691c](https://github.com/umaraziz0/reusables-laravel/commit/def691c78688f9c8854d83385c2db942f702f8ea)), closes [#114](https://github.com/umaraziz0/reusables-laravel/issues/114)
+* **components:** add DatePickerField and DateRangePickerField ([6e3efed](https://github.com/umaraziz0/reusables-laravel/commit/6e3efed2eb3d0f6dd484da7da2d4dd76ddba09ef)), closes [#114](https://github.com/umaraziz0/reusables-laravel/issues/114)
+* **components:** add Scorecard showcase page ([7d606c3](https://github.com/umaraziz0/reusables-laravel/commit/7d606c373be817994e0a477535f1164153208fbe))
+* **components:** add styled calendar and date picker parts ([ae403e5](https://github.com/umaraziz0/reusables-laravel/commit/ae403e5947f8ef5d83666252344e92837ae38183))
+* **components:** add Tabs component and showcase page ([a5cf499](https://github.com/umaraziz0/reusables-laravel/commit/a5cf4997d8b00dd55c2e5a71750409642213df1e))
+* **components:** add Tabs showcase page ([e17392a](https://github.com/umaraziz0/reusables-laravel/commit/e17392abfe392f76eca146cf624682cf37f67cd2))
+* **components:** add the date slash as soon as a day or month is typed ([fcb066e](https://github.com/umaraziz0/reusables-laravel/commit/fcb066ea813fcaff3e5011ba549882fe40e59b29))
+* **components:** mask date field input to DD/MM/YYYY ([24c4dfd](https://github.com/umaraziz0/reusables-laravel/commit/24c4dfdddeaf0eba85abca82cfdcfbd7bf1ed3a9))
+* **components:** return the created user as a UserResource ([93e80f2](https://github.com/umaraziz0/reusables-laravel/commit/93e80f22e7b8a8c2152b57c5af84e049c5a2ad59)), closes [#220](https://github.com/umaraziz0/reusables-laravel/issues/220)
+* **components:** validate the data mutation form with Precognition ([83c1d69](https://github.com/umaraziz0/reusables-laravel/commit/83c1d694d4b38fc4c60dbdd4f1ca5f551fa3a953)), closes [#220](https://github.com/umaraziz0/reusables-laravel/issues/220)
+* **config:** send Health and Horizon alerts to DEV_EMAIL ([0130b2a](https://github.com/umaraziz0/reusables-laravel/commit/0130b2a35563523925143598d9edb3a3bbc1ceea))
+* **ui:** add CaptchaField on Cloudflare Turnstile ([ca54893](https://github.com/umaraziz0/reusables-laravel/commit/ca5489306a5f745f0fe68f9d66ed43d363ef2e71)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **ui:** add Scorecard component ([84b15bc](https://github.com/umaraziz0/reusables-laravel/commit/84b15bc7b201ae05f16af7edb654e949ade5c4a1))
+* **ui:** add Tabs component on ui-sdk ([7c7ff8c](https://github.com/umaraziz0/reusables-laravel/commit/7c7ff8c38bb63be9f7a7a8f4da6bb5ae6cb487c3))
+* **ui:** add trend, description and loading state to Scorecard ([4e1083d](https://github.com/umaraziz0/reusables-laravel/commit/4e1083df72fd5336ea28d7a4d7bf5a4ce54124c7))
+
+
+### Bug Fixes
+
+* **components:** keep a refreshed captcha token after a captcha error ([4ec2d90](https://github.com/umaraziz0/reusables-laravel/commit/4ec2d90492553f2563ae6e1aed361dad9e6c5a02)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **components:** mark the range end input invalid with the field ([89cec73](https://github.com/umaraziz0/reusables-laravel/commit/89cec73353981f2305b2cd26778f3b5188a17ed3))
+* **components:** restart the captcha after a server error or lost response ([532ed5b](https://github.com/umaraziz0/reusables-laravel/commit/532ed5b6f6e2eb2b25ab39281e990a267b0fa77f)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **components:** sort the Form previews alphabetically ([23105c2](https://github.com/umaraziz0/reusables-laravel/commit/23105c2c972f23d786a60195aec9a508388bb0e9))
+* **data-mutation:** clear the create user form after a successful save ([0c84b96](https://github.com/umaraziz0/reusables-laravel/commit/0c84b9626e40f11c4ec21e5616da1aabe705c63c))
+* **data-mutation:** clear the create user form after a successful save ([e5aa47a](https://github.com/umaraziz0/reusables-laravel/commit/e5aa47a40202c6be475ea5a40b161ed415860153))
+* **tests:** drop the removed app/Mail directory from the phpunit source ([5e09d6d](https://github.com/umaraziz0/reusables-laravel/commit/5e09d6dd97eaa23c0bc44d865b0dd1f002d71eb6))
+* **ui:** retry failed Turnstile loads and skip them without a site key ([1d29c84](https://github.com/umaraziz0/reusables-laravel/commit/1d29c84d415e7517b7aa90642b98368f5266035c)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **ui:** scroll overflowing tab lists instead of clipping them ([0dac2ea](https://github.com/umaraziz0/reusables-laravel/commit/0dac2ea57cc7ba22a571cd12ff82be9322d721d2))
+* **ui:** size icons in input group, menu, select and nav addons ([7090269](https://github.com/umaraziz0/reusables-laravel/commit/7090269dbc6634d846512b4984bde296cc79dfa5))
+* **ui:** size icons in input group, menu, select and nav addons ([5ebac09](https://github.com/umaraziz0/reusables-laravel/commit/5ebac09d0a2d3e0338102abebf77cabb2e0e1f26)), closes [#218](https://github.com/umaraziz0/reusables-laravel/issues/218)
+
+
+### Performance Improvements
+
+* **test:** run vitest with the vmThreads pool ([933fbca](https://github.com/umaraziz0/reusables-laravel/commit/933fbca94145f8cd3465bcc06b8af3d284001fd7))
+* **test:** run vitest with the vmThreads pool ([e602311](https://github.com/umaraziz0/reusables-laravel/commit/e602311573c1e72e404a2c6a1b3faaf74e40f4c2)), closes [#217](https://github.com/umaraziz0/reusables-laravel/issues/217)
+
+
+### Code Refactoring
+
+* **captcha:** check the Turnstile token in an after-validation hook ([7101ddc](https://github.com/umaraziz0/reusables-laravel/commit/7101ddc18fa8f45f90374806fffdd3b757ef29bd)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **components:** derive the range end input's describedby with useFieldIds ([53aa4e5](https://github.com/umaraziz0/reusables-laravel/commit/53aa4e5ee0b677d1580a75ed7419ae341d9e39d2))
+* **components:** fix the date fields to the en-GB locale ([a01bbc0](https://github.com/umaraziz0/reusables-laravel/commit/a01bbc0600f95d282e7eb6ebb642e52ff22754ca))
+* **components:** fix the range picker to two months ([698c05e](https://github.com/umaraziz0/reusables-laravel/commit/698c05e2553a73a35d8f2295b106200eac4b7db7))
+* **css:** use Tailwind's built-in data-state variants ([031233c](https://github.com/umaraziz0/reusables-laravel/commit/031233c3796fa266a8d345043e2afe7991a6bed7))
+* **js:** convert function declarations to arrow functions ([0a942a2](https://github.com/umaraziz0/reusables-laravel/commit/0a942a2980b0ea0f123324880ecc538f7561951d))
+* **js:** use const arrow functions everywhere ([2f6066f](https://github.com/umaraziz0/reusables-laravel/commit/2f6066fb4e5b152f6594df652727a322f706ccb0))
+* **ui:** always submit the CaptchaField token as captcha ([f2a69f6](https://github.com/umaraziz0/reusables-laravel/commit/f2a69f63488e436dbb0cd6edd5d024d7e74caa55)), closes [#233](https://github.com/umaraziz0/reusables-laravel/issues/233)
+* **ui:** tidy Scorecard trend typing and loading state ([110e8cd](https://github.com/umaraziz0/reusables-laravel/commit/110e8cd5121e8a284696347603d97bf7290119cc))
+* **validation:** rename UserCreationValidation to UserCreationValidationRules ([0c4a387](https://github.com/umaraziz0/reusables-laravel/commit/0c4a387934062f46f3b5ae8d9a5bcb24909c36e2))
+
 ## [0.15.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.14.0...reusables-laravel-v0.15.0) (2026-12-07)
 
 
