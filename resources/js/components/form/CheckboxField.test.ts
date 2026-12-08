@@ -71,6 +71,20 @@ describe('CheckboxField', () => {
     );
   });
 
+  it('visually hides custom label content when hideLabel is set', async () => {
+    const wrapper = mount(CheckboxField, {
+      props: { name: 'row', hideLabel: true },
+      slots: { label: () => 'Select row' },
+    });
+
+    await settle();
+
+    const label = wrapper.get('label');
+
+    expect(label.classes()).toContain('sr-only');
+    expect(label.text()).toBe('Select row');
+  });
+
   it('prefers an explicit id over the name', async () => {
     const wrapper = mount(CheckboxField, {
       props: { label: 'Newsletter', name: 'newsletter', id: 'signup-news' },
@@ -83,6 +97,23 @@ describe('CheckboxField', () => {
     );
 
     expect(wrapper.get('label').attributes('for')).toBe('signup-news');
+  });
+
+  it('renders custom label content linked to the checkbox', async () => {
+    const wrapper = mount(CheckboxField, {
+      props: { name: 'terms', required: true },
+      slots: {
+        label: () => ['I accept the ', h('a', { href: '/terms' }, 'terms')],
+      },
+    });
+
+    await settle();
+
+    const label = wrapper.get('label');
+
+    expect(label.attributes('for')).toBe('terms');
+    expect(label.get('a').attributes('href')).toBe('/terms');
+    expect(label.text()).toBe('I accept the terms *');
   });
 
   it('visually hides the label when hideLabel is set', async () => {
