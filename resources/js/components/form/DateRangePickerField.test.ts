@@ -97,7 +97,7 @@ describe('DateRangePickerField', () => {
     expect(wrapper.get('#stay-end').attributes('aria-label')).toBe('Stay end');
   });
 
-  it('describes both inputs with the error and marks the field invalid', async () => {
+  it('describes both inputs with the error and marks both invalid', async () => {
     const wrapper = mountStayField({ error: 'Choose your dates.' });
 
     await settle();
@@ -111,6 +111,8 @@ describe('DateRangePickerField', () => {
     );
 
     expect(wrapper.get('#stay').attributes('aria-invalid')).toBe('true');
+
+    expect(wrapper.get('#stay-end').attributes('aria-invalid')).toBe('true');
 
     expect(wrapper.get('#stay-error').text()).toBe('Choose your dates.');
   });

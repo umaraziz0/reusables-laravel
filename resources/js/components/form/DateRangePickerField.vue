@@ -95,9 +95,9 @@ const segmentClass =
 // --- Hooks --- //
 
 /**
- * ui-sdk's Field names and describes only the start input, so the end input
- * gets the same description and error links by hand. Its `aria-invalid`
- * follows its own text, which the date picker owns.
+ * ui-sdk's Field names, describes and invalidates only the start input, so
+ * the end input gets the description, error links and invalid state by hand.
+ * Its own unparseable text still marks it invalid.
  */
 const { describedBy: endDescribedby } = useFieldIds({
   id: inputId,
@@ -171,6 +171,7 @@ const { describedBy: endDescribedby } = useFieldIds({
           :placeholder="endPlaceholder ?? DATE_MASK_PLACEHOLDER"
           inputmode="numeric"
           :aria-describedby="endDescribedby"
+          :aria-invalid="error ? true : ariaInvalid"
           :class="segmentClass"
         />
 
