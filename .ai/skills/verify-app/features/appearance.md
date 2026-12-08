@@ -36,6 +36,6 @@ Preconditions:
 
 ## Gotchas
 
-- Each button also sets an `appearance` cookie, but the theme still does not carry over between `visit()` calls (reconfirmed 2026-12-01). Click the tab on each page you check.
+- Each button also sets an `appearance` cookie, and the app restores the theme from it on the next page load. It still does not carry over between `visit()` calls, because each `visit()` opens a fresh browser context. Click the tab on each page you check, or stay on one page with `navigate()`.
 - `System` follows the headless browser's colour scheme, which is light.
-- Verified on 2026-12-07: Dark, System and Light in settings, with the stored value and the cookie; Dark from the components header; and the compact tabs at 390 px and 1440 px.
+- Verified on 2026-12-08: Dark, System and Light in settings, with the stored value and the cookie; Dark from the components header; and the compact tabs at 390 px and 1440 px.

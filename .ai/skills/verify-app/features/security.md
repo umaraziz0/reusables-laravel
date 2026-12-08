@@ -6,7 +6,7 @@ A signed-in user manages sign-in security under Settings → Security: they chan
 
 - `security-gate`: `/settings/security` redirects to `/user/confirm-password` until the password is confirmed. That page asks for the password, and offers `Confirm with passkey` when the browser supports WebAuthn.
 - `password-update`: `Current password`, `New password` and `Confirm password`, then `Save password`. Success shows a `Password updated.` toast.
-- `two-factor`: `Enable 2FA` opens a setup dialog with a QR code and a manual setup key. `Continue` moves to `Verify authentication code`, where a 6-digit code and `Confirm` turn it on. Once on, `Disable 2FA` turns it off and a `2FA Recovery Codes` card appears. Its `View Recovery Codes` button reveals the codes and a `Regenerate Codes` button. A setup that was started but not confirmed shows `Continue setup` instead of `Enable 2FA`.
+- `two-factor`: `Enable 2FA` opens a setup dialog with a QR code and a manual setup key. `Continue` moves to `Verify authentication code`, where a 6-digit code and `Confirm` turn it on. Once on, `Disable 2FA` turns it off and a `2FA Recovery Codes` card appears. Its `View Recovery Codes` button reveals the codes and a `Regenerate Codes` button. Closing the setup dialog before confirming shows `Continue setup` instead of `Enable 2FA`, until the page is reloaded or revisited. Then the unconfirmed setup is discarded and `Enable 2FA` returns.
 - `passkeys`: `Add passkey` asks for a passkey name and registers one. The list starts at `No passkeys yet`.
 
 ## How to get to it (user POV)
@@ -56,4 +56,4 @@ Preconditions:
 - Passkeys need a WebAuthn authenticator, which headless Chromium lacks, even though it shows `Add passkey`. Prove passkeys with feature tests and report the browser journey as unreachable.
 - The OTP field is one real input with `id="otp"` behind six display-only slots. Type into `#otp`. The `code` field is hidden and holds the submitted value.
 - The setup dialog's buttons share text with the page (`Continue`, `Confirm`). Scope clicks to `[role=dialog]`.
-- Verified on 2026-12-07: the gate through the confirm page, the page, the password change with its `Password updated.` toast, enabling 2FA through the dialog and OTP field, and revealing the recovery codes.
+- Verified on 2026-12-08: the gate through the confirm page, the page, the password change with its `Password updated.` toast, enabling 2FA through the dialog and OTP field, revealing the recovery codes, disabling 2FA, and `Continue setup` after closing the dialog with `[role=dialog] [aria-label=Close]` (gone after a revisit).
