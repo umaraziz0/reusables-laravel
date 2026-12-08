@@ -1,5 +1,5 @@
 import type { Auth } from '@/types/auth';
-import type { CreatedUserFlash, FlashToast } from '@/types/ui';
+import type { FlashToast } from '@/types/ui';
 import type { createHeadManager, Page, Router } from '@inertiajs/core';
 import type { Directive } from 'vue';
 
@@ -24,8 +24,6 @@ declare module '@inertiajs/core' {
     };
     flashDataType: {
       toast?: FlashToast;
-      createdUser?: CreatedUserFlash;
-      createUserError?: string;
     };
   }
 }

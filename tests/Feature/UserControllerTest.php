@@ -134,7 +134,14 @@ test('store user simulates creating the user without saving it', function (): vo
         ->assertSessionHasNoErrors()
         ->assertInertiaFlash('toast.type', 'success')
         ->assertInertiaFlash('toast.message', 'User created.')
-        ->assertInertiaFlash('createdUser', ['name' => 'Siti Rahma', 'email' => 'siti@example.com'])
+        ->assertInertiaFlash('createdUser', [
+            'uuid'         => null,
+            'name'         => 'Siti Rahma',
+            'email'        => 'siti@example.com',
+            'country_code' => '+62',
+            'phone_number' => '81234567890',
+            'created_at'   => null,
+        ])
         ->assertInertiaFlashMissing('createUserError');
     $this->assertDatabaseMissing('users', ['email' => 'siti@example.com']);
     Sleep::assertSleptTimes(1);

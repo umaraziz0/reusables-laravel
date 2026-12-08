@@ -10,6 +10,7 @@ use App\Enums\DataMutationScenario;
 use App\Http\Requests\IndexUserRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Traits\ApiResponseHelpers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -52,7 +53,8 @@ class UserController extends Controller
 
     /**
      * Simulate creating a user for the data mutation preview. The input is
-     * validated like a real sign-up, but nothing is saved. The short wait keeps
+     * validated like a real sign-up and the user is built but never saved, so
+     * the flashed `UserResource` has no `uuid` or `created_at`. The short wait keeps
      * the submitting state on screen, and the `scenario` field picks whether
      * the simulated save succeeds or fails.
      */
@@ -64,9 +66,11 @@ class UserController extends Controller
             return Inertia::flash('createUserError', __('The user could not be created. Please try again.'))->back();
         }
 
+        $user = new User($request->safe()->only(['name', 'email', 'country_code', 'phone_number']));
+
         return Inertia::flash([
             'toast'       => ['type' => 'success', 'message' => __('User created.')],
-            'createdUser' => $request->safe()->only(['name', 'email']),
+            'createdUser' => UserResource::make($user)->resolve($request),
         ])->back();
     }
 }

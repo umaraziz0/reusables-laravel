@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { CreatedUserFlash } from '@/types/ui';
+import type { UserResource } from '@/types/api/UserResource';
+import type { DataMutationScenario } from '@/types/dataMutation';
 import type { FlashData } from '@inertiajs/core';
 
 import { Form, Head } from '@inertiajs/vue3';
@@ -15,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { dataMutation } from '@/routes/components';
+import { isDataMutationFlash } from '@/types/dataMutation';
 
 defineOptions({
   layout: [
@@ -30,21 +32,17 @@ defineOptions({
   ],
 });
 
-// --- Types --- //
-
-type MutationScenario = 'success' | 'error';
-
 // --- Constants --- //
 
-const scenarios: Array<{ value: MutationScenario; label: string }> = [
+const scenarios: Array<{ value: DataMutationScenario; label: string }> = [
   { value: 'success', label: 'Success' },
   { value: 'error', label: 'Server error' },
 ];
 
 // --- State --- //
 
-const scenario = ref<MutationScenario>('success');
-const createdUser = ref<CreatedUserFlash>();
+const scenario = ref<DataMutationScenario>('success');
+const createdUser = ref<UserResource>();
 const failureMessage = ref<string>();
 
 // --- Methods --- //
@@ -56,9 +54,21 @@ function clearOutcome(): void {
 }
 
 function showOutcome(flash: FlashData): void {
+  if (!isDataMutationFlash(flash)) {
+    return;
+  }
+
   createdUser.value = flash.createdUser;
 
   failureMessage.value = flash.createUserError;
+}
+
+function formatPhone(user: UserResource): string {
+  if (!user.phone_number) {
+    return '—';
+  }
+
+  return `${user.country_code ?? ''} ${user.phone_number}`.trim();
 }
 
 /** Clears the fields only after a simulated save, so a failure keeps the input. */
@@ -99,9 +109,26 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
       <AlertTitle>User created</AlertTitle>
       <AlertDescription>
         <p>
-          {{ createdUser.name }} ({{ createdUser.email }}) passed validation.
-          The save was simulated, so nothing was stored.
+          The server returned this user. The save was simulated, so it has no
+          UUID or created date.
         </p>
+        <dl
+          class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1"
+          data-test="created-user"
+        >
+          <dt class="text-muted-foreground">Name</dt>
+          <dd class="font-medium break-words text-foreground">
+            {{ createdUser.name }}
+          </dd>
+          <dt class="text-muted-foreground">Email</dt>
+          <dd class="break-all text-foreground">{{ createdUser.email }}</dd>
+          <dt class="text-muted-foreground">Phone</dt>
+          <dd class="text-foreground">{{ formatPhone(createdUser) }}</dd>
+          <dt class="text-muted-foreground">UUID</dt>
+          <dd class="text-foreground">{{ createdUser.uuid ?? '—' }}</dd>
+          <dt class="text-muted-foreground">Created</dt>
+          <dd class="text-foreground">{{ createdUser.created_at ?? '—' }}</dd>
+        </dl>
       </AlertDescription>
     </Alert>
 
