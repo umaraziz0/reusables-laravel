@@ -50,14 +50,21 @@ const form = useForm(CaptchaFieldController.store(), () => ({
 // --- Methods --- //
 
 /**
- * The server checks the captcha only once the other fields pass, so the
- * token is spent after a success or a captcha error and the challenge starts
- * again. After any other error the token is unspent and kept. A captcha error
- * resets only while the field still holds the rejected token: a token that
- * Turnstile refreshed during the request is unspent.
+ * The server checks the captcha only once the other fields pass. After an
+ * error on another field the token is unchecked, so it is kept. After a
+ * success the challenge starts again. After a captcha error, a server error
+ * or a lost response the token may be spent, so the challenge starts again
+ * too, but only while the field still holds the submitted token: a token
+ * that Turnstile refreshed during the request is unchecked.
  */
 function submit(): void {
   const submittedToken = form.captcha;
+
+  function resetIfTokenUnchanged(): void {
+    if (form.captcha === submittedToken) {
+      captcha.value?.reset();
+    }
+  }
 
   form.submit({
     preserveScroll: true,
@@ -67,10 +74,12 @@ function submit(): void {
       captcha.value?.reset();
     },
     onError: (errors) => {
-      if (errors.captcha && form.captcha === submittedToken) {
-        captcha.value?.reset();
+      if (errors.captcha) {
+        resetIfTokenUnchanged();
       }
     },
+    onHttpException: resetIfTokenUnchanged,
+    onNetworkError: resetIfTokenUnchanged,
   });
 }
 </script>
