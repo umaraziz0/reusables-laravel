@@ -95,6 +95,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Pagination');
     }
 
+    public function scorecard(): Response
+    {
+        return Inertia::render('components/Scorecard');
+    }
+
     public function separator(): Response
     {
         return Inertia::render('components/Separator');
