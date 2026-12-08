@@ -35,6 +35,7 @@ dataset('component preview routes', [
     'skeleton'                     => 'components.skeleton',
     'spinner'                      => 'components.spinner',
     'table'                        => 'components.table',
+    'tabs'                         => 'components.tabs',
     'toast'                        => 'components.toast',
     'tooltip'                      => 'components.tooltip',
     'form input field'             => 'components.form.input-field',
