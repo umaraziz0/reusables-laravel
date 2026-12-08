@@ -22,3 +22,56 @@ test('scorecards show their title and formatted number', function (): void {
         ->assertSee('1.2M')
         ->assertNoJavaScriptErrors();
 });
+
+test('a trend shows a signed change coloured by whether it is good', function (): void {
+    $page = visit(route('components.scorecard', absolute: false))
+        ->assertSee('+12.5%')
+        ->assertSee('vs last month')
+        ->assertNoJavaScriptErrors();
+
+    $trends = $page->script(<<<'JS'
+        [...document.querySelectorAll('[data-slot="scorecard-trend"]')].map((trend) => [
+            trend.closest('[data-slot="scorecard"]').querySelector('dt').textContent.trim(),
+            trend.textContent.replace(/\s+/g, ' ').trim(),
+            trend.dataset.direction,
+            trend.dataset.sentiment,
+        ])
+        JS);
+
+    expect($trends)->toBe([
+        ['Monthly revenue', '+12.5% vs last month', 'up', 'positive'],
+        ['Active users', '-4.2% vs last week', 'down', 'negative'],
+        ['Avg. response time', '-8% vs last week', 'down', 'positive'],
+        ['Signups', '0% vs yesterday', 'flat', 'neutral'],
+        ['Recurring revenue', '+3.1% vs last quarter', 'up', 'positive'],
+    ]);
+});
+
+test('a description shows below the number', function (): void {
+    visit(route('components.scorecard', absolute: false))
+        ->assertSee('Billed across 312 active plans')
+        ->assertNoJavaScriptErrors();
+});
+
+test('a loading scorecard keeps its title and shows a skeleton instead of the number', function (): void {
+    $page = visit(route('components.scorecard', absolute: false))->assertNoJavaScriptErrors();
+
+    $loading = $page->script(<<<'JS'
+        (() => {
+            const card = [...document.querySelectorAll('[data-slot="scorecard"]')]
+                .find((scorecard) => scorecard.querySelector('dt').textContent.trim() === 'Pending orders');
+
+            return {
+                busy: card.getAttribute('aria-busy'),
+                skeletons: card.querySelectorAll('[data-slot="skeleton"]').length > 0,
+                value: card.querySelector('[data-slot="scorecard-value"]').textContent.trim(),
+            };
+        })()
+        JS);
+
+    expect($loading)->toBe([
+        'busy'      => 'true',
+        'skeletons' => true,
+        'value'     => 'Loading',
+    ]);
+});

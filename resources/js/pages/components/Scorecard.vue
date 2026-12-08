@@ -76,4 +76,64 @@ defineOptions({
       />
     </div>
   </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Trend</h3>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Scorecard
+        title="Monthly revenue"
+        :value="48215.5"
+        :format="{ style: 'currency', currency: 'USD' }"
+        :trend="0.125"
+        trend-label="vs last month"
+      />
+      <Scorecard
+        title="Active users"
+        :value="8312"
+        :trend="-0.042"
+        trend-label="vs last week"
+      />
+      <Scorecard
+        title="Avg. response time"
+        :value="2.4"
+        :format="{ style: 'unit', unit: 'minute', maximumFractionDigits: 1 }"
+        :trend="-0.08"
+        trend-label="vs last week"
+        lower-is-better
+      />
+      <Scorecard
+        title="Signups"
+        :value="96"
+        :trend="0"
+        trend-label="vs yesterday"
+      />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Description</h3>
+    <Scorecard
+      title="Recurring revenue"
+      :value="182400"
+      :format="{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }"
+      :trend="0.031"
+      trend-label="vs last quarter"
+      description="Billed across 312 active plans"
+      class="w-full max-w-xs"
+    />
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Loading</h3>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Scorecard title="Pending orders" :value="0" loading />
+      <Scorecard
+        title="Net revenue"
+        :value="0"
+        :trend="0"
+        trend-label="vs last month"
+        loading
+      />
+    </div>
+  </section>
 </template>
