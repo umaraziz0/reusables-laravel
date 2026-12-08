@@ -42,7 +42,7 @@ return [
         /*
          * Notifications will only get sent if this option is set to `true`.
          */
-        'enabled' => true,
+        'enabled' => (string) env('DEV_EMAIL', '') !== '',
 
         'notifications' => [
             CheckFailedNotification::class => ['mail'],
@@ -71,7 +71,7 @@ return [
         'only_on_failure' => false,
 
         'mail' => [
-            'to' => 'your@example.com',
+            'to' => (string) env('DEV_EMAIL', ''),
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),

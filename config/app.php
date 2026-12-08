@@ -19,6 +19,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Developer Email
+    |--------------------------------------------------------------------------
+    |
+    | The address that receives operational alerts: failed Health checks and
+    | Horizon's long queue wait warnings. Leave empty to send none of them.
+    |
+    */
+
+    'dev_email' => (string) env('DEV_EMAIL', ''),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
