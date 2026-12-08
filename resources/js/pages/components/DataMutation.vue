@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { UserResource } from '@/types/api/UserResource';
 import type { DataMutationScenario } from '@/types/dataMutation';
-import type { FlashData, FormComponentSlotProps } from '@inertiajs/core';
+import type { FlashData } from '@inertiajs/core';
 
-import { Form, Head } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import { AlertCircle, CircleCheck } from '@lucide/vue';
 import { ref } from 'vue';
 
@@ -45,6 +45,25 @@ const scenario = ref<DataMutationScenario>('success');
 const createdUser = ref<UserResource>();
 const failureMessage = ref<string>();
 
+/**
+ * Uses `useForm` rather than the `<Form>` component: the fields bind to its
+ * data with `v-model`, so `form.reset()` empties them after a save. The data
+ * is a function so a reset always returns to blank fields. With plain data,
+ * `useForm` makes the submitted values the new defaults after any successful
+ * response, including the simulated server error. The scenario stays outside
+ * the form data so a reset keeps the chosen one.
+ */
+const form = useForm(UserController.store(), () => ({
+  name: '',
+  email: '',
+  phone_number: '',
+  country_code: '+62',
+  password: '',
+  password_confirmation: '',
+}))
+  .setValidationTimeout(500)
+  .transform((data) => ({ ...data, scenario: scenario.value }));
+
 // --- Methods --- //
 
 function clearOutcome(): void {
@@ -61,6 +80,10 @@ function showOutcome(flash: FlashData): void {
   createdUser.value = flash.createdUser;
 
   failureMessage.value = flash.createUserError;
+
+  if (flash.createdUser) {
+    form.reset();
+  }
 }
 
 /**
@@ -68,15 +91,21 @@ function showOutcome(flash: FlashData): void {
  * password field first doesn't show an early "does not match" error. The
  * `confirmed` rule lives on `password`, so both fields are sent together.
  */
-function validatePassword({
-  validate,
-  getData,
-}: Pick<FormComponentSlotProps, 'validate' | 'getData'>): void {
-  if (!getData().password_confirmation) {
+function validatePassword(): void {
+  if (!form.password_confirmation) {
     return;
   }
 
-  validate({ only: ['password', 'password_confirmation'] });
+  form.validate({ only: ['password', 'password_confirmation'] });
+}
+
+function submit(): void {
+  form.submit({
+    preserveScroll: true,
+    preserveState: true,
+    onStart: clearOutcome,
+    onFlash: showOutcome,
+  });
 }
 
 function formatPhone(user: UserResource): string {
@@ -86,13 +115,6 @@ function formatPhone(user: UserResource): string {
 
   return `${user.country_code ?? ''} ${user.phone_number}`.trim();
 }
-
-/** Clears the fields only after a simulated save, so a failure keeps the input. */
-function resetAfterCreate({ reset }: { reset: () => void }): void {
-  if (createdUser.value) {
-    reset();
-  }
-}
 </script>
 
 <template>
@@ -100,7 +122,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
 
   <Heading
     title="Data Mutation"
-    description="A user created with Inertia's Form component. Precognition checks each field against the server's rules as you leave it, and submitting simulates the save, so nothing is stored."
+    description="Creates a user with Inertia's useForm helper. Precognition checks each field against the server's rules as you leave it, and submitting simulates the save, so nothing is stored."
   />
 
   <section class="max-w-xl space-y-4">
@@ -156,77 +178,76 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
       </AlertDescription>
     </Alert>
 
-    <Form
-      v-bind="UserController.store.form()"
-      :options="{ preserveScroll: true, preserveState: true }"
-      :validation-timeout="500"
-      class="space-y-6"
-      v-slot="{ errors, processing, validate, validating, getData }"
-      @start="clearOutcome"
-      @flash="showOutcome"
-      @submit-complete="resetAfterCreate"
-    >
-      <input type="hidden" name="scenario" :value="scenario" />
-
+    <form class="space-y-6" @submit.prevent="submit">
       <InputField
+        v-model="form.name"
         name="name"
         label="Name"
         autocomplete="name"
         placeholder="Full name"
         required
-        :error="errors.name"
-        @change="validate('name')"
+        :error="form.errors.name"
+        @change="form.validate('name')"
       />
 
       <InputField
+        v-model="form.email"
         name="email"
         type="email"
         label="Email address"
         autocomplete="email"
         placeholder="email@example.com"
         required
-        :error="errors.email"
-        @change="validate('email')"
+        :error="form.errors.email"
+        @change="form.validate('email')"
       />
 
       <PhoneNumberField
+        v-model="form.phone_number"
+        v-model:dial-code="form.country_code"
         name="phone_number"
         dial-code-name="country_code"
         label="Phone number"
         placeholder="81234567890"
         description="Optional. Digits only, without the leading 0."
-        :error="errors.phone_number ?? errors.country_code"
-        @change="validate('phone_number')"
+        :error="form.errors.phone_number ?? form.errors.country_code"
+        @change="form.validate('phone_number')"
       />
 
       <InputField
+        v-model="form.password"
         name="password"
         type="password"
         label="Password"
         autocomplete="new-password"
         required
-        :error="errors.password"
-        @change="validatePassword({ validate, getData })"
+        :error="form.errors.password"
+        @change="validatePassword"
       />
 
       <InputField
+        v-model="form.password_confirmation"
         name="password_confirmation"
         type="password"
         label="Confirm password"
         autocomplete="new-password"
         required
-        :error="errors.password_confirmation"
-        @change="validatePassword({ validate, getData })"
+        :error="form.errors.password_confirmation"
+        @change="validatePassword"
       />
 
-      <Button type="submit" :disabled="processing">
-        <Spinner v-if="processing" />
-        {{ processing ? 'Creating user…' : 'Create user' }}
+      <Button type="submit" :disabled="form.processing">
+        <Spinner v-if="form.processing" />
+        {{ form.processing ? 'Creating user…' : 'Create user' }}
       </Button>
 
-      <p v-if="validating" role="status" class="text-sm text-muted-foreground">
+      <p
+        v-if="form.validating"
+        role="status"
+        class="text-sm text-muted-foreground"
+      >
         Checking with the server…
       </p>
-    </Form>
+    </form>
   </section>
 </template>
