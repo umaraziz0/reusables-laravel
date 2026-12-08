@@ -117,6 +117,26 @@ const isSubscribed = ref(false);
     </div>
 
     <div class="space-y-3">
+      <h3 class="text-sm font-medium text-muted-foreground">Label with link</h3>
+
+      <CheckboxField
+        name="accept_terms"
+        required
+        description="The link opens without ticking the box."
+      >
+        <template #label>
+          I accept the
+          <a
+            href="#terms-of-service"
+            class="text-foreground underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+          >
+            terms of service
+          </a>
+        </template>
+      </CheckboxField>
+    </div>
+
+    <div class="space-y-3">
       <h3 class="text-sm font-medium text-muted-foreground">Hidden label</h3>
 
       <CheckboxField label="Select row" name="select_row" hide-label />

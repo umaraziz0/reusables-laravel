@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue';
+import type { HTMLAttributes, VNode } from 'vue';
 
 import { cn } from 'cn';
 import { computed } from 'vue';
@@ -18,7 +18,8 @@ const model = defineModel<boolean | undefined>({ default: undefined });
 
 const props = defineProps<{
   name: string;
-  label: string;
+  /** Plain-text label. Use the `label` slot for rich content such as links. */
+  label?: string;
   id?: string;
   description?: string;
   error?: string;
@@ -33,6 +34,13 @@ const props = defineProps<{
   checkboxClass?: HTMLAttributes['class'];
   ariaDescribedby?: string;
   ariaInvalid?: boolean | 'true' | 'false';
+}>();
+
+// --- Slots --- //
+
+defineSlots<{
+  /** Rich label content, such as text with links. Replaces `label`. */
+  label?: () => Array<VNode>;
 }>();
 
 // --- Computed -- //
@@ -63,7 +71,7 @@ const checkboxId = computed(() => props.id ?? props.name);
 
     <div class="flex flex-1 flex-col gap-1.5 leading-snug">
       <FieldLabel :class="cn('gap-1 font-normal', hideLabel && 'sr-only')">
-        {{ label }}
+        <slot name="label">{{ label }}</slot>
         <span v-if="required" aria-hidden="true" class="text-destructive">
           *
         </span>
