@@ -37,5 +37,6 @@ Preconditions:
 ## Gotchas
 
 - The drawer is the element with `data-mobile="true"`. It exists only while open, so `assertMissing` proves it closed.
+- `assertSeeIn("[data-mobile=\"true\"]", "Dashboard")` fails with a strict-mode violation, because the drawer also holds a hidden tooltip with the same text. Dump the drawer's `innerText`, or click `a:has-text("Dashboard")` as above.
 - The `/components` previews use their own sidebar, which closes on navigation the same way. `tests/Browser/MobileSidebarTest.php` guards both.
 - Verified on 2026-12-08: the mobile drawer opens and closes after following `Dashboard`, and on desktop the user menu's `Settings` and the `Home` link navigate.

@@ -1,16 +1,17 @@
 # Component previews
 
-Superadmins browse 35 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 36 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
 - `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 35 pages render with a heading that matches the breadcrumb and no JS errors:
+- `preview-pages`: these 36 pages render with a heading that matches the breadcrumb and no JS errors:
   - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `scorecard`, `separator`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
-  - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`.
+  - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`, `captcha-field`.
 - `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
-- `data-mutation`: `/components/data-mutation` creates a user through a form. `Success` and `Server error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, and stores nothing. On `Server error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values.
+- `data-mutation`: `/components/data-mutation` creates a user through a form. `Success` and `Server error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Server error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values.
+- `captcha-field`: `/components/form/captcha-field` posts a Name and Message form with a Cloudflare Turnstile token in `captcha`. The server checks the token with Cloudflare only after the other fields pass. On success a `Message sent.` toast shows and the form and challenge reset. Without a Turnstile site key in the build, the widget shows `The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.` instead.
 - `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel and the date picker masks typed digits to `DD/MM/YYYY`.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
 - `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
@@ -37,7 +38,7 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 35 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
+- **Every page.** Loop over the 36 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
 - **Interactions.** Run:
   ```php
   visit("/components/accordion")->click("How long does shipping take?")->assertSee("Standard orders arrive in 3 to 5 business days.");
@@ -71,7 +72,17 @@ Preconditions:
   $m->screenshot(fullPage: false, filename: "previews-mutation-success");
   dump(\App\Models\User::query()->where("email", "ada.preview@example.com")->exists());
   ```
-  The dump prints `false`: the save is simulated.
+  The dump prints `false`: the save is simulated. After the success, dump the `name=value` of each `form input`: `name`, `email` and both passwords are empty again. After the `Server error` submit they still hold the typed values.
+- **Captcha field.** Run:
+  ```php
+  \Illuminate\Support\Facades\Http::fake(["challenges.cloudflare.com/*" => \Illuminate\Support\Facades\Http::response(["success" => true])]);
+  $c = visit("/components/form/captcha-field")->resize(1440, 900)->assertSee("Captcha Field");
+  $c->wait(4);
+  dump($c->script("[...document.querySelectorAll(\"input[name=captcha]\")].map(i => i.value.slice(0, 20))"));
+  $c->type("name", "Ada")->type("message", "Hello")->click("button[type=submit]")->assertSee("Message sent.");
+  dump(count(\Illuminate\Support\Facades\Http::recorded()));
+  ```
+  The first dump shows the Turnstile test token `XXXX.DUMMY.TOKEN.XXX`, and the second prints `1`: the server called siteverify once.
 - **Form group.** Run `$page->click("Form")->wait(1)->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
 - **Mobile header.** Run:
   ```php
@@ -88,9 +99,11 @@ Preconditions:
 - The `Form` sidebar group starts collapsed on non-Form pages, so `assertSee("Input Field")` fails there. On `/components/form/*` pages it starts open. Its open state is `data-open` on the `collapsible-trigger`. Opening and closing animate the panel's height, so `->wait(1)` before reading its layout.
 - On `/components/data-mutation`, `Create user` is also the form's heading, and `press("Create user")` does not submit. Click `button[type=submit]`. `User created` is both the alert title and the toast, so assert inside `[data-test=created-user]`.
 - The data-mutation password needs network access, like registration: it is checked with `uncompromised()`.
+- The captcha page loads Turnstile's script from `challenges.cloudflare.com`, so it needs network access. The site key is baked into the build from `.env`. With Cloudflare's always-pass test site key, which `.env.example` sets, the hidden `captcha` inputs (the form's and the `Error` demo's) fill with a dummy token after a few seconds; the widget area itself renders blank in headless Chromium. Fake the server's siteverify call with `Http::fake` in the snippet: the drive server runs in the same process.
+- The captcha page's `Error` demo always shows `The captcha verification failed. Please try again.`, so seeing that text proves nothing. Scope captcha error assertions to the form.
 - `[data-slot=sidebar]` exists only on desktop. At 390 px the sidebar is not in the DOM until opened.
 - At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
 - The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
 - The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
 - A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
-- Verified on 2026-12-08: navigation with the layout kept, all 35 pages, the interactions above, data fetching, data mutation in both scenarios, the Form group, the mobile header, access for guest and user, and disabled previews.
+- Verified on 2026-12-08: navigation with the layout kept, all 36 pages, the interactions above, data fetching, data mutation in both scenarios with the form cleared after a success, the captcha field submit, the Form group, the mobile header, access for guest and user, and disabled previews.
