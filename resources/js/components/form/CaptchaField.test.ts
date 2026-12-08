@@ -15,6 +15,8 @@ import CaptchaField from './CaptchaField.vue';
 
 enableAutoUnmount(afterEach);
 
+const TURNSTILE_SCRIPT = 'script[src*="challenges.cloudflare.com/turnstile"]';
+
 interface CaptchaFieldTestProps {
   modelValue?: string;
   error?: string;
@@ -162,7 +164,7 @@ describe('CaptchaField', () => {
     });
 
     document.head
-      .querySelector('script[src*="challenges.cloudflare.com/turnstile"]')
+      .querySelector(TURNSTILE_SCRIPT)
       ?.dispatchEvent(new Event('error'));
 
     await flushPromises();
@@ -179,6 +181,43 @@ describe('CaptchaField', () => {
 
     expect(turnstile.render).not.toHaveBeenCalled();
 
+    expect(document.head.querySelector(TURNSTILE_SCRIPT)).toBeNull();
+
     expect(wrapper.get('#captcha-error').text()).toContain('not set up');
+  });
+
+  it('loads the script again after it loaded without the Turnstile API', async () => {
+    vi.unstubAllGlobals();
+
+    vi.resetModules();
+
+    const { default: FreshCaptchaField } = await import('./CaptchaField.vue');
+
+    const appended: Array<Node> = [];
+
+    // oxlint-disable-next-line landmines/no-test-doubles -- happy-dom fails every script load as soon as the script is appended, so the test keeps the script out of the DOM and fires its load event itself.
+    const append = vi
+      .spyOn(document.head, 'append')
+      .mockImplementation((...nodes) => {
+        for (const node of nodes) {
+          if (typeof node !== 'string') {
+            appended.push(node);
+          }
+        }
+      });
+
+    mount(FreshCaptchaField, { props: { label: 'Verification' } });
+
+    appended[0]?.dispatchEvent(new Event('load'));
+
+    await flushPromises();
+
+    mount(FreshCaptchaField, { props: { label: 'Verification' } });
+
+    await flushPromises();
+
+    expect(append).toHaveBeenCalledTimes(2);
+
+    append.mockRestore();
   });
 });

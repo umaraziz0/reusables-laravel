@@ -72,6 +72,15 @@ const { describedBy } = useFieldIds({
 });
 
 onMounted(async () => {
+  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+
+  if (!siteKey) {
+    loadError.value =
+      'The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.';
+
+    return;
+  }
+
   try {
     turnstile = await loadTurnstile();
   } catch {
@@ -82,15 +91,6 @@ onMounted(async () => {
   }
 
   if (isUnmounted || !container.value) {
-    return;
-  }
-
-  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-
-  if (!siteKey) {
-    loadError.value =
-      'The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.';
-
     return;
   }
 

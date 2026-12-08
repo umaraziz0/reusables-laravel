@@ -41,30 +41,46 @@ export function loadTurnstile(): Promise<Turnstile> {
     return Promise.resolve(globalThis.window.turnstile);
   }
 
-  loading ??= new Promise<Turnstile>((resolve, reject) => {
-    const script = document.createElement('script');
+  if (loading) {
+    return loading;
+  }
 
-    script.src = SCRIPT_URL;
-    script.async = true;
+  const script = document.createElement('script');
+
+  script.src = SCRIPT_URL;
+  script.async = true;
+
+  const attempt = new Promise<Turnstile>((resolve, reject) => {
+    /**
+     * Forgets this attempt, so the next field to mount loads the script
+     * again. A newer attempt's promise is left alone.
+     */
+    function fail(message: string): void {
+      script.remove();
+
+      if (loading === attempt) {
+        loading = undefined;
+      }
+
+      reject(new Error(message));
+    }
 
     script.addEventListener('load', () => {
       if (globalThis.window.turnstile) {
         resolve(globalThis.window.turnstile);
       } else {
-        reject(new Error('Turnstile loaded without its API.'));
+        fail('Turnstile loaded without its API.');
       }
     });
 
     script.addEventListener('error', () => {
-      script.remove();
-
-      loading = undefined;
-
-      reject(new Error('Turnstile failed to load.'));
+      fail('Turnstile failed to load.');
     });
-
-    document.head.append(script);
   });
 
-  return loading;
+  loading = attempt;
+
+  document.head.append(script);
+
+  return attempt;
 }
