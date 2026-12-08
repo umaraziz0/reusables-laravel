@@ -17,23 +17,18 @@ import FieldFeedback from './FieldFeedback.vue';
 /** The Turnstile token. Empty until the challenge passes, and again once it expires or fails. */
 const model = defineModel<string>({ default: '' });
 
-const props = withDefaults(
-  defineProps<{
-    label: string;
-    /** The server's `ValidateCaptcha` reads the token from `captcha`. */
-    name?: string;
-    /** Defaults to the name. */
-    id?: string;
-    description?: string;
-    error?: string;
-    hideLabel?: boolean;
-    required?: boolean;
-    /** Labels the challenge in Turnstile analytics, such as `contact`. */
-    action?: string;
-    class?: HTMLAttributes['class'];
-  }>(),
-  { name: 'captcha' },
-);
+const props = defineProps<{
+  label: string;
+  /** Defaults to `captcha`. Set it when a page shows more than one field. */
+  id?: string;
+  description?: string;
+  error?: string;
+  hideLabel?: boolean;
+  required?: boolean;
+  /** Labels the challenge in Turnstile analytics, such as `contact`. */
+  action?: string;
+  class?: HTMLAttributes['class'];
+}>();
 
 const emit = defineEmits<{
   /** The token ran out. Turnstile fetches a new one on its own. */
@@ -56,7 +51,7 @@ let isUnmounted = false;
 
 // --- Computed -- //
 
-const fieldId = computed(() => props.id ?? props.name);
+const fieldId = computed(() => props.id ?? 'captcha');
 
 const shownError = computed(() => props.error ?? loadError.value);
 
@@ -164,7 +159,8 @@ defineExpose({ reset });
 
     <div :id="fieldId" ref="container" class="min-h-16.25" />
 
-    <input type="hidden" :name="name" :value="model" />
+    <!-- The server's `ValidateCaptcha` reads the token from `captcha`. -->
+    <input type="hidden" name="captcha" :value="model" />
 
     <FieldFeedback
       :id="fieldId"

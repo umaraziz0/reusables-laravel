@@ -128,7 +128,7 @@ function submit(): void {
       <h3 class="text-sm font-medium text-muted-foreground">Error</h3>
 
       <CaptchaField
-        name="captcha_error_example"
+        id="captcha-error-example"
         label="Verification"
         error="The captcha verification failed. Please try again."
       />
