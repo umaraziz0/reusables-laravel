@@ -1,16 +1,17 @@
 # Component previews
 
-Superadmins browse 30 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 35 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
 - `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 30 pages render with a heading that matches the breadcrumb and no JS errors:
-  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `separator`, `skeleton`, `spinner`, `table`, `toast`, `tooltip`;
-  - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`.
+- `preview-pages`: these 35 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `scorecard`, `separator`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
+  - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`.
 - `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
-- `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows and a tooltip appears on hover.
+- `data-mutation`: `/components/data-mutation` creates a user through a form. `Success` and `Server error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, and stores nothing. On `Server error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values.
+- `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel and the date picker masks typed digits to `DD/MM/YYYY`.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
 - `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
 - `preview-disabled`: with previews disabled, `/components/*` returns 404 for everyone.
@@ -36,7 +37,7 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 30 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
+- **Every page.** Loop over the 35 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
 - **Interactions.** Run:
   ```php
   visit("/components/accordion")->click("How long does shipping take?")->assertSee("Standard orders arrive in 3 to 5 business days.");
@@ -47,8 +48,11 @@ Preconditions:
   visit("/components/otp-input")->type("[aria-label=\"One-time code\"]", "123456")->assertSee("Value: 123456");
   visit("/components/toast")->click("Success")->assertSee("Changes saved");
   visit("/components/tooltip")->hover("button:has-text(\"Top\")")->assertSee("Opens on the top");
+  visit("/components/tabs")->click("[role=\"tablist\"][aria-label=\"Account settings\"] [role=\"tab\"]:has-text(\"Password\")")->assertSee("Change your password and sign out of other devices.")->click("Show sent mail")->assertSee("Current value: sent");
+  $dp = visit("/components/form/date-picker-field")->typeSlowly("#due_date", "16102026")->assertValue("#due_date", "16/10/2026");
+  $dp->keys("#due_date", "Enter")->assertSee("Current value: 2026-10-16");
   ```
-  The static pages need no action: `avatar` shows `JD`, `card` shows `Project overview`, `separator` shows `Account settings` and `spinner` shows `Saving…`.
+  The static pages need no action: `avatar` shows `JD`, `card` shows `Project overview`, `separator` shows `Account settings`, `spinner` shows `Saving…`, `scorecard` shows `Total users` and `12,480`, and `date-range-picker-field` shows `Stay` with `Current value:`.
 - **Data fetching.** Run:
   ```php
   $d = visit("/components/data-fetching")->assertSee("Showing 1–10 of")->assertNoJavaScriptErrors();
@@ -58,6 +62,16 @@ Preconditions:
   $d->click("Server error")->assertSee("Users could not be retrieved (status 500)");
   ```
   The drive prelude seeds 27 users, so page 1 reads `Showing 1–10 of 27`.
+- **Data mutation.** Run:
+  ```php
+  $m = visit("/components/data-mutation")->resize(1440, 900);
+  $m->click("Server error")->type("name", "Ada Lovelace")->type("email", "ada.preview@example.com")->type("password", "Zx7!kQm9@pL2#vR")->type("password_confirmation", "Zx7!kQm9@pL2#vR");
+  $m->click("button[type=submit]")->assertSee("The user could not be created. Please try again.");
+  $m->click("button[aria-pressed]:has-text(\"Success\")")->click("button[type=submit]")->assertSeeIn("[data-test=created-user]", "ada.preview@example.com");
+  $m->screenshot(fullPage: false, filename: "previews-mutation-success");
+  dump(\App\Models\User::query()->where("email", "ada.preview@example.com")->exists());
+  ```
+  The dump prints `false`: the save is simulated.
 - **Form group.** Run `$page->click("Form")->wait(1)->click("Phone Number Field")->assertPathIs("/components/form/phone-number-field");`.
 - **Mobile header.** Run:
   ```php
@@ -72,9 +86,11 @@ Preconditions:
 ## Gotchas
 
 - The `Form` sidebar group starts collapsed on non-Form pages, so `assertSee("Input Field")` fails there. On `/components/form/*` pages it starts open. Its open state is `data-open` on the `collapsible-trigger`. Opening and closing animate the panel's height, so `->wait(1)` before reading its layout.
+- On `/components/data-mutation`, `Create user` is also the form's heading, and `press("Create user")` does not submit. Click `button[type=submit]`. `User created` is both the alert title and the toast, so assert inside `[data-test=created-user]`.
+- The data-mutation password needs network access, like registration: it is checked with `uncompromised()`.
 - `[data-slot=sidebar]` exists only on desktop. At 390 px the sidebar is not in the DOM until opened.
 - At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
 - The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
 - The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
 - A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
-- Verified on 2026-12-07: navigation with the layout kept, all 30 pages, the interactions above, data fetching, the Form group, the mobile header, access for guest and user, and disabled previews.
+- Verified on 2026-12-08: navigation with the layout kept, all 35 pages, the interactions above, data fetching, data mutation in both scenarios, the Form group, the mobile header, access for guest and user, and disabled previews.

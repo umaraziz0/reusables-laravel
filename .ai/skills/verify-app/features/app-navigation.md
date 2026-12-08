@@ -38,4 +38,4 @@ Preconditions:
 
 - The drawer is the element with `data-mobile="true"`. It exists only while open, so `assertMissing` proves it closed.
 - The `/components` previews use their own sidebar, which closes on navigation the same way. `tests/Browser/MobileSidebarTest.php` guards both.
-- Verified on 2026-12-07: the mobile drawer opens and closes after following `Dashboard`, and on desktop the user menu's `Settings` and the `Home` link navigate.
+- Verified on 2026-12-08: the mobile drawer opens and closes after following `Dashboard`, and on desktop the user menu's `Settings` and the `Home` link navigate.

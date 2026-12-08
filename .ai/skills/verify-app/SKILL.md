@@ -109,8 +109,9 @@ Inertia form submissions complete in drives: the redirect is followed, the flash
 - **Mobile sidebar:** at 390 px the sidebar is off-canvas, so `querySelectorAll` index lists change between viewports. The sidebar's "Form" group is itself a `collapsible-trigger`. Match elements by text, not index.
 - **Collapsed sidebar groups:** the Form group starts collapsed except on `/components/form/*` pages, so `assertSee("Input Field")` fails elsewhere.
 - **Fresh context per visit:** every `visit()` opens a new browser context with no cookies or localStorage, so the theme and cookies don't carry over between calls. Click `Dark` on each page you check. Navigate within one page (`$page->navigate("/path")` or clicks) when state has to carry over.
-- **Dev server is ignored:** drives always load `public/build` (the prelude ignores `public/hot`). On 2026-11-19 the dev-server assets broke every AppLayout page with `No 'queryClient' found in Vue context`. `AppLayout.vue` renders `VueQueryDevtools` without `VueQueryPlugin` installed, and the devtools only run in dev builds. That is a product bug, not a harness one.
+- **Dev server is ignored:** drives always load `public/build` (the prelude ignores `public/hot`), so a running `vp dev` never changes what a drive sees. Rebuild with `launch.sh` after changing frontend code.
 - **Transitions:** chevrons and similar animate. Read computed `rotate` after `->wait(1)`, not right after the click.
+- **Text matches the first element:** `press("text")` and `click("text")` can land on a heading with the same text instead of the button. On `/components/data-mutation`, `press("Create user")` does not submit. When a label repeats, use a selector such as `button[type=submit]` or a `data-test` hook.
 - **Failed assertions:** they leave `tests/Browser/Screenshots/it_verify.png` behind. Run `cleanup.sh`.
 
 ## Feature map
