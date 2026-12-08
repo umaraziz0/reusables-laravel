@@ -13,7 +13,11 @@ import {
   DatePickerTrigger,
 } from '@/components/ui/date-picker';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { DATE_MASK_PLACEHOLDER, maskDateInput } from '@/lib/dateMask';
+import {
+  DATE_MASK_LOCALE,
+  DATE_MASK_PLACEHOLDER,
+  maskDateInput,
+} from '@/lib/dateMask';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -45,8 +49,6 @@ const props = defineProps<{
   max?: string;
   /** Dates that can't be picked: ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }` or a function. */
   unavailable?: DateMatchers;
-  /** The language of the calendar. Defaults to `en-GB`, which reads typed dates as `DD/MM/YYYY` like the input mask. */
-  locale?: string;
   class?: HTMLAttributes['class'];
   /** Styles the input itself. Set widths on `class`: Field forces its children to full width. */
   inputClass?: HTMLAttributes['class'];
@@ -89,7 +91,7 @@ const inputId = computed(() => props.id ?? props.name);
       :min="min"
       :max="max"
       :unavailable="unavailable"
-      :locale="locale ?? 'en-GB'"
+      :locale="DATE_MASK_LOCALE"
       presentation="auto"
     >
       <div

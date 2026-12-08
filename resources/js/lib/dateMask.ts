@@ -1,4 +1,11 @@
-/** The text the date fields accept, and the format their locale (`en-GB`) commits. */
+/**
+ * The date fields' fixed locale. It reads and writes dates as `DD/MM/YYYY`,
+ * the order the mask types, so the fields offer no `locale` prop: a
+ * month-first locale would parse masked text the wrong way round.
+ */
+export const DATE_MASK_LOCALE = 'en-GB';
+
+/** The text the date fields accept, and the format their locale commits. */
 export const DATE_MASK_PLACEHOLDER = 'DD/MM/YYYY';
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;

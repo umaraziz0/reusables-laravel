@@ -13,7 +13,11 @@ import {
   DatePickerTrigger,
 } from '@/components/ui/date-picker';
 import { Field, FieldLabel } from '@/components/ui/field';
-import { DATE_MASK_PLACEHOLDER, maskDateInput } from '@/lib/dateMask';
+import {
+  DATE_MASK_LOCALE,
+  DATE_MASK_PLACEHOLDER,
+  maskDateInput,
+} from '@/lib/dateMask';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -62,8 +66,6 @@ const props = defineProps<{
   maxDays?: number;
   /** Dates that can't be picked: ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }` or a function. */
   unavailable?: DateMatchers;
-  /** The language of the calendar. Defaults to `en-GB`, which reads typed dates as `DD/MM/YYYY` like the input mask. */
-  locale?: string;
   /** How many months the calendar shows side by side. Defaults to 2. */
   months?: number;
   class?: HTMLAttributes['class'];
@@ -136,7 +138,7 @@ const endDescribedby = computed(() => {
       :min-days="minDays"
       :max-days="maxDays"
       :unavailable="unavailable"
-      :locale="locale ?? 'en-GB'"
+      :locale="DATE_MASK_LOCALE"
       :months="monthCount"
       page-by="page"
       presentation="auto"
