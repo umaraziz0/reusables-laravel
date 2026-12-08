@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.16.0
+
+### Minor Changes
+
+- [#238](https://github.com/umaraziz0/reusables-laravel/pull/238) [`91666e5`](https://github.com/umaraziz0/reusables-laravel/commit/91666e57ea999bc8f889185b51b8007da3e222fa) Thanks [@umaraziz0](https://github.com/umaraziz0)! - New components and examples, and release notes now come from Changesets instead of release-please.
+  
+  - **Date pickers:** `DatePickerField` and `DateRangePickerField`, with DD/MM/YYYY input masking and styled calendar parts.
+  - **CaptchaField:** Cloudflare Turnstile, with retries for failed loads and token refresh after server errors.
+  - **Tabs** and **Scorecard** components, with showcase pages. Scorecard supports a trend, a description and a loading state.
+  - **Data Mutation example:** an Inertia form with Precognition validation that creates a user and returns a `UserResource`.
+  - **CheckboxField** gets a `label` slot for rich content such as links.
+  - Health and Horizon alerts go to `DEV_EMAIL`. Failed job notifications are replaced by Nightwatch alerts.
+  - Fixes: the Data Mutation form clears after a successful save, addon icons in input group, menu, select and nav are sized correctly, and tab lists scroll instead of clipping.
+
 ## [0.15.0](https://github.com/umaraziz0/reusables-laravel/compare/reusables-laravel-v0.14.0...reusables-laravel-v0.15.0) (2026-12-07)
 
 
