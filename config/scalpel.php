@@ -103,8 +103,6 @@ return [
     'content_scan_excluded_paths' => [
         'vendor',
         'bootstrap/cache',
-        // Backtick false positives (markdown / SQL identifiers), still hashed by baseline diff
-        'resources/views/mail/failed-job-notification.blade.php',
     ],
 
     /*

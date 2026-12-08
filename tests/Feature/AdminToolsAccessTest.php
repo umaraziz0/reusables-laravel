@@ -33,7 +33,6 @@ test('admin tool routes behind login redirect guests to the login page', functio
 })->with([
     'Activity Log UI' => 'activitylog-ui.dashboard',
     'Health'          => 'health',
-    'Email previews'  => 'emails.failed-job',
 ]);
 
 test('guests can view the admin tools locally', function (): void {
@@ -75,5 +74,4 @@ dataset('admin tool routes', [
     'Activity Log UI' => 'activitylog-ui.dashboard',
     'Horizon'         => 'horizon.index',
     'Health'          => 'health',
-    'Email previews'  => 'emails.failed-job',
 ]);

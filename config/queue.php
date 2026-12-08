@@ -133,10 +133,9 @@ return [
     */
 
     'failed' => [
-        'driver'              => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
-        'database'            => env('DB_CONNECTION', 'sqlite'),
-        'table'               => 'failed_jobs',
-        'notification_emails' => array_values(array_filter(array_map(trim(...), explode(',', (string) env('QUEUE_FAILED_NOTIFICATION_EMAILS', ''))))),
+        'driver'   => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
+        'database' => env('DB_CONNECTION', 'sqlite'),
+        'table'    => 'failed_jobs',
     ],
 
     /*
