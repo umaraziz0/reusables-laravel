@@ -14,9 +14,17 @@ export interface MaskedDate {
  * and the month: `16102` becomes `16/10/2`. A pasted ISO date passes through,
  * since the date picker reads it too. `caret` is where the caret sits in
  * `text`; the result moves it past the same number of digits.
+ *
+ * With `trailingSlash`, a finished day or month gets its slash straight away
+ * (`16` becomes `16/`), so people see they needn't type it. Leave it off
+ * while deleting, or Backspace could never remove that slash.
  */
 // oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- A plain string helper for an input listener, not an Effect API.
-export function maskDate(text: string, caret = text.length): MaskedDate {
+export function maskDate(
+  text: string,
+  caret = text.length,
+  trailingSlash = false,
+): MaskedDate {
   if (isoDate.test(text)) {
     return { text, caret };
   }
@@ -39,6 +47,14 @@ export function maskDate(text: string, caret = text.length): MaskedDate {
     }
   }
 
+  if (trailingSlash && (digits.length === 2 || digits.length === 4)) {
+    masked += '/';
+
+    if (digitsBeforeCaret >= digits.length) {
+      maskedCaret = masked.length;
+    }
+  }
+
   return { text: masked, caret: maskedCaret };
 }
 
@@ -57,7 +73,14 @@ export function maskDateInput(event: Event): void {
     return;
   }
 
-  const masked = maskDate(input.value, input.selectionStart ?? undefined);
+  const deleting =
+    'inputType' in event && String(event.inputType).startsWith('delete');
+
+  const masked = maskDate(
+    input.value,
+    input.selectionStart ?? undefined,
+    !deleting,
+  );
 
   if (masked.text === input.value) {
     return;

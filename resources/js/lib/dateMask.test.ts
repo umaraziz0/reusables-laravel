@@ -17,6 +17,14 @@ describe('maskDate', () => {
     });
   });
 
+  it('adds the slash once a day or month is complete, unless deleting', () => {
+    expect(maskDate('16', 2, true)).toEqual({ text: '16/', caret: 3 });
+    expect(maskDate('16/10', 5, true)).toEqual({ text: '16/10/', caret: 6 });
+    expect(maskDate('16//', 4, true).text).toBe('16/');
+    // Backspace on "16/" leaves "16", which must not get its slash back.
+    expect(maskDate('16', 2, false).text).toBe('16');
+  });
+
   it('passes a pasted ISO date through for the date picker to read', () => {
     expect(maskDate('2026-10-16').text).toBe('2026-10-16');
   });

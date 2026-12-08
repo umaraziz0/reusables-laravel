@@ -40,7 +40,11 @@ test('date picker field picks a day from the calendar and shows it in the input'
 
 test('date picker field masks typed keys to DD/MM/YYYY and commits the date', function (): void {
     visit(route('components.form.date-picker-field', absolute: false))
-        ->typeSlowly('#due_date', '16a10x2026')
+        ->typeSlowly('#due_date', '16')
+        ->assertValue('#due_date', '16/')
+        ->keys('#due_date', 'Backspace')
+        ->assertValue('#due_date', '16')
+        ->typeSlowly('#due_date', 'a10x2026')
         ->assertValue('#due_date', '16/10/2026')
         ->keys('#due_date', 'Enter')
         ->assertSee('Current value: 2026-10-16')
