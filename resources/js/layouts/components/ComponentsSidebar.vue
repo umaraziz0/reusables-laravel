@@ -16,6 +16,7 @@ import {
   CreditCard,
   Ellipsis,
   FormInput,
+  Gauge,
   KeyRound,
   LetterText,
   ListChevronsUpDown,
@@ -87,6 +88,7 @@ import {
   navigationMenu,
   otpInput,
   pagination,
+  scorecard,
   separator,
   skeleton,
   spinner,
@@ -241,6 +243,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Pagination',
     href: pagination(),
     icon: Ellipsis,
+  },
+  {
+    title: 'Scorecard',
+    href: scorecard(),
+    icon: Gauge,
   },
   {
     title: 'Separator',
