@@ -13,6 +13,7 @@ import {
   DatePickerTrigger,
 } from '@/components/ui/date-picker';
 import { Field, FieldLabel } from '@/components/ui/field';
+import { useFieldIds } from '@/composables/useFieldIds';
 import {
   DATE_MASK_LOCALE,
   DATE_MASK_PLACEHOLDER,
@@ -91,21 +92,18 @@ const monthCount = 2;
 const segmentClass =
   'h-full w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent';
 
+// --- Hooks --- //
+
 /**
  * ui-sdk's Field names and describes only the start input, so the end input
  * gets the same description and error links by hand. Its `aria-invalid`
  * follows its own text, which the date picker owns.
  */
-const endDescribedby = computed(() => {
-  const feedbackId = props.error
-    ? `${inputId.value}-error`
-    : props.description
-      ? `${inputId.value}-description`
-      : undefined;
-
-  return (
-    [props.ariaDescribedby, feedbackId].filter(Boolean).join(' ') || undefined
-  );
+const { describedBy: endDescribedby } = useFieldIds({
+  id: inputId,
+  description: () => props.description,
+  error: () => props.error,
+  ariaDescribedby: () => props.ariaDescribedby,
 });
 </script>
 
