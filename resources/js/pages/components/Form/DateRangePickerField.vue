@@ -140,9 +140,7 @@ function submit(event: Event): void {
     </div>
 
     <div class="space-y-3">
-      <h3 class="text-sm font-medium text-muted-foreground">
-        Range limits and one month
-      </h3>
+      <h3 class="text-sm font-medium text-muted-foreground">Range limits</h3>
 
       <DateRangePickerField
         label="Booking"
@@ -150,7 +148,6 @@ function submit(event: Event): void {
         :min="today"
         :min-days="2"
         :max-days="14"
-        :months="1"
         description="2 to 14 days, from today."
       />
     </div>

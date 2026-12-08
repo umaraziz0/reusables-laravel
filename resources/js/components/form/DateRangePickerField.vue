@@ -66,8 +66,6 @@ const props = defineProps<{
   maxDays?: number;
   /** Dates that can't be picked: ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }` or a function. */
   unavailable?: DateMatchers;
-  /** How many months the calendar shows side by side. Defaults to 2. */
-  months?: number;
   class?: HTMLAttributes['class'];
   /** Styles the box around both inputs. Set widths on `class`: Field forces its children to full width. */
   inputClass?: HTMLAttributes['class'];
@@ -86,7 +84,8 @@ defineSlots<{
 
 const inputId = computed(() => props.id ?? props.name);
 
-const monthCount = computed(() => props.months ?? 2);
+/** The calendar shows two months side by side. */
+const monthCount = 2;
 
 /** Both inputs sit borderless inside the shared box. */
 const segmentClass =
