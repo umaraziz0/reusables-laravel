@@ -47,31 +47,35 @@ test('a trend shows a signed change coloured by whether it is good', function ()
     ]);
 });
 
-test('a description shows below the number', function (): void {
+test('a scorecard shows its description', function (): void {
     visit(route('components.scorecard', absolute: false))
         ->assertSee('Billed across 312 active plans')
         ->assertNoJavaScriptErrors();
 });
 
-test('a loading scorecard keeps its title and shows a skeleton instead of the number', function (): void {
+test('a loading scorecard keeps its title and shows skeletons instead of its data', function (): void {
     $page = visit(route('components.scorecard', absolute: false))->assertNoJavaScriptErrors();
 
     $loading = $page->script(<<<'JS'
         (() => {
             const card = [...document.querySelectorAll('[data-slot="scorecard"]')]
-                .find((scorecard) => scorecard.querySelector('dt').textContent.trim() === 'Pending orders');
+                .find((scorecard) => scorecard.querySelector('dt').textContent.trim() === 'Net revenue');
 
             return {
                 busy: card.getAttribute('aria-busy'),
-                skeletons: card.querySelectorAll('[data-slot="skeleton"]').length > 0,
+                skeletons: card.querySelectorAll('[data-slot="skeleton"]').length,
                 value: card.querySelector('[data-slot="scorecard-value"]').textContent.trim(),
+                trend: card.querySelector('[data-slot="scorecard-trend"]') !== null,
+                description: card.querySelector('[data-slot="scorecard-description"]') !== null,
             };
         })()
         JS);
 
     expect($loading)->toBe([
-        'busy'      => 'true',
-        'skeletons' => true,
-        'value'     => 'Loading',
+        'busy'        => 'true',
+        'skeletons'   => 3,
+        'value'       => 'Loading',
+        'trend'       => false,
+        'description' => false,
     ]);
 });

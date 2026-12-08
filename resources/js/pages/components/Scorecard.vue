@@ -26,7 +26,7 @@ defineOptions({
 
   <Heading
     title="Scorecard"
-    description="A card that shows a single headline figure with its title"
+    description="A card that shows a headline figure with an optional trend, description and loading state"
   />
 
   <section class="space-y-4">
@@ -126,12 +126,12 @@ defineOptions({
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Loading</h3>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Scorecard title="Pending orders" :value="0" loading />
+      <Scorecard title="Pending orders" loading />
       <Scorecard
         title="Net revenue"
-        :value="0"
         :trend="0"
         trend-label="vs last month"
+        description="Net of refunds and fees"
         loading
       />
     </div>
