@@ -45,6 +45,7 @@ dataset('component preview routes', [
     'form select field'            => 'components.form.select-field',
     'form search select field'     => 'components.form.search-select-field',
     'form textarea field'          => 'components.form.textarea-field',
+    'form captcha field'           => 'components.form.captcha-field',
     'form checkbox field'          => 'components.form.checkbox-field',
     'form radio field'             => 'components.form.radio-field',
     'form switch field'            => 'components.form.switch-field',
