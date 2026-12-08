@@ -11,6 +11,10 @@
     - [Branching Workflow](#branching-workflow)
     - [Stacked / dependent branches](#stacked--dependent-branches)
     - [Best Practices](#best-practices)
+- [Changesets](#changesets)
+  - [Adding a changeset](#adding-a-changeset)
+  - [Writing the summary](#writing-the-summary)
+  - [Releasing](#releasing)
 
 ## Commits & Branching
 
@@ -167,3 +171,43 @@ When task B depends on task A, and A’s PR is not yet reviewed or merged into `
 - Delete branches after merging to keep the repository clean
 - Never commit to or merge into `main` or `staging` branches
 - Ensure all tests and CI checks pass before merging to `dev`
+
+## Changesets
+
+Release notes and version bumps come from [Changesets](https://changesets.dev), not from commit messages. Each PR adds one changeset: a Markdown file in `.changeset/` that says what changed for someone reading the release notes.
+
+The `Changeset` workflow fails a PR that has no changeset. To skip the check for a PR that needs no release note, add the `no-changeset` label or an empty changeset.
+
+### Adding a changeset
+
+Run one of these commands, then commit the file it creates:
+
+| Change                                                      | Command                                                        |
+| ----------------------------------------------------------- | -------------------------------------------------------------- |
+| New feature                                                 | `pnpm exec changeset --minor reusables-laravel -m "<summary>"` |
+| Bug fix                                                     | `pnpm exec changeset --patch reusables-laravel -m "<summary>"` |
+| Breaking change                                             | `pnpm exec changeset --minor reusables-laravel -m "<summary>"` |
+| No user-facing change (docs, CI, tests, internal refactors) | `pnpm exec changeset --empty`                                  |
+
+While the version is 0.x, a breaking change is a minor bump. Do not use `--major` until the project is ready for 1.0.
+
+Run `pnpm exec changeset` without options to answer the prompts instead.
+
+### Writing the summary
+
+- Write one changeset per PR, not one per commit.
+- Describe what a user can now do, or what no longer breaks. Do not describe how the code changed.
+- Start with one sentence. To add detail, edit the generated file and add a short list below it.
+
+```md
+---
+'reusables-laravel': minor
+---
+
+Add `DatePickerField` and `DateRangePickerField`, with DD/MM/YYYY input masking.
+```
+
+### Releasing
+
+1. When a PR with a changeset merges into `main`, the `Release` workflow opens or updates the `chore(release): version packages` PR. That PR bumps `package.json`, adds the pending changesets to `CHANGELOG.md` and deletes them.
+2. Merge the version PR to release. The workflow tags the commit `v<version>` and creates a GitHub release with the new `CHANGELOG.md` entry.

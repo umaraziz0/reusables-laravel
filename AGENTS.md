@@ -16,6 +16,18 @@ The five default labels, each named after its role: `needs-triage`, `needs-info`
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
+=== .ai/changesets rules ===
+
+# Changesets
+
+Release notes come from Changesets, not from commit messages. Every PR needs a changeset; the `Changeset` workflow fails without one unless the PR has the `no-changeset` label.
+
+- User-facing change: `pnpm exec changeset --minor reusables-laravel -m "<summary>"` for a feature, `--patch` for a fix. While the version is 0.x, use `--minor` for a breaking change too, never `--major`.
+- No user-facing change (docs, CI, tests, internal refactors): `pnpm exec changeset --empty`.
+- One changeset per PR, not per commit. Write the summary for someone reading the release notes: what they can now do or what stopped breaking, not how the code changed. Edit the generated `.changeset/*.md` file to add detail.
+
+See `CONTRIBUTING.md#changesets`.
+
 === .ai/sloppy rules ===
 
 # Sloppy

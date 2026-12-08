@@ -19,7 +19,7 @@ use function Laravel\Prompts\text;
     {--repository= : GitHub repository as owner/name}
     {--description= : composer.json description (required: the template\'s does not describe your project)}
     {--force : Run even if the project was already initialized}')]
-#[Description('Rename this starter kit clone into a new project and reset its version and changelog')]
+#[Description('Rename this starter kit clone into a new project and reset its version, changelog and pending changesets')]
 class InitializeProjectCommand extends Command
 {
     private const string SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
@@ -84,7 +84,7 @@ class InitializeProjectCommand extends Command
             "Create the databases: {$this->database($slug)} and {$this->database($slug)}_testing",
             'Install and migrate: composer run setup',
             "Point git at the new repository: git remote rename origin template && git remote add origin git@github.com:{$repository}.git",
-            'Create the triage labels: bash .github/scripts/setup-labels.sh',
+            'Create the triage and no-changeset labels: bash .github/scripts/setup-labels.sh',
             'Review the diff, then commit: git commit -am "chore: initialize project from starter kit"',
         ]);
 

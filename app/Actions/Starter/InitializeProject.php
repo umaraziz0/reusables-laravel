@@ -9,7 +9,8 @@ use Illuminate\Support\Str;
 
 /**
  * Turns a fresh clone of the starter kit into a new project: renames the
- * template's identifiers, resets the version to 0.1.0 and empties the changelog.
+ * template's identifiers, resets the version to 0.1.0, empties the changelog
+ * and drops the template's pending changesets.
  */
 class InitializeProject
 {
@@ -29,19 +30,28 @@ class InitializeProject
      */
     public const array RENAMED_FILES = [
         '.ai/guidelines/agent-skills.blade.php',
+        '.ai/guidelines/changesets.blade.php',
         '.betterleaks.toml',
+        '.changeset/config.json',
         '.env',
         '.env.example',
         '.env.testing',
         '.github/workflows/ci.yml',
         '.github/workflows/tia-baseline.yml',
         'AGENTS.md',
+        'CONTRIBUTING.md',
         'README.md',
         'composer.json',
         'herd.yml',
+        'package.json',
         'phpunit.xml',
-        'release-please-config.json',
     ];
+
+    /**
+     * Where Changesets keeps pending changesets. The template's describe the
+     * template's own unreleased changes, so a new project starts without them.
+     */
+    public const string CHANGESET_DIRECTORY = '.changeset';
 
     private const string TEMPLATE_SLUG = 'reusables-laravel';
 
@@ -76,17 +86,17 @@ class InitializeProject
         }
 
         $resetVersion = fn (string $contents): string => (string) preg_replace(
-            '/^(\s*"(?:version|\.)":\s*)"[^"]+"/m',
+            '/^(\s*"version":\s*)"[^"]+"/m',
             '$1"' . self::INITIAL_VERSION . '"',
             $contents,
             limit: 1,
         );
 
-        foreach (['package.json', '.release-please-manifest.json'] as $file) {
-            if ($this->rewrite($basePath, $file, $resetVersion)) {
-                $changedFiles[] = $file;
-            }
+        if ($this->rewrite($basePath, 'package.json', $resetVersion)) {
+            $changedFiles[] = 'package.json';
         }
+
+        array_push($changedFiles, ...$this->deletePendingChangesets($basePath));
 
         $setDescription = fn (string $contents): string => (string) preg_replace_callback(
             '/^(\s*"description":\s*)"(?:[^"\\\\]|\\\\.)*"/m',
@@ -107,6 +117,33 @@ class InitializeProject
         sort($changedFiles);
 
         return $changedFiles;
+    }
+
+    /**
+     * Every Markdown file in the changeset directory except its README is a pending changeset.
+     *
+     * @return list<string> the deleted files, relative to the project root
+     */
+    private function deletePendingChangesets(string $basePath): array
+    {
+        $directory = $basePath . '/' . self::CHANGESET_DIRECTORY;
+
+        if (! File::isDirectory($directory)) {
+            return [];
+        }
+
+        $deletedFiles = [];
+
+        foreach (File::glob("{$directory}/*.md") as $path) {
+            if (basename($path) === 'README.md') {
+                continue;
+            }
+
+            File::delete($path);
+            $deletedFiles[] = self::CHANGESET_DIRECTORY . '/' . basename($path);
+        }
+
+        return $deletedFiles;
     }
 
     /**
