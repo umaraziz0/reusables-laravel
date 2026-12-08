@@ -31,6 +31,7 @@ import {
   Phone,
   RectangleEllipsis,
   SeparatorHorizontal,
+  ShieldCheck,
   SquareCheckBig,
   SquarePower,
   Table,
@@ -47,6 +48,7 @@ import {
 } from '@ui-sdk/vue/collapsible';
 
 import {
+  formCaptchaField,
   formCheckboxField,
   formDatePickerField,
   formDateRangePickerField,
@@ -167,6 +169,11 @@ const componentNavItems: Array<NavItem> = [
     icon: FormInput,
     isFolder: true,
     subItems: [
+      {
+        title: 'Captcha Field',
+        href: formCaptchaField(),
+        icon: ShieldCheck,
+      },
       {
         title: 'Checkbox Field',
         href: formCheckboxField(),

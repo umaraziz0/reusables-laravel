@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\CaptchaFieldController;
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
@@ -55,6 +56,10 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.search-select-field');
             Route::get('textarea-field', [ComponentPreviewController::class, 'formTextareaField'])
                 ->name('components.form.textarea-field');
+            Route::get('captcha-field', [ComponentPreviewController::class, 'formCaptchaField'])
+                ->name('components.form.captcha-field');
+            Route::post('captcha-field', [CaptchaFieldController::class, 'store'])
+                ->name('components.form.captcha-field.store');
             Route::get('checkbox-field', [ComponentPreviewController::class, 'formCheckboxField'])
                 ->name('components.form.checkbox-field');
             Route::get('radio-field', [ComponentPreviewController::class, 'formRadioField'])

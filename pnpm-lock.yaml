@@ -257,9 +257,6 @@ importers:
       vue:
         specifier: ^3.5.47
         version: 3.5.47
-      vue-turnstile:
-        specifier: ^1.0.11
-        version: 1.0.11(vue@3.5.47)
     devDependencies:
       '@cloudflare/oxlint-config':
         specifier: 0.2.0
@@ -3351,11 +3348,6 @@ packages:
       '@vue/composition-api':
         optional: true
 
-  vue-turnstile@1.0.11:
-    resolution: {integrity: sha512-iaTBoZ5oUqtNRto6bmbn6FQvW0h/sK7mPUJc1Qn4em+cELXN59U2FQTcpWfKssV3OY6lEZzmCpcn/zrb7htK3A==}
-    peerDependencies:
-      vue: ^3.2.45
-
   vue@3.5.47:
     resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
     peerDependencies:
@@ -5944,10 +5936,6 @@ snapshots:
   vue-component-type-helpers@3.4.0: {}
 
   vue-demi@0.14.10(vue@3.5.47):
-    dependencies:
-      vue: 3.5.47
-
-  vue-turnstile@1.0.11(vue@3.5.47):
     dependencies:
       vue: 3.5.47
 

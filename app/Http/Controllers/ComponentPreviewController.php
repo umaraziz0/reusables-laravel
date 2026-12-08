@@ -180,6 +180,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Form/TextareaField');
     }
 
+    public function formCaptchaField(): Response
+    {
+        return Inertia::render('components/Form/CaptchaField');
+    }
+
     public function formCheckboxField(): Response
     {
         return Inertia::render('components/Form/CheckboxField');

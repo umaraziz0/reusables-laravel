@@ -6,33 +6,43 @@ use App\Actions\Auth\ValidateCaptcha;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Validator as ValidatorInstance;
+
+/**
+ * Runs the action on a validator whose only data is the given captcha, the way a form request's `after()` hook does.
+ */
+function validateCaptcha(mixed $captcha): ValidatorInstance
+{
+    $validator = Validator::make(['captcha' => $captcha], []);
+
+    resolve(ValidateCaptcha::class)->handle($validator);
+
+    return $validator;
+}
 
 beforeEach(function (): void {
     Config::set('services.turnstile.secret_key', 'test-secret-key');
 });
 
-test('returns true when Cloudflare Turnstile returns success', function (): void {
+test('accepts the captcha when Cloudflare Turnstile returns success', function (): void {
     Log::shouldReceive('log')->never();
 
     Http::fake([
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
     ]);
 
-    $result = resolve(ValidateCaptcha::class)->handle('valid-token', 'test-idempotency-key');
-
-    expect($result)->toBeTrue();
+    expect(validateCaptcha('valid-token')->errors()->has('captcha'))->toBeFalse();
 });
 
-test('returns false when captcha is not a non-empty string', function (mixed $captcha): void {
+test('rejects the captcha without calling Cloudflare when it is not a non-empty string', function (mixed $captcha): void {
     Log::shouldReceive('log')->never();
 
     Http::fake([
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
     ]);
 
-    $result = resolve(ValidateCaptcha::class)->handle($captcha, 'test-idempotency-key');
-
-    expect($result)->toBeFalse();
+    expect(validateCaptcha($captcha)->errors()->get('captcha'))->toBe(['The captcha verification failed. Please try again.']);
 
     Http::assertNothingSent();
 })->with([
@@ -41,7 +51,7 @@ test('returns false when captcha is not a non-empty string', function (mixed $ca
     'non-string'   => [['nested']],
 ]);
 
-test('returns false and logs error when Cloudflare Turnstile request throws connection exception', function (): void {
+test('rejects the captcha and logs an error when the Cloudflare Turnstile request fails to connect', function (): void {
     Log::shouldReceive('log')
         ->once()
         ->withArgs(fn (string $level, string $message, array $context): bool => $level === 'error'
@@ -53,12 +63,10 @@ test('returns false and logs error when Cloudflare Turnstile request throws conn
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::failedConnection(),
     ]);
 
-    $result = resolve(ValidateCaptcha::class)->handle('valid-token', 'test-idempotency-key');
-
-    expect($result)->toBeFalse();
+    expect(validateCaptcha('valid-token')->errors()->has('captcha'))->toBeTrue();
 });
 
-test('returns false and logs error when Cloudflare Turnstile returns success false', function (): void {
+test('rejects the captcha and logs an error when Cloudflare Turnstile returns success false', function (): void {
     Log::shouldReceive('log')
         ->once()
         ->withArgs(fn (string $level, string $message, array $context): bool => $level === 'error'
@@ -70,12 +78,10 @@ test('returns false and logs error when Cloudflare Turnstile returns success fal
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => false], 200),
     ]);
 
-    $result = resolve(ValidateCaptcha::class)->handle('invalid-token', 'test-idempotency-key');
-
-    expect($result)->toBeFalse();
+    expect(validateCaptcha('invalid-token')->errors()->has('captcha'))->toBeTrue();
 });
 
-test('returns false and logs error when Cloudflare Turnstile response is missing success key', function (): void {
+test('rejects the captcha and logs an error when the Cloudflare Turnstile response has no success key', function (): void {
     Log::shouldReceive('log')
         ->once()
         ->withArgs(fn (string $level, string $message, array $context): bool => $level === 'error'
@@ -87,42 +93,23 @@ test('returns false and logs error when Cloudflare Turnstile response is missing
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([], 200),
     ]);
 
-    $result = resolve(ValidateCaptcha::class)->handle('token', 'test-idempotency-key');
-
-    expect($result)->toBeFalse();
+    expect(validateCaptcha('token')->errors()->has('captcha'))->toBeTrue();
 });
 
-test('sends correct payload to Cloudflare Turnstile API including idempotency key', function (): void {
+test('sends the secret and token to Cloudflare Turnstile', function (): void {
     Log::shouldReceive('log')->never();
 
     Http::fake([
         'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
     ]);
 
-    resolve(ValidateCaptcha::class)->handle('test-response-token', 'test-idempotency-key');
+    validateCaptcha('test-response-token');
 
     Http::assertSent(function ($request): bool {
         $body = $request->data();
 
         return $request->url() === 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
             && $body['secret'] === 'test-secret-key'
-            && $body['response'] === 'test-response-token'
-            && $body['idempotency_key'] === 'test-idempotency-key';
-    });
-});
-
-test('omits idempotency key from payload when not provided', function (): void {
-    Log::shouldReceive('log')->never();
-
-    Http::fake([
-        'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
-    ]);
-
-    resolve(ValidateCaptcha::class)->handle('test-response-token', null);
-
-    Http::assertSent(function ($request): bool {
-        $body = $request->data();
-
-        return ! array_key_exists('idempotency_key', $body);
+            && $body['response'] === 'test-response-token';
     });
 });
