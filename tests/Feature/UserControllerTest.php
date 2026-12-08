@@ -247,3 +247,37 @@ test('store user returns not found when component previews are disabled', functi
 
     $this->actingAs($superadmin)->post(route('components.data-mutation.users.store'))->assertNotFound();
 });
+
+test('store user answers a precognitive request without running the simulated save', function (): void {
+    Sleep::fake();
+    $superadmin = User::factory()->create();
+    $superadmin->assignRole(Role::SUPERADMIN->value);
+
+    $response = $this->actingAs($superadmin)
+        ->withPrecognition()
+        ->withHeader('Precognition-Validate-Only', 'name,email')
+        ->post(route('components.data-mutation.users.store'), [
+            'name'  => 'Siti Rahma',
+            'email' => 'siti@example.com',
+        ]);
+
+    $response->assertSuccessfulPrecognition();
+    Sleep::assertNeverSlept();
+});
+
+test('store user returns only the requested field errors for a precognitive request', function (): void {
+    $superadmin = User::factory()->create(['email' => 'taken@example.com']);
+    $superadmin->assignRole(Role::SUPERADMIN->value);
+
+    $response = $this->actingAs($superadmin)
+        ->withPrecognition()
+        ->withHeader('Precognition-Validate-Only', 'email')
+        ->postJson(route('components.data-mutation.users.store'), [
+            'email' => 'taken@example.com',
+        ]);
+
+    $response->assertUnprocessable()
+        ->assertHeader('Precognition', 'true')
+        ->assertJsonValidationErrors(['email' => 'The email has already been taken.'])
+        ->assertJsonMissingValidationErrors(['name', 'password']);
+});

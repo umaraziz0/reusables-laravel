@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { UserResource } from '@/types/api/UserResource';
 import type { DataMutationScenario } from '@/types/dataMutation';
-import type { FlashData } from '@inertiajs/core';
+import type { FlashData, FormComponentSlotProps } from '@inertiajs/core';
 
 import { Form, Head } from '@inertiajs/vue3';
 import { AlertCircle, CircleCheck } from '@lucide/vue';
@@ -63,6 +63,22 @@ function showOutcome(flash: FlashData): void {
   failureMessage.value = flash.createUserError;
 }
 
+/**
+ * Validates the password once the confirmation has a value, so leaving the
+ * password field first doesn't show an early "does not match" error. The
+ * `confirmed` rule lives on `password`, so both fields are sent together.
+ */
+function validatePassword({
+  validate,
+  getData,
+}: Pick<FormComponentSlotProps, 'validate' | 'getData'>): void {
+  if (!getData().password_confirmation) {
+    return;
+  }
+
+  validate({ only: ['password', 'password_confirmation'] });
+}
+
 function formatPhone(user: UserResource): string {
   if (!user.phone_number) {
     return '—';
@@ -84,7 +100,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
 
   <Heading
     title="Data Mutation"
-    description="A user created with Inertia's Form component. The server validates the input and simulates the save, so nothing is stored."
+    description="A user created with Inertia's Form component. Precognition checks each field against the server's rules as you leave it, and submitting simulates the save, so nothing is stored."
   />
 
   <section class="max-w-xl space-y-4">
@@ -143,8 +159,9 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
     <Form
       v-bind="UserController.store.form()"
       :options="{ preserveScroll: true, preserveState: true }"
+      :validation-timeout="500"
       class="space-y-6"
-      v-slot="{ errors, processing }"
+      v-slot="{ errors, processing, validate, validating, getData }"
       @start="clearOutcome"
       @flash="showOutcome"
       @submit-complete="resetAfterCreate"
@@ -158,6 +175,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
         placeholder="Full name"
         required
         :error="errors.name"
+        @change="validate('name')"
       />
 
       <InputField
@@ -168,6 +186,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
         placeholder="email@example.com"
         required
         :error="errors.email"
+        @change="validate('email')"
       />
 
       <PhoneNumberField
@@ -177,6 +196,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
         placeholder="81234567890"
         description="Optional. Digits only, without the leading 0."
         :error="errors.phone_number ?? errors.country_code"
+        @change="validate('phone_number')"
       />
 
       <InputField
@@ -186,6 +206,7 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
         autocomplete="new-password"
         required
         :error="errors.password"
+        @change="validatePassword({ validate, getData })"
       />
 
       <InputField
@@ -195,12 +216,17 @@ function resetAfterCreate({ reset }: { reset: () => void }): void {
         autocomplete="new-password"
         required
         :error="errors.password_confirmation"
+        @change="validatePassword({ validate, getData })"
       />
 
       <Button type="submit" :disabled="processing">
         <Spinner v-if="processing" />
         {{ processing ? 'Creating user…' : 'Create user' }}
       </Button>
+
+      <p v-if="validating" role="status" class="text-sm text-muted-foreground">
+        Checking with the server…
+      </p>
     </Form>
   </section>
 </template>
