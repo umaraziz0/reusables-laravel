@@ -37,6 +37,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');
         Route::get('spinner', [ComponentPreviewController::class, 'spinner'])->name('components.spinner');
         Route::get('table', [ComponentPreviewController::class, 'table'])->name('components.table');
+        Route::get('tabs', [ComponentPreviewController::class, 'tabs'])->name('components.tabs');
         Route::get('toast', [ComponentPreviewController::class, 'toast'])->name('components.toast');
         Route::get('tooltip', [ComponentPreviewController::class, 'tooltip'])->name('components.tooltip');
 

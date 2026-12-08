@@ -26,6 +26,7 @@ import {
   MessageSquareText,
   Navigation,
   PanelRight,
+  PanelTop,
   Phone,
   RectangleEllipsis,
   SeparatorHorizontal,
@@ -90,6 +91,7 @@ import {
   skeleton,
   spinner,
   table,
+  tabs,
   toast,
   tooltip,
 } from '@/routes/components';
@@ -259,6 +261,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Table',
     href: table(),
     icon: Table,
+  },
+  {
+    title: 'Tabs',
+    href: tabs(),
+    icon: PanelTop,
   },
   {
     title: 'Toast',

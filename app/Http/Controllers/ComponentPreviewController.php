@@ -128,6 +128,11 @@ class ComponentPreviewController extends Controller
         ]);
     }
 
+    public function tabs(): Response
+    {
+        return Inertia::render('components/Tabs');
+    }
+
     public function toast(): Response
     {
         return Inertia::render('components/Toast');
