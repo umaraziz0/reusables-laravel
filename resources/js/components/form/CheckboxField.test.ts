@@ -11,11 +11,11 @@ enableAutoUnmount(afterEach);
  * Mounts the field inside a real form, because the checkbox only renders its
  * native input when it sits in a form.
  */
-function mountInForm(props: {
+const mountInForm = (props: {
   defaultValue: boolean;
   value?: string;
   required?: boolean;
-}): HTMLFormElement {
+}): HTMLFormElement => {
   const wrapper = mount(
     () =>
       h('form', [
@@ -25,7 +25,7 @@ function mountInForm(props: {
   );
 
   return wrapper.get('form').element;
-}
+};
 
 describe('CheckboxField', () => {
   it('links the label to the checkbox using the name when no id is given', async () => {

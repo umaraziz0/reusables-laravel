@@ -31,13 +31,13 @@ const meta = {
  * Runs `fetchUsers` against an HTTP client that answers every request with
  * the given response, and records the URLs it was asked for.
  */
-async function runAgainst(
+const runAgainst = async (
   response: () => Response,
   request: UsersRequest = {
     scenario: 'success',
     page: 1,
   },
-) {
+) => {
   const requestedUrls: Array<string> = [];
 
   const client = HttpClient.make((clientRequest, url) => {
@@ -56,7 +56,7 @@ async function runAgainst(
   );
 
   return { result, requestedUrls };
-}
+};
 
 describe('fetchUsers', () => {
   it('requests the chosen scenario and page and returns the decoded users page', async () => {

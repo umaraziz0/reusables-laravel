@@ -168,9 +168,7 @@ const apiRuntime = ManagedRuntime.make(FetchHttpClient.layer);
  * with the typed error so the query exposes it as `error`.
  */
 // oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Promise adapter for TanStack Query, not an Effect API.
-export function runQuery<A, E>(
+export const runQuery = <A, E>(
   effect: Effect.Effect<A, E, HttpClient.HttpClient>,
   options: { signal?: AbortSignal } = {},
-): Promise<A> {
-  return apiRuntime.runPromise(effect, { signal: options.signal });
-}
+): Promise<A> => apiRuntime.runPromise(effect, { signal: options.signal });

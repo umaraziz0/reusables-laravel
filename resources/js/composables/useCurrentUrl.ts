@@ -36,12 +36,12 @@ const currentUrlReactive = computed(
     ).pathname,
 );
 
-export function useCurrentUrl(): UseCurrentUrlReturn {
-  function isCurrentUrl(
+export const useCurrentUrl = (): UseCurrentUrlReturn => {
+  const isCurrentUrl = (
     urlToCheck: NonNullable<InertiaLinkProps['href']>,
     currentUrl?: string,
     startsWith: boolean = false,
-  ) {
+  ) => {
     const urlToCompare = currentUrl ?? currentUrlReactive.value;
     const urlString = toUrl(urlToCheck);
 
@@ -59,22 +59,18 @@ export function useCurrentUrl(): UseCurrentUrlReturn {
     } catch {
       return false;
     }
-  }
+  };
 
-  function isCurrentOrParentUrl(
+  const isCurrentOrParentUrl = (
     urlToCheck: NonNullable<InertiaLinkProps['href']>,
     currentUrl?: string,
-  ) {
-    return isCurrentUrl(urlToCheck, currentUrl, true);
-  }
+  ) => isCurrentUrl(urlToCheck, currentUrl, true);
 
-  function whenCurrentUrl<T, F = null>(
+  const whenCurrentUrl = <T, F = null>(
     urlToCheck: NonNullable<InertiaLinkProps['href']>,
     ifTrue: T,
     ifFalse: F | null = null,
-  ): T | F | null {
-    return isCurrentUrl(urlToCheck) ? ifTrue : ifFalse;
-  }
+  ): T | F | null => (isCurrentUrl(urlToCheck) ? ifTrue : ifFalse);
 
   return {
     currentUrl: readonly(currentUrlReactive),
@@ -82,4 +78,4 @@ export function useCurrentUrl(): UseCurrentUrlReturn {
     isCurrentOrParentUrl,
     whenCurrentUrl,
   };
-}
+};

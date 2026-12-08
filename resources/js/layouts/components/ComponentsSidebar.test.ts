@@ -30,13 +30,13 @@ enableAutoUnmount(afterEach);
  * set through the reactive proxy because `useCurrentUrl` reads the page once,
  * when its module loads.
  */
-function mountOnPage(url: string): ReturnType<typeof mount> {
+const mountOnPage = (url: string): ReturnType<typeof mount> => {
   reactive(page).url = url;
 
   return mount(() => h(SidebarProvider, () => h(ComponentsSidebar)), {
     attachTo: document.body,
   });
-}
+};
 
 describe('ComponentsSidebar', () => {
   it('opens the folder that contains the current page', () => {

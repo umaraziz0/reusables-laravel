@@ -35,6 +35,16 @@ export const PRIMARY_COUNTRY_BY_DIAL_CODE = new Map([
   ['+672', 'NF'],
 ]);
 
+// --- Methods --- //
+
+const flagFor = (code: string): string =>
+  String.fromCodePoint(
+    ...code
+      .toUpperCase()
+      .split('')
+      .map((letter) => REGIONAL_INDICATOR_A + letter.charCodeAt(0) - 65),
+  );
+
 /**
  * Shared with the backend's `App\Data\CountryCodes`, which reads the same
  * JSON file.
@@ -47,14 +57,3 @@ export const COUNTRIES: ReadonlyArray<Country> = countryCodes.map(
     flag: flagFor(country.code),
   }),
 );
-
-// --- Methods --- //
-
-function flagFor(code: string): string {
-  return String.fromCodePoint(
-    ...code
-      .toUpperCase()
-      .split('')
-      .map((letter) => REGIONAL_INDICATOR_A + letter.charCodeAt(0) - 65),
-  );
-}

@@ -9,21 +9,19 @@ import { getJson, requestTimeout } from './client';
 const Greeting = Schema.Struct({ greeting: Schema.String });
 
 /** Runs `getJson` against `client` and returns its result. */
-function runAgainst(client: HttpClient.HttpClient) {
-  return Effect.runPromise(
+const runAgainst = (client: HttpClient.HttpClient) =>
+  Effect.runPromise(
     getJson('/greeting', Greeting).pipe(
       Effect.result,
       Effect.provideService(HttpClient.HttpClient, client),
     ),
   );
-}
 
 /** A client that answers every request with `response`. */
-function respondingWith(response: () => Response): HttpClient.HttpClient {
-  return HttpClient.make((request) =>
+const respondingWith = (response: () => Response): HttpClient.HttpClient =>
+  HttpClient.make((request) =>
     Effect.succeed(HttpClientResponse.fromWeb(request, response())),
   );
-}
 
 describe('getJson', () => {
   it('fails with ApiResponseInvalid when a 2xx body is not JSON', async () => {

@@ -18,22 +18,21 @@ interface EmailFieldProps {
   type?: InputTypeHTMLAttribute;
 }
 
-function mountEmailField(props: EmailFieldProps = {}) {
-  return mount(InputField, {
+const mountEmailField = (props: EmailFieldProps = {}) =>
+  mount(InputField, {
     props: { label: 'Email', name: 'email', type: 'email', ...props },
   });
-}
 
-async function blurWithValue(
+const blurWithValue = async (
   wrapper: ReturnType<typeof mountEmailField>,
   value: string,
-): Promise<void> {
+): Promise<void> => {
   const input = wrapper.get('input');
 
   await input.setValue(value);
 
   await input.trigger('blur');
-}
+};
 
 describe('InputField', () => {
   it('links the label to the input using the name when no id is given', async () => {

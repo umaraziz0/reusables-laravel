@@ -1,5 +1,3 @@
 import { usePage } from '@inertiajs/vue3';
 
-export function useAppPage() {
-  return usePage();
-}
+export const useAppPage = () => usePage();

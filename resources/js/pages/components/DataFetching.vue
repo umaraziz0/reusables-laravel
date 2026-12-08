@@ -146,27 +146,27 @@ const errorMessage = computed(() => {
 
 // --- Methods --- //
 
-function selectScenario(value: UsersScenario): void {
+const selectScenario = (value: UsersScenario): void => {
   scenario.value = value;
 
   page.value = 1;
-}
+};
 
-function formatPhone(user: UserResource): string {
+const formatPhone = (user: UserResource): string => {
   if (!user.phone_number) {
     return '—';
   }
 
   return `${user.country_code ?? ''} ${user.phone_number}`.trim();
-}
+};
 
-function formatJoined(createdAt: string | null): string {
+const formatJoined = (createdAt: string | null): string => {
   if (!createdAt) {
     return '—';
   }
 
   return joinedFormatter.format(new Date(createdAt.replace(' ', 'T')));
-}
+};
 </script>
 
 <template>

@@ -2,11 +2,9 @@ export type UseInitialsReturn = {
   getInitials: (fullName?: string) => string;
 };
 
-function getInitial(name: string): string {
-  return Array.from(name)[0] ?? '';
-}
+const getInitial = (name: string): string => Array.from(name)[0] ?? '';
 
-export function getInitials(fullName?: string): string {
+export const getInitials = (fullName?: string): string => {
   if (!fullName) {
     return '';
   }
@@ -22,8 +20,6 @@ export function getInitials(fullName?: string): string {
   }
 
   return `${getInitial(names[0])}${getInitial(names.at(-1) ?? '')}`.toUpperCase();
-}
+};
 
-export function useInitials(): UseInitialsReturn {
-  return { getInitials };
-}
+export const useInitials = (): UseInitialsReturn => ({ getInitials });

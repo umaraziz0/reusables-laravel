@@ -46,11 +46,11 @@ const submitted = ref<string>();
 
 // --- Methods --- //
 
-function submit(event: Event): void {
+const submit = (event: Event): void => {
   const form = event.currentTarget as HTMLFormElement;
 
   submitted.value = String(new FormData(form).get('start_date') ?? '');
-}
+};
 </script>
 
 <template>

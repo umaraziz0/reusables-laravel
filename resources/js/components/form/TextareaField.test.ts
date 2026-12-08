@@ -9,7 +9,7 @@ import TextareaField from './TextareaField.vue';
  * Mounts the field inside a parent that owns the v-model, so the parent can
  * change the value the way a form reset would.
  */
-function mountWithVModel(initialValue: string) {
+const mountWithVModel = (initialValue: string) => {
   const content = ref(initialValue);
 
   const wrapper = mount(() =>
@@ -25,16 +25,16 @@ function mountWithVModel(initialValue: string) {
   );
 
   return { wrapper, content };
-}
+};
 
 /**
  * Types into the textarea. ui-sdk treats a plain `value` assignment as a
  * script change, so this sets the value the way typing does.
  */
-async function typeInto(
+const typeInto = async (
   element: HTMLTextAreaElement,
   text: string,
-): Promise<void> {
+): Promise<void> => {
   Object.getOwnPropertyDescriptor(
     HTMLTextAreaElement.prototype,
     'value',
@@ -43,7 +43,7 @@ async function typeInto(
   element.dispatchEvent(new Event('input', { bubbles: true }));
 
   await nextTick();
-}
+};
 
 describe('TextareaField', () => {
   it('links the label to the textarea using the name when no id is given', async () => {

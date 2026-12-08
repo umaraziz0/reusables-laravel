@@ -299,9 +299,9 @@ const { isCurrentUrl } = useCurrentUrl();
 
 // --- Methods --- //
 
-function hasActiveSubItem(item: NavItem): boolean {
+const hasActiveSubItem = (item: NavItem): boolean => {
   return item.subItems?.some((subItem) => isCurrentUrl(subItem.href)) ?? false;
-}
+};
 </script>
 
 <template>

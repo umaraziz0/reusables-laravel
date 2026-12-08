@@ -7,8 +7,8 @@ import DatePickerField from './DatePickerField.vue';
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-function mountInForm(fieldAttributes: string) {
-  return mount({
+const mountInForm = (fieldAttributes: string) =>
+  mount({
     components: { DatePickerField },
     template: `
       <form>
@@ -21,13 +21,9 @@ function mountInForm(fieldAttributes: string) {
       </form>
     `,
   });
-}
 
-function submittedDueDate(wrapper: ReturnType<typeof mountInForm>) {
-  return new FormData(wrapper.get<HTMLFormElement>('form').element).get(
-    'due_date',
-  );
-}
+const submittedDueDate = (wrapper: ReturnType<typeof mountInForm>) =>
+  new FormData(wrapper.get<HTMLFormElement>('form').element).get('due_date');
 
 describe('DatePickerField', () => {
   it('links the label to the input using the name when no id is given', async () => {

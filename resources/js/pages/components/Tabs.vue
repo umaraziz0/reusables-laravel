@@ -95,12 +95,12 @@ const lastMailboxChangeReason = ref<TabsValueChangeReason | null>(null);
 
 // --- Methods --- //
 
-function recordMailboxChange(
+const recordMailboxChange = (
   _value: string | null,
   details: { reason: TabsValueChangeReason },
-): void {
+): void => {
   lastMailboxChangeReason.value = details.reason;
-}
+};
 </script>
 
 <template>

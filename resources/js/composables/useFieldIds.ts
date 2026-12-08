@@ -19,7 +19,7 @@ export type UseFieldIdsReturn = {
  * Derives the feedback ids for a form field and the `aria-describedby` that
  * points at them. An error replaces the description, so only one is linked.
  */
-export function useFieldIds(options: UseFieldIdsOptions): UseFieldIdsReturn {
+export const useFieldIds = (options: UseFieldIdsOptions): UseFieldIdsReturn => {
   const descriptionId = computed(() =>
     toValue(options.description)
       ? `${toValue(options.id)}-description`
@@ -38,4 +38,4 @@ export function useFieldIds(options: UseFieldIdsOptions): UseFieldIdsReturn {
   );
 
   return { descriptionId, errorId, describedBy };
-}
+};

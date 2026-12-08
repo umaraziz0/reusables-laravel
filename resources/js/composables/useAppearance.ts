@@ -11,11 +11,9 @@ export type UseAppearanceReturn = {
   updateAppearance: (value: Appearance) => void;
 };
 
-function isBrowser(): boolean {
-  return globalThis.window !== undefined;
-}
+const isBrowser = (): boolean => globalThis.window !== undefined;
 
-function parseAppearance(value: string | null): Appearance | null {
+const parseAppearance = (value: string | null): Appearance | null => {
   switch (value) {
     case 'light':
     case 'dark':
@@ -27,9 +25,9 @@ function parseAppearance(value: string | null): Appearance | null {
       return null;
     }
   }
-}
+};
 
-export function updateTheme(value: Appearance): void {
+export const updateTheme = (value: Appearance): void => {
   if (!isBrowser()) {
     return;
   }
@@ -45,7 +43,7 @@ export function updateTheme(value: Appearance): void {
   } else {
     document.documentElement.classList.toggle('dark', value === 'dark');
   }
-}
+};
 
 const setCookie = (name: string, value: string, days = 365) => {
   if (globalThis.document === undefined) {
@@ -87,7 +85,7 @@ const handleSystemThemeChange = () => {
   updateTheme(currentAppearance || 'system');
 };
 
-export function initializeTheme(): void {
+export const initializeTheme = (): void => {
   if (!isBrowser()) {
     return;
   }
@@ -99,11 +97,11 @@ export function initializeTheme(): void {
 
   // Set up system theme change listener...
   mediaQuery()?.addEventListener('change', handleSystemThemeChange);
-}
+};
 
 const appearance = ref<Appearance>('system');
 
-export function useAppearance(): UseAppearanceReturn {
+export const useAppearance = (): UseAppearanceReturn => {
   onMounted(() => {
     const savedAppearance = getStoredAppearance();
 
@@ -120,7 +118,7 @@ export function useAppearance(): UseAppearanceReturn {
     return appearance.value;
   });
 
-  function updateAppearance(value: Appearance) {
+  const updateAppearance = (value: Appearance) => {
     appearance.value = value;
 
     // Store in localStorage for client-side persistence...
@@ -130,11 +128,11 @@ export function useAppearance(): UseAppearanceReturn {
     setCookie('appearance', value);
 
     updateTheme(value);
-  }
+  };
 
   return {
     appearance,
     resolvedAppearance,
     updateAppearance,
   };
-}
+};

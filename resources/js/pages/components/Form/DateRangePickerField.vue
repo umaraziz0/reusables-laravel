@@ -54,11 +54,11 @@ const submitted = ref<string>();
 
 // --- Methods --- //
 
-function submit(event: Event): void {
+const submit = (event: Event): void => {
   const data = new FormData(event.currentTarget as HTMLFormElement);
 
   submitted.value = `check_in=${String(data.get('check_in') ?? '')} check_out=${String(data.get('check_out') ?? '')}`;
-}
+};
 </script>
 
 <template>
