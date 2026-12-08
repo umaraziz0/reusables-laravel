@@ -37,6 +37,17 @@ defineOptions({
 
 // --- Constants --- //
 
+const workspaceSections = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'members', label: 'Members' },
+  { value: 'projects', label: 'Projects' },
+  { value: 'billing', label: 'Billing' },
+  { value: 'integrations', label: 'Integrations' },
+  { value: 'security', label: 'Security' },
+  { value: 'audit-log', label: 'Audit log' },
+  { value: 'api-keys', label: 'API keys' },
+];
+
 const ranges = [
   {
     value: 'day',
@@ -116,6 +127,30 @@ function recordMailboxChange(
       </TabsPanel>
       <TabsPanel value="notifications">
         Choose which emails and alerts you receive.
+      </TabsPanel>
+    </Tabs>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">
+      Many tabs (the list scrolls and keeps the selected tab in view)
+    </h3>
+    <Tabs default-value="overview" class="w-full max-w-md">
+      <TabsList aria-label="Workspace">
+        <TabsTab
+          v-for="section in workspaceSections"
+          :key="section.value"
+          :value="section.value"
+        >
+          {{ section.label }}
+        </TabsTab>
+      </TabsList>
+      <TabsPanel
+        v-for="section in workspaceSections"
+        :key="section.value"
+        :value="section.value"
+      >
+        {{ section.label }} settings for this workspace.
       </TabsPanel>
     </Tabs>
   </section>

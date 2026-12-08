@@ -13,7 +13,7 @@ const props = defineProps<{
   <TabsList
     :class="
       cn(
-        'relative inline-flex h-9 w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+        'relative inline-flex h-9 w-fit max-w-full [scrollbar-width:none] items-center overflow-x-auto rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch [&::-webkit-scrollbar]:hidden',
         props.class,
       )
     "
