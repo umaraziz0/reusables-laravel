@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadmin'])
@@ -22,6 +23,10 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('data-fetching', [ComponentPreviewController::class, 'dataFetching'])->name('components.data-fetching');
         Route::get('data-fetching/users', [UserController::class, 'index'])
             ->name('components.data-fetching.users');
+        Route::get('data-mutation', [ComponentPreviewController::class, 'dataMutation'])->name('components.data-mutation');
+        Route::post('data-mutation/users', [UserController::class, 'store'])
+            ->middleware(HandlePrecognitiveRequests::class)
+            ->name('components.data-mutation.users.store');
         Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');
         Route::get('drawer', [ComponentPreviewController::class, 'drawer'])->name('components.drawer');
         Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');

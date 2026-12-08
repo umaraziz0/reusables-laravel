@@ -60,6 +60,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/DataFetching');
     }
 
+    public function dataMutation(): Response
+    {
+        return Inertia::render('components/DataMutation');
+    }
+
     public function dialog(): Response
     {
         return Inertia::render('components/Dialog');

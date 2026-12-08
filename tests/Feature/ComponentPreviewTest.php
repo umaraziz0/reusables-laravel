@@ -24,6 +24,7 @@ dataset('component preview routes', [
     'collapsible'                  => 'components.collapsible',
     'data fetching'                => 'components.data-fetching',
     'data fetching users'          => 'components.data-fetching.users',
+    'data mutation'                => 'components.data-mutation',
     'dialog'                       => 'components.dialog',
     'drawer'                       => 'components.drawer',
     'menu'                         => 'components.menu',
@@ -118,6 +119,15 @@ test('data fetching preview renders the data fetching page', function (): void {
     $response = $this->actingAs($superadmin)->get(route('components.data-fetching'));
 
     $response->assertInertia(fn (Assert $page): Assert => $page->component('components/DataFetching'));
+});
+
+test('data mutation preview renders the data mutation page', function (): void {
+    $superadmin = User::factory()->create();
+    $superadmin->assignRole(Role::SUPERADMIN->value);
+
+    $response = $this->actingAs($superadmin)->get(route('components.data-mutation'));
+
+    $response->assertInertia(fn (Assert $page): Assert => $page->component('components/DataMutation'));
 });
 
 test('component previews return not found when disabled', function (): void {

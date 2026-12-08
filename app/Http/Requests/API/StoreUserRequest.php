@@ -4,24 +4,17 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\API;
 
-use App\Actions\Fields\NormalizeEmail;
-use App\Actions\Fields\NormalizeName;
 use App\Actions\Logging\RedactSensitiveData;
 use App\Actions\Logging\WriteLog;
-use App\Concerns\PasswordValidationRules;
-use App\Models\User;
-use App\Rules\ValidDialCode;
-use App\Rules\ValidIndonesianPhoneNumber;
-use App\Rules\ValidName;
+use App\Concerns\UserCreationValidationRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 use Override;
 
 class StoreUserRequest extends FormRequest
 {
-    use PasswordValidationRules;
+    use UserCreationValidationRules;
 
     /**
      * Prepare the request data for validation.
@@ -29,21 +22,7 @@ class StoreUserRequest extends FormRequest
     #[Override]
     protected function prepareForValidation(): void
     {
-        $normalizedInput = [];
-
-        $name = $this->input('name');
-
-        if (is_string($name)) {
-            $normalizedInput['name'] = resolve(NormalizeName::class)->handle($name);
-        }
-
-        $email = $this->input('email');
-
-        if (is_string($email)) {
-            $normalizedInput['email'] = resolve(NormalizeEmail::class)->handle($email);
-        }
-
-        $this->merge($normalizedInput);
+        $this->normalizeUserIdentity();
     }
 
     /**
@@ -86,19 +65,6 @@ class StoreUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name'  => ['required', 'string', 'max:255', new ValidName],
-            'email' => [
-                'required',
-                'string',
-                'lowercase',
-                'email',
-                'max:255',
-                Rule::unique(User::class),
-            ],
-            'password'     => $this->passwordRules(),
-            'country_code' => ['nullable', 'string', new ValidDialCode],
-            'phone_number' => ['nullable', 'string', new ValidIndonesianPhoneNumber],
-        ];
+        return $this->userCreationRules();
     }
 }

@@ -12,6 +12,7 @@ import {
   CircleDot,
   CircleUserRound,
   CloudDownload,
+  CloudUpload,
   CreditCard,
   Ellipsis,
   FormInput,
@@ -78,6 +79,7 @@ import {
   card,
   collapsible,
   dataFetching,
+  dataMutation,
   dialog,
   drawer,
   menu,
@@ -139,6 +141,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Data Fetching',
     href: dataFetching(),
     icon: CloudDownload,
+  },
+  {
+    title: 'Data Mutation',
+    href: dataMutation(),
+    icon: CloudUpload,
   },
   {
     title: 'Dialog',
