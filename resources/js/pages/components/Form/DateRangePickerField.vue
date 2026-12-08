@@ -115,6 +115,31 @@ function submit(event: Event): void {
     </div>
 
     <div class="space-y-3">
+      <h3 class="text-sm font-medium text-muted-foreground">Min and max</h3>
+
+      <DateRangePickerField
+        label="Delivery window"
+        name="delivery_window"
+        :min="today"
+        :max="addDays(today, 60)"
+        description="Within the next 60 days."
+      />
+    </div>
+
+    <div class="space-y-3">
+      <h3 class="text-sm font-medium text-muted-foreground">
+        Unavailable weekends
+      </h3>
+
+      <DateRangePickerField
+        label="Sprint"
+        name="sprint"
+        :unavailable="{ weekday: [0, 6] }"
+        description="Weekends can't start or end the range."
+      />
+    </div>
+
+    <div class="space-y-3">
       <h3 class="text-sm font-medium text-muted-foreground">
         Range limits and one month
       </h3>
