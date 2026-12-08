@@ -24,7 +24,6 @@
             <directory>app/Enums</directory>
             <directory>app/Http</directory>
             <directory>app/Jobs</directory>
-            <directory>app/Mail</directory>
             <directory>app/Models</directory>
             <directory>app/Observers</directory>
             <directory>app/Rules</directory>

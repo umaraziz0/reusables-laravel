@@ -30,7 +30,6 @@ it('stops sampling for excluded dashboard paths', function (string $uri): void {
     'horizon nested'        => ['horizon/dashboard'],
     'activitylog-ui'        => ['activitylog-ui/logs'],
     'log-viewer'            => ['log-viewer'],
-    'emails'                => ['emails/1'],
     'health'                => ['health'],
     'telescope from config' => ['telescope/requests'],
     'api docs'              => ['docs/api'],

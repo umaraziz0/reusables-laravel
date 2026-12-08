@@ -94,7 +94,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 - [Laravel Self Diagnosis](https://github.com/beyondcode/laravel-self-diagnosis) - environment checks
 - [Laravel Horizon](https://laravel.com/docs/13.x/horizon) - redis queue jobs monitoring
 - [Laravel Health](https://spatie.be/docs/laravel-health/v1/introduction) - monitors overall application health
-- [Laravel Nightwatch](https://github.com/laravel/nightwatch) - complete application monitoring & observability platform
+- [Laravel Nightwatch](https://github.com/laravel/nightwatch) - complete application monitoring & observability platform. Failed queue jobs are reported through Nightwatch job-failure alerts
 - [NewDebugBar](https://github.com/newdebugbar/newdebugbar) - in-browser debug bar (dev only)
 - [Laravel Error Solutions](https://github.com/spatie/laravel-error-solutions) - suggested fixes on the error page (dev only)
 
@@ -104,8 +104,6 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 - [Scramble](https://scramble.dedoc.co/) - Laravel OpenAPI documentation generator
 - [Laravel Brain](https://github.com/laramint/laravel-brain) - Codebase visualizer (complexity hotspots, security surface, DB access patterns). Access at `/_laravel-brain` after running `php artisan brain:scan`
 - Agent / domain docs: [`docs/agents/`](docs/agents/) (issue tracker, triage labels, domain layout) plus root [`AGENTS.md`](AGENTS.md)
-
-Failed queue jobs send `App\Mail\FailedJobNotification` (template: `resources/views/mail/failed-job-notification.blade.php`). Preview as `superadmin` at `/emails/failed-job`.
 
 #### Linting & Formatting
 

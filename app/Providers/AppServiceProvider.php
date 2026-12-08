@@ -6,18 +6,14 @@ namespace App\Providers;
 
 use App\Enums\AdminTool;
 use App\Enums\Role as RoleEnum;
-use App\Jobs\NotifyFailedJob;
 use App\Models\User;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
-use Illuminate\Queue\Events\JobFailed;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -52,7 +48,6 @@ class AppServiceProvider extends ServiceProvider
         $this->configureApiRateLimiting();
         $this->configureAuthorization();
         $this->configureNightwatchFilters();
-        $this->registerFailedJobNotification();
     }
 
     /**
@@ -118,35 +113,5 @@ class AppServiceProvider extends ServiceProvider
         Nightwatch::rejectQueuedJobs(fn (QueuedJob $job): bool => $job->name === ProcessPendingUpdates::class);
 
         Nightwatch::rejectQueries(fn (Query $query): bool => str_contains($query->sql, 'telescope_'));
-    }
-
-    private function registerFailedJobNotification(): void
-    {
-        Queue::failing(function (JobFailed $event): void {
-            $payload  = $event->job->payload();
-            $jobClass = $payload['data']['commandName'] ?? null;
-
-            if ($jobClass === NotifyFailedJob::class) {
-                return;
-            }
-
-            $notificationEmails = Config::array('queue.failed.notification_emails', []);
-
-            if (empty($notificationEmails)) {
-                return;
-            }
-
-            dispatch(new NotifyFailedJob(
-                connectionName: $event->connectionName,
-                failedQueue: $event->job->getQueue(),
-                uuid: $payload['uuid'] ?? null,
-                jobName: $payload['displayName'] ?? $jobClass ?? 'Unknown',
-                exceptionClass: $event->exception::class,
-                exceptionMessage: $event->exception->getMessage(),
-                stackTrace: $event->exception->getTraceAsString(),
-                failedAt: now()->toIso8601String(),
-                attempts: $event->job->attempts()
-            ));
-        });
     }
 }
