@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Concerns\UserCreationValidation;
+use App\Concerns\UserCreationValidationRules;
 use App\Enums\DataMutationScenario;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -13,7 +13,7 @@ use Override;
 
 class StoreUserRequest extends FormRequest
 {
-    use UserCreationValidation;
+    use UserCreationValidationRules;
 
     /**
      * Prepare the request data for validation.

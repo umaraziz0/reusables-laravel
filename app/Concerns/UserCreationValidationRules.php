@@ -15,7 +15,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
  * Input normalization and validation rules shared by every form request that
  * creates a user. Mix it into a `FormRequest`.
  */
-trait UserCreationValidation
+trait UserCreationValidationRules
 {
     use PasswordValidationRules, ProfileValidationRules;
 

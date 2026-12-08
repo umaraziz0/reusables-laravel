@@ -6,7 +6,7 @@ namespace App\Http\Requests\API;
 
 use App\Actions\Logging\RedactSensitiveData;
 use App\Actions\Logging\WriteLog;
-use App\Concerns\UserCreationValidation;
+use App\Concerns\UserCreationValidationRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -14,7 +14,7 @@ use Override;
 
 class StoreUserRequest extends FormRequest
 {
-    use UserCreationValidation;
+    use UserCreationValidationRules;
 
     /**
      * Prepare the request data for validation.
