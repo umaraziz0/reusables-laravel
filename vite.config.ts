@@ -291,6 +291,10 @@ export default defineConfig(
       },
       test: {
         environment: 'happy-dom',
+        // `vitest doctor` measured vmThreads as the fastest pool that keeps
+        // per-file isolation (#217). Test code runs in a VM context, so
+        // `instanceof` across realms can fail.
+        pool: 'vmThreads',
         include: ['resources/js/**/*.test.ts'],
         setupFiles: ['resources/js/vitest.setup.ts'],
       },
