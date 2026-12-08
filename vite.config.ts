@@ -198,6 +198,8 @@ export default defineConfig(
           'landmines/padding-between-statements': 'error',
           // Truthy checks on strings and nullable values are idiomatic here.
           'effecttsgo/strict-boolean-expressions': 'off',
+          // Functions are `const` arrow functions, not declarations.
+          'func-style': ['error', 'expression'],
           ...disabledReactRules,
           // Hex values here are code points, which read better ungrouped.
           'unicorn/numeric-separators-style': [
