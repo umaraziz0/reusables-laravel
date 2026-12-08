@@ -1,0 +1,179 @@
+<script setup lang="ts">
+import type { CreatedUserFlash } from '@/types/ui';
+import type { FlashData } from '@inertiajs/core';
+
+import { Form, Head } from '@inertiajs/vue3';
+import { AlertCircle, CircleCheck } from '@lucide/vue';
+import { ref } from 'vue';
+
+import UserController from '@/actions/App/Http/Controllers/UserController';
+import InputField from '@/components/form/InputField.vue';
+import PhoneNumberField from '@/components/form/PhoneNumberField.vue';
+import Heading from '@/components/Heading.vue';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
+import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
+import { dataMutation } from '@/routes/components';
+
+defineOptions({
+  layout: [
+    ComponentsLayout,
+    {
+      breadcrumbs: [
+        {
+          title: 'Data Mutation',
+          href: dataMutation().url,
+        },
+      ],
+    },
+  ],
+});
+
+// --- Types --- //
+
+type MutationScenario = 'success' | 'error';
+
+// --- Constants --- //
+
+const scenarios: Array<{ value: MutationScenario; label: string }> = [
+  { value: 'success', label: 'Success' },
+  { value: 'error', label: 'Server error' },
+];
+
+// --- State --- //
+
+const scenario = ref<MutationScenario>('success');
+const createdUser = ref<CreatedUserFlash>();
+const failureMessage = ref<string>();
+
+// --- Methods --- //
+
+function clearOutcome(): void {
+  createdUser.value = undefined;
+
+  failureMessage.value = undefined;
+}
+
+function showOutcome(flash: FlashData): void {
+  createdUser.value = flash.createdUser;
+
+  failureMessage.value = flash.createUserError;
+}
+
+/** Clears the fields only after a simulated save, so a failure keeps the input. */
+function resetAfterCreate({ reset }: { reset: () => void }): void {
+  if (createdUser.value) {
+    reset();
+  }
+}
+</script>
+
+<template>
+  <Head title="Data Mutation" />
+
+  <Heading
+    title="Data Mutation"
+    description="A user created with Inertia's Form component. The server validates the input and simulates the save, so nothing is stored."
+  />
+
+  <section class="max-w-xl space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Create user</h3>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <Button
+        v-for="option in scenarios"
+        :key="option.value"
+        type="button"
+        size="sm"
+        :variant="scenario === option.value ? 'default' : 'outline'"
+        :aria-pressed="scenario === option.value"
+        @click="scenario = option.value"
+      >
+        {{ option.label }}
+      </Button>
+    </div>
+
+    <Alert v-if="createdUser">
+      <CircleCheck />
+      <AlertTitle>User created</AlertTitle>
+      <AlertDescription>
+        <p>
+          {{ createdUser.name }} ({{ createdUser.email }}) passed validation.
+          The save was simulated, so nothing was stored.
+        </p>
+      </AlertDescription>
+    </Alert>
+
+    <Alert v-if="failureMessage" variant="destructive">
+      <AlertCircle />
+      <AlertTitle>Request failed</AlertTitle>
+      <AlertDescription>
+        <p>{{ failureMessage }}</p>
+      </AlertDescription>
+    </Alert>
+
+    <Form
+      v-bind="UserController.store.form()"
+      :options="{ preserveScroll: true, preserveState: true }"
+      class="space-y-6"
+      v-slot="{ errors, processing }"
+      @start="clearOutcome"
+      @flash="showOutcome"
+      @submit-complete="resetAfterCreate"
+    >
+      <input type="hidden" name="scenario" :value="scenario" />
+
+      <InputField
+        name="name"
+        label="Name"
+        autocomplete="name"
+        placeholder="Full name"
+        required
+        :error="errors.name"
+      />
+
+      <InputField
+        name="email"
+        type="email"
+        label="Email address"
+        autocomplete="email"
+        placeholder="email@example.com"
+        required
+        :error="errors.email"
+      />
+
+      <PhoneNumberField
+        name="phone_number"
+        dial-code-name="country_code"
+        label="Phone number"
+        placeholder="81234567890"
+        description="Optional. Digits only, without the leading 0."
+        :error="errors.phone_number ?? errors.country_code"
+      />
+
+      <InputField
+        name="password"
+        type="password"
+        label="Password"
+        autocomplete="new-password"
+        required
+        :error="errors.password"
+      />
+
+      <InputField
+        name="password_confirmation"
+        type="password"
+        label="Confirm password"
+        autocomplete="new-password"
+        required
+        :error="errors.password_confirmation"
+      />
+
+      <Button type="submit" :disabled="processing">
+        <Spinner v-if="processing" />
+        {{ processing ? 'Creating user…' : 'Create user' }}
+      </Button>
+    </Form>
+  </section>
+</template>
