@@ -16,9 +16,11 @@ function temporaryProjectCopy(): string
 
     $files = [
         ...array_diff(InitializeProject::RENAMED_FILES, ['.env']),
-        '.release-please-manifest.json',
         'CHANGELOG.md',
-        'package.json',
+        ...array_map(
+            fn (string $path): string => InitializeProject::CHANGESET_DIRECTORY . '/' . basename($path),
+            File::glob(base_path(InitializeProject::CHANGESET_DIRECTORY . '/*.md')),
+        ),
     ];
 
     foreach ($files as $file) {
@@ -27,6 +29,15 @@ function temporaryProjectCopy(): string
     }
 
     return $projectPath;
+}
+
+/**
+ * The action deletes pending changesets instead of renaming them.
+ */
+function isPendingChangeset(string $file): bool
+{
+    return Str::is(InitializeProject::CHANGESET_DIRECTORY . '/*.md', $file)
+        && $file !== InitializeProject::CHANGESET_DIRECTORY . '/README.md';
 }
 
 beforeEach(function (): void {
@@ -61,7 +72,10 @@ test('every tracked file that names the template is one the action rewrites', fu
             && Str::contains(File::get(base_path($file)), $templateIdentifiers),
     );
 
-    $missedFiles = array_diff($filesNamingTheTemplate, $allowedFiles);
+    $missedFiles = array_filter(
+        array_diff($filesNamingTheTemplate, $allowedFiles),
+        fn (string $file): bool => ! isPendingChangeset($file),
+    );
 
     expect($missedFiles)->toBeEmpty('Add to InitializeProject::RENAMED_FILES: ' . implode(', ', $missedFiles));
 });
@@ -85,10 +99,20 @@ test('it renames every reference to the template in the files it rewrites', func
 test('it resets the version and changelog', function (): void {
     resolve(InitializeProject::class)->handle($this->projectPath, 'acme-portal', 'acme/portal');
 
-    expect(File::json("{$this->projectPath}/package.json")['version'])->toBe(InitializeProject::INITIAL_VERSION)
+    expect(File::json("{$this->projectPath}/package.json"))->toMatchArray(['name' => 'acme-portal', 'version' => InitializeProject::INITIAL_VERSION])
         ->and(File::json("{$this->projectPath}/composer.json"))->not->toHaveKey('version')
-        ->and(File::json("{$this->projectPath}/.release-please-manifest.json"))->toBe(['.' => InitializeProject::INITIAL_VERSION])
         ->and(File::get("{$this->projectPath}/CHANGELOG.md"))->toBe("# Changelog\n");
+});
+
+test('it deletes the template\'s pending changesets but keeps the changeset readme', function (): void {
+    $changesetDirectory = "{$this->projectPath}/" . InitializeProject::CHANGESET_DIRECTORY;
+    File::put("{$changesetDirectory}/brave-owls-sing.md", "---\n'reusables-laravel': patch\n---\n\nFix a thing.\n");
+
+    $changedFiles = resolve(InitializeProject::class)->handle($this->projectPath, 'acme-portal', 'acme/portal');
+
+    expect($changedFiles)->toContain(InitializeProject::CHANGESET_DIRECTORY . '/brave-owls-sing.md')
+        ->and(File::glob("{$changesetDirectory}/*.md"))->toBe(["{$changesetDirectory}/README.md"])
+        ->and(File::json("{$changesetDirectory}/config.json")['changelog'][1]['repo'])->toBe('acme/portal');
 });
 
 test('it sets the description and keeps composer.json valid json', function (): void {

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Create or update the triage labels (docs/agents/triage-labels.md) on a GitHub repo.
+# Create or update the triage labels (docs/agents/triage-labels.md) and the
+# `no-changeset` label (CONTRIBUTING.md#changesets) on a GitHub repo.
 # Safe to re-run: `gh label create --force` updates labels that already exist.
 #
 # Usage: bash .github/scripts/setup-labels.sh [owner/repo]
@@ -18,6 +19,7 @@ labels=(
   "ready-for-agent|0e8a16|Fully specified, ready for an AFK agent"
   "ready-for-human|1d76db|Requires human implementation"
   "wontfix|ffffff|Will not be actioned"
+  "no-changeset|ededed|Skips the changeset check: the PR needs no release note"
 )
 
 for label in "${labels[@]}"; do

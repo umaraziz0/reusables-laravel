@@ -64,7 +64,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 - [Lefthook](https://github.com/evilmartians/lefthook) - git hooks & staged file processing (format, lint, commitlint)
 - [commitlint](https://commitlint.js.org/) - enforces Conventional Commits on `commit-msg`
 - [Betterleaks](https://github.com/betterleaks/betterleaks) - secret scanning on pre-commit (`betterleaks git --pre-commit --staged`, via Lefthook) and in CI
-- [Release Please](https://github.com/googleapis/release-please) - automated semver releases & changelog via GitHub Actions
+- [Changesets](https://changesets.dev) - one release note per PR, collected into versioned releases & changelog via GitHub Actions
 
 ### Backend
 
@@ -151,9 +151,9 @@ Run `starter:init` **before** `composer run setup`. Setup migrates and seeds the
    ```
 
 3. Run `php artisan starter:init` and answer the prompts, or pass `--name=acme-portal --repository=owner/acme-portal --description="..."` (`--name` and `--description` are required with `--no-interaction`; `--repository` defaults to `umaraziz0/<name>`). It:
-   - replaces the template's slug, database name and GitHub repository in `composer.json`, `.env*`, `herd.yml`, `phpunit.xml`, the CI workflows, `release-please-config.json`, the README and the agent guidelines (the Composer package name is lowercased)
+   - replaces the template's slug, database name and GitHub repository in `composer.json`, `.env*`, `herd.yml`, `phpunit.xml`, the CI workflows, `package.json`, `.changeset/config.json`, the README, `CONTRIBUTING.md` and the agent guidelines (the Composer package name is lowercased)
    - replaces the `composer.json` description
-   - resets the version to `0.1.0` in `package.json` and `.release-please-manifest.json`, empties `CHANGELOG.md`, and refreshes the `composer.lock` hash
+   - resets the version to `0.1.0` in `package.json`, empties `CHANGELOG.md`, deletes the template's pending changesets in `.changeset/`, and refreshes the `composer.lock` hash
    - refuses to run twice unless you pass `--force`
 4. Create the two databases it prints (e.g. `acme_portal` and `acme_portal_testing`)
 5. Run `composer run setup` (see [Express Setup](#express-setup))
@@ -167,11 +167,11 @@ Run `starter:init` **before** `composer run setup`. Setup migrates and seeds the
    ```
 
 7. Create `staging` and `dev` branches locally
-8. Choose the release branch (`main` by default). If changing it to `dev`, update both `.github/workflows/release.yml` and the release instructions in this README, then checkout `dev` to make changes
+8. Choose the release branch (`main` by default). If changing it to `dev`, update `.github/workflows/release.yml`, `baseBranch` in `.changeset/config.json` and the release instructions in this README, then checkout `dev` to make changes
 9. Change Github default branch from `main` to `dev`
 10. Push both the `dev` and `staging` branches
 11. Enable dependabot on Github repository
-12. Create the triage labels: `bash .github/scripts/setup-labels.sh` (needs an authenticated `gh`)
+12. Create the triage labels and the `no-changeset` label: `bash .github/scripts/setup-labels.sh` (needs an authenticated `gh`)
 
 ### Express Setup
 
@@ -389,11 +389,11 @@ CORS_SUPPORTS_CREDENTIALS=false
 
 ## Version Release & Changelog
 
-[Release Please](https://github.com/googleapis/release-please) runs via [`.github/workflows/release.yml`](.github/workflows/release.yml). Version bumps follow [Conventional Commits](CONTRIBUTING.md#commit-message-conventions) (`feat` → minor, `fix`/`perf`/… → patch, `BREAKING CHANGE` / `!` → major).
+[Changesets](https://changesets.dev) runs via [`.github/workflows/release.yml`](.github/workflows/release.yml). Each PR adds a changeset that describes its change for the release notes, and picks the bump: `minor` for a feature, `patch` for a fix. While the version is 0.x, a breaking change is also `minor`. See [Changesets in CONTRIBUTING.md](CONTRIBUTING.md#changesets).
 
-1. Merge conventional commits to the release branch (`main` by default).
-2. Release Please opens a **Release** PR (bumps `package.json`, updates `CHANGELOG.md`). `composer.json` has no `version` field on purpose: Composer hashes it into `composer.lock`, so bumping it would leave the lock outdated after every release.
-3. Merge that PR to tag and publish the GitHub release.
+1. Merge PRs with changesets to the release branch (`main` by default).
+2. The workflow opens a **version packages** PR that bumps `package.json` and adds the changesets to `CHANGELOG.md`. `composer.json` has no `version` field on purpose: Composer hashes it into `composer.lock`, so bumping it would leave the lock outdated after every release.
+3. Merge that PR to tag the release `v<version>` and publish the GitHub release.
 
 No manual tagging needed.
 
