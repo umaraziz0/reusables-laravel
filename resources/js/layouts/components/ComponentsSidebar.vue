@@ -157,6 +157,21 @@ const componentNavItems: Array<NavItem> = [
     isFolder: true,
     subItems: [
       {
+        title: 'Checkbox Field',
+        href: formCheckboxField(),
+        icon: SquareCheckBig,
+      },
+      {
+        title: 'Date Picker Field',
+        href: formDatePickerField(),
+        icon: CalendarDays,
+      },
+      {
+        title: 'Date Range Picker Field',
+        href: formDateRangePickerField(),
+        icon: CalendarRange,
+      },
+      {
         title: 'Input Field',
         href: formInputField(),
         icon: FormInput,
@@ -172,9 +187,9 @@ const componentNavItems: Array<NavItem> = [
         icon: Phone,
       },
       {
-        title: 'Select Field',
-        href: formSelectField(),
-        icon: ListChevronsUpDown,
+        title: 'Radio Field',
+        href: formRadioField(),
+        icon: CircleDot,
       },
       {
         title: 'Search Select Field',
@@ -182,19 +197,9 @@ const componentNavItems: Array<NavItem> = [
         icon: TextSearch,
       },
       {
-        title: 'Textarea Field',
-        href: formTextareaField(),
-        icon: LetterText,
-      },
-      {
-        title: 'Checkbox Field',
-        href: formCheckboxField(),
-        icon: SquareCheckBig,
-      },
-      {
-        title: 'Radio Field',
-        href: formRadioField(),
-        icon: CircleDot,
+        title: 'Select Field',
+        href: formSelectField(),
+        icon: ListChevronsUpDown,
       },
       {
         title: 'Switch Field',
@@ -202,14 +207,9 @@ const componentNavItems: Array<NavItem> = [
         icon: ToggleRight,
       },
       {
-        title: 'Date Picker Field',
-        href: formDatePickerField(),
-        icon: CalendarDays,
-      },
-      {
-        title: 'Date Range Picker Field',
-        href: formDateRangePickerField(),
-        icon: CalendarRange,
+        title: 'Textarea Field',
+        href: formTextareaField(),
+        icon: LetterText,
       },
     ],
   },
