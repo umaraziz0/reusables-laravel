@@ -82,7 +82,7 @@ function submit(event: Event): void {
         label="Invoice date"
         name="invoice_date"
         default-value="2026-10-16"
-        description="Type a date in your locale's order, or pick one."
+        description="Type a date as DD/MM/YYYY, or pick one."
       />
     </div>
 

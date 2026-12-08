@@ -44,16 +44,20 @@ describe('DatePickerField', () => {
     expect(wrapper.get('label').attributes('for')).toBe('due_date');
   });
 
-  it('emits a typed date through v-model as an ISO date once committed', async () => {
+  it('masks typed text to DD/MM/YYYY and emits it as an ISO date once committed', async () => {
     const wrapper = mount(DatePickerField, {
-      props: { label: 'Due date', name: 'due_date', locale: 'en-US' },
+      props: { label: 'Due date', name: 'due_date' },
     });
 
     await settle();
 
-    const input = wrapper.get('input[data-slot="date-picker-input"]');
+    const input = wrapper.get<HTMLInputElement>(
+      'input[data-slot="date-picker-input"]',
+    );
 
-    await input.setValue('10/16/2026');
+    await input.setValue('16a10-2026x');
+
+    expect(input.element.value).toBe('16/10/2026');
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 

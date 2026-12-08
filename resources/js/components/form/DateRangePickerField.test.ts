@@ -10,7 +10,7 @@ interface StayFieldProps {
 
 function mountStayField(props: StayFieldProps = {}) {
   return mount(DateRangePickerField, {
-    props: { label: 'Stay', name: 'stay', locale: 'en-US', ...props },
+    props: { label: 'Stay', name: 'stay', ...props },
   });
 }
 
@@ -55,11 +55,11 @@ describe('DateRangePickerField', () => {
 
     await settle();
 
-    await commit(wrapper, '#stay', '10/16/2026');
+    await commit(wrapper, '#stay', '16102026');
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined();
 
-    await commit(wrapper, '#stay-end', '10/20/2026');
+    await commit(wrapper, '#stay-end', '20102026');
 
     expect(wrapper.emitted('update:modelValue')).toEqual([
       [['2026-10-16', '2026-10-20']],

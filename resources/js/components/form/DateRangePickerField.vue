@@ -13,6 +13,7 @@ import {
   DatePickerTrigger,
 } from '@/components/ui/date-picker';
 import { Field, FieldLabel } from '@/components/ui/field';
+import { DATE_MASK_PLACEHOLDER, maskDateInput } from '@/lib/dateMask';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -40,7 +41,9 @@ const props = defineProps<{
   endName?: string;
   description?: string;
   error?: string;
+  /** Defaults to the format to type, `DD/MM/YYYY`. */
   startPlaceholder?: string;
+  /** Defaults to the format to type, `DD/MM/YYYY`. */
   endPlaceholder?: string;
   hideLabel?: boolean;
   required?: boolean;
@@ -59,7 +62,7 @@ const props = defineProps<{
   maxDays?: number;
   /** Dates that can't be picked: ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }` or a function. */
   unavailable?: DateMatchers;
-  /** The language of the calendar and typed dates. Defaults to the page's `lang`. */
+  /** The language of the calendar. Defaults to `en-GB`, which reads typed dates as `DD/MM/YYYY` like the input mask. */
   locale?: string;
   /** How many months the calendar shows side by side. Defaults to 2. */
   months?: number;
@@ -82,6 +85,10 @@ defineSlots<{
 const inputId = computed(() => props.id ?? props.name);
 
 const monthCount = computed(() => props.months ?? 2);
+
+/** Both inputs sit borderless inside the shared box. */
+const segmentClass =
+  'h-full w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent';
 
 /**
  * ui-sdk's Field names and describes only the start input, so the end input
@@ -129,7 +136,7 @@ const endDescribedby = computed(() => {
       :min-days="minDays"
       :max-days="maxDays"
       :unavailable="unavailable"
-      :locale="locale"
+      :locale="locale ?? 'en-GB'"
       :months="monthCount"
       page-by="page"
       presentation="auto"
@@ -144,13 +151,15 @@ const endDescribedby = computed(() => {
             inputClass,
           )
         "
+        @input.capture="maskDateInput"
       >
         <DatePickerInput
           :id="inputId"
-          :placeholder="startPlaceholder ?? 'Start date'"
+          :placeholder="startPlaceholder ?? DATE_MASK_PLACEHOLDER"
+          inputmode="numeric"
           :aria-describedby="ariaDescribedby"
           :aria-invalid="ariaInvalid"
-          class="h-full w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+          :class="segmentClass"
           v-bind="$attrs"
         />
 
@@ -160,9 +169,10 @@ const endDescribedby = computed(() => {
           :id="`${inputId}-end`"
           end
           :aria-label="`${label} end`"
-          :placeholder="endPlaceholder ?? 'End date'"
+          :placeholder="endPlaceholder ?? DATE_MASK_PLACEHOLDER"
+          inputmode="numeric"
           :aria-describedby="endDescribedby"
-          class="h-full w-0 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+          :class="segmentClass"
         />
 
         <div class="flex items-center pr-1">

@@ -13,6 +13,7 @@ import {
   DatePickerTrigger,
 } from '@/components/ui/date-picker';
 import { Field, FieldLabel } from '@/components/ui/field';
+import { DATE_MASK_PLACEHOLDER, maskDateInput } from '@/lib/dateMask';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -29,6 +30,7 @@ const props = defineProps<{
   id?: string;
   description?: string;
   error?: string;
+  /** Defaults to the format to type, `DD/MM/YYYY`. */
   placeholder?: string;
   hideLabel?: boolean;
   required?: boolean;
@@ -43,7 +45,7 @@ const props = defineProps<{
   max?: string;
   /** Dates that can't be picked: ISO dates, `{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }` or a function. */
   unavailable?: DateMatchers;
-  /** The language of the calendar and typed dates. Defaults to the page's `lang`. */
+  /** The language of the calendar. Defaults to `en-GB`, which reads typed dates as `DD/MM/YYYY` like the input mask. */
   locale?: string;
   class?: HTMLAttributes['class'];
   /** Styles the input itself. Set widths on `class`: Field forces its children to full width. */
@@ -87,15 +89,17 @@ const inputId = computed(() => props.id ?? props.name);
       :min="min"
       :max="max"
       :unavailable="unavailable"
-      :locale="locale"
+      :locale="locale ?? 'en-GB'"
       presentation="auto"
     >
       <div
         class="relative flex items-center has-[[data-slot=date-picker-input]:disabled]:opacity-50"
+        @input.capture="maskDateInput"
       >
         <DatePickerInput
           :id="inputId"
-          :placeholder="placeholder"
+          :placeholder="placeholder ?? DATE_MASK_PLACEHOLDER"
+          inputmode="numeric"
           :aria-describedby="ariaDescribedby"
           :aria-invalid="ariaInvalid"
           :class="cn(clearable ? 'pr-17' : 'pr-10', inputClass)"
