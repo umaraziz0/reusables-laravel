@@ -1,5 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
+  "name": "reusables-laravel",
   "version": "0.15.0",
   "private": true,
   "type": "module",
@@ -39,6 +40,8 @@
     "vue": "^3.5.47"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@cloudflare/oxlint-config": "0.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
