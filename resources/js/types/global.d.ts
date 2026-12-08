@@ -10,6 +10,7 @@ declare global {
   /** Vite declares ImportMetaEnv globally, so app variables extend it here. */
   interface ImportMetaEnv {
     readonly VITE_APP_NAME: string;
+    readonly VITE_TURNSTILE_SITE_KEY?: string;
   }
 }
 
