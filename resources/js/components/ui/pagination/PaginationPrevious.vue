@@ -25,7 +25,7 @@ const props = withDefaults(
     :class="
       cn(
         buttonVariants({ variant: 'ghost', size }),
-        'gap-1 px-2.5 sm:pr-2.5 data-disabled:pointer-events-none data-disabled:opacity-50',
+        'gap-1 px-2.5 data-disabled:pointer-events-none data-disabled:opacity-50 sm:pr-2.5',
         props.class,
       )
     "

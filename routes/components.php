@@ -54,5 +54,9 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.radio-field');
             Route::get('switch-field', [ComponentPreviewController::class, 'formSwitchField'])
                 ->name('components.form.switch-field');
+            Route::get('date-picker-field', [ComponentPreviewController::class, 'formDatePickerField'])
+                ->name('components.form.date-picker-field');
+            Route::get('date-range-picker-field', [ComponentPreviewController::class, 'formDateRangePickerField'])
+                ->name('components.form.date-range-picker-field');
         });
     });

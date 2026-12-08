@@ -20,7 +20,7 @@ const props = withDefaults(
     :side-offset="sideOffset"
     :class="
       cn(
-        'z-50 h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-md border bg-popover text-popover-foreground shadow data-open:animate-in data-open:zoom-in-90 data-closed:animate-out data-closed:fill-mode-forwards data-closed:zoom-out-95',
+        'z-50 h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-md border bg-popover text-popover-foreground shadow data-closed:animate-out data-closed:fill-mode-forwards data-closed:zoom-out-95 data-open:animate-in data-open:zoom-in-90',
         props.class,
       )
     "

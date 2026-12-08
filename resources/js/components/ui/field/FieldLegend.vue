@@ -15,7 +15,7 @@ const props = defineProps<{
     :data-variant="variant"
     :class="
       cn(
-        'mb-3 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base data-disabled:opacity-50',
+        'mb-3 font-medium data-disabled:opacity-50 data-[variant=label]:text-sm data-[variant=legend]:text-base',
         props.class,
       )
     "
