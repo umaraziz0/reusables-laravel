@@ -124,13 +124,13 @@ onBeforeUnmount(() => {
  * Clears the token and starts a new challenge. Call it once the server has
  * checked the token, since Turnstile accepts each token only once.
  */
-function reset(): void {
+const reset = (): void => {
   model.value = '';
 
   if (turnstile && widgetId !== undefined) {
     turnstile.reset(widgetId);
   }
-}
+};
 
 defineExpose({ reset });
 </script>

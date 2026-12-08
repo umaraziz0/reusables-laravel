@@ -25,11 +25,11 @@ const virtualizer = useVirtualizer(
   })),
 );
 
-function scrollToIndex(index: number): void {
+const scrollToIndex = (index: number): void => {
   if (index >= 0) {
     virtualizer.value.scrollToIndex(index);
   }
-}
+};
 
 defineExpose({ scrollToIndex });
 </script>

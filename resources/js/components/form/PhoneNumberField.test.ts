@@ -32,11 +32,11 @@ const COUNTRIES: Array<Country> = [
  * Mounts a phone field attached to the document, where the open list
  * renders.
  */
-function mountPhoneNumberField(
+const mountPhoneNumberField = (
   props: PhoneFieldProps = {},
   attrs: Record<string, string> = {},
-): VueWrapper {
-  return mount(PhoneNumberField, {
+): VueWrapper =>
+  mount(PhoneNumberField, {
     props: {
       label: 'Phone',
       name: 'phone',
@@ -46,9 +46,8 @@ function mountPhoneNumberField(
     attrs,
     attachTo: document.body,
   });
-}
 
-async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
+const mountInForm = async (fieldAttributes: string): Promise<VueWrapper> => {
   const wrapper = mount({
     components: { PhoneNumberField },
     setup: () => ({ countries: COUNTRIES }),
@@ -65,35 +64,32 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
   });
 
   return wrapper;
-}
+};
 
-function submitted(wrapper: VueWrapper): FormData {
-  return new FormData(wrapper.get<HTMLFormElement>('form').element);
-}
+const submitted = (wrapper: VueWrapper): FormData =>
+  new FormData(wrapper.get<HTMLFormElement>('form').element);
 
-function trigger(wrapper: VueWrapper) {
-  return wrapper.get('[data-slot="combobox-trigger"]');
-}
+const trigger = (wrapper: VueWrapper) =>
+  wrapper.get('[data-slot="combobox-trigger"]');
 
 /**
  * Returns the country names of the rendered options in the open list.
  */
-function renderedNames(): Array<string> {
-  return [...document.body.querySelectorAll('[role="option"]')].map(
+const renderedNames = (): Array<string> =>
+  [...document.body.querySelectorAll('[role="option"]')].map(
     (option) => option.querySelector('.truncate')?.textContent?.trim() ?? '',
   );
-}
 
-async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
+const openOptions = async (wrapper: VueWrapper): Promise<Array<string>> => {
   await trigger(wrapper).trigger('click');
 
   return renderedNames();
-}
+};
 
 /**
  * Types into the search input of the open list and returns the names left.
  */
-async function search(term: string): Promise<Array<string>> {
+const search = async (term: string): Promise<Array<string>> => {
   const input = document.body.querySelector<HTMLInputElement>(
     'input[role="combobox"]',
   );
@@ -112,9 +108,9 @@ async function search(term: string): Promise<Array<string>> {
   await settle();
 
   return renderedNames();
-}
+};
 
-async function choose(name: string): Promise<void> {
+const choose = async (name: string): Promise<void> => {
   const option = [
     ...document.body.querySelectorAll<HTMLElement>('[role="option"]'),
   ].find((element) => element.textContent?.includes(name));
@@ -124,7 +120,7 @@ async function choose(name: string): Promise<void> {
   }
 
   option.click();
-}
+};
 
 enableAutoUnmount(afterEach);
 

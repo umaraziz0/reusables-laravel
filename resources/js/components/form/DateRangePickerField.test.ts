@@ -8,17 +8,16 @@ interface StayFieldProps {
   error?: string;
 }
 
-function mountStayField(props: StayFieldProps = {}) {
-  return mount(DateRangePickerField, {
+const mountStayField = (props: StayFieldProps = {}) =>
+  mount(DateRangePickerField, {
     props: { label: 'Stay', name: 'stay', ...props },
   });
-}
 
-async function commit(
+const commit = async (
   wrapper: ReturnType<typeof mountStayField>,
   selector: string,
   text: string,
-): Promise<void> {
+): Promise<void> => {
   const input = wrapper.get(selector);
 
   await input.setValue(text);
@@ -26,10 +25,10 @@ async function commit(
   await input.trigger('focusout');
 
   await settle();
-}
+};
 
-function mountInForm(fieldAttributes: string) {
-  return mount({
+const mountInForm = (fieldAttributes: string) =>
+  mount({
     components: { DateRangePickerField },
     setup: () => ({ stay: ['2026-10-16', '2026-10-20'] }),
     template: `
@@ -43,11 +42,9 @@ function mountInForm(fieldAttributes: string) {
       </form>
     `,
   });
-}
 
-function formData(wrapper: ReturnType<typeof mountInForm>): FormData {
-  return new FormData(wrapper.get<HTMLFormElement>('form').element);
-}
+const formData = (wrapper: ReturnType<typeof mountInForm>): FormData =>
+  new FormData(wrapper.get<HTMLFormElement>('form').element);
 
 describe('DateRangePickerField', () => {
   it('emits the range through v-model only once both ends are dates', async () => {

@@ -150,9 +150,9 @@ const countryItems = computed<Array<CountryItem>>(() =>
   })),
 );
 
-function countryOf(item: { value: string | number }): Country {
+const countryOf = (item: { value: string | number }): Country => {
   return countriesByCode.value.get(String(item.value)) as Country;
-}
+};
 
 const triggerElement = computed(() => unrefElement(trigger));
 

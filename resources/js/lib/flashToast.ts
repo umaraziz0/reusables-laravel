@@ -1,7 +1,7 @@
 import { router } from '@inertiajs/vue3';
 import { toast } from '@ui-sdk/vue/toast';
 
-export function initializeFlashToast(): void {
+export const initializeFlashToast = (): void => {
   router.on('flash', (event) => {
     const data = event.detail.flash.toast;
 
@@ -11,4 +11,4 @@ export function initializeFlashToast(): void {
 
     toast[data.type](data.message);
   });
-}
+};

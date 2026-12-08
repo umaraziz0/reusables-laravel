@@ -106,20 +106,20 @@ const sampleTotal = sampleInvoices.reduce(
 
 // --- Methods --- //
 
-function formatAmount(amount: number): string {
+const formatAmount = (amount: number): string => {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
   }).format(amount);
-}
+};
 
-function goToPage(page: number): void {
+const goToPage = (page: number): void => {
   router.get(
     table().url,
     { page },
     { only: ['invoices'], preserveState: true, preserveScroll: true },
   );
-}
+};
 </script>
 
 <template>

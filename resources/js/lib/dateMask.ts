@@ -27,11 +27,11 @@ export interface MaskedDate {
  * while deleting, or Backspace could never remove that slash.
  */
 // oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- A plain string helper for an input listener, not an Effect API.
-export function maskDate(
+export const maskDate = (
   text: string,
   caret = text.length,
   trailingSlash = false,
-): MaskedDate {
+): MaskedDate => {
   if (isoDate.test(text)) {
     return { text, caret };
   }
@@ -63,13 +63,13 @@ export function maskDate(
   }
 
   return { text: masked, caret: maskedCaret };
-}
+};
 
 /**
  * An `input` listener, registered with `.capture` on an element around date
  * picker inputs so it rewrites the text before the date picker reads it.
  */
-export function maskDateInput(event: Event): void {
+export const maskDateInput = (event: Event): void => {
   const input = event.target;
 
   if (
@@ -96,4 +96,4 @@ export function maskDateInput(event: Event): void {
   input.value = masked.text;
 
   input.setSelectionRange(masked.caret, masked.caret);
-}
+};

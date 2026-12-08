@@ -66,13 +66,13 @@ const form = useForm(UserController.store(), () => ({
 
 // --- Methods --- //
 
-function clearOutcome(): void {
+const clearOutcome = (): void => {
   createdUser.value = undefined;
 
   failureMessage.value = undefined;
-}
+};
 
-function showOutcome(flash: FlashData): void {
+const showOutcome = (flash: FlashData): void => {
   if (!isDataMutationFlash(flash)) {
     return;
   }
@@ -84,37 +84,37 @@ function showOutcome(flash: FlashData): void {
   if (flash.createdUser) {
     form.reset();
   }
-}
+};
 
 /**
  * Validates the password once the confirmation has a value, so leaving the
  * password field first doesn't show an early "does not match" error. The
  * `confirmed` rule lives on `password`, so both fields are sent together.
  */
-function validatePassword(): void {
+const validatePassword = (): void => {
   if (!form.password_confirmation) {
     return;
   }
 
   form.validate({ only: ['password', 'password_confirmation'] });
-}
+};
 
-function submit(): void {
+const submit = (): void => {
   form.submit({
     preserveScroll: true,
     preserveState: true,
     onStart: clearOutcome,
     onFlash: showOutcome,
   });
-}
+};
 
-function formatPhone(user: UserResource): string {
+const formatPhone = (user: UserResource): string => {
   if (!user.phone_number) {
     return '—';
   }
 
   return `${user.country_code ?? ''} ${user.phone_number}`.trim();
-}
+};
 </script>
 
 <template>

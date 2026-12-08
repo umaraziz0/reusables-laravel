@@ -21,13 +21,13 @@ interface SidebarContext {
 
 const SidebarContextKey: InjectionKey<SidebarContext> = Symbol('Sidebar');
 
-export function provideSidebarContext(context: SidebarContext) {
+export const provideSidebarContext = (context: SidebarContext) => {
   provide(SidebarContextKey, context);
 
   return context;
-}
+};
 
-export function useSidebar(): SidebarContext {
+export const useSidebar = (): SidebarContext => {
   const context = inject(SidebarContextKey, null);
 
   if (!context) {
@@ -35,4 +35,4 @@ export function useSidebar(): SidebarContext {
   }
 
   return context;
-}
+};

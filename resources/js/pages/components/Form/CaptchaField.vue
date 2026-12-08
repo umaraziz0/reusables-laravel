@@ -57,14 +57,14 @@ const form = useForm(CaptchaFieldController.store(), () => ({
  * too, but only while the field still holds the submitted token: a token
  * that Turnstile refreshed during the request is unchecked.
  */
-function submit(): void {
+const submit = (): void => {
   const submittedToken = form.captcha;
 
-  function resetIfTokenUnchanged(): void {
+  const resetIfTokenUnchanged = (): void => {
     if (form.captcha === submittedToken) {
       captcha.value?.reset();
     }
-  }
+  };
 
   form.submit({
     preserveScroll: true,
@@ -81,7 +81,7 @@ function submit(): void {
     onHttpException: resetIfTokenUnchanged,
     onNetworkError: resetIfTokenUnchanged,
   });
-}
+};
 </script>
 
 <template>

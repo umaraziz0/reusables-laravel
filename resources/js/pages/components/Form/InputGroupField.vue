@@ -51,11 +51,11 @@ const bioLength = computed(() => bio.value.length);
 
 // --- Methods --- //
 
-async function copyApiKey(): Promise<void> {
+const copyApiKey = async (): Promise<void> => {
   await navigator.clipboard.writeText(API_KEY);
 
   isApiKeyCopied.value = true;
-}
+};
 </script>
 
 <template>

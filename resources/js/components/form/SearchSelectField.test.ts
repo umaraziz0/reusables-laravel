@@ -29,11 +29,11 @@ const COUNTRY_OPTIONS = [
  * Mounts a country field attached to the document, where the open list
  * renders.
  */
-function mountSearchSelectField(
+const mountSearchSelectField = (
   props: CountryFieldProps = {},
   attrs: Record<string, string> = {},
-): VueWrapper {
-  return mount(SearchSelectField, {
+): VueWrapper =>
+  mount(SearchSelectField, {
     props: {
       label: 'Country',
       name: 'country',
@@ -43,12 +43,11 @@ function mountSearchSelectField(
     attrs,
     attachTo: document.body,
   });
-}
 
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
+const mountInForm = async (fieldAttributes: string): Promise<VueWrapper> => {
   const wrapper = mount({
     components: { SearchSelectField },
     setup: () => ({ options: COUNTRY_OPTIONS }),
@@ -65,30 +64,29 @@ async function mountInForm(fieldAttributes: string): Promise<VueWrapper> {
   });
 
   return wrapper;
-}
+};
 
 /**
  * Returns the labels of the rendered options in the open list.
  */
-function renderedLabels(): Array<string> {
-  return [...document.body.querySelectorAll('[role="option"]')].map(
+const renderedLabels = (): Array<string> =>
+  [...document.body.querySelectorAll('[role="option"]')].map(
     (option) => option.textContent?.trim() ?? '',
   );
-}
 
 /**
  * Opens the list and returns the labels of the rendered options.
  */
-async function openOptions(wrapper: VueWrapper): Promise<Array<string>> {
+const openOptions = async (wrapper: VueWrapper): Promise<Array<string>> => {
   await wrapper.get('button').trigger('click');
 
   return renderedLabels();
-}
+};
 
 /**
  * Types into the search input of the open list and returns the labels left.
  */
-async function search(term: string): Promise<Array<string>> {
+const search = async (term: string): Promise<Array<string>> => {
   const input = document.body.querySelector<HTMLInputElement>(
     'input[role="combobox"]',
   );
@@ -107,7 +105,7 @@ async function search(term: string): Promise<Array<string>> {
   await settle();
 
   return renderedLabels();
-}
+};
 
 enableAutoUnmount(afterEach);
 

@@ -16,10 +16,10 @@ const planOptions = [
  * Mounts the field inside a real form, because the radio group only renders
  * its native input when it sits in a form.
  */
-function mountInForm(props: {
+const mountInForm = (props: {
   defaultValue?: string;
   required?: boolean;
-}): HTMLFormElement {
+}): HTMLFormElement => {
   const wrapper = mount(
     () =>
       h('form', [
@@ -34,7 +34,7 @@ function mountInForm(props: {
   );
 
   return wrapper.get('form').element;
-}
+};
 
 describe('RadioField', () => {
   it('renders the label as a legend and links each option label to its radio', async () => {

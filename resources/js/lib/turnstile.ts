@@ -36,7 +36,7 @@ let loading: Promise<Turnstile> | undefined;
  * Loads the Turnstile script once and resolves with its API. A failed load
  * is forgotten, so the next field to mount tries again.
  */
-export function loadTurnstile(): Promise<Turnstile> {
+export const loadTurnstile = (): Promise<Turnstile> => {
   if (globalThis.window.turnstile) {
     return Promise.resolve(globalThis.window.turnstile);
   }
@@ -55,7 +55,7 @@ export function loadTurnstile(): Promise<Turnstile> {
      * Forgets this attempt, so the next field to mount loads the script
      * again. A newer attempt's promise is left alone.
      */
-    function fail(message: string): void {
+    const fail = (message: string): void => {
       script.remove();
 
       if (loading === attempt) {
@@ -63,7 +63,7 @@ export function loadTurnstile(): Promise<Turnstile> {
       }
 
       reject(new Error(message));
-    }
+    };
 
     script.addEventListener('load', () => {
       if (globalThis.window.turnstile) {
@@ -83,4 +83,4 @@ export function loadTurnstile(): Promise<Turnstile> {
   document.head.append(script);
 
   return attempt;
-}
+};

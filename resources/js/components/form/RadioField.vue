@@ -68,13 +68,13 @@ const { describedBy } = useFieldIds({
 
 // --- Methods --- //
 
-function optionId(option: RadioFieldOption): string {
+const optionId = (option: RadioFieldOption): string => {
   return `${groupId.value}-${option.value}`;
-}
+};
 
-function optionDescriptionId(option: RadioFieldOption): string | undefined {
+const optionDescriptionId = (option: RadioFieldOption): string | undefined => {
   return option.description ? `${optionId(option)}-description` : undefined;
-}
+};
 </script>
 
 <template>

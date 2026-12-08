@@ -20,18 +20,18 @@ interface PlanFieldProps {
  * Mounts a plan select and waits for the closed content to register its
  * options, which happens one render after mount.
  */
-async function mountSelectField(props: PlanFieldProps = {}) {
+const mountSelectField = async (props: PlanFieldProps = {}) => {
   const wrapper = mount(SelectField, {
     props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS, ...props },
   });
 
   return wrapper;
-}
+};
 
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-async function mountInForm(fieldAttributes: string) {
+const mountInForm = async (fieldAttributes: string) => {
   const wrapper = mount({
     components: { SelectField },
     setup: () => ({ options: PLAN_OPTIONS }),
@@ -49,7 +49,7 @@ async function mountInForm(fieldAttributes: string) {
   });
 
   return wrapper;
-}
+};
 
 describe('SelectField', () => {
   it('links the label to the trigger using the name when no id is given', async () => {

@@ -51,7 +51,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-async function mountField(props: CaptchaFieldTestProps = {}) {
+const mountField = async (props: CaptchaFieldTestProps = {}) => {
   const wrapper = mount(CaptchaField, {
     props: { label: 'Verification', ...props },
   });
@@ -59,7 +59,7 @@ async function mountField(props: CaptchaFieldTestProps = {}) {
   await flushPromises();
 
   return wrapper;
-}
+};
 
 describe('CaptchaField', () => {
   it('submits the token from a passed challenge under the field name', async () => {

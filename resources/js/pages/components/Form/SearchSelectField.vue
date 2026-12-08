@@ -58,6 +58,14 @@ const countryOptions = [
   'United States',
 ].map((country) => ({ value: country, label: country }));
 
+const generateOptions = (count: number): Array<SelectFieldOption> => {
+  return Array.from({ length: count }, (_, index) => ({
+    value: index,
+    label: `Item ${String(index + 1).padStart(6, '0')}`,
+    disabled: index % 50 === 7,
+  }));
+};
+
 const tenThousandOptions = generateOptions(10_000);
 
 const hundredThousandOptions = generateOptions(100_000);
@@ -67,16 +75,6 @@ const hundredThousandOptions = generateOptions(100_000);
 const country = ref<string | number>();
 
 const largeListItem = ref<string | number>(4200);
-
-// --- Methods --- //
-
-function generateOptions(count: number): Array<SelectFieldOption> {
-  return Array.from({ length: count }, (_, index) => ({
-    value: index,
-    label: `Item ${String(index + 1).padStart(6, '0')}`,
-    disabled: index % 50 === 7,
-  }));
-}
 </script>
 
 <template>
