@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { UserResource } from '@/types/api/UserResource';
-import type { DataMutationScenario } from '@/types/dataMutation';
-import type { FlashData, HttpExceptionResponse } from '@inertiajs/core';
+import type {
+  DataMutationFlash,
+  DataMutationScenario,
+} from '@/types/dataMutation';
+import type { HttpExceptionResponse } from '@inertiajs/core';
 
 import { Head, useForm } from '@inertiajs/vue3';
 import { AlertCircle, CircleCheck } from '@lucide/vue';
@@ -20,7 +23,6 @@ import {
   HTTP_SERVER_ERROR,
   HTTP_SESSION_EXPIRED,
 } from '@/types/api/HttpStatus';
-import { isDataMutationFlash } from '@/types/dataMutation';
 
 defineOptions({
   layout: [
@@ -92,13 +94,12 @@ const clearOutcome = (): void => {
  * Shows the flashed outcome, or a failure when the flash carries neither a
  * created user nor an error, so the submission never ends without feedback.
  * It reads the page's flash on success rather than using `onFlash`, which
- * doesn't fire when the flash is empty.
+ * doesn't fire when the flash is empty. The global flash type only declares
+ * the shared `toast`, so `submit` narrows it to this page's
+ * `DataMutationFlash`, the same way `defineProps` trusts the page's props.
  */
-const showOutcome = (flash: FlashData): void => {
-  if (
-    !isDataMutationFlash(flash) ||
-    (flash.createdUser === undefined && flash.createUserError === undefined)
-  ) {
+const showOutcome = (flash: DataMutationFlash): void => {
+  if (flash.createdUser === undefined && flash.createUserError === undefined) {
     failureMessage.value = failureMessages.unexpectedResponse;
 
     return;
@@ -158,7 +159,7 @@ const submit = (): void => {
     preserveScroll: true,
     preserveState: true,
     onStart: clearOutcome,
-    onSuccess: (page) => showOutcome(page.flash),
+    onSuccess: (page) => showOutcome(page.flash as DataMutationFlash),
     onHttpException: showHttpException,
     onNetworkError: showNetworkError,
   });
