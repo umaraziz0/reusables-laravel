@@ -1,77 +1,60 @@
 import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import SiteHeader from './SiteHeader.vue';
 
+// oxlint-disable-next-line landmines/no-test-doubles -- The real usePage needs a booted Inertia app; the header under test stays real.
+vi.mock('@inertiajs/vue3', async (importOriginal) => ({
+  // oxlint-disable-next-line typescript/consistent-type-imports -- Vitest's importOriginal needs the module type; a namespace import trips import/no-namespace.
+  ...(await importOriginal<typeof import('@inertiajs/vue3')>()),
+  usePage: () => ({ url: '/', props: { name: 'Acme' } }),
+}));
+
 enableAutoUnmount(afterEach);
-
-const links = [
-  { title: 'Product', href: '/product' },
-  { title: 'Pricing', href: '/pricing', active: true },
-  { title: 'Docs', href: '/docs' },
-];
-
-const groupedLinks = [
-  {
-    title: 'Products',
-    links: [
-      { title: 'Analytics', href: '/analytics', description: 'Usage.' },
-      { title: 'Billing', href: '/billing', active: true },
-    ],
-  },
-  { title: 'Docs', href: '/docs' },
-];
 
 const mountHeader = (props: Record<string, unknown> = {}) =>
   mount(SiteHeader, {
-    props: { links, ...props },
+    props,
     slots: {
-      logo: '<a href="/">Acme</a>',
       actions: '<button type="button">Get started</button>',
     },
     attachTo: document.body,
   });
 
 describe('SiteHeader', () => {
-  it('renders the logo, the actions, and each nav link', () => {
+  it('renders the logo, the site navigation, and the actions', () => {
     const wrapper = mountHeader();
     const nav = wrapper.get('[data-slot="site-header-nav"]');
+    const logo = wrapper.get('[data-slot="site-header-logo"] a');
+
+    expect(logo.attributes('href')).toBe('/');
+    expect(logo.attributes('aria-label')).toBe('Acme');
+    expect(logo.find('svg').exists()).toBe(true);
 
     expect(
       nav.get('nav[data-slot="navigation-menu"]').attributes('aria-label'),
     ).toBe('Primary');
 
-    expect(wrapper.get('[data-slot="site-header-logo"]').text()).toBe('Acme');
+    expect(
+      nav
+        .findAll('[data-slot="navigation-menu-trigger"]')
+        .map((trigger) => trigger.text()),
+    ).toEqual(['Products', 'Resources']);
+
+    expect(nav.get('a[href="#pricing"]').text()).toBe('Pricing');
 
     expect(wrapper.get('[data-slot="site-header-actions"]').text()).toBe(
       'Get started',
     );
-
-    expect(nav.findAll('a').map((link) => link.text())).toEqual([
-      'Product',
-      'Pricing',
-      'Docs',
-    ]);
-
-    expect(nav.get('[aria-current="page"]').attributes('href')).toBe(
-      '/pricing',
-    );
-
-    expect(
-      nav.get('a[href="/product"]').attributes('aria-current'),
-    ).toBeUndefined();
   });
 
   it('opens a group panel with its links on desktop', async () => {
-    const wrapper = mountHeader({ links: groupedLinks });
+    const wrapper = mountHeader();
 
     const trigger = wrapper.get(
       '[data-slot="site-header-nav"] [data-slot="navigation-menu-trigger"]',
     );
-
-    expect(trigger.text()).toBe('Products');
-    expect(trigger.classes()).toContain('bg-accent');
 
     await trigger.trigger('click');
 
@@ -85,17 +68,13 @@ describe('SiteHeader', () => {
       [...(panel?.querySelectorAll('a') ?? [])].map((link) =>
         link.getAttribute('href'),
       ),
-    ).toEqual(['/analytics', '/billing']);
+    ).toEqual(['#analytics', '#billing', '#reports', '#integrations']);
 
-    expect(panel?.textContent).toContain('Usage.');
-
-    expect(
-      panel?.querySelector('[aria-current="page"]')?.getAttribute('href'),
-    ).toBe('/billing');
+    expect(panel?.textContent).toContain('See how people use your app.');
   });
 
   it('lists group links under their title in the mobile menu', async () => {
-    const wrapper = mountHeader({ links: groupedLinks });
+    const wrapper = mountHeader();
 
     await wrapper.get('[data-slot="site-header-menu"] button').trigger('click');
 
@@ -109,11 +88,25 @@ describe('SiteHeader', () => {
       [...(mobileNav?.children ?? [])].map((child) =>
         child.textContent?.trim(),
       ),
-    ).toEqual(['Products', 'Analytics', 'Billing', 'Docs']);
+    ).toEqual([
+      'Products',
+      'Analytics',
+      'Billing',
+      'Reports',
+      'Integrations',
+      'Resources',
+      'Documentation',
+      'Changelog',
+      'Pricing',
+    ]);
+  });
 
-    expect(
-      mobileNav?.querySelector('[aria-current="page"]')?.getAttribute('href'),
-    ).toBe('/billing');
+  it('leaves out the actions when none are given', () => {
+    const wrapper = mount(SiteHeader, { attachTo: document.body });
+
+    expect(wrapper.find('[data-slot="site-header-actions"]').exists()).toBe(
+      false,
+    );
   });
 
   it('sticks only when sticky is set', () => {
@@ -152,10 +145,6 @@ describe('SiteHeader', () => {
       menu.attributes('aria-controls') ?? '',
     );
 
-    const mobileNav = panel?.querySelector(
-      '[data-slot="site-header-mobile-nav"]',
-    );
-
     const label = document.getElementById(
       panel?.getAttribute('aria-labelledby') ?? '',
     );
@@ -163,11 +152,6 @@ describe('SiteHeader', () => {
     expect(panel?.getAttribute('role')).toBe('dialog');
     expect(panel?.getAttribute('aria-modal')).toBe('true');
     expect(label?.textContent).toBe('Menu');
-    expect(mobileNav?.textContent).toContain('Pricing');
-
-    expect(
-      mobileNav?.querySelector('[aria-current="page"]')?.getAttribute('href'),
-    ).toBe('/pricing');
 
     document.activeElement?.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
@@ -177,12 +161,6 @@ describe('SiteHeader', () => {
 
     expect(document.activeElement).toBe(menu.element);
     expect(document.querySelector('[role="dialog"]')).toBeNull();
-  });
-
-  it('leaves out the mobile menu when there are no links', () => {
-    const wrapper = mountHeader({ links: [] });
-
-    expect(wrapper.find('[data-slot="site-header-menu"]').exists()).toBe(false);
   });
 
   it('renders the menu trigger as a button', () => {

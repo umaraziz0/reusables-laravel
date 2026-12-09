@@ -2,10 +2,11 @@
 import type { SiteHeaderGroup, SiteHeaderItem, SiteHeaderLink } from './types';
 import type { HTMLAttributes } from 'vue';
 
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { Menu, X } from '@lucide/vue';
 import { cn } from 'cn';
 
+import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
@@ -24,10 +25,11 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
+import { home } from '@/routes';
 
 const props = withDefaults(
   defineProps<{
-    links?: Array<SiteHeaderItem>;
     /**
      * Pins the header to the top of its scroll container. Off by default.
      */
@@ -35,10 +37,66 @@ const props = withDefaults(
     class?: HTMLAttributes['class'];
   }>(),
   {
-    links: () => [],
     sticky: false,
   },
 );
+
+// --- Constants --- //
+
+/**
+ * The site's navigation. Every page shares it, so it lives here instead of in
+ * a prop.
+ */
+const links: Array<SiteHeaderItem> = [
+  {
+    title: 'Products',
+    links: [
+      {
+        title: 'Analytics',
+        href: '#analytics',
+        description: 'See how people use your app.',
+      },
+      {
+        title: 'Billing',
+        href: '#billing',
+        description: 'Send invoices and take payments.',
+      },
+      {
+        title: 'Reports',
+        href: '#reports',
+        description: 'Export your data as a spreadsheet.',
+      },
+      {
+        title: 'Integrations',
+        href: '#integrations',
+        description: 'Connect the tools you already use.',
+      },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      {
+        title: 'Documentation',
+        href: '#documentation',
+        description: 'Guides for every feature.',
+      },
+      {
+        title: 'Changelog',
+        href: '#changelog',
+        description: 'What changed in each release.',
+      },
+    ],
+  },
+  { title: 'Pricing', href: '#pricing' },
+];
+
+// --- Hooks --- //
+
+const name = usePage().props.name;
+const { isCurrentUrl } = useCurrentUrl();
+
+// --- Methods --- //
 
 const isGroup = (item: SiteHeaderItem): item is SiteHeaderGroup =>
   'links' in item;
@@ -61,7 +119,13 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
   >
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:px-6">
       <div data-slot="site-header-logo" class="flex items-center">
-        <slot name="logo" />
+        <Link
+          :href="home()"
+          :aria-label="name"
+          class="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <AppLogoIcon class="size-8 fill-current" aria-hidden="true" />
+        </Link>
       </div>
 
       <div class="ml-auto flex min-w-0 items-center gap-2 md:gap-6">
@@ -72,7 +136,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
           <NavigationMenu aria-label="Primary">
             <NavigationMenuList>
               <NavigationMenuItem
-                v-for="item in props.links"
+                v-for="item in links"
                 :key="item.title"
                 :value="isGroup(item) ? item.title : undefined"
               >
@@ -81,7 +145,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                     :class="
                       cn(
                         'px-3 text-muted-foreground',
-                        item.links.some((link) => link.active) &&
+                        item.links.some((link) => isCurrentUrl(link.href)) &&
                           'bg-accent text-foreground',
                       )
                     "
@@ -100,7 +164,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                       "
                     >
                       <li v-for="link in item.links" :key="link.title">
-                        <NavigationMenuLink :current="link.active">
+                        <NavigationMenuLink :current="isCurrentUrl(link.href)">
                           <template #render="{ props: linkProps }">
                             <Link v-bind="linkProps" :href="link.href">
                               <span class="font-medium">{{ link.title }}</span>
@@ -119,7 +183,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                 </template>
                 <NavigationMenuLink
                   v-else
-                  :current="item.active"
+                  :current="isCurrentUrl(item.href)"
                   :class="
                     cn(
                       navigationMenuTriggerStyle(),
@@ -146,11 +210,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
           <slot name="actions" />
         </div>
 
-        <div
-          v-if="props.links.length > 0"
-          class="md:hidden"
-          data-slot="site-header-menu"
-        >
+        <div class="md:hidden" data-slot="site-header-menu">
           <Drawer side="right">
             <DrawerTrigger>
               <template #render="{ props: triggerProps }">
@@ -180,7 +240,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                 data-slot="site-header-mobile-nav"
                 class="flex flex-col gap-1 overflow-y-auto"
               >
-                <template v-for="item in props.links" :key="item.title">
+                <template v-for="item in links" :key="item.title">
                   <p
                     v-if="isGroup(item)"
                     class="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground"
@@ -191,7 +251,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                     v-for="link in linksOf(item)"
                     :key="link.title"
                     :href="link.href"
-                    :aria-current="link.active ? 'page' : undefined"
+                    :aria-current="isCurrentUrl(link.href) ? 'page' : undefined"
                     class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
                   >
                     {{ link.title }}

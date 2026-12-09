@@ -3,7 +3,6 @@ import type { InertiaLinkProps } from '@inertiajs/vue3';
 export interface SiteHeaderLink {
   title: string;
   href: NonNullable<InertiaLinkProps['href']>;
-  active?: boolean;
   /**
    * Shown under the title when the link sits in a group's panel.
    */
