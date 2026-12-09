@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class SecurityHeaders
@@ -80,8 +81,8 @@ class SecurityHeaders
      */
     protected function buildContentSecurityPolicy(Request $request, string $nonce): string
     {
-        $isDevelopment    = app()->environment(['local', 'development']);
-        $isViteRunningHot = $this->isViteRunningHot();
+        $isDevelopment = app()->environment(['local', 'development']);
+        $viteOrigin    = $this->viteDevServerOrigin();
 
         // Start with base CSP configuration
         $csp = $this->baseCsp;
@@ -93,24 +94,16 @@ class SecurityHeaders
         $csp['script-src'][] = "'nonce-{$nonce}'";
 
         // Allow the Vite dev server whenever assets come from it, whatever the environment,
-        // so browser tests run against `vp dev` get its stylesheet too.
-        if ($isViteRunningHot) {
-            $vitePort = 5173; // Vite default port
+        // so browser tests run against `vp dev` get its stylesheet too. The origin comes from
+        // the hot file, so it is https://<site>.test:5173 when Vite uses a Herd certificate.
+        if ($viteOrigin !== null) {
+            $socketOrigin = Str::replaceStart('http', 'ws', $viteOrigin);
 
-            // Add Vite dev server to script-src
-            $csp['script-src'][] = "http://localhost:{$vitePort}";
-            $csp['script-src'][] = "http://127.0.0.1:{$vitePort}";
-            $csp['script-src'][] = "'unsafe-eval'"; // Needed for Vite HMR
-
-            // Add Vite dev server to style-src
-            $csp['style-src'][] = "http://localhost:{$vitePort}";
-            $csp['style-src'][] = "http://127.0.0.1:{$vitePort}";
-
-            // Add Vite dev server to connect-src (for HMR WebSocket)
-            $csp['connect-src'][] = "ws://localhost:{$vitePort}";
-            $csp['connect-src'][] = "ws://127.0.0.1:{$vitePort}";
-            $csp['connect-src'][] = "http://localhost:{$vitePort}";
-            $csp['connect-src'][] = "http://127.0.0.1:{$vitePort}";
+            $csp['script-src'][]  = $viteOrigin;
+            $csp['script-src'][]  = "'unsafe-eval'"; // Needed for Vite HMR
+            $csp['style-src'][]   = $viteOrigin;
+            $csp['connect-src'][] = $viteOrigin;
+            $csp['connect-src'][] = $socketOrigin; // HMR WebSocket
         }
 
         // The debug bar's Alpine components evaluate their x-data expressions, which needs eval.
@@ -135,11 +128,23 @@ class SecurityHeaders
     }
 
     /**
-     * Determine if assets are served by the Vite dev server rather than the build.
+     * Get the origin of the Vite dev server serving assets, or null when assets come from the build.
      */
-    protected function isViteRunningHot(): bool
+    protected function viteDevServerOrigin(): ?string
     {
-        return Vite::isRunningHot();
+        if (! Vite::isRunningHot()) {
+            return null;
+        }
+
+        $url = parse_url(mb_trim((string) file_get_contents(Vite::hotFile())));
+
+        if (! is_array($url) || ! isset($url['scheme'], $url['host'])) {
+            return 'http://localhost:5173';
+        }
+
+        return isset($url['port'])
+            ? "{$url['scheme']}://{$url['host']}:{$url['port']}"
+            : "{$url['scheme']}://{$url['host']}";
     }
 
     /**

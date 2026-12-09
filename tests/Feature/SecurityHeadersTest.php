@@ -5,16 +5,18 @@ declare(strict_types=1);
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Vite;
 
-function contentSecurityPolicy(bool $isViteRunningHot): ?string
+function contentSecurityPolicy(?string $viteOrigin): ?string
 {
-    $middleware = new class($isViteRunningHot) extends SecurityHeaders
+    $middleware = new class($viteOrigin) extends SecurityHeaders
     {
-        public function __construct(private readonly bool $isRunningHot) {}
+        public function __construct(private readonly ?string $origin) {}
 
-        protected function isViteRunningHot(): bool
+        protected function viteDevServerOrigin(): ?string
         {
-            return $this->isRunningHot;
+            return $this->origin;
         }
     };
 
@@ -37,7 +39,7 @@ test('production csp does not leak dev-only sources', function (): void {
     $this->app->detectEnvironment(fn (): string => 'production');
 
     // Without a Vite hot file, dev server sources and unsafe-eval must be absent.
-    $csp = contentSecurityPolicy(isViteRunningHot: false);
+    $csp = contentSecurityPolicy(viteOrigin: null);
 
     expect($csp)->not->toContain("'unsafe-eval'")
         ->and($csp)->not->toContain('localhost:5173')
@@ -46,18 +48,43 @@ test('production csp does not leak dev-only sources', function (): void {
 
 test('csp allows the vite dev server stylesheet while it runs outside local', function (): void {
     // Browser tests run in the testing env against `vp dev` when a hot file exists.
-    $csp = contentSecurityPolicy(isViteRunningHot: true);
+    $csp = contentSecurityPolicy(viteOrigin: 'http://localhost:5173');
 
     expect($csp)->toMatch('/(?:^|;)\\s*style-src\\b[^;]*http:\\/\\/localhost:5173/')
         ->and($csp)->toMatch('/(?:^|;)\\s*script-src\\b[^;]*http:\\/\\/localhost:5173/');
 });
+
+test('csp allows the vite dev server origin from the hot file', function (string $hotFileUrl, string $origin, string $socketOrigin): void {
+    // With a Herd certificate, Vite serves https://<site>.test:5173 and HMR uses wss.
+    $this->withVite();
+    $hotFile = tempnam(sys_get_temp_dir(), 'vite-hot');
+    file_put_contents($hotFile, $hotFileUrl);
+    Vite::useHotFile($hotFile);
+
+    $csp = (string) new SecurityHeaders()->handle(
+        Request::create('/'),
+        fn (Request $request): Response => new Response('ok'),
+    )->headers->get('Content-Security-Policy');
+
+    File::delete($hotFile);
+
+    $quotedOrigin = preg_quote($origin, '/');
+
+    expect($csp)->toMatch("/(?:^|;)\\s*script-src\\b[^;]*{$quotedOrigin}/")
+        ->and($csp)->toMatch("/(?:^|;)\\s*style-src\\b[^;]*{$quotedOrigin}/")
+        ->and($csp)->toMatch('/(?:^|;)\\s*connect-src\\b[^;]*' . preg_quote($socketOrigin, '/') . '/')
+        ->and($csp)->not->toContain('localhost:5173');
+})->with([
+    'herd https' => ['https://acme.test:5173', 'https://acme.test:5173', 'wss://acme.test:5173'],
+    'plain http' => ['http://127.0.0.1:5173/', 'http://127.0.0.1:5173', 'ws://127.0.0.1:5173'],
+]);
 
 test('csp allows eval only while the debug bar is active', function (string $environment, bool $isEnabled, bool $allowsEval): void {
     // The debug bar's Alpine components evaluate x-data expressions with eval.
     $this->app->detectEnvironment(fn (): string => $environment);
     config(['newdebugbar.enabled' => $isEnabled]);
 
-    $csp = contentSecurityPolicy(isViteRunningHot: false);
+    $csp = contentSecurityPolicy(viteOrigin: null);
 
     expect(str_contains((string) $csp, "'unsafe-eval'"))->toBe($allowsEval);
 })->with([
