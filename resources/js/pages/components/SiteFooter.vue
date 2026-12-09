@@ -29,7 +29,5 @@ defineOptions({
     description="The site's footer, with link columns that stack on small screens"
   />
 
-  <div class="overflow-hidden rounded-lg border border-border">
-    <SiteFooter />
-  </div>
+  <SiteFooter />
 </template>
