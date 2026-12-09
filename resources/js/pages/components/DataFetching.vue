@@ -4,6 +4,7 @@ import type { UserResource } from '@/types/api/UserResource';
 
 import { Deferred, Head, router, WhenVisible } from '@inertiajs/vue3';
 import { AlertCircle, RefreshCw } from '@lucide/vue';
+import { computed, ref } from 'vue';
 
 import Heading from '@/components/Heading.vue';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -63,7 +64,7 @@ type UserStats = {
  * group loads. `latestUsers` is optional: it stays `undefined` until its
  * widget scrolls into view.
  */
-defineProps<{
+const props = defineProps<{
   scenario: DataFetchingScenario;
   stats?: UserStats;
   users?: PaginatedResource<UserResource>;
@@ -82,6 +83,15 @@ const joinedFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
 });
 
+// --- State --- //
+
+/** The scenario a reload is fetching, so its button shows as picked before the response arrives. */
+const pendingScenario = ref<DataFetchingScenario>();
+
+const selectedScenario = computed(
+  () => pendingScenario.value ?? props.scenario,
+);
+
 // --- Methods --- //
 
 /**
@@ -94,6 +104,12 @@ const reloadUsers = (
   router.reload({
     only: ['users', 'scenario'],
     data: query,
+    onStart: () => {
+      pendingScenario.value = query.scenario;
+    },
+    onFinish: () => {
+      pendingScenario.value = undefined;
+    },
   });
 };
 
@@ -155,24 +171,31 @@ const formatJoined = (createdAt: string | null): string => {
           v-for="option in scenarios"
           :key="option.value"
           size="sm"
-          :variant="scenario === option.value ? 'default' : 'outline'"
-          :aria-pressed="scenario === option.value"
+          :variant="selectedScenario === option.value ? 'default' : 'outline'"
+          :aria-pressed="selectedScenario === option.value"
           @click="reloadUsers({ scenario: option.value, page: 1 })"
         >
           {{ option.label }}
         </Button>
       </div>
 
+      <!--
+        The skeleton shows on the first load and, through Deferred's
+        `reloading`, on every reload. A header, ten rows and the pagination:
+        the table's own height, so nothing below it moves when it loads.
+      -->
       <Deferred data="users">
         <template #fallback>
-          <!-- A header, ten rows and the pagination: the table's own height, so nothing below it moves when it loads. -->
           <div class="space-y-3" aria-busy="true">
             <Skeleton v-for="row in 12" :key="row" class="h-8 w-full" />
           </div>
         </template>
 
         <template #rescue="{ reloading }">
-          <Alert variant="destructive">
+          <div v-if="reloading" class="space-y-3" aria-busy="true">
+            <Skeleton v-for="row in 12" :key="row" class="h-8 w-full" />
+          </div>
+          <Alert v-else variant="destructive">
             <AlertCircle />
             <AlertTitle>Users could not be loaded</AlertTitle>
             <AlertDescription>
@@ -183,10 +206,9 @@ const formatJoined = (createdAt: string | null): string => {
                 size="sm"
                 variant="outline"
                 class="mt-2"
-                :disabled="reloading"
                 @click="reloadUsers()"
               >
-                <RefreshCw :class="{ 'animate-spin': reloading }" />
+                <RefreshCw />
                 Retry
               </Button>
             </AlertDescription>
@@ -194,12 +216,10 @@ const formatJoined = (createdAt: string | null): string => {
         </template>
 
         <template #default="{ reloading }">
-          <div
-            v-if="users"
-            class="space-y-4"
-            :class="{ 'opacity-60 transition-opacity': reloading }"
-            :aria-busy="reloading"
-          >
+          <div v-if="reloading" class="space-y-3" aria-busy="true">
+            <Skeleton v-for="row in 12" :key="row" class="h-8 w-full" />
+          </div>
+          <div v-else-if="users" class="space-y-4">
             <Table>
               <TableHeader>
                 <TableRow>
