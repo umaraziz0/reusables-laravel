@@ -129,7 +129,7 @@ test('it also renames a local .env when one exists', function (): void {
     $changedFiles = resolve(InitializeProject::class)->handle($this->projectPath, 'acme-portal', 'acme/portal');
 
     expect($changedFiles)->toContain('.env')
-        ->and(File::get("{$this->projectPath}/.env"))->toContain('APP_URL=http://acme-portal.test');
+        ->and(File::get("{$this->projectPath}/.env"))->toContain('APP_URL=https://acme-portal.test');
 });
 
 test('running it again changes nothing', function (): void {
