@@ -29,7 +29,7 @@ const props = withDefaults(
         class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between"
       >
         <div class="max-w-sm space-y-3">
-          <div data-slot="site-footer-logo">
+          <div v-if="$slots.logo" data-slot="site-footer-logo">
             <slot name="logo" />
           </div>
           <div
@@ -43,7 +43,7 @@ const props = withDefaults(
 
         <div
           v-if="props.columns.length > 0"
-          class="grid flex-1 grid-cols-1 gap-8 md:grid-cols-3"
+          class="grid flex-1 grid-cols-1 gap-8 md:auto-cols-fr md:grid-flow-col"
         >
           <nav
             v-for="column in props.columns"
@@ -55,10 +55,7 @@ const props = withDefaults(
               {{ column.title }}
             </p>
             <ul class="space-y-2">
-              <li
-                v-for="link in column.links"
-                :key="`${link.title}-${link.href}`"
-              >
+              <li v-for="link in column.links" :key="link.title">
                 <Link
                   :href="link.href"
                   class="rounded-sm text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"

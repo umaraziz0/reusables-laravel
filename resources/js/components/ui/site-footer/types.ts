@@ -1,6 +1,8 @@
+import type { InertiaLinkProps } from '@inertiajs/vue3';
+
 export interface SiteFooterLink {
   title: string;
-  href: string;
+  href: NonNullable<InertiaLinkProps['href']>;
 }
 
 export interface SiteFooterColumn {
