@@ -23,8 +23,15 @@ const mountEmailField = (props: EmailFieldProps = {}) =>
     props: { label: 'Email', name: 'email', type: 'email', ...props },
   });
 
+interface PasswordFieldProps {
+  modelValue?: string;
+  description?: string;
+  error?: string;
+  disabled?: boolean;
+}
+
 const mountPasswordField = (
-  props: { disabled?: boolean } = {},
+  props: PasswordFieldProps = {},
   attachTo?: HTMLElement,
 ) =>
   mount(InputField, {
@@ -168,8 +175,8 @@ describe('InputField', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([['Jane']]);
   });
 
-  describe('password visibility toggle', () => {
-    it('hides the password by default', async () => {
+  describe('password input', () => {
+    it('hides the password behind a toggle named "Show password"', async () => {
       const wrapper = mountPasswordField();
 
       await settle();
@@ -179,30 +186,78 @@ describe('InputField', () => {
       expect(wrapper.get('input').attributes('type')).toBe('password');
       expect(toggle.attributes('type')).toBe('button');
       expect(toggle.attributes('aria-label')).toBe('Show password');
+      expect(toggle.attributes('aria-pressed')).toBe('false');
       expect(toggle.attributes('aria-controls')).toBe('password');
       expect(toggle.find('.lucide-eye').exists()).toBe(true);
     });
 
-    it('shows and hides the password when clicked', async () => {
+    it('shows and hides the password when the toggle is pressed', async () => {
       const wrapper = mountPasswordField();
 
       await settle();
 
-      await wrapper.get('button').trigger('click');
-
       const toggle = wrapper.get('button');
 
+      await toggle.trigger('click');
+
+      await settle();
+
       expect(wrapper.get('input').attributes('type')).toBe('text');
-      expect(toggle.attributes('aria-label')).toBe('Hide password');
+      expect(toggle.attributes('aria-pressed')).toBe('true');
+      expect(toggle.attributes('aria-label')).toBe('Show password');
       expect(toggle.find('.lucide-eye-off').exists()).toBe(true);
 
       await toggle.trigger('click');
 
+      await settle();
+
       expect(wrapper.get('input').attributes('type')).toBe('password');
-      expect(toggle.attributes('aria-label')).toBe('Show password');
+      expect(toggle.attributes('aria-pressed')).toBe('false');
+      expect(toggle.find('.lucide-eye').exists()).toBe(true);
     });
 
-    it('is focusable and toggles without submitting its form', async () => {
+    it('links the label, description and error to the password input', async () => {
+      const wrapper = mountPasswordField({
+        description: 'At least 8 characters.',
+        error: 'The password is too short.',
+      });
+
+      await settle();
+
+      const input = wrapper.get('input');
+
+      expect(input.attributes('id')).toBe('password');
+      expect(wrapper.get('label').attributes('for')).toBe('password');
+      expect(input.attributes('aria-describedby')).toBe('password-error');
+      expect(input.attributes('aria-invalid')).toBe('true');
+    });
+
+    it('emits typed values through v-model', async () => {
+      const wrapper = mountPasswordField({ modelValue: '' });
+
+      await settle();
+
+      await wrapper.get('input').setValue('hunter2');
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['hunter2']]);
+    });
+
+    it('passes autocomplete and native attributes to the input', async () => {
+      const wrapper = mount(InputField, {
+        props: { label: 'Password', name: 'password', type: 'password' },
+        attrs: { autocomplete: 'new-password', placeholder: 'Password' },
+      });
+
+      await settle();
+
+      const input = wrapper.get('input');
+
+      expect(input.attributes('autocomplete')).toBe('new-password');
+      expect(input.attributes('placeholder')).toBe('Password');
+      expect(input.attributes('name')).toBe('password');
+    });
+
+    it('toggles without submitting its form, and submitting hides the password', async () => {
       const form = document.createElement('form');
 
       let submitCount = 0;
@@ -219,18 +274,19 @@ describe('InputField', () => {
 
       await settle();
 
-      const toggle = wrapper.get('button').element;
-
-      toggle.focus();
-
-      expect(document.activeElement).toBe(toggle);
-
-      toggle.click();
+      wrapper.get('button').element.click();
 
       await settle();
 
       expect(wrapper.get('input').attributes('type')).toBe('text');
       expect(submitCount).toBe(0);
+
+      form.requestSubmit();
+
+      await settle();
+
+      expect(submitCount).toBe(1);
+      expect(wrapper.get('input').attributes('type')).toBe('password');
 
       wrapper.unmount();
 
@@ -242,7 +298,25 @@ describe('InputField', () => {
 
       await settle();
 
+      expect(wrapper.get('input').attributes()).toHaveProperty('disabled');
       expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
+    });
+
+    it('still shows a read-only password', async () => {
+      const wrapper = mount(InputField, {
+        props: { label: 'Password', name: 'password', type: 'password' },
+        attrs: { readonly: true },
+      });
+
+      await settle();
+
+      expect(wrapper.get('input').attributes()).toHaveProperty('readonly');
+
+      await wrapper.get('button').trigger('click');
+
+      await settle();
+
+      expect(wrapper.get('input').attributes('type')).toBe('text');
     });
 
     it.each<InputTypeHTMLAttribute | undefined>([
@@ -261,7 +335,7 @@ describe('InputField', () => {
       await settle();
 
       expect(wrapper.find('button').exists()).toBe(false);
-      expect(wrapper.find('[data-slot="input-group"]').exists()).toBe(false);
+      expect(wrapper.find('[data-slot="password-input"]').exists()).toBe(false);
     });
   });
 

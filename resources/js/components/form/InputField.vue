@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import type { HTMLAttributes, InputTypeHTMLAttribute } from 'vue';
 
-import { EyeIcon, EyeOffIcon } from '@lucide/vue';
 import { cn } from 'cn';
-import { computed, ref } from 'vue';
+import { computed, ref, useAttrs } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
-import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
+import { Input } from '@/components/ui/input';
+import {
+  PasswordInput,
+  PasswordInputControl,
+  PasswordInputToggle,
+} from '@/components/ui/password-input';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -34,19 +38,13 @@ const props = defineProps<{
   type?: InputTypeHTMLAttribute;
 }>();
 
+const attrs = useAttrs();
+
 // --- Refs --- //
 
 const emailSuggestion = ref<string>();
 
-const isPasswordVisible = ref(false);
-
 // --- Computed -- //
-
-const isPasswordInput = computed(() => props.type === 'password');
-
-const inputType = computed(() =>
-  isPasswordInput.value && isPasswordVisible.value ? 'text' : props.type,
-);
 
 const emailSpellingListeners = computed(() =>
   props.type === 'email'
@@ -55,6 +53,22 @@ const emailSpellingListeners = computed(() =>
 );
 
 const inputId = computed(() => props.id ?? props.name);
+
+/**
+ * Splits the form options PasswordInput owns from the attributes for its native input.
+ */
+const passwordAttrs = computed(() => {
+  const { autocomplete, readonly, form, ...controlAttrs } = attrs;
+
+  return {
+    root: {
+      autoComplete: typeof autocomplete === 'string' ? autocomplete : undefined,
+      readOnly: readonly === '' || readonly === true || readonly === 'true',
+      form: typeof form === 'string' ? form : undefined,
+    },
+    control: controlAttrs,
+  };
+});
 
 // --- Methods --- //
 
@@ -94,10 +108,6 @@ const applyEmailSuggestion = (): void => {
 
   clearEmailSuggestion();
 };
-
-const togglePasswordVisibility = (): void => {
-  isPasswordVisible.value = !isPasswordVisible.value;
-};
 </script>
 
 <template>
@@ -113,35 +123,24 @@ const togglePasswordVisibility = (): void => {
       </span>
     </FieldLabel>
 
-    <InputGroup v-if="isPasswordInput">
-      <Input
+    <PasswordInput
+      v-if="type === 'password'"
+      v-model="model"
+      :name="name"
+      :required="required"
+      :disabled="disabled"
+      :default-value="defaultValue"
+      v-bind="passwordAttrs.root"
+    >
+      <PasswordInputControl
         :id="inputId"
-        v-model="model"
-        :name="name"
         :class="inputClass"
         :aria-describedby="ariaDescribedby"
         :aria-invalid="ariaInvalid"
-        :required="required"
-        :disabled="disabled"
-        :type="inputType"
-        :default-value="defaultValue"
-        v-bind="$attrs"
+        v-bind="passwordAttrs.control"
       />
-
-      <InputGroupAddon align="inline-end">
-        <button
-          type="button"
-          class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-4"
-          :aria-label="isPasswordVisible ? 'Hide password' : 'Show password'"
-          :aria-controls="inputId"
-          :disabled="disabled"
-          @click="togglePasswordVisibility"
-        >
-          <EyeOffIcon v-if="isPasswordVisible" aria-hidden="true" />
-          <EyeIcon v-else aria-hidden="true" />
-        </button>
-      </InputGroupAddon>
-    </InputGroup>
+      <PasswordInputToggle />
+    </PasswordInput>
 
     <Input
       v-else
