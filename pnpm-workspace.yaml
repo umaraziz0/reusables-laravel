@@ -1,5 +1,6 @@
 overrides:
   'vite@*': 'catalog:'
+  'skills>tar': ^8.1.5
 ignoreScripts: true
 publicHoistPattern:
   - '@inertiajs/core'
