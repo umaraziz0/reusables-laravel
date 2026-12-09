@@ -27,6 +27,10 @@ describe('SiteHeader', () => {
     const wrapper = mountHeader();
     const nav = wrapper.get('[data-slot="site-header-nav"]');
 
+    expect(
+      nav.get('nav[data-slot="navigation-menu"]').attributes('aria-label'),
+    ).toBe('Primary');
+
     expect(wrapper.get('[data-slot="site-header-logo"]').text()).toBe('Acme');
 
     expect(wrapper.get('[data-slot="site-header-actions"]').text()).toBe(
@@ -109,6 +113,12 @@ describe('SiteHeader', () => {
 
     expect(document.activeElement).toBe(menu.element);
     expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('leaves out the mobile menu when there are no links', () => {
+    const wrapper = mountHeader({ links: [] });
+
+    expect(wrapper.find('[data-slot="site-header-menu"]').exists()).toBe(false);
   });
 
   it('renders the menu trigger as a button', () => {
