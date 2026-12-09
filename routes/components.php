@@ -33,6 +33,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
+        Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
         Route::get('scorecard', [ComponentPreviewController::class, 'scorecard'])->name('components.scorecard');
         Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');
@@ -47,6 +48,8 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.input-field');
             Route::get('input-group-field', [ComponentPreviewController::class, 'formInputGroupField'])
                 ->name('components.form.input-group-field');
+            Route::get('password-field', [ComponentPreviewController::class, 'formPasswordField'])
+                ->name('components.form.password-field');
             Route::get('phone-number-field', [ComponentPreviewController::class, 'formPhoneNumberField'])
                 ->name('components.form.phone-number-field');
             Route::get('select-field', [ComponentPreviewController::class, 'formSelectField'])

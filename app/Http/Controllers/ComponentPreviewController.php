@@ -90,6 +90,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Pagination');
     }
 
+    public function passwordInput(): Response
+    {
+        return Inertia::render('components/PasswordInput');
+    }
+
     public function scorecard(): Response
     {
         return Inertia::render('components/Scorecard');
@@ -168,6 +173,11 @@ class ComponentPreviewController extends Controller
     public function formSearchSelectField(): Response
     {
         return Inertia::render('components/Form/SearchSelectField');
+    }
+
+    public function formPasswordField(): Response
+    {
+        return Inertia::render('components/Form/PasswordField');
     }
 
     public function formTextareaField(): Response

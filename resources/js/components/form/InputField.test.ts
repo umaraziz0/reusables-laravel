@@ -1,5 +1,3 @@
-import type { InputTypeHTMLAttribute } from 'vue';
-
 import { settle } from '@ui-sdk/core/testing';
 import { flushPromises, mount } from '@vue/test-utils';
 import '@zootools/email-spell-checker';
@@ -15,7 +13,7 @@ interface EmailFieldProps {
   modelValue?: string;
   description?: string;
   error?: string;
-  type?: InputTypeHTMLAttribute;
+  type?: 'text' | 'email';
 }
 
 const mountEmailField = (props: EmailFieldProps = {}) =>

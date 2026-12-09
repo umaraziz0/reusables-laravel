@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HTMLAttributes, InputTypeHTMLAttribute } from 'vue';
+import type { HTMLAttributes } from 'vue';
 
 import { cn } from 'cn';
 import { computed, ref } from 'vue';
@@ -8,6 +8,11 @@ import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 import FieldFeedback from './FieldFeedback.vue';
+
+// --- Types --- //
+
+/** The text-like input types InputField renders. Use PasswordField for passwords. */
+type TextInputType = 'text' | 'email' | 'number' | 'search' | 'tel' | 'url';
 
 // --- Props --- //
 
@@ -30,7 +35,7 @@ const props = defineProps<{
   inputClass?: HTMLAttributes['class'];
   ariaDescribedby?: string;
   ariaInvalid?: boolean | 'true' | 'false';
-  type?: InputTypeHTMLAttribute;
+  type?: TextInputType;
 }>();
 
 // --- Refs --- //
