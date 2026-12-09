@@ -131,7 +131,7 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
     :data-sticky="props.sticky ? '' : undefined"
     :class="
       cn(
-        'bg-background text-foreground',
+        'border-b border-border bg-background text-foreground',
         props.sticky && 'sticky top-0 z-40',
         props.class,
       )
