@@ -23,6 +23,15 @@ const mountEmailField = (props: EmailFieldProps = {}) =>
     props: { label: 'Email', name: 'email', type: 'email', ...props },
   });
 
+const mountPasswordField = (
+  props: { disabled?: boolean } = {},
+  attachTo?: HTMLElement,
+) =>
+  mount(InputField, {
+    props: { label: 'Password', name: 'password', type: 'password', ...props },
+    attachTo,
+  });
+
 const blurWithValue = async (
   wrapper: ReturnType<typeof mountEmailField>,
   value: string,
@@ -157,6 +166,94 @@ describe('InputField', () => {
     await wrapper.get('input').setValue('Jane');
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['Jane']]);
+  });
+
+  describe('password visibility toggle', () => {
+    it('hides the password by default', async () => {
+      const wrapper = mountPasswordField();
+
+      await settle();
+
+      const toggle = wrapper.get('button');
+
+      expect(wrapper.get('input').attributes('type')).toBe('password');
+      expect(toggle.attributes('type')).toBe('button');
+      expect(toggle.attributes('aria-label')).toBe('Show password');
+      expect(toggle.attributes('aria-controls')).toBe('password');
+      expect(toggle.find('.lucide-eye').exists()).toBe(true);
+    });
+
+    it('shows and hides the password when clicked', async () => {
+      const wrapper = mountPasswordField();
+
+      await settle();
+
+      await wrapper.get('button').trigger('click');
+
+      const toggle = wrapper.get('button');
+
+      expect(wrapper.get('input').attributes('type')).toBe('text');
+      expect(toggle.attributes('aria-label')).toBe('Hide password');
+      expect(toggle.find('.lucide-eye-off').exists()).toBe(true);
+
+      await toggle.trigger('click');
+
+      expect(wrapper.get('input').attributes('type')).toBe('password');
+      expect(toggle.attributes('aria-label')).toBe('Show password');
+    });
+
+    it('is focusable and toggles without submitting its form', async () => {
+      const form = document.createElement('form');
+
+      let submitCount = 0;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        submitCount += 1;
+      });
+
+      document.body.append(form);
+
+      const wrapper = mountPasswordField({}, form);
+
+      await settle();
+
+      const toggle = wrapper.get('button').element;
+
+      toggle.focus();
+
+      expect(document.activeElement).toBe(toggle);
+
+      toggle.click();
+
+      await settle();
+
+      expect(wrapper.get('input').attributes('type')).toBe('text');
+      expect(submitCount).toBe(0);
+
+      wrapper.unmount();
+
+      form.remove();
+    });
+
+    it('disables the toggle with the field', async () => {
+      const wrapper = mountPasswordField({ disabled: true });
+
+      await settle();
+
+      expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
+    });
+
+    it('renders no toggle for other input types', async () => {
+      const wrapper = mount(InputField, {
+        props: { label: 'Name', name: 'name', type: 'text' },
+      });
+
+      await settle();
+
+      expect(wrapper.find('button').exists()).toBe(false);
+    });
   });
 
   describe('email suggestion', () => {

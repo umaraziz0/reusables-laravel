@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { HTMLAttributes, InputTypeHTMLAttribute } from 'vue';
 
+import { EyeIcon, EyeOffIcon } from '@lucide/vue';
 import { cn } from 'cn';
 import { computed, ref } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, InputGroup, InputGroupAddon } from '@/components/ui/input';
 
 import FieldFeedback from './FieldFeedback.vue';
 
@@ -37,7 +38,15 @@ const props = defineProps<{
 
 const emailSuggestion = ref<string>();
 
+const isPasswordVisible = ref(false);
+
 // --- Computed -- //
+
+const isPasswordInput = computed(() => props.type === 'password');
+
+const inputType = computed(() =>
+  isPasswordInput.value && isPasswordVisible.value ? 'text' : props.type,
+);
 
 const emailSpellingListeners = computed(() =>
   props.type === 'email'
@@ -85,6 +94,10 @@ const applyEmailSuggestion = (): void => {
 
   clearEmailSuggestion();
 };
+
+const togglePasswordVisibility = (): void => {
+  isPasswordVisible.value = !isPasswordVisible.value;
+};
 </script>
 
 <template>
@@ -100,7 +113,38 @@ const applyEmailSuggestion = (): void => {
       </span>
     </FieldLabel>
 
+    <InputGroup v-if="isPasswordInput">
+      <Input
+        :id="inputId"
+        v-model="model"
+        :name="name"
+        :class="inputClass"
+        :aria-describedby="ariaDescribedby"
+        :aria-invalid="ariaInvalid"
+        :required="required"
+        :disabled="disabled"
+        :type="inputType"
+        :default-value="defaultValue"
+        v-bind="$attrs"
+      />
+
+      <InputGroupAddon align="inline-end">
+        <button
+          type="button"
+          class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-4"
+          :aria-label="isPasswordVisible ? 'Hide password' : 'Show password'"
+          :aria-controls="inputId"
+          :disabled="disabled"
+          @click="togglePasswordVisibility"
+        >
+          <EyeOffIcon v-if="isPasswordVisible" aria-hidden="true" />
+          <EyeIcon v-else aria-hidden="true" />
+        </button>
+      </InputGroupAddon>
+    </InputGroup>
+
     <Input
+      v-else
       :id="inputId"
       v-model="model"
       :name="name"
