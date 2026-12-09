@@ -253,7 +253,11 @@ This runs `php artisan dev`, which starts concurrently (list them with `php arti
 - Application logs (Pail)
 - Vite development server
 
-With `composer run dev`, the app is at http://localhost:8000. With Laravel Herd (default `APP_URL`), use http://reusables-laravel.test.
+With `composer run dev`, the app is at http://localhost:8000. With Laravel Herd (default `APP_URL`), use https://reusables-laravel.test. Run `herd init` once to link and secure the site from `herd.yml` (or `herd secure` on an already linked site). HTTPS gives the `.test` site a secure context, which passkeys and Inertia history encryption need. Vite then serves over HTTPS with Herd's certificate too. Firefox trusts Herd's certificate authority only after you set it to use the OS certificate store.
+
+Without Herd, set `APP_URL` in `.env` to the address you use, for example `APP_URL=http://localhost:8000` with `composer run dev`. Vite then runs on plain HTTP, and passkeys work on `localhost`. For HTTPS with your own certificate (Valet on Linux, mkcert), also set `VITE_DEV_SERVER_KEY` and `VITE_DEV_SERVER_CERT` to its key and certificate files, so Vite serves over HTTPS on the `APP_URL` host.
+
+History encryption is on by default only when `APP_URL` uses HTTPS, so a plain-HTTP `APP_URL` turns it off. On `localhost` you can turn it on with `INERTIA_ENCRYPT_HISTORY=true`. On any other plain-HTTP address, leave it off: browsers can't encrypt there, and every visit fails.
 
 To build the client and SSR bundles:
 
@@ -366,7 +370,7 @@ Cloudflare Turnstile is **scaffolded** but not wired into Fortify login yet:
 
 See `app/Http/Middleware/SecurityHeaders.php` (CSP, frame options, HSTS in production, Permissions-Policy).
 
-- Dev CSP allows Vite HMR (`localhost:5173`) and `unsafe-eval`.
+- Dev CSP allows the Vite dev server origin read from `public/hot` (`https://reusables-laravel.test:5173` on a secured Herd site, `http://localhost:5173` otherwise), its HMR WebSocket, and `unsafe-eval`.
 - Prod uses nonce-based **scripts** (no script `unsafe-inline` / `unsafe-eval`); `style-src` keeps `unsafe-inline` in both envs for Vue `:style` bindings.
 - External allow-list: Turnstile, Google/Bunny fonts.
 

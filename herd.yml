@@ -1,2 +1,3 @@
 name: 'reusables-laravel'
 php: '8.6'
+secured: true

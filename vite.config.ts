@@ -1,3 +1,5 @@
+import { setDefaultResultOrder } from 'node:dns';
+
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import inertia from '@inertiajs/vite';
 import landminesRecommended from '@interfere/landmines/configs/recommended.json' with { type: 'json' };
@@ -14,6 +16,11 @@ import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus';
 if (process.env.VITEST) {
   process.env.LARAVEL_BYPASS_ENV_CHECK = '1';
 }
+
+// Resolve `localhost` to 127.0.0.1, so without a Herd certificate the hot file
+// holds an IPv4 address the CSP can name. With one, the plugin serves Vite on
+// the secured site's host.
+setDefaultResultOrder('ipv4first');
 
 const env = loadEnv('', process.cwd(), '');
 
@@ -101,9 +108,6 @@ export default defineConfig(
             '**/.junie/**',
             '**/vendor/**',
           ],
-        },
-        hmr: {
-          host: 'localhost', // Use localhost (IPv4) for HMR to avoid IPv6 CSP parsing issues
         },
       },
       lint: {
