@@ -3,7 +3,7 @@ import { Schema } from 'effect';
 import { UserResource } from './api/UserResource';
 
 /** Mirrors `App\Enums\DataMutationScenario`. */
-export type DataMutationScenario = 'success' | 'error';
+export type DataMutationScenario = 'success' | 'error' | 'unexpected';
 
 /**
  * The flash data `UserController@store` sends back to the data mutation
