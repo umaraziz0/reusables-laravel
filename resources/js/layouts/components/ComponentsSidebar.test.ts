@@ -51,4 +51,10 @@ describe('ComponentsSidebar', () => {
     expect(wrapper.text()).toContain('Form');
     expect(wrapper.text()).not.toContain('Input Group Field');
   });
+
+  it('lists the header and footer preview', () => {
+    const wrapper = mountOnPage('/components/header-and-footer');
+
+    expect(wrapper.text()).toContain('Header and Footer');
+  });
 });

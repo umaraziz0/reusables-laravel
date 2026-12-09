@@ -70,6 +70,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Drawer');
     }
 
+    public function headerAndFooter(): Response
+    {
+        return Inertia::render('components/HeaderAndFooter');
+    }
+
     public function menu(): Response
     {
         return Inertia::render('components/Menu');

@@ -29,6 +29,7 @@ import {
   MessageSquareText,
   Navigation,
   PanelRight,
+  PanelsTopLeft,
   PanelTop,
   Phone,
   RectangleEllipsis,
@@ -89,6 +90,7 @@ import {
   dataMutation,
   dialog,
   drawer,
+  headerAndFooter,
   menu,
   navigationMenu,
   otpInput,
@@ -239,6 +241,11 @@ const componentNavItems: Array<NavItem> = [
         icon: LetterText,
       },
     ],
+  },
+  {
+    title: 'Header and Footer',
+    href: headerAndFooter(),
+    icon: PanelsTopLeft,
   },
   {
     title: 'Menu',
