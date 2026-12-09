@@ -90,6 +90,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Pagination');
     }
 
+    public function passwordInput(): Response
+    {
+        return Inertia::render('components/PasswordInput');
+    }
+
     public function scorecard(): Response
     {
         return Inertia::render('components/Scorecard');

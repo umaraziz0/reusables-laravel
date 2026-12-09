@@ -33,6 +33,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
+        Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
         Route::get('scorecard', [ComponentPreviewController::class, 'scorecard'])->name('components.scorecard');
         Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');

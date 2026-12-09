@@ -30,6 +30,7 @@ dataset('component preview routes', [
     'navigation menu'              => 'components.navigation-menu',
     'otp input'                    => 'components.otp-input',
     'pagination'                   => 'components.pagination',
+    'password input'               => 'components.password-input',
     'scorecard'                    => 'components.scorecard',
     'separator'                    => 'components.separator',
     'skeleton'                     => 'components.skeleton',

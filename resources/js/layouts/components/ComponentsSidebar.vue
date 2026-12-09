@@ -15,6 +15,7 @@ import {
   CloudUpload,
   CreditCard,
   Ellipsis,
+  Eye,
   FormInput,
   Gauge,
   KeyRound,
@@ -90,6 +91,7 @@ import {
   navigationMenu,
   otpInput,
   pagination,
+  passwordInput,
   scorecard,
   separator,
   skeleton,
@@ -250,6 +252,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Pagination',
     href: pagination(),
     icon: Ellipsis,
+  },
+  {
+    title: 'Password Input',
+    href: passwordInput(),
+    icon: Eye,
   },
   {
     title: 'Scorecard',
