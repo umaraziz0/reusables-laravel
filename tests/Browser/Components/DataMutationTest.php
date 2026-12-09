@@ -38,7 +38,7 @@ test('a successful simulated save clears the form', function (): void {
 
 test('a failed save keeps the typed values', function (): void {
     $page = visit(route('components.data-mutation', absolute: false))
-        ->click('Server error')
+        ->click('Handled error')
         ->type('name', 'Ada Lovelace')
         ->type('email', 'ada.preview@example.com')
         ->type('phone_number', '81234567890')
@@ -60,7 +60,7 @@ test('a failed save keeps the typed values', function (): void {
 
 test('a successful save after a failed one still clears the form', function (): void {
     $page = visit(route('components.data-mutation', absolute: false))
-        ->click('Server error')
+        ->click('Handled error')
         ->type('name', 'Ada Lovelace')
         ->type('email', 'ada.preview@example.com')
         ->type('phone_number', '81234567890')
@@ -75,4 +75,26 @@ test('a successful save after a failed one still clears the form', function (): 
         ->assertNoJavaScriptErrors();
 
     expect($page->script(FIELD_VALUES_SCRIPT))->toBe(['', '', '', '', '']);
+});
+
+test('an unexpected server error shows a failure on the page and keeps the typed values', function (): void {
+    $page = visit(route('components.data-mutation', absolute: false))
+        ->click('Unexpected error')
+        ->type('name', 'Ada Lovelace')
+        ->type('email', 'ada.preview@example.com')
+        ->type('phone_number', '81234567890')
+        ->type('password', validTestPassword())
+        ->type('password_confirmation', validTestPassword())
+        ->click('button[type=submit]')
+        ->assertSee('Something went wrong on the server. Please try again.')
+        ->assertPathIs(route('components.data-mutation', absolute: false))
+        ->assertNoJavaScriptErrors();
+
+    expect($page->script(FIELD_VALUES_SCRIPT))->toBe([
+        'Ada Lovelace',
+        'ada.preview@example.com',
+        '81234567890',
+        validTestPassword(),
+        validTestPassword(),
+    ]);
 });

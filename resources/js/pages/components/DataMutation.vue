@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { UserResource } from '@/types/api/UserResource';
 import type { DataMutationScenario } from '@/types/dataMutation';
-import type { FlashData } from '@inertiajs/core';
+import type { FlashData, HttpExceptionResponse } from '@inertiajs/core';
 
 import { Head, useForm } from '@inertiajs/vue3';
 import { AlertCircle, CircleCheck } from '@lucide/vue';
@@ -16,6 +16,10 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { dataMutation } from '@/routes/components';
+import {
+  HTTP_SERVER_ERROR,
+  HTTP_SESSION_EXPIRED,
+} from '@/types/api/HttpStatus';
 import { isDataMutationFlash } from '@/types/dataMutation';
 
 defineOptions({
@@ -36,8 +40,20 @@ defineOptions({
 
 const scenarios: Array<{ value: DataMutationScenario; label: string }> = [
   { value: 'success', label: 'Success' },
-  { value: 'error', label: 'Server error' },
+  { value: 'error', label: 'Handled error' },
+  { value: 'unexpected', label: 'Unexpected error' },
 ];
+
+/** What the page shows for each failure the server didn't flash a message for. */
+const failureMessages = {
+  sessionExpired: 'Your session expired. Refresh the page and try again.',
+  serverError: 'Something went wrong on the server. Please try again.',
+  requestFailed: 'The request failed. Please try again.',
+  networkError:
+    'The server could not be reached. Check your connection and try again.',
+  unexpectedResponse:
+    'The server sent an unexpected response. Please try again.',
+} as const;
 
 // --- State --- //
 
@@ -72,8 +88,19 @@ const clearOutcome = (): void => {
   failureMessage.value = undefined;
 };
 
+/**
+ * Shows the flashed outcome, or a failure when the flash carries neither a
+ * created user nor an error, so the submission never ends without feedback.
+ * It reads the page's flash on success rather than using `onFlash`, which
+ * doesn't fire when the flash is empty.
+ */
 const showOutcome = (flash: FlashData): void => {
-  if (!isDataMutationFlash(flash)) {
+  if (
+    !isDataMutationFlash(flash) ||
+    (flash.createdUser === undefined && flash.createUserError === undefined)
+  ) {
+    failureMessage.value = failureMessages.unexpectedResponse;
+
     return;
   }
 
@@ -84,6 +111,33 @@ const showOutcome = (flash: FlashData): void => {
   if (flash.createdUser) {
     form.reset();
   }
+};
+
+/**
+ * Shows a `4xx` or `5xx` response the server didn't turn into a flashed
+ * outcome. Returning `false` keeps the page and the typed values instead of
+ * opening Inertia's error page.
+ */
+const showHttpException = (response: HttpExceptionResponse): false => {
+  if (response.status === HTTP_SESSION_EXPIRED) {
+    failureMessage.value = failureMessages.sessionExpired;
+  } else if (response.status >= HTTP_SERVER_ERROR) {
+    failureMessage.value = failureMessages.serverError;
+  } else {
+    failureMessage.value = failureMessages.requestFailed;
+  }
+
+  return false;
+};
+
+/**
+ * Shows a request that never reached the server. Returning `false` stops
+ * Inertia from rethrowing the error as an unhandled rejection.
+ */
+const showNetworkError = (): false => {
+  failureMessage.value = failureMessages.networkError;
+
+  return false;
 };
 
 /**
@@ -104,7 +158,9 @@ const submit = (): void => {
     preserveScroll: true,
     preserveState: true,
     onStart: clearOutcome,
-    onFlash: showOutcome,
+    onSuccess: (page) => showOutcome(page.flash),
+    onHttpException: showHttpException,
+    onNetworkError: showNetworkError,
   });
 };
 

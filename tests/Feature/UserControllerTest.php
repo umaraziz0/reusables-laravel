@@ -171,6 +171,26 @@ test('store user flashes a failure without saving the user for the error scenari
     Sleep::assertSleptTimes(1);
 });
 
+test('store user fails with a server error without saving the user for the unexpected scenario', function (): void {
+    Sleep::fake();
+    $superadmin = User::factory()->create();
+    $superadmin->assignRole(Role::SUPERADMIN->value);
+
+    $response = $this->actingAs($superadmin)
+        ->from(route('components.data-mutation'))
+        ->post(route('components.data-mutation.users.store'), [
+            'scenario'              => 'unexpected',
+            'name'                  => 'Siti Rahma',
+            'email'                 => 'siti@example.com',
+            'password'              => validTestPassword(),
+            'password_confirmation' => validTestPassword(),
+        ]);
+
+    $response->assertInternalServerError();
+    $this->assertDatabaseMissing('users', ['email' => 'siti@example.com']);
+    Sleep::assertSleptTimes(1);
+});
+
 test('store user rejects an unknown scenario', function (): void {
     $superadmin = User::factory()->create();
     $superadmin->assignRole(Role::SUPERADMIN->value);

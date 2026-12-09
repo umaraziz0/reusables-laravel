@@ -10,7 +10,7 @@ Superadmins browse 36 live UI component demos under `/components`. Each page use
   - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `scorecard`, `separator`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
   - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`, `captcha-field`.
 - `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
-- `data-mutation`: `/components/data-mutation` creates a user through a form. `Success` and `Server error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Server error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values.
+- `data-mutation`: `/components/data-mutation` creates a user through a form. `Success`, `Handled error` and `Unexpected error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Handled error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values. On `Unexpected error` the server answers `500` and the page shows `Request failed` with `Something went wrong on the server. Please try again.`, stays on `/components/data-mutation` and keeps the typed values.
 - `captcha-field`: `/components/form/captcha-field` posts a Name and Message form with a Cloudflare Turnstile token in `captcha`. The server checks the token with Cloudflare only after the other fields pass. On success a `Message sent.` toast shows and the form and challenge reset. Without a Turnstile site key in the build, the widget shows `The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.` instead.
 - `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel and the date picker masks typed digits to `DD/MM/YYYY`.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
@@ -66,13 +66,13 @@ Preconditions:
 - **Data mutation.** Run:
   ```php
   $m = visit("/components/data-mutation")->resize(1440, 900);
-  $m->click("Server error")->type("name", "Ada Lovelace")->type("email", "ada.preview@example.com")->type("password", "Zx7!kQm9@pL2#vR")->type("password_confirmation", "Zx7!kQm9@pL2#vR");
+  $m->click("Handled error")->type("name", "Ada Lovelace")->type("email", "ada.preview@example.com")->type("password", "Zx7!kQm9@pL2#vR")->type("password_confirmation", "Zx7!kQm9@pL2#vR");
   $m->click("button[type=submit]")->assertSee("The user could not be created. Please try again.");
   $m->click("button[aria-pressed]:has-text(\"Success\")")->click("button[type=submit]")->assertSeeIn("[data-test=created-user]", "ada.preview@example.com");
   $m->screenshot(fullPage: false, filename: "previews-mutation-success");
   dump(\App\Models\User::query()->where("email", "ada.preview@example.com")->exists());
   ```
-  The dump prints `false`: the save is simulated. After the success, dump the `name=value` of each `form input`: `name`, `email` and both passwords are empty again. After the `Server error` submit they still hold the typed values.
+  The dump prints `false`: the save is simulated. After the success, dump the `name=value` of each `form input`: `name`, `email` and both passwords are empty again. After the `Handled error` submit they still hold the typed values.
 - **Captcha field.** Run:
   ```php
   \Illuminate\Support\Facades\Http::fake(["challenges.cloudflare.com/*" => \Illuminate\Support\Facades\Http::response(["success" => true])]);
