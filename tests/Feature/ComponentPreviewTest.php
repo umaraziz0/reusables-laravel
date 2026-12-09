@@ -23,7 +23,6 @@ dataset('component preview routes', [
     'card'                         => 'components.card',
     'collapsible'                  => 'components.collapsible',
     'data fetching'                => 'components.data-fetching',
-    'data fetching users'          => 'components.data-fetching.users',
     'data mutation'                => 'components.data-mutation',
     'dialog'                       => 'components.dialog',
     'drawer'                       => 'components.drawer',
@@ -140,5 +139,5 @@ test('component previews return not found when disabled', function (): void {
 
     $this->get(route('components.buttons'))->assertNotFound();
     $this->actingAs($superadmin)->get(route('components.buttons'))->assertNotFound();
-    $this->actingAs($superadmin)->getJson(route('components.data-fetching.users'))->assertNotFound();
+    $this->actingAs($superadmin)->get(route('components.data-fetching'))->assertNotFound();
 });

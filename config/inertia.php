@@ -127,13 +127,16 @@ return [
     | Enable `encrypt` to encrypt page data before it is stored in the
     | browser's history state, preventing sensitive information from
     | being accessible after logout. Can also be enabled per-request
-    | or via the `inertia.encrypt` middleware.
+    | or via the `inertia.encrypt` middleware. Logout and account
+    | deletion clear the history. Browsers encrypt only in a secure
+    | context and Inertia fails every visit without one, so it's on
+    | by default only when APP_URL uses HTTPS.
     |
     */
 
     'history' => [
 
-        'encrypt' => (bool) env('INERTIA_ENCRYPT_HISTORY', false),
+        'encrypt' => (bool) env('INERTIA_ENCRYPT_HISTORY', str_starts_with((string) env('APP_URL', ''), 'https://')),
 
     ],
 

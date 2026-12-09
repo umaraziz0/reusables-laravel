@@ -76,6 +76,17 @@ test('users can logout', function (): void {
     $response->assertRedirect(route('home'));
 });
 
+test('logging out clears the inertia history', function (): void {
+    $user = User::factory()->create();
+
+    $page = $this->actingAs($user)
+        ->followingRedirects()
+        ->post(route('logout'))
+        ->viewData('page');
+
+    expect($page['clearHistory'] ?? false)->toBeTrue();
+});
+
 test('users are rate limited', function (): void {
     $user = User::factory()->create();
 

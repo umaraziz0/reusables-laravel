@@ -1,10 +1,4 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
-import {
-  antipattern as effectAntipattern,
-  correctness as effectCorrectness,
-  recommended as effectRecommended,
-  style as effectStyle,
-} from '@effect/tsgo/oxlint-presets';
 import inertia from '@inertiajs/vite';
 import landminesRecommended from '@interfere/landmines/configs/recommended.json' with { type: 'json' };
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
@@ -113,13 +107,7 @@ export default defineConfig(
         },
       },
       lint: {
-        extends: [
-          cloudflare,
-          effectCorrectness,
-          effectAntipattern,
-          effectRecommended,
-          effectStyle,
-        ],
+        extends: [cloudflare],
         env: cloudflare.env,
         ignorePatterns: [
           ...cloudflare.ignorePatterns,
@@ -196,8 +184,6 @@ export default defineConfig(
           'no-unsanitized/method': 'error',
           ...landminesRules,
           'landmines/padding-between-statements': 'error',
-          // Truthy checks on strings and nullable values are idiomatic here.
-          'effecttsgo/strict-boolean-expressions': 'off',
           // Functions are `const` arrow functions, not declarations.
           'func-style': ['error', 'expression'],
           ...disabledReactRules,

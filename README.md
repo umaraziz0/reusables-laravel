@@ -52,8 +52,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Data Fetching
 
-- [Effect](https://effect.website) - typed HTTP client and schema validation for requests and responses
-- [TanStack Query](https://tanstack.com/query/latest) - data fetching library, with devtools (see the Data Fetching component preview)
+- [Inertia deferred props](https://inertiajs.com/docs/v3/data-props/deferred-props) and [`WhenVisible`](https://inertiajs.com/docs/v3/data-props/load-when-visible) - dashboard widgets that load in parallel after the page renders, or only once scrolled into view (see the Data Fetching component preview)
 
 #### Components
 
@@ -125,7 +124,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 #### AI Agent Tooling
 
 - [Laravel Boost](https://github.com/laravel/boost) - MCP server & skill management
-- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (Effect, ui-sdk, Vue, TypeScript, …)
+- [skills](https://github.com/vercel-labs/skills) - installs the extra agent skills pinned in `skills-lock.json` (ui-sdk, Vue, TypeScript, …)
 
 <br />
 

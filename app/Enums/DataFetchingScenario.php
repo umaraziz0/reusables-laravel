@@ -7,8 +7,9 @@ namespace App\Enums;
 use App\Traits\BaseEnum;
 
 /**
- * The server response the data fetching component preview asks for, so the
- * page can show each query state.
+ * The outcome the data fetching preview's users widget asks for, so the page
+ * can show each loading state: a page of users, no users, or a failure that
+ * the widget rescues.
  */
 enum DataFetchingScenario: string
 {
@@ -16,6 +17,5 @@ enum DataFetchingScenario: string
 
     case SUCCESS = 'success';
     case EMPTY   = 'empty';
-    case INVALID = 'invalid';
     case ERROR   = 'error';
 }
