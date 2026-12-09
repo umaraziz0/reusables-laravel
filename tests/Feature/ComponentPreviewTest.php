@@ -26,6 +26,7 @@ dataset('component preview routes', [
     'data mutation'                => 'components.data-mutation',
     'dialog'                       => 'components.dialog',
     'drawer'                       => 'components.drawer',
+    'file input'                   => 'components.file-input',
     'menu'                         => 'components.menu',
     'navigation menu'              => 'components.navigation-menu',
     'otp input'                    => 'components.otp-input',
@@ -54,6 +55,8 @@ dataset('component preview routes', [
     'form switch field'            => 'components.form.switch-field',
     'form date picker field'       => 'components.form.date-picker-field',
     'form date range picker field' => 'components.form.date-range-picker-field',
+    'form file field'              => 'components.form.file-field',
+    'form file dropzone field'     => 'components.form.file-dropzone-field',
 ]);
 
 test('component preview index requires authentication', function (): void {

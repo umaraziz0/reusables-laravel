@@ -70,6 +70,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Drawer');
     }
 
+    public function fileInput(): Response
+    {
+        return Inertia::render('components/FileInput');
+    }
+
     public function menu(): Response
     {
         return Inertia::render('components/Menu');
@@ -223,5 +228,15 @@ class ComponentPreviewController extends Controller
     public function formDateRangePickerField(): Response
     {
         return Inertia::render('components/Form/DateRangePickerField');
+    }
+
+    public function formFileField(): Response
+    {
+        return Inertia::render('components/Form/FileField');
+    }
+
+    public function formFileDropzoneField(): Response
+    {
+        return Inertia::render('components/Form/FileDropzoneField');
     }
 }
