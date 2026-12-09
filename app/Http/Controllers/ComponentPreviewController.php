@@ -105,6 +105,16 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Separator');
     }
 
+    public function siteFooter(): Response
+    {
+        return Inertia::render('components/SiteFooter');
+    }
+
+    public function siteHeader(): Response
+    {
+        return Inertia::render('components/SiteHeader');
+    }
+
     public function skeleton(): Response
     {
         return Inertia::render('components/Skeleton');

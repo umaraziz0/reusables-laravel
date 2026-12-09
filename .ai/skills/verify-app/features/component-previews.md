@@ -1,18 +1,18 @@
 # Component previews
 
-Superadmins browse 38 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 40 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
 - `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 38 pages render with a heading that matches the breadcrumb and no JS errors:
-  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `password-input`, `scorecard`, `separator`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
+- `preview-pages`: these 40 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `password-input`, `scorecard`, `separator`, `site-footer`, `site-header`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
   - under `form/`: `input-field`, `input-group-field`, `password-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`, `captcha-field`.
 - `data-fetching`: `/components/data-fetching` is a dashboard on Inertia props. The page renders first; `stats` (three scorecards) and `users` (a paginated table) are deferred in separate groups and load in parallel. `Server error` rescues the users widget with `Users could not be loaded` and a Retry button while the stats stay, `Empty` shows "No users found.", and pagination reloads only the table and puts `?page=` in the URL. Every reload of the table shows the same skeleton as the first load, and the clicked scenario button highlights before the response arrives. `Latest sign-ups` is an optional prop behind `<WhenVisible>` and loads only once scrolled into view.
 - `data-mutation`: `/components/data-mutation` creates a user through a form. `Success`, `Handled error` and `Unexpected error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Handled error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values. On `Unexpected error` the server answers `500` and the page shows `Request failed` with `Something went wrong on the server. Please try again.`, stays on `/components/data-mutation` and keeps the typed values.
 - `captcha-field`: `/components/form/captcha-field` posts a Name and Message form with a Cloudflare Turnstile token in `captcha`. The server checks the token with Cloudflare only after the other fields pass. On success a `Message sent.` toast shows and the form and challenge reset. Without a Turnstile site key in the build, the widget shows `The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.` instead.
-- `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel and the date picker masks typed digits to `DD/MM/YYYY`.
+- `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel, the site header shows its links on the right at 1440 px and opens the Products panel and in a drawer from its hamburger at 390 px, and the date picker masks typed digits to `DD/MM/YYYY`.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
 - `preview-mobile-header`: at 390 px the breadcrumb stays on one line and does not overlap the tabs.
 - `preview-disabled`: with previews disabled, `/components/*` returns 404 for everyone.
@@ -38,7 +38,7 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 38 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
+- **Every page.** Loop over the 40 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
 - **Interactions.** Run:
   ```php
   visit("/components/accordion")->click("How long does shipping take?")->assertSee("Standard orders arrive in 3 to 5 business days.");
