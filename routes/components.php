@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\CaptchaFieldController;
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\DataFetchingPreviewController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\DataMutationPreviewController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
@@ -24,7 +24,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
         Route::get('data-fetching', DataFetchingPreviewController::class)->name('components.data-fetching');
         Route::get('data-mutation', [ComponentPreviewController::class, 'dataMutation'])->name('components.data-mutation');
-        Route::post('data-mutation/users', [UserController::class, 'store'])
+        Route::post('data-mutation/users', [DataMutationPreviewController::class, 'store'])
             ->middleware(HandlePrecognitiveRequests::class)
             ->name('components.data-mutation.users.store');
         Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');

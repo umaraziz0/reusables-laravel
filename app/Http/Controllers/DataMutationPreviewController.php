@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\DataMutationScenario;
-use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\DataMutationRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -13,7 +13,7 @@ use Illuminate\Support\Sleep;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
-class UserController extends Controller
+class DataMutationPreviewController extends Controller
 {
     /**
      * Simulate creating a user for the data mutation preview. The input is
@@ -23,7 +23,7 @@ class UserController extends Controller
      * the simulated save succeeds, fails with a flashed message, or fails with
      * a `500` the page has to handle on its own.
      */
-    public function store(StoreUserRequest $request): RedirectResponse
+    public function store(DataMutationRequest $request): RedirectResponse
     {
         Sleep::for(600)->milliseconds();
 

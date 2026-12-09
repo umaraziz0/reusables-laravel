@@ -10,7 +10,7 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { AlertCircle, CircleCheck } from '@lucide/vue';
 import { ref } from 'vue';
 
-import UserController from '@/actions/App/Http/Controllers/UserController';
+import DataMutationPreviewController from '@/actions/App/Http/Controllers/DataMutationPreviewController';
 import InputField from '@/components/form/InputField.vue';
 import PhoneNumberField from '@/components/form/PhoneNumberField.vue';
 import Heading from '@/components/Heading.vue';
@@ -71,7 +71,7 @@ const failureMessage = ref<string>();
  * response, including the simulated server error. The scenario stays outside
  * the form data so a reset keeps the chosen one.
  */
-const form = useForm(UserController.store(), () => ({
+const form = useForm(DataMutationPreviewController.store(), () => ({
   name: '',
   email: '',
   phone_number: '',

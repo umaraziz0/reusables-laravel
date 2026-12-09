@@ -11,7 +11,11 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Override;
 
-class StoreUserRequest extends FormRequest
+/**
+ * The simulated sign-up of the data mutation preview: the user's details,
+ * validated like a real sign-up, and which outcome the simulated save has.
+ */
+class DataMutationRequest extends FormRequest
 {
     use UserCreationValidationRules;
 
