@@ -2,18 +2,53 @@
 import type { SiteFooterColumn } from './types';
 import type { HTMLAttributes } from 'vue';
 
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { cn } from 'cn';
 
-const props = withDefaults(
-  defineProps<{
-    columns?: Array<SiteFooterColumn>;
-    class?: HTMLAttributes['class'];
-  }>(),
+import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import { home } from '@/routes';
+
+const props = defineProps<{
+  class?: HTMLAttributes['class'];
+}>();
+
+// --- Constants --- //
+
+/**
+ * The site's footer links. Every page shares them, so they live here instead
+ * of in a prop.
+ */
+const columns: Array<SiteFooterColumn> = [
   {
-    columns: () => [],
+    title: 'Product',
+    links: [
+      { title: 'Overview', href: '#overview' },
+      { title: 'Pricing', href: '#pricing' },
+      { title: 'Changelog', href: '#changelog' },
+    ],
   },
-);
+  {
+    title: 'Company',
+    links: [
+      { title: 'About', href: '#about' },
+      { title: 'Careers', href: '#careers' },
+      { title: 'Contact', href: '#contact' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { title: 'Privacy', href: '#privacy' },
+      { title: 'Terms', href: '#terms' },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+
+// --- Hooks --- //
+
+const name = usePage().props.name;
 </script>
 
 <template>
@@ -29,24 +64,24 @@ const props = withDefaults(
         class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between"
       >
         <div class="max-w-sm space-y-3">
-          <div v-if="$slots.logo" data-slot="site-footer-logo">
-            <slot name="logo" />
-          </div>
-          <div
-            v-if="$slots.text"
-            data-slot="site-footer-text"
-            class="text-sm text-muted-foreground"
+          <Link
+            :href="home()"
+            :aria-label="name"
+            data-slot="site-footer-logo"
+            class="inline-flex rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <slot name="text" />
-          </div>
+            <AppLogoIcon class="size-8 fill-current" aria-hidden="true" />
+          </Link>
+          <p data-slot="site-footer-text" class="text-sm text-muted-foreground">
+            Tools for teams that ship every week.
+          </p>
         </div>
 
         <div
-          v-if="props.columns.length > 0"
           class="grid flex-1 grid-cols-1 gap-8 md:auto-cols-fr md:grid-flow-col"
         >
           <nav
-            v-for="column in props.columns"
+            v-for="column in columns"
             :key="column.title"
             :aria-label="column.title"
             class="space-y-3"
@@ -68,13 +103,12 @@ const props = withDefaults(
         </div>
       </div>
 
-      <div
-        v-if="$slots.copyright"
+      <p
         data-slot="site-footer-copyright"
         class="border-t border-border pt-6 text-sm text-muted-foreground"
       >
-        <slot name="copyright" />
-      </div>
+        © {{ year }} {{ name }}
+      </p>
     </div>
   </footer>
 </template>

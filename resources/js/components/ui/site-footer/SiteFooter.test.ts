@@ -1,68 +1,45 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import SiteFooter from './SiteFooter.vue';
 
-const columns = [
-  {
-    title: 'Product',
-    links: [
-      { title: 'Overview', href: '/overview' },
-      { title: 'Pricing', href: '/pricing' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [{ title: 'About', href: '/about' }],
-  },
-];
+// oxlint-disable-next-line landmines/no-test-doubles -- The real usePage needs a booted Inertia app; the footer under test stays real.
+vi.mock('@inertiajs/vue3', async (importOriginal) => ({
+  // oxlint-disable-next-line typescript/consistent-type-imports -- Vitest's importOriginal needs the module type; a namespace import trips import/no-namespace.
+  ...(await importOriginal<typeof import('@inertiajs/vue3')>()),
+  usePage: () => ({ url: '/', props: { name: 'Acme' } }),
+}));
 
 describe('SiteFooter', () => {
   it('renders the logo, the short text, the link columns, and the copyright', () => {
-    const wrapper = mount(SiteFooter, {
-      props: { columns },
-      slots: {
-        logo: '<a href="/">Acme</a>',
-        text: 'Tools for teams that ship.',
-        copyright: '© 2026 Acme',
-      },
-    });
+    const wrapper = mount(SiteFooter);
+    const logo = wrapper.get('[data-slot="site-footer-logo"]');
 
-    expect(wrapper.get('[data-slot="site-footer-logo"]').text()).toBe('Acme');
+    expect(logo.attributes('href')).toBe('/');
+    expect(logo.attributes('aria-label')).toBe('Acme');
+    expect(logo.find('svg').exists()).toBe(true);
 
-    expect(wrapper.get('[data-slot="site-footer-text"]').text()).toBe(
-      'Tools for teams that ship.',
-    );
+    expect(wrapper.get('[data-slot="site-footer-text"]').text()).not.toBe('');
+
+    expect(
+      wrapper.findAll('nav').map((nav) => nav.attributes('aria-label')),
+    ).toEqual(['Product', 'Company', 'Legal']);
+
+    expect(
+      wrapper.get('nav[aria-label="Product"] a[href="#pricing"]').text(),
+    ).toBe('Pricing');
 
     expect(wrapper.get('[data-slot="site-footer-copyright"]').text()).toBe(
-      '© 2026 Acme',
-    );
-
-    const product = wrapper.get('nav[aria-label="Product"]');
-
-    expect(product.get('p').text()).toBe('Product');
-    expect(product.get('a[href="/overview"]').text()).toBe('Overview');
-    expect(product.get('a[href="/pricing"]').text()).toBe('Pricing');
-
-    expect(wrapper.get('nav[aria-label="Company"] a').attributes('href')).toBe(
-      '/about',
+      `© ${new Date().getFullYear()} Acme`,
     );
   });
 
   it('stacks the brand and columns until the desktop row', () => {
-    const wrapper = mount(SiteFooter, {
-      props: { columns },
-      slots: { logo: 'Acme' },
-    });
-
+    const wrapper = mount(SiteFooter);
     const layout = wrapper.get('[data-slot="site-footer-columns"]');
 
     expect(layout.classes()).toContain('flex-col');
     expect(layout.classes()).toContain('md:flex-row');
-
-    expect(wrapper.find('[data-slot="site-footer-copyright"]').exists()).toBe(
-      false,
-    );
   });
 
   it('merges a caller class onto the footer', () => {
