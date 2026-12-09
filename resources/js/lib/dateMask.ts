@@ -26,7 +26,6 @@ export interface MaskedDate {
  * (`16` becomes `16/`), so people see they needn't type it. Leave it off
  * while deleting, or Backspace could never remove that slash.
  */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- A plain string helper for an input listener, not an Effect API.
 export const maskDate = (
   text: string,
   caret = text.length,
