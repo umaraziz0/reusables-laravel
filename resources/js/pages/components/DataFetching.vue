@@ -97,13 +97,20 @@ const selectedScenario = computed(
 /**
  * Reloads only the users widget. The query lands in the URL, so a full
  * reload shows the same scenario and page.
+ *
+ * It's a sync partial visit rather than `router.reload`, which is always
+ * async: Inertia cancels a sync visit still in flight when the next one
+ * starts, so an older scenario or page can't land after the newer pick. The
+ * deferred `stats` and the `latestUsers` load stay async and keep running.
  */
 const reloadUsers = (
   query: { scenario?: DataFetchingScenario; page?: number } = {},
 ): void => {
-  router.reload({
-    only: ['users', 'scenario'],
+  router.visit(window.location.href, {
     data: query,
+    only: ['users', 'scenario'],
+    preserveState: true,
+    preserveScroll: true,
     onStart: () => {
       pendingScenario.value = query.scenario;
     },
