@@ -9,7 +9,11 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class IndexUserRequest extends FormRequest
+/**
+ * The query of the data fetching preview: which scenario the users widget
+ * shows, and which page of users it lists.
+ */
+class DataFetchingRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -25,7 +29,7 @@ class IndexUserRequest extends FormRequest
     }
 
     /**
-     * The response the data fetching preview asked for. Defaults to `success`.
+     * The outcome the users widget asked for. Defaults to `success`.
      */
     public function scenario(): DataFetchingScenario
     {

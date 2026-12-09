@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\CaptchaFieldController;
 use App\Http\Controllers\ComponentPreviewController;
+use App\Http\Controllers\DataFetchingPreviewController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
@@ -21,9 +22,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('buttons', [ComponentPreviewController::class, 'buttons'])->name('components.buttons');
         Route::get('card', [ComponentPreviewController::class, 'card'])->name('components.card');
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
-        Route::get('data-fetching', [ComponentPreviewController::class, 'dataFetching'])->name('components.data-fetching');
-        Route::get('data-fetching/users', [UserController::class, 'index'])
-            ->name('components.data-fetching.users');
+        Route::get('data-fetching', DataFetchingPreviewController::class)->name('components.data-fetching');
         Route::get('data-mutation', [ComponentPreviewController::class, 'dataMutation'])->name('components.data-mutation');
         Route::post('data-mutation/users', [UserController::class, 'store'])
             ->middleware(HandlePrecognitiveRequests::class)

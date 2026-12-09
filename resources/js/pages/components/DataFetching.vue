@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import type { UsersPage, UsersScenario } from '@/lib/api/users';
+import type { Pagination as PaginatedResource } from '@/types/api/Pagination';
 import type { UserResource } from '@/types/api/UserResource';
 
-import { Head } from '@inertiajs/vue3';
+import { Deferred, Head, router, WhenVisible } from '@inertiajs/vue3';
 import { AlertCircle, RefreshCw } from '@lucide/vue';
-import { keepPreviousData, useQuery } from '@tanstack/vue-query';
-import { Duration, Effect } from 'effect';
-import { computed, ref, watch } from 'vue';
 
 import Heading from '@/components/Heading.vue';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -20,6 +17,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
+import { Scorecard } from '@/components/ui/scorecard';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
@@ -31,12 +29,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
-import {
-  isApiRequestFailed,
-  isApiResponseInvalid,
-  runQuery,
-} from '@/lib/api/client';
-import { fetchUsers } from '@/lib/api/users';
 import { dataFetching } from '@/routes/components';
 
 defineOptions({
@@ -53,103 +45,56 @@ defineOptions({
   ],
 });
 
+// --- Types --- //
+
+/** Mirrors `App\Enums\DataFetchingScenario`. */
+type DataFetchingScenario = 'success' | 'empty' | 'error';
+
+type UserStats = {
+  readonly total: number;
+  readonly verified: number;
+  readonly joinedThisWeek: number;
+};
+
+// --- Props --- //
+
+/**
+ * `stats` and `users` are deferred, so they are `undefined` until their
+ * group loads. `latestUsers` is optional: it stays `undefined` until its
+ * widget scrolls into view.
+ */
+defineProps<{
+  scenario: DataFetchingScenario;
+  stats?: UserStats;
+  users?: PaginatedResource<UserResource>;
+  latestUsers?: ReadonlyArray<UserResource>;
+}>();
+
 // --- Constants --- //
 
-const scenarios: Array<{ value: UsersScenario; label: string }> = [
+const scenarios: Array<{ value: DataFetchingScenario; label: string }> = [
   { value: 'success', label: 'Success' },
   { value: 'empty', label: 'Empty' },
-  { value: 'invalid', label: 'Invalid response' },
   { value: 'error', label: 'Server error' },
 ];
-
-/** Holds the first response long enough to see the loading state. */
-const previewLatency = Duration.millis(600);
 
 const joinedFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
 });
 
-// --- State --- //
-
-const scenario = ref<UsersScenario>('success');
-const page = ref(1);
-const hasLoadedUsers = ref(false);
-
-// --- Hooks --- //
-
-const {
-  data: usersPage,
-  error,
-  isPending,
-  isError,
-  isFetching,
-  isPlaceholderData,
-  refetch,
-} = useQuery<UsersPage, Error>({
-  queryKey: ['components', 'data-fetching', 'users', scenario, page],
-  queryFn: ({ signal }) =>
-    runQuery(
-      fetchUsers({ scenario: scenario.value, page: page.value }).pipe(
-        // Only the first load has no rows to keep on screen while it loads.
-        Effect.delay(hasLoadedUsers.value ? Duration.zero : previewLatency),
-      ),
-      { signal },
-    ),
-  placeholderData: keepPreviousData,
-  retry: false,
-});
-
-watch(usersPage, (value) => {
-  if (value) {
-    hasLoadedUsers.value = true;
-  }
-});
-
-// --- Computed -- //
-
-const errorMessage = computed(() => {
-  if (isApiRequestFailed(error.value) && error.value.reason === 'network') {
-    return {
-      title: 'No connection',
-      description: 'The server could not be reached. Check your connection.',
-    };
-  }
-
-  if (isApiRequestFailed(error.value) && error.value.reason === 'timeout') {
-    return {
-      title: 'Request timed out',
-      description: 'The server took too long to respond.',
-    };
-  }
-
-  if (isApiRequestFailed(error.value)) {
-    const status = error.value.status ? ` (status ${error.value.status})` : '';
-
-    return {
-      title: 'Request failed',
-      description: `${error.value.message}${status}`,
-    };
-  }
-
-  if (isApiResponseInvalid(error.value)) {
-    return {
-      title: 'Invalid response',
-      description: 'The response did not match the users page schema.',
-    };
-  }
-
-  return {
-    title: 'Something went wrong',
-    description: error.value?.message ?? 'The users could not be loaded.',
-  };
-});
-
 // --- Methods --- //
 
-const selectScenario = (value: UsersScenario): void => {
-  scenario.value = value;
-
-  page.value = 1;
+/**
+ * Reloads only the users widget. The query lands in the URL, so a full
+ * reload shows the same scenario and page.
+ */
+const reloadUsers = (
+  query: { scenario?: DataFetchingScenario; page?: number } = {},
+): void => {
+  router.reload({
+    only: ['users', 'scenario'],
+    data: query,
+  });
 };
 
 const formatPhone = (user: UserResource): string => {
@@ -174,109 +119,190 @@ const formatJoined = (createdAt: string | null): string => {
 
   <Heading
     title="Data Fetching"
-    description="Users fetched client-side with TanStack Query, with the request and response validation handled by Effect"
+    description="A dashboard that renders before its data arrives. The stats and the users table are deferred props in separate groups, so they load in parallel; the latest sign-ups load only when scrolled into view."
   />
 
-  <section class="space-y-4">
-    <h3 class="text-sm font-medium text-muted-foreground">Users</h3>
+  <div class="space-y-10">
+    <section class="space-y-4" aria-labelledby="stats-heading">
+      <h3 id="stats-heading" class="text-sm font-medium text-muted-foreground">
+        Stats
+      </h3>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <Button
-        v-for="option in scenarios"
-        :key="option.value"
-        size="sm"
-        :variant="scenario === option.value ? 'default' : 'outline'"
-        :aria-pressed="scenario === option.value"
-        @click="selectScenario(option.value)"
-      >
-        {{ option.label }}
-      </Button>
-
-      <Button
-        size="sm"
-        variant="ghost"
-        :disabled="isFetching"
-        class="ml-auto"
-        @click="refetch()"
-      >
-        <RefreshCw :class="{ 'animate-spin': isFetching }" />
-        Refetch
-      </Button>
-    </div>
-
-    <div v-if="isPending" class="space-y-3" aria-busy="true">
-      <Skeleton v-for="row in 5" :key="row" class="h-8 w-full" />
-    </div>
-
-    <Alert v-else-if="isError" variant="destructive">
-      <AlertCircle />
-      <AlertTitle>{{ errorMessage.title }}</AlertTitle>
-      <AlertDescription>
-        <p>{{ errorMessage.description }}</p>
-      </AlertDescription>
-    </Alert>
-
-    <template v-else-if="usersPage">
-      <Table
-        :class="{ 'opacity-60 transition-opacity': isPlaceholderData }"
-        :aria-busy="isPlaceholderData"
-      >
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Phone</TableHead>
-            <TableHead class="text-right">Joined</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <template v-if="usersPage.users.length > 0">
-            <TableRow
-              v-for="user in usersPage.users"
-              :key="user.uuid ?? user.email"
-            >
-              <TableCell class="font-medium">{{ user.name }}</TableCell>
-              <TableCell>{{ user.email }}</TableCell>
-              <TableCell class="whitespace-nowrap">
-                {{ formatPhone(user) }}
-              </TableCell>
-              <TableCell class="text-right whitespace-nowrap">
-                {{ formatJoined(user.created_at) }}
-              </TableCell>
-            </TableRow>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <Deferred data="stats">
+          <template #fallback>
+            <Scorecard title="Total users" loading />
+            <Scorecard title="Verified" loading />
+            <Scorecard title="Joined this week" loading />
           </template>
-          <TableEmpty v-else :colspan="4">No users found.</TableEmpty>
-        </TableBody>
-      </Table>
 
-      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <p class="text-sm whitespace-nowrap text-muted-foreground">
-          <template v-if="usersPage.meta.from">
-            Showing {{ usersPage.meta.from }}–{{ usersPage.meta.to }} of
-            {{ usersPage.meta.total }}
+          <template v-if="stats">
+            <Scorecard title="Total users" :value="stats.total" />
+            <Scorecard title="Verified" :value="stats.verified" />
+            <Scorecard title="Joined this week" :value="stats.joinedThisWeek" />
           </template>
-          <template v-else>No users on this page</template>
-        </p>
-        <Pagination
-          v-model:page="page"
-          :total="usersPage.meta.total"
-          :page-size="usersPage.meta.per_page"
-          class="mx-0 w-auto"
-        >
-          <PaginationList v-slot="{ state }">
-            <PaginationItem>
-              <PaginationPrevious />
-            </PaginationItem>
-            <PaginationItem v-for="item in state.items" :key="item">
-              <PaginationLink v-if="typeof item === 'number'" :page="item" />
-              <PaginationEllipsis v-else />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext />
-            </PaginationItem>
-          </PaginationList>
-        </Pagination>
+        </Deferred>
       </div>
-    </template>
-  </section>
+    </section>
+
+    <section class="space-y-4" aria-labelledby="users-heading">
+      <h3 id="users-heading" class="text-sm font-medium text-muted-foreground">
+        Users
+      </h3>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <Button
+          v-for="option in scenarios"
+          :key="option.value"
+          size="sm"
+          :variant="scenario === option.value ? 'default' : 'outline'"
+          :aria-pressed="scenario === option.value"
+          @click="reloadUsers({ scenario: option.value, page: 1 })"
+        >
+          {{ option.label }}
+        </Button>
+      </div>
+
+      <Deferred data="users">
+        <template #fallback>
+          <!-- A header, ten rows and the pagination: the table's own height, so nothing below it moves when it loads. -->
+          <div class="space-y-3" aria-busy="true">
+            <Skeleton v-for="row in 12" :key="row" class="h-8 w-full" />
+          </div>
+        </template>
+
+        <template #rescue="{ reloading }">
+          <Alert variant="destructive">
+            <AlertCircle />
+            <AlertTitle>Users could not be loaded</AlertTitle>
+            <AlertDescription>
+              <p>
+                The rest of the page loaded. Retry, or pick another scenario.
+              </p>
+              <Button
+                size="sm"
+                variant="outline"
+                class="mt-2"
+                :disabled="reloading"
+                @click="reloadUsers()"
+              >
+                <RefreshCw :class="{ 'animate-spin': reloading }" />
+                Retry
+              </Button>
+            </AlertDescription>
+          </Alert>
+        </template>
+
+        <template #default="{ reloading }">
+          <div
+            v-if="users"
+            class="space-y-4"
+            :class="{ 'opacity-60 transition-opacity': reloading }"
+            :aria-busy="reloading"
+          >
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Phone</TableHead>
+                  <TableHead class="text-right">Joined</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <template v-if="users.data.length > 0">
+                  <TableRow
+                    v-for="user in users.data"
+                    :key="user.uuid ?? user.email"
+                  >
+                    <TableCell class="font-medium">{{ user.name }}</TableCell>
+                    <TableCell>{{ user.email }}</TableCell>
+                    <TableCell class="whitespace-nowrap">
+                      {{ formatPhone(user) }}
+                    </TableCell>
+                    <TableCell class="text-right whitespace-nowrap">
+                      {{ formatJoined(user.created_at) }}
+                    </TableCell>
+                  </TableRow>
+                </template>
+                <TableEmpty v-else :colspan="4">No users found.</TableEmpty>
+              </TableBody>
+            </Table>
+
+            <div
+              class="flex flex-col items-center justify-between gap-4 sm:flex-row"
+            >
+              <p class="text-sm whitespace-nowrap text-muted-foreground">
+                <template v-if="users.meta.from">
+                  Showing {{ users.meta.from }}–{{ users.meta.to }} of
+                  {{ users.meta.total }}
+                </template>
+                <template v-else>No users on this page</template>
+              </p>
+              <Pagination
+                :page="users.meta.current_page"
+                :total="users.meta.total"
+                :page-size="users.meta.per_page"
+                class="mx-0 w-auto"
+                @update:page="(page: number) => reloadUsers({ page })"
+              >
+                <PaginationList v-slot="{ state }">
+                  <PaginationItem>
+                    <PaginationPrevious />
+                  </PaginationItem>
+                  <PaginationItem v-for="item in state.items" :key="item">
+                    <PaginationLink
+                      v-if="typeof item === 'number'"
+                      :page="item"
+                    />
+                    <PaginationEllipsis v-else />
+                  </PaginationItem>
+                  <PaginationItem>
+                    <PaginationNext />
+                  </PaginationItem>
+                </PaginationList>
+              </Pagination>
+            </div>
+          </div>
+        </template>
+      </Deferred>
+    </section>
+
+    <section class="space-y-4" aria-labelledby="latest-users-heading">
+      <h3
+        id="latest-users-heading"
+        class="text-sm font-medium text-muted-foreground"
+      >
+        Latest sign-ups
+      </h3>
+
+      <WhenVisible data="latestUsers" :buffer="100">
+        <template #fallback>
+          <div class="space-y-3" aria-busy="true">
+            <Skeleton v-for="row in 5" :key="row" class="h-10 w-full" />
+          </div>
+        </template>
+
+        <ul
+          v-if="latestUsers"
+          class="divide-y rounded-md border"
+          data-test="latest-users"
+        >
+          <li
+            v-for="user in latestUsers"
+            :key="user.uuid ?? user.email"
+            class="flex items-center justify-between gap-4 px-4 py-3 text-sm"
+          >
+            <div class="min-w-0">
+              <p class="truncate font-medium">{{ user.name }}</p>
+              <p class="truncate text-muted-foreground">{{ user.email }}</p>
+            </div>
+            <span class="whitespace-nowrap text-muted-foreground">
+              {{ formatJoined(user.created_at) }}
+            </span>
+          </li>
+        </ul>
+      </WhenVisible>
+    </section>
+  </div>
 </template>
