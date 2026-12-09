@@ -232,7 +232,7 @@ If you prefer manual installation:
 
    ```bash
    php artisan boost:update -n
-   pnpm dlx skills@latest experimental_install --frozen-lockfile -a claude-code cursor opencode codex
+   pnpm exec skills experimental_install --frozen-lockfile -a claude-code cursor opencode codex
    ```
 
 <br />
