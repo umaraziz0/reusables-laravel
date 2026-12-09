@@ -69,6 +69,17 @@ test('user can delete their account', function (): void {
     $this->assertSoftDeleted($user);
 });
 
+test('deleting the account clears the inertia history', function (): void {
+    $user = User::factory()->create();
+
+    $page = $this->actingAs($user)
+        ->followingRedirects()
+        ->delete(route('profile.destroy'), ['password' => 'password'])
+        ->viewData('page');
+
+    expect($page['clearHistory'] ?? false)->toBeTrue();
+});
+
 test('correct password must be provided to delete account', function (): void {
     $user = User::factory()->create();
 
