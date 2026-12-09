@@ -1,34 +1,47 @@
-import { Schema } from 'effect';
+import type { Pagination } from './Pagination';
 
-import { Pagination } from './Pagination';
+/**
+ * Mirrors the envelopes `App\Http\Responses\ApiResponse` builds for the
+ * `/api` routes. Hand these to frontends that consume the API.
+ */
 
-/** The fields every `ApiResponseHelpers` envelope starts with. */
-const envelope = <Success extends boolean>(success: Success) => ({
-  success: Schema.Literal(success),
-  message: Schema.String,
-});
+/** A `2xx` response around `data`, from `respondSuccess` or `respondCreated`. */
+export type ApiSuccessResponse<Data> = {
+  readonly success: true;
+  readonly message: string;
+  readonly data: Data;
+};
 
-/** The success envelope around `data`. */
-export const ApiSuccessResponse = <Data extends Schema.Constraint>(
-  data: Data,
-) => Schema.Struct({ ...envelope(true), data });
+/**
+ * A `200` response around a page of `Item`, from
+ * `respondSuccessWithPagination`. The collection's `data`, `links` and `meta`
+ * sit at the top level, next to the envelope fields.
+ */
+export type PaginatedApiSuccessResponse<Item> = Pagination<Item> & {
+  readonly success: true;
+  readonly message: string;
+};
 
-/** The paginated success envelope around a page of `item`. */
-export const PaginatedApiSuccessResponse = <Item extends Schema.Constraint>(
-  item: Item,
-) => Schema.Struct({ ...envelope(true), ...Pagination(item).fields });
+/**
+ * A `4xx` or `5xx` response, including `429` from the API rate limiter.
+ * `data` is `null` unless the controller passed some.
+ */
+export type ApiErrorResponse<Data = null> = {
+  readonly success: false;
+  readonly message: string;
+  readonly data: Data;
+};
 
-/** The envelope of every error response, including `429`. */
-export const ApiErrorResponse = Schema.Struct(envelope(false));
+/**
+ * A `422` (or `400`) response that also lists the failed fields. Every
+ * failed validation on an `/api` route answers with this.
+ */
+export type ValidationErrorResponse<Data = null> = ApiErrorResponse<Data> & {
+  readonly errors: Readonly<Record<string, ReadonlyArray<string>>> | null;
+};
 
-export type ApiErrorResponse = typeof ApiErrorResponse.Type;
-
-/** A `422` error response with the failed fields. */
-export const ValidationErrorResponse = Schema.Struct({
-  ...envelope(false),
-  errors: Schema.NullOr(
-    Schema.Record(Schema.String, Schema.Array(Schema.String)),
-  ),
-});
-
-export type ValidationErrorResponse = typeof ValidationErrorResponse.Type;
+/** Any response an `/api` endpoint that returns `Data` can answer with. */
+export type ApiResponse<Data> =
+  | ApiSuccessResponse<Data>
+  | ApiErrorResponse
+  | ValidationErrorResponse;

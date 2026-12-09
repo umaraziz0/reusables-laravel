@@ -9,7 +9,7 @@ Superadmins browse 36 live UI component demos under `/components`. Each page use
 - `preview-pages`: these 36 pages render with a heading that matches the breadcrumb and no JS errors:
   - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `scorecard`, `separator`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
   - under `form/`: `input-field`, `input-group-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`, `captcha-field`.
-- `data-fetching`: `/components/data-fetching` loads seeded users from `/components/data-fetching/users` with TanStack Query. A skeleton shows on first load, the pagination loads page 2, and the scenario buttons show "No users found." (Empty), "Invalid response" (Invalid response) and "Request failed" with status 500 (Server error).
+- `data-fetching`: `/components/data-fetching` is a dashboard on Inertia props. The page renders first; `stats` (three scorecards) and `users` (a paginated table) are deferred in separate groups and load in parallel. `Server error` rescues the users widget with `Users could not be loaded` and a Retry button while the stats stay, `Empty` shows "No users found.", and pagination reloads only the table and puts `?page=` in the URL. Every reload of the table shows the same skeleton as the first load, and the clicked scenario button highlights before the response arrives. `Latest sign-ups` is an optional prop behind `<WhenVisible>` and loads only once scrolled into view.
 - `data-mutation`: `/components/data-mutation` creates a user through a form. `Success`, `Handled error` and `Unexpected error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Handled error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values. On `Unexpected error` the server answers `500` and the page shows `Request failed` with `Something went wrong on the server. Please try again.`, stays on `/components/data-mutation` and keeps the typed values.
 - `captcha-field`: `/components/form/captcha-field` posts a Name and Message form with a Cloudflare Turnstile token in `captcha`. The server checks the token with Cloudflare only after the other fields pass. On success a `Message sent.` toast shows and the form and challenge reset. Without a Turnstile site key in the build, the widget shows `The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.` instead.
 - `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel and the date picker masks typed digits to `DD/MM/YYYY`.
@@ -56,13 +56,14 @@ Preconditions:
   The static pages need no action: `avatar` shows `JD`, `card` shows `Project overview`, `separator` shows `Account settings`, `spinner` shows `Saving…`, `scorecard` shows `Total users` and `12,480`, and `date-range-picker-field` shows `Stay` with `Current value:`.
 - **Data fetching.** Run:
   ```php
-  $d = visit("/components/data-fetching")->assertSee("Showing 1–10 of")->assertNoJavaScriptErrors();
+  $d = visit("/components/buttons")->resize(1440, 600)->navigate("/components/data-fetching")->assertSee("Showing 1–10 of")->assertNotPresent("[data-test=latest-users]")->assertNoJavaScriptErrors();
   $d->click("[data-slot=pagination] >> text=2")->assertSee("Showing 11–20 of");
   $d->click("Empty")->assertSee("No users found.");
-  $d->click("Invalid response")->assertSee("The response did not match the users page schema.");
-  $d->click("Server error")->assertSee("Users could not be retrieved (status 500)");
+  $d->click("Server error")->assertSee("Users could not be loaded");
+  $d->script("document.getElementById(\"latest-users-heading\").scrollIntoView()");
+  $d->assertPresent("[data-test=latest-users]");
   ```
-  The drive prelude seeds 27 users, so page 1 reads `Showing 1–10 of 27`.
+  The drive prelude seeds 27 users, so page 1 reads `Showing 1–10 of 27`. Start on another page and `navigate` after `resize`: the default viewport is tall enough to show `Latest sign-ups` on first paint, which loads it at once.
 - **Data mutation.** Run:
   ```php
   $m = visit("/components/data-mutation")->resize(1440, 900);

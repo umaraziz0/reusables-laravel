@@ -54,10 +54,6 @@ The frontend toolchain is Vite+, a global CLI called `vp` that wraps Vite, Rolld
 
 `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs Vize's Vue linter through `vize-vp-task lint`. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
 
-## Effect lint rules
-
-`vite.config.ts` enables the `effecttsgo` Oxlint plugin, which only the Effect-patched Oxlint knows. Lifecycle scripts are off in this repo, so `node_modules` is never patched. Run any command that lints through the `effect-tsgo` wrapper, which loads the patched Oxlint at runtime: `pnpm exec effect-tsgo vp check`, `pnpm exec effect-tsgo vp lint`. A bare `vp check` or `vp lint` fails with `Unknown plugin: 'effecttsgo'`. The `check`, `check:fix` and `types:check` scripts and the pre-commit hook already use the wrapper.
-
 ## Running scripts
 
 Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes. `vp node <file>` runs plain Node.js.
