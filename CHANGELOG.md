@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.17.0
+
+### Minor Changes
+
+- [#244](https://github.com/umaraziz0/reusables-laravel/pull/244) [`aeeb20c`](https://github.com/umaraziz0/reusables-laravel/commit/aeeb20c2fddc227fe89225a312230af6e1ff6b66) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The Data Fetching preview is now a small dashboard built on Inertia alone: widgets load in parallel after the page renders, a failing widget shows a retry without breaking the page, and the lowest widget loads only when scrolled into view. Effect and TanStack Query are no longer dependencies, so new projects don't need the Effect lint wrapper (`effect-tsgo`) or the Effect Oxlint plugin. The JSON endpoint behind the old preview, `/components/data-fetching/users`, is removed. The Data Mutation preview now uses its own `DataMutationPreviewController` and `DataMutationRequest`, so `UserController` and `StoreUserRequest` are free for your own code. The API response types in `resources/js/types/api/ApiResponse.ts` are now plain TypeScript, ready to copy into frontends that consume the API. Inertia history encryption is now on by default when `APP_URL` uses HTTPS (override with `INERTIA_ENCRYPT_HISTORY`), and logging out or deleting the account clears the history, so the back button can't show a signed-out user's pages. Leave it off on plain-HTTP sites: browsers can't encrypt there, and every Inertia visit would fail.
+
+### Patch Changes
+
+- [#243](https://github.com/umaraziz0/reusables-laravel/pull/243) [`42c7efa`](https://github.com/umaraziz0/reusables-laravel/commit/42c7efa89a617f69fcd3a8075ae56eb708cb0d0a) Thanks [@umaraziz0](https://github.com/umaraziz0)! - `composer setup` now installs agent skills with the latest skills CLI instead of 1.8.1, which could no longer restore the locked `ui-sdk` skill. Skills are no longer installed for the `pi` agent; setup targets Claude Code, Cursor, OpenCode and Codex.
+
+- [#240](https://github.com/umaraziz0/reusables-laravel/pull/240) [`8a06ce4`](https://github.com/umaraziz0/reusables-laravel/commit/8a06ce445e152a2f950459b5754f5f1a27684a4b) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The data mutation preview now shows server errors, expired sessions and network failures in place, keeping the typed values, and adds an "Unexpected error" scenario to try it.
+
 ## 0.16.0
 
 ### Minor Changes
