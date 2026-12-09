@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type { HTMLAttributes, InputTypeHTMLAttribute } from 'vue';
+import type { HTMLAttributes } from 'vue';
 
 import { cn } from 'cn';
-import { computed, ref, useAttrs } from 'vue';
+import { computed, ref } from 'vue';
 
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import {
-  PasswordInput,
-  PasswordInputControl,
-  PasswordInputToggle,
-} from '@/components/ui/password-input';
 
 import FieldFeedback from './FieldFeedback.vue';
+
+// --- Types --- //
+
+/** The text-like input types InputField renders. Use PasswordField for passwords. */
+type TextInputType = 'text' | 'email' | 'number' | 'search' | 'tel' | 'url';
 
 // --- Props --- //
 
@@ -35,10 +35,8 @@ const props = defineProps<{
   inputClass?: HTMLAttributes['class'];
   ariaDescribedby?: string;
   ariaInvalid?: boolean | 'true' | 'false';
-  type?: InputTypeHTMLAttribute;
+  type?: TextInputType;
 }>();
-
-const attrs = useAttrs();
 
 // --- Refs --- //
 
@@ -53,22 +51,6 @@ const emailSpellingListeners = computed(() =>
 );
 
 const inputId = computed(() => props.id ?? props.name);
-
-/**
- * Splits the form options PasswordInput owns from the attributes for its native input.
- */
-const passwordAttrs = computed(() => {
-  const { autocomplete, readonly, form, ...controlAttrs } = attrs;
-
-  return {
-    root: {
-      autoComplete: typeof autocomplete === 'string' ? autocomplete : undefined,
-      readOnly: readonly === '' || readonly === true || readonly === 'true',
-      form: typeof form === 'string' ? form : undefined,
-    },
-    control: controlAttrs,
-  };
-});
 
 // --- Methods --- //
 
@@ -123,27 +105,7 @@ const applyEmailSuggestion = (): void => {
       </span>
     </FieldLabel>
 
-    <PasswordInput
-      v-if="type === 'password'"
-      v-model="model"
-      :name="name"
-      :required="required"
-      :disabled="disabled"
-      :default-value="defaultValue"
-      v-bind="passwordAttrs.root"
-    >
-      <PasswordInputControl
-        :id="inputId"
-        :class="inputClass"
-        :aria-describedby="ariaDescribedby"
-        :aria-invalid="ariaInvalid"
-        v-bind="passwordAttrs.control"
-      />
-      <PasswordInputToggle />
-    </PasswordInput>
-
     <Input
-      v-else
       :id="inputId"
       v-model="model"
       :name="name"

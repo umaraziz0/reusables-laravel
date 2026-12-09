@@ -41,6 +41,7 @@ dataset('component preview routes', [
     'tooltip'                      => 'components.tooltip',
     'form input field'             => 'components.form.input-field',
     'form input group field'       => 'components.form.input-group-field',
+    'form password field'          => 'components.form.password-field',
     'form phone number field'      => 'components.form.phone-number-field',
     'form select field'            => 'components.form.select-field',
     'form search select field'     => 'components.form.search-select-field',

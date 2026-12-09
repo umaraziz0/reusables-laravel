@@ -12,6 +12,7 @@ import { ref } from 'vue';
 
 import DataMutationPreviewController from '@/actions/App/Http/Controllers/DataMutationPreviewController';
 import InputField from '@/components/form/InputField.vue';
+import PasswordField from '@/components/form/PasswordField.vue';
 import PhoneNumberField from '@/components/form/PhoneNumberField.vue';
 import Heading from '@/components/Heading.vue';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -271,10 +272,9 @@ const formatPhone = (user: UserResource): string => {
         @change="form.validate('phone_number')"
       />
 
-      <InputField
+      <PasswordField
         v-model="form.password"
         name="password"
-        type="password"
         label="Password"
         autocomplete="new-password"
         required
@@ -282,10 +282,9 @@ const formatPhone = (user: UserResource): string => {
         @change="validatePassword"
       />
 
-      <InputField
+      <PasswordField
         v-model="form.password_confirmation"
         name="password_confirmation"
-        type="password"
         label="Confirm password"
         autocomplete="new-password"
         required

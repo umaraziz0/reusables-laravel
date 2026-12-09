@@ -153,30 +153,6 @@ const email = ref('');
       />
     </div>
 
-    <div class="space-y-3">
-      <h3 class="text-sm font-medium text-muted-foreground">Password</h3>
-      <InputField
-        label="Password"
-        name="password"
-        type="password"
-        autocomplete="new-password"
-        description="Use the eye button to show or hide what you type."
-      />
-    </div>
-
-    <div class="space-y-3">
-      <h3 class="text-sm font-medium text-muted-foreground">
-        Disabled password
-      </h3>
-      <InputField
-        label="Current password"
-        name="current_password"
-        type="password"
-        default-value="hunter2-secret"
-        disabled
-      />
-    </div>
-
     <div class="space-y-3 md:col-span-2 2xl:col-span-3">
       <h3 class="text-sm font-medium text-muted-foreground">Field set</h3>
       <FieldSet class="max-w-xl">

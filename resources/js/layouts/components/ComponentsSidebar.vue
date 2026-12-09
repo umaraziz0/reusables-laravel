@@ -20,6 +20,7 @@ import {
   Gauge,
   KeyRound,
   LetterText,
+  LockKeyhole,
   ListChevronsUpDown,
   ListCollapse,
   LoaderCircle,
@@ -55,6 +56,7 @@ import {
   formDateRangePickerField,
   formInputField,
   formInputGroupField,
+  formPasswordField,
   formPhoneNumberField,
   formRadioField,
   formSearchSelectField,
@@ -200,6 +202,11 @@ const componentNavItems: Array<NavItem> = [
         title: 'Input Group Field',
         href: formInputGroupField(),
         icon: TextCursorInput,
+      },
+      {
+        title: 'Password Field',
+        href: formPasswordField(),
+        icon: LockKeyhole,
       },
       {
         title: 'Phone Number Field',
