@@ -29,7 +29,6 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
             ->name('components.data-mutation.users.store');
         Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');
         Route::get('drawer', [ComponentPreviewController::class, 'drawer'])->name('components.drawer');
-        Route::get('header-and-footer', [ComponentPreviewController::class, 'headerAndFooter'])->name('components.header-and-footer');
         Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
@@ -37,6 +36,8 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
         Route::get('scorecard', [ComponentPreviewController::class, 'scorecard'])->name('components.scorecard');
         Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
+        Route::get('site-footer', [ComponentPreviewController::class, 'siteFooter'])->name('components.site-footer');
+        Route::get('site-header', [ComponentPreviewController::class, 'siteHeader'])->name('components.site-header');
         Route::get('skeleton', [ComponentPreviewController::class, 'skeleton'])->name('components.skeleton');
         Route::get('spinner', [ComponentPreviewController::class, 'spinner'])->name('components.spinner');
         Route::get('table', [ComponentPreviewController::class, 'table'])->name('components.table');

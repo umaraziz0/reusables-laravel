@@ -70,11 +70,6 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Drawer');
     }
 
-    public function headerAndFooter(): Response
-    {
-        return Inertia::render('components/HeaderAndFooter');
-    }
-
     public function menu(): Response
     {
         return Inertia::render('components/Menu');
@@ -108,6 +103,16 @@ class ComponentPreviewController extends Controller
     public function separator(): Response
     {
         return Inertia::render('components/Separator');
+    }
+
+    public function siteFooter(): Response
+    {
+        return Inertia::render('components/SiteFooter');
+    }
+
+    public function siteHeader(): Response
+    {
+        return Inertia::render('components/SiteHeader');
     }
 
     public function skeleton(): Response

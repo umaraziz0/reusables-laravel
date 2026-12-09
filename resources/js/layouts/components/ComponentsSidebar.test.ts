@@ -52,9 +52,10 @@ describe('ComponentsSidebar', () => {
     expect(wrapper.text()).not.toContain('Input Group Field');
   });
 
-  it('lists the header and footer preview', () => {
-    const wrapper = mountOnPage('/components/header-and-footer');
+  it('lists the site header and site footer previews', () => {
+    const wrapper = mountOnPage('/components/site-header');
 
-    expect(wrapper.text()).toContain('Header and Footer');
+    expect(wrapper.text()).toContain('Site Header');
+    expect(wrapper.text()).toContain('Site Footer');
   });
 });

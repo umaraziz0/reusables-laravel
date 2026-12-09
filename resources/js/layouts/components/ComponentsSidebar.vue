@@ -28,6 +28,7 @@ import {
   MessageSquare,
   MessageSquareText,
   Navigation,
+  PanelBottom,
   PanelRight,
   PanelsTopLeft,
   PanelTop,
@@ -90,7 +91,6 @@ import {
   dataMutation,
   dialog,
   drawer,
-  headerAndFooter,
   menu,
   navigationMenu,
   otpInput,
@@ -98,6 +98,8 @@ import {
   passwordInput,
   scorecard,
   separator,
+  siteFooter,
+  siteHeader,
   skeleton,
   spinner,
   table,
@@ -243,11 +245,6 @@ const componentNavItems: Array<NavItem> = [
     ],
   },
   {
-    title: 'Header and Footer',
-    href: headerAndFooter(),
-    icon: PanelsTopLeft,
-  },
-  {
     title: 'Menu',
     href: menu(),
     icon: Menu,
@@ -281,6 +278,16 @@ const componentNavItems: Array<NavItem> = [
     title: 'Separator',
     href: separator(),
     icon: SeparatorHorizontal,
+  },
+  {
+    title: 'Site Footer',
+    href: siteFooter(),
+    icon: PanelBottom,
+  },
+  {
+    title: 'Site Header',
+    href: siteHeader(),
+    icon: PanelsTopLeft,
   },
   {
     title: 'Skeleton',
