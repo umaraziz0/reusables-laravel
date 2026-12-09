@@ -12,6 +12,17 @@ const links = [
   { title: 'Docs', href: '/docs' },
 ];
 
+const groupedLinks = [
+  {
+    title: 'Products',
+    links: [
+      { title: 'Analytics', href: '/analytics', description: 'Usage.' },
+      { title: 'Billing', href: '/billing', active: true },
+    ],
+  },
+  { title: 'Docs', href: '/docs' },
+];
+
 const mountHeader = (props: Record<string, unknown> = {}) =>
   mount(SiteHeader, {
     props: { links, ...props },
@@ -50,6 +61,59 @@ describe('SiteHeader', () => {
     expect(
       nav.get('a[href="/product"]').attributes('aria-current'),
     ).toBeUndefined();
+  });
+
+  it('opens a group panel with its links on desktop', async () => {
+    const wrapper = mountHeader({ links: groupedLinks });
+
+    const trigger = wrapper.get(
+      '[data-slot="site-header-nav"] [data-slot="navigation-menu-trigger"]',
+    );
+
+    expect(trigger.text()).toBe('Products');
+    expect(trigger.classes()).toContain('bg-accent');
+
+    await trigger.trigger('click');
+
+    await settle();
+
+    const panel = document.querySelector(
+      '[data-slot="navigation-menu-content"]',
+    );
+
+    expect(
+      [...(panel?.querySelectorAll('a') ?? [])].map((link) =>
+        link.getAttribute('href'),
+      ),
+    ).toEqual(['/analytics', '/billing']);
+
+    expect(panel?.textContent).toContain('Usage.');
+
+    expect(
+      panel?.querySelector('[aria-current="page"]')?.getAttribute('href'),
+    ).toBe('/billing');
+  });
+
+  it('lists group links under their title in the mobile menu', async () => {
+    const wrapper = mountHeader({ links: groupedLinks });
+
+    await wrapper.get('[data-slot="site-header-menu"] button').trigger('click');
+
+    await settle();
+
+    const mobileNav = document.querySelector(
+      '[data-slot="site-header-mobile-nav"]',
+    );
+
+    expect(
+      [...(mobileNav?.children ?? [])].map((child) =>
+        child.textContent?.trim(),
+      ),
+    ).toEqual(['Products', 'Analytics', 'Billing', 'Docs']);
+
+    expect(
+      mobileNav?.querySelector('[aria-current="page"]')?.getAttribute('href'),
+    ).toBe('/billing');
   });
 
   it('sticks only when sticky is set', () => {

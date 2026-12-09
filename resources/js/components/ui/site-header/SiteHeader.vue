@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SiteHeaderLink } from './types';
+import type { SiteHeaderGroup, SiteHeaderItem, SiteHeaderLink } from './types';
 import type { HTMLAttributes } from 'vue';
 
 import { Link } from '@inertiajs/vue3';
@@ -17,15 +17,17 @@ import {
 } from '@/components/ui/drawer';
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 
 const props = withDefaults(
   defineProps<{
-    links?: Array<SiteHeaderLink>;
+    links?: Array<SiteHeaderItem>;
     /**
      * Pins the header to the top of its scroll container. Off by default.
      */
@@ -37,6 +39,12 @@ const props = withDefaults(
     sticky: false,
   },
 );
+
+const isGroup = (item: SiteHeaderItem): item is SiteHeaderGroup =>
+  'links' in item;
+
+const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
+  isGroup(item) ? item.links : [item];
 </script>
 
 <template>
@@ -61,14 +69,57 @@ const props = withDefaults(
           data-slot="site-header-nav"
           class="hidden min-w-0 items-center md:flex"
         >
-          <NavigationMenu aria-label="Primary" :viewport="false">
+          <NavigationMenu aria-label="Primary">
             <NavigationMenuList>
               <NavigationMenuItem
-                v-for="link in props.links"
-                :key="`${link.title}-${link.href}`"
+                v-for="item in props.links"
+                :key="item.title"
+                :value="isGroup(item) ? item.title : undefined"
               >
+                <template v-if="isGroup(item)">
+                  <NavigationMenuTrigger
+                    :class="
+                      cn(
+                        'px-3 text-muted-foreground',
+                        item.links.some((link) => link.active) &&
+                          'bg-accent text-foreground',
+                      )
+                    "
+                  >
+                    {{ item.title }}
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul
+                      :class="
+                        cn(
+                          'grid gap-1',
+                          item.links.length > 2
+                            ? 'w-[400px] grid-cols-2'
+                            : 'w-[250px]',
+                        )
+                      "
+                    >
+                      <li v-for="link in item.links" :key="link.title">
+                        <NavigationMenuLink :current="link.active">
+                          <template #render="{ props: linkProps }">
+                            <Link v-bind="linkProps" :href="link.href">
+                              <span class="font-medium">{{ link.title }}</span>
+                              <span
+                                v-if="link.description"
+                                class="text-muted-foreground"
+                              >
+                                {{ link.description }}
+                              </span>
+                            </Link>
+                          </template>
+                        </NavigationMenuLink>
+                      </li>
+                    </ul>
+                  </NavigationMenuContent>
+                </template>
                 <NavigationMenuLink
-                  :current="link.active"
+                  v-else
+                  :current="item.active"
                   :class="
                     cn(
                       navigationMenuTriggerStyle(),
@@ -77,8 +128,8 @@ const props = withDefaults(
                   "
                 >
                   <template #render="{ props: linkProps }">
-                    <Link v-bind="linkProps" :href="link.href">
-                      {{ link.title }}
+                    <Link v-bind="linkProps" :href="item.href">
+                      {{ item.title }}
                     </Link>
                   </template>
                 </NavigationMenuLink>
@@ -127,17 +178,25 @@ const props = withDefaults(
               <nav
                 aria-label="Primary"
                 data-slot="site-header-mobile-nav"
-                class="flex flex-col gap-1"
+                class="flex flex-col gap-1 overflow-y-auto"
               >
-                <Link
-                  v-for="link in props.links"
-                  :key="`${link.title}-${link.href}`"
-                  :href="link.href"
-                  :aria-current="link.active ? 'page' : undefined"
-                  class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
-                >
-                  {{ link.title }}
-                </Link>
+                <template v-for="item in props.links" :key="item.title">
+                  <p
+                    v-if="isGroup(item)"
+                    class="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground"
+                  >
+                    {{ item.title }}
+                  </p>
+                  <Link
+                    v-for="link in linksOf(item)"
+                    :key="link.title"
+                    :href="link.href"
+                    :aria-current="link.active ? 'page' : undefined"
+                    class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+                  >
+                    {{ link.title }}
+                  </Link>
+                </template>
               </nav>
             </DrawerContent>
           </Drawer>
