@@ -64,12 +64,7 @@ const name = usePage().props.name;
 <template>
   <footer
     data-slot="site-footer"
-    :class="
-      cn(
-        'rounded-lg border border-border bg-background text-foreground',
-        props.class,
-      )
-    "
+    :class="cn('bg-background text-foreground', props.class)"
   >
     <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 md:px-6">
       <div
