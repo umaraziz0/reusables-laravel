@@ -14,9 +14,6 @@ const props = withDefaults(
     columns: () => [],
   },
 );
-
-const linkClass =
-  'rounded-sm text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50';
 </script>
 
 <template>
@@ -62,7 +59,10 @@ const linkClass =
                 v-for="link in column.links"
                 :key="`${link.title}-${link.href}`"
               >
-                <Link :href="link.href" :class="linkClass">
+                <Link
+                  :href="link.href"
+                  class="rounded-sm text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
                   {{ link.title }}
                 </Link>
               </li>
