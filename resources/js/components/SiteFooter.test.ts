@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import SiteFooter from './SiteFooter.vue';
+import SiteFooter from '@/components/SiteFooter.vue';
 
 // oxlint-disable-next-line landmines/no-test-doubles -- The real usePage needs a booted Inertia app; the footer under test stays real.
 vi.mock('@inertiajs/vue3', async (importOriginal) => ({

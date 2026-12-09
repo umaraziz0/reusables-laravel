@@ -2,8 +2,8 @@
 import { Head } from '@inertiajs/vue3';
 
 import Heading from '@/components/Heading.vue';
+import SiteHeader from '@/components/SiteHeader.vue';
 import { Button } from '@/components/ui/button';
-import { SiteHeader } from '@/components/ui/site-header';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { siteHeader } from '@/routes/components';
 

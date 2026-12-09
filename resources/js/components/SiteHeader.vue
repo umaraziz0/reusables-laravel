@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SiteHeaderGroup, SiteHeaderItem, SiteHeaderLink } from './types';
+import type { InertiaLinkProps } from '@inertiajs/vue3';
 import type { HTMLAttributes } from 'vue';
 
 import { Link, usePage } from '@inertiajs/vue3';
@@ -27,6 +27,26 @@ import {
 } from '@/components/ui/navigation-menu';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { home } from '@/routes';
+
+interface SiteHeaderLink {
+  title: string;
+  href: NonNullable<InertiaLinkProps['href']>;
+  /**
+   * Shown under the title when the link sits in a group's panel.
+   */
+  description?: string;
+}
+
+/**
+ * A trigger that opens a panel of links on desktop, and a titled list in the
+ * mobile menu.
+ */
+interface SiteHeaderGroup {
+  title: string;
+  links: Array<SiteHeaderLink>;
+}
+
+type SiteHeaderItem = SiteHeaderLink | SiteHeaderGroup;
 
 const props = withDefaults(
   defineProps<{

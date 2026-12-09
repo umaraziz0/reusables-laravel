@@ -2,7 +2,7 @@ import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
-import SiteHeader from './SiteHeader.vue';
+import SiteHeader from '@/components/SiteHeader.vue';
 
 // oxlint-disable-next-line landmines/no-test-doubles -- The real usePage needs a booted Inertia app; the header under test stays real.
 vi.mock('@inertiajs/vue3', async (importOriginal) => ({
@@ -13,7 +13,7 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => ({
 
 enableAutoUnmount(afterEach);
 
-const mountHeader = (props: Record<string, unknown> = {}) =>
+const mountHeader = (props: { sticky?: boolean } = {}) =>
   mount(SiteHeader, {
     props,
     slots: {

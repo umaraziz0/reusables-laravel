@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SiteFooterColumn } from './types';
+import type { InertiaLinkProps } from '@inertiajs/vue3';
 import type { HTMLAttributes } from 'vue';
 
 import { Link, usePage } from '@inertiajs/vue3';
@@ -7,6 +7,16 @@ import { cn } from 'cn';
 
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
+
+interface SiteFooterLink {
+  title: string;
+  href: NonNullable<InertiaLinkProps['href']>;
+}
+
+interface SiteFooterColumn {
+  title: string;
+  links: Array<SiteFooterLink>;
+}
 
 const props = defineProps<{
   class?: HTMLAttributes['class'];

@@ -2,7 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 
 import Heading from '@/components/Heading.vue';
-import { SiteFooter } from '@/components/ui/site-footer';
+import SiteFooter from '@/components/SiteFooter.vue';
 import ComponentsLayout from '@/layouts/components/ComponentsLayout.vue';
 import { siteFooter } from '@/routes/components';
 
