@@ -245,14 +245,23 @@ describe('InputField', () => {
       expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
     });
 
-    it('renders no toggle for other input types', async () => {
+    it.each<InputTypeHTMLAttribute | undefined>([
+      undefined,
+      'text',
+      'email',
+      'number',
+      'search',
+      'tel',
+      'url',
+    ])('renders no toggle for type %s', async (type) => {
       const wrapper = mount(InputField, {
-        props: { label: 'Name', name: 'name', type: 'text' },
+        props: { label: 'Name', name: 'name', type },
       });
 
       await settle();
 
       expect(wrapper.find('button').exists()).toBe(false);
+      expect(wrapper.find('[data-slot="input-group"]').exists()).toBe(false);
     });
   });
 
