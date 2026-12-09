@@ -2,4 +2,4 @@
 reusables-laravel: minor
 ---
 
-Pages can share a site header and footer. Drop in `SiteHeader`, which shows the logo on the left and its links in a navigation menu on the right (a drawer on small screens). A link group opens a panel of links with descriptions on desktop and becomes a titled list in the drawer. `SiteFooter` lays out any number of link columns evenly. Links take a URL or a Wayfinder route. Preview each on its own Site Header and Site Footer component page.
+Pages can share one site header and footer. `SiteHeader` shows the app logo on the left and the site's navigation on the right, with link groups that open a panel on desktop and a drawer on small screens. `SiteFooter` shows the logo, a short tagline, the site's link columns and a copyright line with the app name. Both define their links in the component, so every page shows the same ones; edit the component to change them. Preview each on its own Site Header and Site Footer component page.
