@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { SiteHeaderLink } from '@/components/ui/site-header';
+import type {
+  SiteHeaderItem,
+  SiteHeaderLink,
+} from '@/components/ui/site-header';
 
 import { Head } from '@inertiajs/vue3';
 
@@ -24,10 +27,48 @@ defineOptions({
   ],
 });
 
-const marketingLinks: Array<SiteHeaderLink> = [
-  { title: 'Product', href: '#product' },
+const marketingLinks: Array<SiteHeaderItem> = [
+  {
+    title: 'Products',
+    links: [
+      {
+        title: 'Analytics',
+        href: '#analytics',
+        description: 'See how people use your app.',
+      },
+      {
+        title: 'Billing',
+        href: '#billing',
+        description: 'Send invoices and take payments.',
+      },
+      {
+        title: 'Reports',
+        href: '#reports',
+        description: 'Export your data as a spreadsheet.',
+      },
+      {
+        title: 'Integrations',
+        href: '#integrations',
+        description: 'Connect the tools you already use.',
+      },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      {
+        title: 'Documentation',
+        href: '#documentation',
+        description: 'Guides for every feature.',
+      },
+      {
+        title: 'Changelog',
+        href: '#changelog',
+        description: 'What changed in each release.',
+      },
+    ],
+  },
   { title: 'Pricing', href: '#pricing', active: true },
-  { title: 'Docs', href: '#docs' },
 ];
 
 const minimalLinks: Array<SiteHeaderLink> = [
