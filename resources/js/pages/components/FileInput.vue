@@ -122,7 +122,7 @@ const submitDocuments = (event: Event): void => {
           :max-files="3"
           :max-size="1_000_000"
           @value-change="rejected = []"
-          @reject="(next) => (rejected = next)"
+          @reject="(next: ReadonlyArray<FileRejection>) => (rejected = next)"
         >
           <FileInputTrigger>Choose photos</FileInputTrigger>
           <FileInputList aria-label="Photos">
