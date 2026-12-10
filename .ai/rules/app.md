@@ -5,9 +5,9 @@ paths:
 
 # App
 
-## Prefer typed Config facade accessors
+## Typed Config reads
 
-Read config with Config::string/integer/boolean/array for known types. Use Config::get + is_* when null/non-matching types are legitimate (e.g. optional queue names). Cast env values in config/*.php. Do not use the config() helper in App (banned by ArchTest); use Config::set for writes. Tests may use config([...]) for writes only.
+Read config with the typed getters (`Config::string`, `integer`, `boolean`, `array`). When null or another type is legitimate (e.g. an optional queue name), use `Config::get` and narrow with `is_*`. Write with `Config::set`. Cast `env()` values in `config/*.php` so the typed getters receive the right type.
 
 ## WriteLog three-part operational messages
 

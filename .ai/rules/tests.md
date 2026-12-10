@@ -7,7 +7,7 @@ paths:
 
 ## Typed Config reads in tests
 
-Prefer Config::string/integer/boolean/array for config reads. Keep config([...]) or Config::set for test overrides. Do not use config('key') string-key reads (enforced by ArchTest filesystem scan).
+Read config with the typed getters (`Config::string`, `integer`, `boolean`, `array`). Override it with `config([...])` or `Config::set`.
 
 ## Array item layout
 
