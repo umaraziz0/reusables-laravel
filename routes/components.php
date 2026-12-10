@@ -29,6 +29,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
             ->name('components.data-mutation.users.store');
         Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');
         Route::get('drawer', [ComponentPreviewController::class, 'drawer'])->name('components.drawer');
+        Route::get('error-page', [ComponentPreviewController::class, 'errorPage'])->name('components.error-page');
         Route::get('file-input', [ComponentPreviewController::class, 'fileInput'])->name('components.file-input');
         Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');

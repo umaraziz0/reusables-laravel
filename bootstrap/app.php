@@ -13,17 +13,22 @@ use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
+use Inertia\ExceptionResponse;
+use Inertia\Inertia;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -76,11 +81,50 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $rendersJson = fn (Request $request): bool => $request->is('api/*') || $request->expectsJson();
+
         // Global error handling for API routes
 
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request, Throwable $throwable): bool => $request->is('api/*') || $request->expectsJson()
+            fn (Request $request, Throwable $throwable): bool => $rendersJson($request)
         );
+
+        // Web errors render the ErrorPage Inertia page. API and JSON requests,
+        // validation (422) and Precognition responses, and responses the code
+        // built on purpose keep their own body. With debug on, server errors
+        // keep the debug screen.
+        Inertia::handleExceptionsUsing(function (ExceptionResponse $response) use ($rendersJson): ?Response {
+            $status  = $response->statusCode();
+            $request = $response->request;
+
+            $keepsOriginalResponse = $status < Response::HTTP_BAD_REQUEST
+                || $status === Response::HTTP_UNPROCESSABLE_ENTITY
+                || $rendersJson($request)
+                || $request->isPrecognitive()
+                || $response->exception instanceof HttpResponseException
+                || ($status >= Response::HTTP_INTERNAL_SERVER_ERROR && Config::boolean('app.debug'));
+
+            if ($keepsOriginalResponse) {
+                return null;
+            }
+
+            // The page needs the frontend build. If it can't render, for example
+            // because the Vite manifest is missing, keep Laravel's own response.
+            try {
+                $errorPage = $response->render('ErrorPage', ['status' => $status])->toResponse($request);
+            } catch (Throwable $throwable) {
+                report($throwable);
+
+                return null;
+            }
+
+            // Inertia builds a new response, so carry over headers such as Retry-After and Allow.
+            if ($response->exception instanceof HttpExceptionInterface) {
+                $errorPage->headers->add($response->exception->getHeaders());
+            }
+
+            return $errorPage;
+        });
 
         // Custom error handling for ValidationExceptions in API routes
         $exceptions->render(function (ValidationException $exception, Request $request): ?Response {

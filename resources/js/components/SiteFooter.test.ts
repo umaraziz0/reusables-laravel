@@ -1,14 +1,22 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vite-plus/test';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vite-plus/test';
 
 import SiteFooter from '@/components/SiteFooter.vue';
 
-// oxlint-disable-next-line landmines/no-test-doubles -- The real usePage needs a booted Inertia app; the footer under test stays real.
-vi.mock('@inertiajs/vue3', async (importOriginal) => ({
-  // oxlint-disable-next-line typescript/consistent-type-imports -- Vitest's importOriginal needs the module type; a namespace import trips import/no-namespace.
-  ...(await importOriginal<typeof import('@inertiajs/vue3')>()),
-  usePage: () => ({ url: '/', props: { name: 'Acme' } }),
-}));
+beforeEach(() => {
+  vi.stubEnv('VITE_APP_NAME', 'Acme');
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('SiteFooter', () => {
   it('renders the logo, the short text, the link columns, and the copyright', () => {

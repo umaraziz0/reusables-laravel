@@ -7,8 +7,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+import { appName } from '@/lib/utils';
 
 // Component preview pages set their own layout and stay out of the bundle
 // when component previews are off (see `app.component_previews`).
@@ -29,10 +28,11 @@ void createInertiaApp({
 
     return page();
   },
-  title: (title) => (title ? `${title} - ${appName}` : appName),
+  title: (title) => (title ? `${title} - ${appName()}` : appName()),
   layout: (name) => {
     switch (true) {
       case name === 'Welcome':
+      case name === 'ErrorPage':
         return null;
       case name.startsWith('auth/'):
         return AuthLayout;

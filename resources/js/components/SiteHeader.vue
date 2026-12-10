@@ -2,7 +2,7 @@
 import type { InertiaLinkProps } from '@inertiajs/vue3';
 import type { HTMLAttributes } from 'vue';
 
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { Menu, X } from '@lucide/vue';
 import { cn } from 'cn';
 
@@ -26,6 +26,7 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
+import { appName } from '@/lib/utils';
 import { home } from '@/routes';
 
 interface SiteHeaderLink {
@@ -111,9 +112,10 @@ const links: Array<SiteHeaderItem> = [
   { title: 'Pricing', href: '#pricing' },
 ];
 
+const name = appName();
+
 // --- Hooks --- //
 
-const name = usePage().props.name;
 const { isCurrentUrl } = useCurrentUrl();
 
 // --- Methods --- //

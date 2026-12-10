@@ -2,10 +2,11 @@
 import type { InertiaLinkProps } from '@inertiajs/vue3';
 import type { HTMLAttributes } from 'vue';
 
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { cn } from 'cn';
 
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import { appName } from '@/lib/utils';
 import { home } from '@/routes';
 
 interface SiteFooterLink {
@@ -56,9 +57,7 @@ const columns: Array<SiteFooterColumn> = [
 
 const year = new Date().getFullYear();
 
-// --- Hooks --- //
-
-const name = usePage().props.name;
+const name = appName();
 </script>
 
 <template>
