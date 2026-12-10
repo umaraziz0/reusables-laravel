@@ -47,9 +47,10 @@ const submittedMessage = ref('');
 const submitDocuments = (event: Event): void => {
   const data = new FormData(event.currentTarget as HTMLFormElement);
 
-  const files = data
-    .getAll('documents')
-    .filter((entry): entry is File => typeof entry !== 'string');
+  const files = data.getAll('documents').filter(
+    // An empty file input still submits one nameless file.
+    (entry): entry is File => typeof entry !== 'string' && entry.name !== '',
+  );
 
   submittedMessage.value = `Submitted ${files.length} file(s): ${files.map((file) => file.name).join(', ') || 'none'}.`;
 };
@@ -120,6 +121,7 @@ const submitDocuments = (event: Event): void => {
           accept="image/*"
           :max-files="3"
           :max-size="1_000_000"
+          @value-change="rejected = []"
           @reject="(next) => (rejected = next)"
         >
           <FileInputTrigger>Choose photos</FileInputTrigger>
