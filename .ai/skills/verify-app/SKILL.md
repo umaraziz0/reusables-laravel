@@ -5,7 +5,7 @@ description: Drive this project's web app (Laravel + Inertia + Vue) in a real he
 
 # Verify the app
 
-The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard and app sidebar, settings (profile, security, appearance), and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
+The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard and app sidebar, settings (profile, security, appearance), the web error pages, and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
 
 Paths below are relative to the repo root. `$S` is `.ai/skills/verify-app/scripts`.
 

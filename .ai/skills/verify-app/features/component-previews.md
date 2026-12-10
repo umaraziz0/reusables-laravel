@@ -1,16 +1,17 @@
 # Component previews
 
-Superadmins browse 43 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between Drawer and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
+Superadmins browse 44 live UI component demos under `/components`. Each page uses the components layout: a sidebar of all previews in alphabetical order (Form items in a collapsible group between File Input and Menu), a header with a breadcrumb and the appearance tabs, and a page heading named after the component. Previews exist only outside production. With `APP_ENV=production`, every `/components` route returns 404 and the build leaves the pages out.
 
 ## Sub-features
 
-- `preview-access`: guests are sent to `/login`, non-superadmins get 403, superadmins see the page.
+- `preview-access`: guests are sent to `/login`, non-superadmins get the `Error 403` / `Access denied` error page (see [error-pages.md](./error-pages.md)), superadmins see the page.
 - `preview-index`: `/components` redirects to `/components/buttons`.
-- `preview-pages`: these 43 pages render with a heading that matches the breadcrumb and no JS errors:
-  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `file-input`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `password-input`, `scorecard`, `separator`, `site-footer`, `site-header`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
+- `preview-pages`: these 44 pages render with a heading that matches the breadcrumb and no JS errors:
+  - `accordion`, `alert`, `avatar`, `badges`, `breadcrumbs`, `buttons`, `card`, `collapsible`, `data-fetching`, `data-mutation`, `dialog`, `drawer`, `error-page`, `file-input`, `menu`, `navigation-menu`, `otp-input`, `pagination`, `password-input`, `scorecard`, `separator`, `site-footer`, `site-header`, `skeleton`, `spinner`, `table`, `tabs`, `toast`, `tooltip`;
   - under `form/`: `input-field`, `input-group-field`, `password-field`, `phone-number-field`, `select-field`, `search-select-field`, `textarea-field`, `checkbox-field`, `radio-field`, `switch-field`, `date-picker-field`, `date-range-picker-field`, `file-field`, `file-dropzone-field`, `captcha-field`.
 - `data-fetching`: `/components/data-fetching` is a dashboard on Inertia props. The page renders first; `stats` (three scorecards) and `users` (a paginated table) are deferred in separate groups and load in parallel. `Server error` rescues the users widget with `Users could not be loaded` and a Retry button while the stats stay, `Empty` shows "No users found.", and pagination reloads only the table and puts `?page=` in the URL. Every reload of the table shows the same skeleton as the first load, and the clicked scenario button highlights before the response arrives. `Latest sign-ups` is an optional prop behind `<WhenVisible>` and loads only once scrolled into view.
 - `data-mutation`: `/components/data-mutation` creates a user through a form. `Success`, `Handled error` and `Unexpected error` pick the outcome. `Create user` on `Success` shows a `User created` alert listing the name and email, plus a `User created.` toast, clears the form, and stores nothing. On `Handled error` it shows `Request failed` with `The user could not be created. Please try again.` and keeps the typed values. On `Unexpected error` the server answers `500` and the page shows `Request failed` with `Something went wrong on the server. Please try again.`, stays on `/components/data-mutation` and keeps the typed values.
+- `error-page`: `/components/error-page` embeds the real web error page (site header, `Error <status>`, title, message, footer) under a `Status` select that starts at `404 Not Found`. The options are 403, 404, 405 (fallback), 419, 429, 500, 502 (fallback) and 503. 405 falls back to `Request failed` and 502 to `Server error`. 503 shows `Down for maintenance` and a `Try again` button instead of `Go home`. This is the only way to see the 5xx copy while debug is on.
 - `captcha-field`: `/components/form/captcha-field` posts a Name and Message form with a Cloudflare Turnstile token in `captcha`. The server checks the token with Cloudflare only after the other fields pass. On success a `Message sent.` toast shows and the form and challenge reset. Without a Turnstile site key in the build, the widget shows `The verification challenge is not set up. Set VITE_TURNSTILE_SITE_KEY.` instead.
 - `preview-interactions`: the overlay and input demos respond. The accordion expands, the dialog, drawer, menu and navigation menu open, the OTP input echoes its value, a toast shows, a tooltip appears on hover, a tab switches its panel, the site header shows its links on the right at 1440 px and opens the Products panel and in a drawer from its hamburger at 390 px, and the date picker masks typed digits to `DD/MM/YYYY`.
 - `preview-nav`: sidebar links switch pages without remounting the layout.
@@ -38,7 +39,7 @@ Preconditions:
   $page->screenshot(fullPage: false, filename: "previews-alert-desktop");
   ```
   The dump shows `layoutKept => "kept"`, and `crumb` and `h2` both read `Alert`.
-- **Every page.** Loop over the 43 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
+- **Every page.** Loop over the 44 paths. For each, run `visit("/components/" . $p)->assertNoJavaScriptErrors()` and compare the header crumb, `document.querySelector("header [data-slot=breadcrumb-page]")`, with `document.querySelector("h2")`. Dump the pairs that differ. The dump is empty.
 - **Interactions.** Run:
   ```php
   visit("/components/accordion")->click("How long does shipping take?")->assertSee("Standard orders arrive in 3 to 5 business days.");
@@ -74,6 +75,17 @@ Preconditions:
   dump(\App\Models\User::query()->where("email", "ada.preview@example.com")->exists());
   ```
   The dump prints `false`: the save is simulated. After the success, dump the `name=value` of each `form input`: `name`, `email` and both passwords are empty again. After the `Handled error` submit they still hold the typed values.
+- **Error page preview.** Run:
+  ```php
+  $page = visit("/components/buttons")->resize(1440, 900);
+  $page->click("Error Page")->assertPathIs("/components/error-page")->assertNoJavaScriptErrors();
+  $page->assertSeeIn("[data-slot=error-page-status]", "Error 404")->assertSee("Page not found")->assertSee("Go home");
+  $page->click("#status")->click("[role=option]:has-text(\"503 Service Unavailable\")")->assertSeeIn("[data-slot=error-page-status]", "Error 503")->assertSee("Down for maintenance")->assertSee("Try again");
+  $page->click("#status")->click("[role=option]:has-text(\"405\")")->assertSeeIn("[data-slot=error-page-status]", "Error 405")->assertSee("Request failed");
+  $page->click("#status")->click("[role=option]:has-text(\"502\")")->assertSee("Server error");
+  $page->screenshot(fullPage: false, filename: "previews-error-502");
+  ```
+  `document.title` reads `Error Page - <app name>`: the preview's own title wins over the embedded page's.
 - **Captcha field.** Run:
   ```php
   \Illuminate\Support\Facades\Http::fake(["challenges.cloudflare.com/*" => \Illuminate\Support\Facades\Http::response(["success" => true])]);
@@ -92,8 +104,8 @@ Preconditions:
   $m->screenshot(fullPage: false, filename: "previews-phone-mobile");
   ```
   The dump shows `crumbH => 20`, `gap >= 0` and `overflowX => 0`.
-- **Access.** With role `guest`, run `visit("/components/buttons")->assertPathIs("/login");`. With role `user`, run `visit("/components/buttons")->assertSee("403");`.
-- **Disabled previews.** Run `config(["app.component_previews" => false]); visit("/components/buttons")->assertSee("404");`.
+- **Access.** With role `guest`, run `visit("/components/buttons")->assertPathIs("/login");`. With role `user`, run `visit("/components/buttons")->assertSee("Access denied");`.
+- **Disabled previews.** Run `config(["app.component_previews" => false]); visit("/components/buttons")->assertSee("Page not found");`.
 
 ## Gotchas
 
@@ -102,9 +114,11 @@ Preconditions:
 - The data-mutation password needs network access, like registration: it is checked with `uncompromised()`.
 - The captcha page loads Turnstile's script from `challenges.cloudflare.com`, so it needs network access. The site key is baked into the build from `.env`. With Cloudflare's always-pass test site key, which `.env.example` sets, the hidden `captcha` inputs (the form's and the `Error` demo's) fill with a dummy token after a few seconds; the widget area itself renders blank in headless Chromium. Fake the server's siteverify call with `Http::fake` in the snippet: the drive server runs in the same process.
 - The captcha page's `Error` demo always shows `The captcha verification failed. Please try again.`, so seeing that text proves nothing. Scope captcha error assertions to the form.
+- Below 640 px the data-fetching pager shows only Previous, the current page and Next, so `[data-slot=pagination] >> text=2` finds page 2 only while it is current. Click page links at desktop width.
+- The error-page preview embeds a second `<header>` (the site header) and an `<h1>`. The layout header and the `h2` come first in the DOM, so the breadcrumb and heading checks still work, but scope any other `header` selector to the layout.
 - `[data-slot=sidebar]` exists only on desktop. At 390 px the sidebar is not in the DOM until opened.
 - At 390 px the sidebar is off-canvas. Its `collapsible-trigger` (Form) is then not in the visible flow, so `querySelectorAll` indexes shift. Match by text.
 - The disabled-previews check only proves the backend 404. The production build is a separate `APP_ENV=production vp build`. Rebuild with `launch.sh` afterwards, or `doctor.sh` fails.
 - The `breadcrumbs` page renders demo breadcrumbs in its body, with their own `breadcrumb-page` slots and `Components` and `Form` links. Scope selectors to `header [data-slot=...]`, and on that page click sidebar items through `[data-slot=sidebar]`.
 - A build whose `APP_ENV` differs from the server's makes `/components/*` return 500 (`Unable to locate file in Vite manifest`).
-- Verified on 2026-12-08: navigation with the layout kept, all 36 pages, the interactions above, data fetching, data mutation in both scenarios with the form cleared after a success, the captcha field submit, the Form group, the mobile header, access for guest and user, and disabled previews.
+- Verified on 2026-12-10: navigation with the layout kept, all 44 pages, the error-page preview through 404, 503, 405 and 502, the interactions above, data fetching, data mutation in all three scenarios with the form cleared after a success, the captcha field submit, the Form group, the mobile header, the mobile pager, access for guest and user, and disabled previews.

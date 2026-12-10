@@ -45,4 +45,5 @@ Keep implementation details out of the map.
 - [Profile settings](./profile-settings.md): update name and email, validation, delete account.
 - [Security settings](./security.md): the password-confirmation gate, change password, two-factor authentication, passkeys.
 - [Appearance](./appearance.md): light, dark and system theme from settings and from the components header.
+- [Error pages](./error-pages.md): the 4xx and 5xx error page, its copy per status, `Go home`, and the debug-screen exception.
 - [Component previews](./component-previews.md): the superadmin `/components` pages, sidebar navigation, data fetching and mutation, the captcha field, mobile header, the production 404.
