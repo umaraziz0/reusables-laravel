@@ -73,7 +73,7 @@ const controlledPage = ref(3);
       With first and last
     </h3>
     <Pagination :total="200" :page-size="itemsPerPage" :default-page="10">
-      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationFirst />
         </PaginationItem>
@@ -104,7 +104,7 @@ const controlledPage = ref(3);
       :default-page="25"
       :siblings="2"
     >
-      <PaginationList v-slot="{ state }" class="flex-wrap justify-center">
+      <PaginationList v-slot="{ state }">
         <PaginationItem>
           <PaginationPrevious />
         </PaginationItem>
