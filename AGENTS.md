@@ -28,6 +28,12 @@ Release notes come from Changesets, not from commit messages. Every PR needs a c
 
 See `CONTRIBUTING.md#changesets`.
 
+=== .ai/php-formatting rules ===
+
+# PHP formatting
+
+Format PHP with `vendor/bin/pint --dirty --format agent`, which touches only changed files. This replaces the whole-repo `vendor/bin/pint --format agent` command in the Pint guideline.
+
 === .ai/sloppy rules ===
 
 # Sloppy
@@ -44,6 +50,12 @@ Rule descriptions: `docs/agents/sloppy-rules.md`.
 
 Before working with ui-sdk, follow the `ui-sdk` skill and read `node_modules/@ui-sdk/vue/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/vue/docs/core.md` by heading and read `rendering.md` next to it.
 
+=== .ai/verification rules ===
+
+# Verification
+
+For a one-off behavioral check (a route, a job, a rendered page), use `pest-plugin-agent`. To verify a feature or spec end to end in a real browser, use `verify-app`.
+
 === .ai/vite-plus rules ===
 
 # Vite+
@@ -53,6 +65,8 @@ The frontend toolchain is Vite+, a global CLI called `vp` that wraps Vite, Rolld
 ## Built-in commands vs scripts
 
 `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs Vize's Vue linter through `vize-vp-task lint`. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
+
+To rebuild frontend assets, run `vp run build`; for the dev server, ask the user to run `vp dev` or `composer run dev`. This replaces the `pnpm run` commands in the Frontend Bundling guideline.
 
 ## Running scripts
 
