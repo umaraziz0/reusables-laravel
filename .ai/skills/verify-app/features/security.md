@@ -56,4 +56,4 @@ Preconditions:
 - Passkeys need a WebAuthn authenticator, which headless Chromium lacks, even though it shows `Add passkey`. Prove passkeys with feature tests and report the browser journey as unreachable.
 - The OTP field is one real input with `id="otp"` behind six display-only slots. Type into `#otp`. The `code` field is hidden and holds the submitted value.
 - The setup dialog's buttons share text with the page (`Continue`, `Confirm`). Scope clicks to `[role=dialog]`.
-- Verified on 2026-12-08: the gate through the confirm page, the page, the password change with its `Password updated.` toast, enabling 2FA through the dialog and OTP field, revealing the recovery codes, disabling 2FA, and `Continue setup` after closing the dialog with `[role=dialog] [aria-label=Close]` (gone after a revisit).
+- Verified on 2026-12-10: the gate through the confirm page, the page, the password change with its `Password updated.` toast, enabling 2FA through the dialog and OTP field, revealing the recovery codes, disabling 2FA, and `Continue setup` after closing the dialog with `[role=dialog] [aria-label=Close]` (gone after a revisit).

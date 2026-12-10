@@ -48,4 +48,4 @@ Preconditions:
 - The section heading, the delete trigger and the dialog's confirm button all read `Delete account`. Click the `data-test` hooks, not the text.
 - Deleting requires a verified email, so never run it after an email change in the same drive. After a name change it works. The same goes for Security and Appearance: after an email change they redirect to `/email/verify`.
 - Emails must be lowercase; an uppercase email fails validation.
-- Verified in the browser on 2026-12-08: `/settings` redirects to the profile, `Save` shows `Profile updated.` and stores the name, a taken email is rejected, an empty name is blocked by the browser, a new email is stored unverified, and delete removes the row and lands on `/`.
+- Verified in the browser on 2026-12-10: `/settings` redirects to the profile, `Save` shows `Profile updated.` and stores the name, a taken email is rejected, an empty name is blocked by the browser, a new email is stored unverified, and delete removes the row and lands on `/`.

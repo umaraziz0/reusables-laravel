@@ -44,4 +44,4 @@ Preconditions:
 - At 390 px the sidebar is off-canvas, so `sidebar-menu-button` is hidden until the sidebar opens. Drive logout at desktop width, or open the sidebar first with its trigger.
 - The test cache is an in-memory array, so login throttling resets on every drive.
 - `/dashboard` also requires a verified email. The seeded users are verified.
-- Verified in the browser on 2026-12-08: the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link, then logging in to `/dashboard`, logging out to `/`, and the wrong-password error.
+- Verified in the browser on 2026-12-10: the redirect to `/login` when logged out, both directions of the password toggle, `Remember me` and the `Forgot your password?` link, then logging in to `/dashboard`, logging out to `/`, and the wrong-password error.
