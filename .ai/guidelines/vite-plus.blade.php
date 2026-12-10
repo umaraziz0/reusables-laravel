@@ -8,6 +8,8 @@ The frontend toolchain is Vite+, a global CLI called `vp` that wraps Vite, Rolld
 
 `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot override built-ins, so `vp check` and `vp run check` differ here: the `check` script also runs Vize's Vue linter through `vize-vp-task lint`. Check `package.json` and `vite.config.ts` first, and use `vp run <name>` when a script or task with that name exists.
 
+To rebuild frontend assets, run `vp run build`; for the dev server, ask the user to run `vp dev` or `composer run dev`. This replaces the `pnpm run` commands in the Frontend Bundling guideline.
+
 ## Running scripts
 
 Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes. `vp node <file>` runs plain Node.js.
