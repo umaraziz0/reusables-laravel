@@ -1,6 +1,13 @@
 import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vite-plus/test';
 
 import SiteHeader from '@/components/SiteHeader.vue';
 
@@ -8,10 +15,18 @@ import SiteHeader from '@/components/SiteHeader.vue';
 vi.mock('@inertiajs/vue3', async (importOriginal) => ({
   // oxlint-disable-next-line typescript/consistent-type-imports -- Vitest's importOriginal needs the module type; a namespace import trips import/no-namespace.
   ...(await importOriginal<typeof import('@inertiajs/vue3')>()),
-  usePage: () => ({ url: '/', props: { name: 'Acme' } }),
+  usePage: () => ({ url: '/', props: {} }),
 }));
 
 enableAutoUnmount(afterEach);
+
+beforeEach(() => {
+  vi.stubEnv('VITE_APP_NAME', 'Acme');
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mountHeader = (props: { sticky?: boolean } = {}) =>
   mount(SiteHeader, {
