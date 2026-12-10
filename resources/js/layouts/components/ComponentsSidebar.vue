@@ -16,6 +16,7 @@ import {
   CreditCard,
   Ellipsis,
   Eye,
+  FileUp,
   FormInput,
   Gauge,
   KeyRound,
@@ -32,6 +33,7 @@ import {
   PanelRight,
   PanelsTopLeft,
   PanelTop,
+  Paperclip,
   Phone,
   RectangleEllipsis,
   SeparatorHorizontal,
@@ -43,6 +45,7 @@ import {
   TextCursorInput,
   TextSearch,
   ToggleRight,
+  Upload,
 } from '@lucide/vue';
 // --- Types --- //
 import {
@@ -56,6 +59,8 @@ import {
   formCheckboxField,
   formDatePickerField,
   formDateRangePickerField,
+  formFileDropzoneField,
+  formFileField,
   formInputField,
   formInputGroupField,
   formPasswordField,
@@ -91,6 +96,7 @@ import {
   dataMutation,
   dialog,
   drawer,
+  fileInput,
   menu,
   navigationMenu,
   otpInput,
@@ -172,6 +178,11 @@ const componentNavItems: Array<NavItem> = [
     icon: PanelRight,
   },
   {
+    title: 'File Input',
+    href: fileInput(),
+    icon: FileUp,
+  },
+  {
     title: 'Form',
     href: formInputField(),
     icon: FormInput,
@@ -196,6 +207,16 @@ const componentNavItems: Array<NavItem> = [
         title: 'Date Range Picker Field',
         href: formDateRangePickerField(),
         icon: CalendarRange,
+      },
+      {
+        title: 'File Dropzone Field',
+        href: formFileDropzoneField(),
+        icon: Upload,
+      },
+      {
+        title: 'File Field',
+        href: formFileField(),
+        icon: Paperclip,
       },
       {
         title: 'Input Field',

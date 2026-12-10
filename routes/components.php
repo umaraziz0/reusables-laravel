@@ -29,6 +29,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
             ->name('components.data-mutation.users.store');
         Route::get('dialog', [ComponentPreviewController::class, 'dialog'])->name('components.dialog');
         Route::get('drawer', [ComponentPreviewController::class, 'drawer'])->name('components.drawer');
+        Route::get('file-input', [ComponentPreviewController::class, 'fileInput'])->name('components.file-input');
         Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
@@ -74,5 +75,9 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.date-picker-field');
             Route::get('date-range-picker-field', [ComponentPreviewController::class, 'formDateRangePickerField'])
                 ->name('components.form.date-range-picker-field');
+            Route::get('file-field', [ComponentPreviewController::class, 'formFileField'])
+                ->name('components.form.file-field');
+            Route::get('file-dropzone-field', [ComponentPreviewController::class, 'formFileDropzoneField'])
+                ->name('components.form.file-dropzone-field');
         });
     });
