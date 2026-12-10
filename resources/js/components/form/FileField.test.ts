@@ -226,7 +226,7 @@ describe('FileField', () => {
     wrapper.unmount();
   });
 
-  it('keeps the rejection message when one file of a drop is accepted', async () => {
+  it('keeps the rejection message when one file of a selection is accepted', async () => {
     const { wrapper, file } = mountFileField({ accept: '.pdf' });
 
     await settle();
@@ -238,6 +238,36 @@ describe('FileField', () => {
     expect(wrapper.get('[role="alert"]').text()).toBe(
       "This file type isn't accepted.",
     );
+
+    wrapper.unmount();
+  });
+
+  it('drops a rejection message when the parent later sets a file it first ignored', async () => {
+    const file = shallowRef<File | null>(null);
+
+    const wrapper = mount(
+      () =>
+        h(FileField, {
+          label: 'Resume',
+          name: 'resume',
+          accept: '.pdf',
+          modelValue: file.value,
+          'onUpdate:modelValue': () => {},
+        }),
+      { attachTo: document.body },
+    );
+
+    await settle();
+
+    await pickFiles(wrapper.element, [image, coverLetter]);
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(true);
+
+    file.value = coverLetter;
+
+    await settle();
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
 
     wrapper.unmount();
   });

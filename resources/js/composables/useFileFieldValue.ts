@@ -1,7 +1,7 @@
 import type { FileRejection } from '@ui-sdk/vue/file-input';
 import type { ComputedRef, MaybeRefOrGetter, Ref } from 'vue';
 
-import { computed, ref, toValue, watch } from 'vue';
+import { computed, nextTick, ref, toValue, watch } from 'vue';
 
 import { formatFileSize } from '@/components/ui/file-input';
 
@@ -35,7 +35,7 @@ export const useFileFieldValue = (
 ): UseFileFieldValueReturn => {
   const rejectionMessage = ref<string>();
 
-  /** The file this field just emitted, until its v-model echo arrives. */
+  /** The file this field just emitted, until its v-model echo arrives or the update flushes. */
   let pendingEcho: File | null | undefined;
 
   const messageFor = (reasons: ReadonlyArray<string>): string => {
@@ -93,6 +93,12 @@ export const useFileFieldValue = (
     pendingEcho = value[0] ?? null;
 
     options.model.value = pendingEcho;
+
+    // A parent that ignores the update sends no echo, so stop waiting for it
+    // once Vue has flushed this update.
+    void nextTick(() => {
+      pendingEcho = undefined;
+    });
   };
 
   const onReject = (rejections: ReadonlyArray<FileRejection>): void => {
