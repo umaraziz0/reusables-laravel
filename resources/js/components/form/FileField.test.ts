@@ -208,6 +208,40 @@ describe('FileField', () => {
     wrapper.unmount();
   });
 
+  it('drops a rejection message when the parent changes the file', async () => {
+    const { wrapper, file } = mountFileField({ accept: '.pdf' }, pdf);
+
+    await settle();
+
+    await pickFiles(wrapper.element, [image]);
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(true);
+
+    file.value = null;
+
+    await settle();
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+
+    wrapper.unmount();
+  });
+
+  it('keeps the rejection message when one file of a drop is accepted', async () => {
+    const { wrapper, file } = mountFileField({ accept: '.pdf' });
+
+    await settle();
+
+    await pickFiles(wrapper.element, [image, coverLetter]);
+
+    expect(file.value).toBe(coverLetter);
+
+    expect(wrapper.get('[role="alert"]').text()).toBe(
+      "This file type isn't accepted.",
+    );
+
+    wrapper.unmount();
+  });
+
   it('shows the server error over a rejection message', async () => {
     const { wrapper } = mountFileField({
       accept: '.pdf',

@@ -26,13 +26,17 @@ export type UseFileFieldValueReturn = {
 /**
  * Maps a single-file field's model to and from the file input's `File[]`
  * value, and turns the reasons a file was rejected into a message. The message
- * clears once a file is accepted or removed, or the server error changes, so a
- * rejection hidden behind a server error doesn't resurface later.
+ * clears once a file is accepted or removed, the parent changes the file, or
+ * the server error changes, so a rejection hidden behind a server error doesn't
+ * resurface later.
  */
 export const useFileFieldValue = (
   options: UseFileFieldValueOptions,
 ): UseFileFieldValueReturn => {
   const rejectionMessage = ref<string>();
+
+  /** The file this field just emitted, until its v-model echo arrives. */
+  let pendingEcho: File | null | undefined;
 
   const messageFor = (reasons: ReadonlyArray<string>): string => {
     const maxSize = toValue(options.maxSize);
@@ -60,6 +64,21 @@ export const useFileFieldValue = (
     },
   );
 
+  // The echo can arrive after a rejection from the same drop, so only a file
+  // the parent set clears the message.
+  watch(
+    () => options.model.value ?? null,
+    (file) => {
+      const isEcho = file === pendingEcho;
+
+      pendingEcho = undefined;
+
+      if (!isEcho) {
+        rejectionMessage.value = undefined;
+      }
+    },
+  );
+
   const files = computed(() =>
     options.model.value ? [options.model.value] : [],
   );
@@ -71,7 +90,9 @@ export const useFileFieldValue = (
   const onValueChange = (value: ReadonlyArray<File>): void => {
     rejectionMessage.value = undefined;
 
-    options.model.value = value[0] ?? null;
+    pendingEcho = value[0] ?? null;
+
+    options.model.value = pendingEcho;
   };
 
   const onReject = (rejections: ReadonlyArray<FileRejection>): void => {
