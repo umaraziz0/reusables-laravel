@@ -18,3 +18,5 @@ export const HTTP_UNPROCESSABLE_ENTITY = 422;
 export const HTTP_TOO_MANY_REQUESTS = 429;
 
 export const HTTP_SERVER_ERROR = 500;
+
+export const HTTP_SERVICE_UNAVAILABLE = 503;
