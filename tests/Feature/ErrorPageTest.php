@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
+use Illuminate\Foundation\Vite;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
@@ -162,4 +163,17 @@ test('client errors render the error page when debug is on', function (): void {
     $response->assertInertia(fn (Assert $page): Assert => $page
         ->component('ErrorPage')
         ->where('status', 404));
+});
+
+test('the original error response is kept when the error page cannot render', function (): void {
+    $this->withVite();
+    app()->instance(Vite::class, new Vite()
+        ->useHotFile(storage_path('framework/missing-hot-file'))
+        ->useManifestFilename('missing-manifest.json'));
+
+    $response = $this->get('/error-page-test/404');
+
+    $response->assertNotFound();
+    expect($response->headers->has('X-Inertia'))->toBeFalse()
+        ->and($response->getContent())->not->toContain('ErrorPage');
 });

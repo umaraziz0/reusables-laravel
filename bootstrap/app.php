@@ -108,7 +108,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
-            $errorPage = $response->render('ErrorPage', ['status' => $status])->toResponse($request);
+            // The page needs the frontend build. If it can't render, for example
+            // because the Vite manifest is missing, keep Laravel's own response.
+            try {
+                $errorPage = $response->render('ErrorPage', ['status' => $status])->toResponse($request);
+            } catch (Throwable $throwable) {
+                report($throwable);
+
+                return null;
+            }
 
             // Inertia builds a new response, so carry over headers such as Retry-After and Allow.
             if ($response->exception instanceof HttpExceptionInterface) {
