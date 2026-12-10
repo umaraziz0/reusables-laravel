@@ -26,6 +26,7 @@ dataset('component preview routes', [
     'data mutation'                => 'components.data-mutation',
     'dialog'                       => 'components.dialog',
     'drawer'                       => 'components.drawer',
+    'error page'                   => 'components.error-page',
     'file input'                   => 'components.file-input',
     'menu'                         => 'components.menu',
     'navigation menu'              => 'components.navigation-menu',

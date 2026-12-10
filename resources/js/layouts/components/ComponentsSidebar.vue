@@ -45,6 +45,7 @@ import {
   TextCursorInput,
   TextSearch,
   ToggleRight,
+  TriangleAlert,
   Upload,
 } from '@lucide/vue';
 // --- Types --- //
@@ -96,6 +97,7 @@ import {
   dataMutation,
   dialog,
   drawer,
+  errorPage,
   fileInput,
   menu,
   navigationMenu,
@@ -176,6 +178,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Drawer',
     href: drawer(),
     icon: PanelRight,
+  },
+  {
+    title: 'Error Page',
+    href: errorPage(),
+    icon: TriangleAlert,
   },
   {
     title: 'File Input',

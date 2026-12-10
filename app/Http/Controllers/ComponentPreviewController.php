@@ -70,6 +70,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Drawer');
     }
 
+    public function errorPage(): Response
+    {
+        return Inertia::render('components/ErrorPage');
+    }
+
     public function fileInput(): Response
     {
         return Inertia::render('components/FileInput');
