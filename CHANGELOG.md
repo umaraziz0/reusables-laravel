@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.18.0
+
+### Minor Changes
+
+- [#248](https://github.com/umaraziz0/reusables-laravel/pull/248) [`1bd0b85`](https://github.com/umaraziz0/reusables-laravel/commit/1bd0b857d9046ff3d3b8ce8aeaa7d373f4a10832) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Adds a PasswordField form component, so users can show or hide the typed password before submitting. Submitting the form hides the password again, and the caret stays in place when toggling. It is built on a new Password Input UI component wrapping UI SDK's Password Input, and both have preview pages.
+  
+  InputField's `type` now accepts only text-like types (`text`, `email`, `number`, `search`, `tel`, `url`). Use PasswordField for passwords.
+
+- [#257](https://github.com/umaraziz0/reusables-laravel/pull/257) [`a7aae35`](https://github.com/umaraziz0/reusables-laravel/commit/a7aae35852f20dffcfc74c796ccb6173f5346786) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Web errors now show a branded error page with the status, a short explanation, and a way back home. API and JSON errors are unchanged, and server errors still show the debug screen when debug is on.
+
+- [#253](https://github.com/umaraziz0/reusables-laravel/pull/253) [`a003bea`](https://github.com/umaraziz0/reusables-laravel/commit/a003beaa32b6a7a9bbda50d1eb3e0f11333d5f23) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The local Herd site now runs on HTTPS by default, so passkeys and Inertia history encryption work on the .test site in development. Run `herd init` (or `herd secure`) once, and Vite serves over HTTPS with Herd's certificate.
+
+- [#255](https://github.com/umaraziz0/reusables-laravel/pull/255) [`771ca6c`](https://github.com/umaraziz0/reusables-laravel/commit/771ca6c0bd55613353944328ce15e0d037723f66) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Pages can share one site header and footer. `SiteHeader` shows the app logo on the left and the site's navigation on the right, with link groups that open a panel on desktop and a drawer on small screens. `SiteFooter` shows the logo, a short tagline, the site's link columns and a copyright line with the app name. Both define their links in the component, so every page shows the same ones; edit the component to change them. Preview each on its own Site Header and Site Footer component page.
+
+- [#256](https://github.com/umaraziz0/reusables-laravel/pull/256) [`843486b`](https://github.com/umaraziz0/reusables-laravel/commit/843486b2d9eabd594e28e549bd54fcaf1b756f5c) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a File Input UI component and two single-file form fields: FileField (a button) and FileDropzoneField (drag and drop or paste). Both show the chosen file with a remove button, explain rejected files, and show server errors like other fields. Each has a showcase page.
+
+### Patch Changes
+
+- [#259](https://github.com/umaraziz0/reusables-laravel/pull/259) [`28a18ed`](https://github.com/umaraziz0/reusables-laravel/commit/28a18ed3d7ee7654c5e1e59ca08d3d9c69d9193d) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Pagination now stays on one line on phones: below 640px it shows only the Previous and Next steps (and First and Last, when used) around the current page, and every page link returns on wider screens.
+
+- [#251](https://github.com/umaraziz0/reusables-laravel/pull/251) [`3d24a7a`](https://github.com/umaraziz0/reusables-laravel/commit/3d24a7ad14f33e418da7701a6667106d68591e60) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Setup now installs a pinned `skills` CLI that Dependabot keeps up to date, instead of the latest unreviewed release.
+
 ## 0.17.0
 
 ### Minor Changes
