@@ -7,4 +7,4 @@ paths:
 
 ## Typed Config in migrations
 
-Prefer Config::string/integer/boolean/array for known types. Use Config::get + is_string for optional DB connections that may be null. Do not use config('key') helper reads (enforced by ArchTest filesystem scan).
+Read config with the typed getters (`Config::string`, `integer`, `boolean`, `array`). For a DB connection that may be null, use `Config::get` and narrow with `is_string`.
