@@ -32,6 +32,7 @@ import {
   LoaderCircle,
   Menu,
   MessageSquare,
+  MessageSquareMore,
   MessageSquareText,
   Navigation,
   PanelBottom,
@@ -113,6 +114,7 @@ import {
   otpInput,
   pagination,
   passwordInput,
+  popover,
   scorecard,
   separator,
   siteFooter,
@@ -333,6 +335,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Password Input',
     href: passwordInput(),
     icon: Eye,
+  },
+  {
+    title: 'Popover',
+    href: popover(),
+    icon: MessageSquareMore,
   },
   {
     title: 'Scorecard',

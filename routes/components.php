@@ -36,6 +36,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
         Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
+        Route::get('popover', [ComponentPreviewController::class, 'popover'])->name('components.popover');
         Route::get('scorecard', [ComponentPreviewController::class, 'scorecard'])->name('components.scorecard');
         Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
         Route::get('site-footer', [ComponentPreviewController::class, 'siteFooter'])->name('components.site-footer');
