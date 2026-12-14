@@ -105,6 +105,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/PasswordInput');
     }
 
+    public function popover(): Response
+    {
+        return Inertia::render('components/Popover');
+    }
+
     public function scorecard(): Response
     {
         return Inertia::render('components/Scorecard');
