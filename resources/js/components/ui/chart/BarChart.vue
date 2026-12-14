@@ -18,8 +18,8 @@ import { resolveChartColor, useChartTheme } from './useChartTheme';
  * each row in `data`. `title` labels the chart for screen readers; it is not
  * shown. `valueFormat` formats the tooltip values and the `showLabels` bar
  * labels, and the value axis shows the same style in compact notation. While
- * `loading`, the label gains "(loading)", because a screen reader reads only
- * the label of an image.
+ * `loading`, or with no rows, the label gains "(loading)" or "(no data)",
+ * because a screen reader reads only the label of an image.
  */
 const props = withDefaults(
   defineProps<{
@@ -48,6 +48,14 @@ const props = withDefaults(
     loading: false,
   },
 );
+
+const accessibleLabel = computed(() => {
+  if (props.loading) {
+    return `${props.title} (loading)`;
+  }
+
+  return props.data.length === 0 ? `${props.title} (no data)` : props.title;
+});
 
 const theme = useChartTheme();
 const reducedMotion = usePreferredReducedMotion();
@@ -88,7 +96,7 @@ const chartOption = computed(() =>
   <div
     data-slot="bar-chart"
     role="img"
-    :aria-label="loading ? `${title} (loading)` : title"
+    :aria-label="accessibleLabel"
     :aria-busy="loading || undefined"
     :class="cn('relative h-80 w-full', props.class)"
   >

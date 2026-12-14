@@ -88,4 +88,7 @@ test('a loading bar chart shows a skeleton and an empty one says so', function (
         'skeleton' => true,
         'svg'      => false,
     ]);
+
+    // Screen readers read only an image's label, so the empty state is in it.
+    $page->assertPresent('[data-slot="bar-chart"][aria-label="Refunds by month (no data)"] [data-slot="bar-chart-empty"]');
 });
