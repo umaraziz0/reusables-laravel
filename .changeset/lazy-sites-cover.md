@@ -1,0 +1,5 @@
+---
+reusables-laravel: minor
+---
+
+Add a ScrollArea component for regions that scroll on their own, with scrollbars that match the theme in place of the browser's. Scrolling stays native, so the wheel, touch, find in page and the keyboard work as before: a region with nothing focusable inside becomes a tab stop that scrolls with the arrow, Page and Home/End keys. Choose the vertical, horizontal or both axes, when the scrollbars show, edge fades that appear while there is more to scroll, and a log mode that keeps new lines in view with a "Jump to latest" button. A new Scroll Area page in the components sidebar shows each of these.
