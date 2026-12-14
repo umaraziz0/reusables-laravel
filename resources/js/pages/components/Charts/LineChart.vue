@@ -121,18 +121,6 @@ const currency: Intl.NumberFormatOptions = {
   </section>
 
   <section class="space-y-4">
-    <h3 class="text-sm font-medium text-muted-foreground">Dots</h3>
-    <LineChart
-      title="Visitors by month and device, with dots"
-      :data="visitorsByMonth"
-      index="month"
-      :categories="[...devices]"
-      curve="linear"
-      dots
-    />
-  </section>
-
-  <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">Curves</h3>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <LineChart
@@ -159,6 +147,18 @@ const currency: Intl.NumberFormatOptions = {
         class="h-56"
       />
     </div>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Dots</h3>
+    <LineChart
+      title="Visitors by month and device, with dots"
+      :data="visitorsByMonth"
+      index="month"
+      :categories="[...devices]"
+      curve="linear"
+      dots
+    />
   </section>
 
   <section class="space-y-4">

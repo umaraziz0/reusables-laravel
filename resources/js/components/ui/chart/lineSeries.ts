@@ -16,12 +16,12 @@ export type LineChartPartsInput<Row extends ChartRow> =
   };
 
 /** How one series is drawn, beyond what the chart sets for every series. */
-export type LineSeriesSettings = {
+type LineSeriesSettings = {
   stacked?: boolean;
   dots?: boolean;
 };
 
-export const LINE_WIDTH = 2;
+const LINE_WIDTH = 2;
 
 /** A point marker's size at rest, and on hover. */
 const MARKER_SIZE = 8;
