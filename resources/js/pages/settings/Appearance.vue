@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 
-import AppearanceTabs from '@/components/AppearanceTabs.vue';
+import AppearanceSwitcher from '@/components/AppearanceSwitcher.vue';
 import Heading from '@/components/Heading.vue';
 import { edit } from '@/routes/appearance';
 
@@ -28,6 +28,6 @@ defineOptions({
       title="Appearance settings"
       description="Update your account's appearance settings"
     />
-    <AppearanceTabs />
+    <AppearanceSwitcher />
   </div>
 </template>

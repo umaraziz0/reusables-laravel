@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BreadcrumbItemType } from '@/types';
 
-import AppearanceTabs from '@/components/AppearanceTabs.vue';
+import AppearanceSwitcher from '@/components/AppearanceSwitcher.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 
@@ -29,6 +29,6 @@ withDefaults(
       </template>
     </div>
 
-    <AppearanceTabs class="shrink-0 max-sm:[&_span]:sr-only" />
+    <AppearanceSwitcher class="shrink-0" label-class="max-sm:sr-only" />
   </header>
 </template>
