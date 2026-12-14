@@ -84,7 +84,7 @@ Evidence goes to `tmp/verify-runs/<run-id>/`, which is gitignored and never dele
 - `<drive-name>.json`: the result and any dumps;
 - every screenshot.
 
-After looking at each screenshot, add a line for it to `tmp/verify-runs/<run-id>/screenshots.md`: `- <file>.png: <what it shows and proves>`. Later steps, such as choosing PR images, pick from this index instead of opening the images again.
+After looking at each screenshot, add a line for it to `tmp/verify-runs/<run-id>/screenshots.md`: `- <file>.png: <what it shows and proves>`. End the verification report with this index, path and captions included, so later steps such as choosing PR images pick from the captions instead of opening the images again.
 
 Proof standards:
 
