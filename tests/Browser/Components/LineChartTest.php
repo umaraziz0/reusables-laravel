@@ -16,8 +16,9 @@ beforeEach(function (): void {
 /**
  * Reads the chart with the given accessible label: its axis and legend text,
  * the stroke colours of the lines the SVG renderer drew, how many unbroken
- * pieces each colour's lines have (a gap starts a new piece), how many point
- * markers show without hovering, and how many shapes have a gradient fill.
+ * pieces each colour's lines have (a gap starts a new piece), the fill and
+ * ring colours of the point markers showing, and how many shapes have a
+ * gradient fill.
  */
 function readLineChart(string $title): string
 {
@@ -40,7 +41,7 @@ function readLineChart(string $title): string
                 segments,
                 markers: paths
                     .filter((path) => path.getAttribute('d')?.startsWith('M1 0A1') && path.getAttribute('fill-opacity') !== '0')
-                    .length,
+                    .map((path) => ({ fill: path.getAttribute('fill'), ring: path.getAttribute('stroke') })),
                 fills: paths.filter((path) => path.getAttribute('fill')?.startsWith('url(')).length,
             };
         })()
@@ -82,9 +83,38 @@ test('markers show on hover only, on every point with dots, and on a point left 
     // Signups (--chart-1) miss Wednesday and Friday, leaving Thursday alone.
     expect($gappy['segments'])
         ->toMatchArray(['rgb(245,74,0)' => 3, 'rgb(0,150,137)' => 1])
-        ->and($gappy['markers'])->toBe(1)
-        ->and($page->script(readLineChart('Visitors by month and device'))['markers'])->toBe(0)
-        ->and($page->script(readLineChart('Visitors by month and device, with dots'))['markers'])->toBe(12);
+        ->and($gappy['markers'])->toHaveCount(1)
+        ->and($page->script(readLineChart('Visitors by month and device'))['markers'])->toBeEmpty()
+        ->and($page->script(readLineChart('Visitors by month and device, with dots'))['markers'])->toHaveCount(12);
+});
+
+test('hovering a column shows each series marker, and moving away hides them again', function (): void {
+    $page = visit(route('components.charts.line-chart', absolute: false))
+        ->assertNoJavaScriptErrors()
+        ->wait(1);
+
+    $page->hover('[data-slot="line-chart"][aria-label="Visitors by month and device"] svg')->wait(1);
+
+    $hovered = $page->script(readLineChart('Visitors by month and device'))['markers'];
+
+    // Move onto the chart above, off this one.
+    $page->hover('[data-slot="line-chart"][aria-label="Desktop visitors by month"] svg')->wait(1);
+
+    expect($hovered)->toHaveCount(2)
+        ->and($page->script(readLineChart('Visitors by month and device'))['markers'])->toBeEmpty();
+});
+
+test('point markers are ringed with the page background in dark mode, not white', function (): void {
+    $page = visit(route('components.charts.line-chart', absolute: false))
+        ->assertNoJavaScriptErrors()
+        ->wait(1);
+
+    $page->script("document.documentElement.classList.add('dark')");
+    $page->wait(1);
+
+    // Thursday's lone signups marker: dark --chart-1 inside a dark --background ring.
+    expect($page->script(readLineChart('Signups and invites by day'))['markers'])
+        ->toBe([['fill' => 'rgb(20,71,230)', 'ring' => 'rgb(10,10,10)']]);
 });
 
 test('a loading line chart shows a skeleton and an empty one says so', function (): void {
