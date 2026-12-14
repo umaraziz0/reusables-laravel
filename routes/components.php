@@ -85,5 +85,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::prefix('charts')->group(function (): void {
             Route::get('bar-chart', [ComponentPreviewController::class, 'chartsBarChart'])
                 ->name('components.charts.bar-chart');
+            Route::get('area-chart', [ComponentPreviewController::class, 'chartsAreaChart'])
+                ->name('components.charts.area-chart');
         });
     });

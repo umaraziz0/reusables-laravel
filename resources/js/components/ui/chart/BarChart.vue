@@ -1,25 +1,21 @@
 <script setup lang="ts" generic="Row extends ChartRow">
-import type { ChartCategory, ChartRow } from './buildBarChartOption';
+import type { ChartCategory, ChartRow } from './cartesian';
 import type { HTMLAttributes } from 'vue';
 
 import { usePreferredReducedMotion } from '@vueuse/core';
-import { cn } from 'cn';
 import { computed } from 'vue';
 import VChart from 'vue-echarts';
 
-import { Skeleton } from '@/components/ui/skeleton';
-
 import { buildBarChartOption } from './buildBarChartOption';
+import ChartFrame from './ChartFrame.vue';
 import './echarts';
-import { resolveChartColor, useChartTheme } from './useChartTheme';
+import { useChartTheme, useResolvedCategories } from './useChartTheme';
 
 /**
  * Plots one bar series per entry in `categories` against the `index` column of
  * each row in `data`. `title` labels the chart for screen readers; it is not
  * shown. `valueFormat` formats the tooltip values and the `showLabels` bar
- * labels, and the value axis shows the same style in compact notation. While
- * `loading`, or with no rows, the label gains "(loading)" or "(no data)",
- * because a screen reader reads only the label of an image.
+ * labels, and the value axis shows the same style in compact notation.
  */
 const props = withDefaults(
   defineProps<{
@@ -49,30 +45,9 @@ const props = withDefaults(
   },
 );
 
-const accessibleLabel = computed(() => {
-  if (props.loading) {
-    return `${props.title} (loading)`;
-  }
-
-  return props.data.length === 0 ? `${props.title} (no data)` : props.title;
-});
-
 const theme = useChartTheme();
 const reducedMotion = usePreferredReducedMotion();
-
-/**
- * Resolves each category's own colour, which may be a `var(--token)` or an
- * `oklch()` value. Reading `theme` makes it resolve again in dark mode.
- */
-const resolvedCategories = computed(() => {
-  void theme.value;
-
-  return props.categories.map((category) =>
-    typeof category === 'object' && category.color
-      ? { ...category, color: resolveChartColor(category.color) }
-      : category,
-  );
-});
+const resolvedCategories = useResolvedCategories(() => props.categories, theme);
 
 const chartOption = computed(() =>
   buildBarChartOption({
@@ -93,21 +68,13 @@ const chartOption = computed(() =>
 </script>
 
 <template>
-  <div
-    data-slot="bar-chart"
-    role="img"
-    :aria-label="accessibleLabel"
-    :aria-busy="loading || undefined"
-    :class="cn('relative h-80 w-full', props.class)"
+  <ChartFrame
+    name="bar-chart"
+    :title="title"
+    :loading="loading"
+    :empty="data.length === 0"
+    :class="props.class"
   >
-    <Skeleton v-if="loading" class="size-full" />
-    <div
-      v-else-if="data.length === 0"
-      data-slot="bar-chart-empty"
-      class="flex size-full items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground"
-    >
-      No data
-    </div>
-    <VChart v-else :option="chartOption" autoresize class="size-full" />
-  </div>
+    <VChart :option="chartOption" autoresize class="size-full" />
+  </ChartFrame>
 </template>

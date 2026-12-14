@@ -1,7 +1,8 @@
-import type { Ref } from 'vue';
+import type { ChartCategory, ChartRow } from './cartesian';
+import type { ComputedRef, Ref } from 'vue';
 
 import { useMutationObserver } from '@vueuse/core';
-import { shallowRef } from 'vue';
+import { computed, shallowRef } from 'vue';
 
 /** Chart colours resolved to `rgb()`, which ECharts can parse. */
 export type ChartTheme = {
@@ -123,3 +124,22 @@ export const useChartTheme = (): Readonly<Ref<ChartTheme>> => {
 
   return theme;
 };
+
+/**
+ * Resolves each category's own colour, which may be a `var(--token)` or an
+ * `oklch()` value. Reading `theme` makes it resolve again in dark mode.
+ */
+export const useResolvedCategories = <Row extends ChartRow>(
+  categories: () => Array<ChartCategory<Row>>,
+  theme: Readonly<Ref<ChartTheme>>,
+): ComputedRef<Array<ChartCategory<Row>>> =>
+  computed(() => {
+    // oxlint-disable-next-line typescript/no-meaningless-void-operator -- Reads the theme only to re-run when it changes; the colours come from the DOM.
+    void theme.value;
+
+    return categories().map((category) =>
+      typeof category === 'object' && category.color
+        ? { ...category, color: resolveChartColor(category.color) }
+        : category,
+    );
+  });
