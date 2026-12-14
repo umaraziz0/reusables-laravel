@@ -1,15 +1,14 @@
 <script setup lang="ts" generic="Row extends ChartRow">
-import type { ChartCategory, ChartRow } from './cartesian';
-import type { HTMLAttributes } from 'vue';
+import type { ChartCategory } from './cartesian';
+import type { ChartRow } from './chartBase';
+import type { ChartBaseProps } from './useChartBase';
 
-import { usePreferredReducedMotion } from '@vueuse/core';
 import { computed } from 'vue';
-import VChart from 'vue-echarts';
 
 import { buildBarChartOption } from './buildBarChartOption';
 import ChartFrame from './ChartFrame.vue';
-import './echarts';
-import { useChartTheme, useResolvedCategories } from './useChartTheme';
+import { CHART_BASE_DEFAULTS, useChartBase } from './useChartBase';
+import { useResolvedCategories } from './useChartTheme';
 
 /**
  * Plots one bar series per entry in `categories` against the `index` column of
@@ -18,51 +17,39 @@ import { useChartTheme, useResolvedCategories } from './useChartTheme';
  * labels, and the value axis shows the same style in compact notation.
  */
 const props = withDefaults(
-  defineProps<{
-    title: string;
-    data: Array<Row>;
-    index: keyof Row & string;
-    categories: Array<ChartCategory<Row>>;
-    stacked?: boolean;
-    horizontal?: boolean;
-    showLegend?: boolean;
-    showTooltip?: boolean;
-    showGrid?: boolean;
-    showLabels?: boolean;
-    valueFormat?: Intl.NumberFormatOptions;
-    loading?: boolean;
-    class?: HTMLAttributes['class'];
-  }>(),
+  defineProps<
+    ChartBaseProps & {
+      data: Array<Row>;
+      index: keyof Row & string;
+      categories: Array<ChartCategory<Row>>;
+      stacked?: boolean;
+      horizontal?: boolean;
+      showGrid?: boolean;
+      showLabels?: boolean;
+    }
+  >(),
   {
+    ...CHART_BASE_DEFAULTS,
     stacked: false,
     horizontal: false,
-    showLegend: true,
-    showTooltip: true,
     showGrid: true,
     showLabels: false,
-    valueFormat: () => ({}),
-    loading: false,
   },
 );
 
-const theme = useChartTheme();
-const reducedMotion = usePreferredReducedMotion();
+const { theme, baseInput } = useChartBase(props);
 const resolvedCategories = useResolvedCategories(() => props.categories, theme);
 
 const chartOption = computed(() =>
   buildBarChartOption({
+    ...baseInput.value,
     data: props.data,
     index: props.index,
     categories: resolvedCategories.value,
-    theme: theme.value,
     stacked: props.stacked,
     horizontal: props.horizontal,
-    showLegend: props.showLegend,
-    showTooltip: props.showTooltip,
     showGrid: props.showGrid,
     showLabels: props.showLabels,
-    valueFormat: props.valueFormat,
-    reducedMotion: reducedMotion.value === 'reduce',
   }),
 );
 </script>
@@ -73,8 +60,7 @@ const chartOption = computed(() =>
     :title="title"
     :loading="loading"
     :empty="data.length === 0"
+    :option="chartOption"
     :class="props.class"
-  >
-    <VChart :option="chartOption" autoresize class="size-full" />
-  </ChartFrame>
+  />
 </template>

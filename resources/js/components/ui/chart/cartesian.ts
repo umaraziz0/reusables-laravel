@@ -1,6 +1,7 @@
+import type { ChartBaseInput, ChartRow } from './chartBase';
 import type { ChartTheme } from './useChartTheme';
 
-export type ChartRow = Record<string, unknown>;
+import { buildChartBase, LOCALE } from './chartBase';
 
 /** A series key, or the key with its legend label and colour. */
 export type ChartCategory<Row extends ChartRow> =
@@ -8,21 +9,14 @@ export type ChartCategory<Row extends ChartRow> =
   | { key: keyof Row & string; label?: string; color?: string };
 
 /** What every chart with a category axis and a value axis takes. */
-export type CartesianChartInput<Row extends ChartRow> = {
+export type CartesianChartInput<Row extends ChartRow> = ChartBaseInput & {
   data: Array<Row>;
   index: keyof Row & string;
   categories: Array<ChartCategory<Row>>;
-  theme: ChartTheme;
-  valueFormat?: Intl.NumberFormatOptions;
-  showLegend?: boolean;
-  showTooltip?: boolean;
   showGrid?: boolean;
-  reducedMotion?: boolean;
 };
 
 export type ResolvedCategory = { key: string; label: string; color: string };
-
-const LOCALE = 'en-US';
 
 /** The one stack every series joins when a chart is stacked. */
 export const STACK_NAME = 'total';
@@ -44,15 +38,14 @@ const resolveCategories = <Row extends ChartRow>(
 
 /**
  * Builds the parts of an ECharts option that bar, line and area charts share:
- * the resolved categories, the value formatter, both axes, the grid, legend
- * and tooltip skin. Each chart adds its own series and tooltip pointer.
+ * the chart base, the resolved categories, both axes, the grid and an axis
+ * tooltip. Each chart adds its own series and tooltip pointer.
  */
 export const buildCartesianParts = <Row extends ChartRow>(
   input: CartesianChartInput<Row>,
 ) => {
   const { theme } = input;
-
-  const fullFormat = new Intl.NumberFormat(LOCALE, input.valueFormat);
+  const base = buildChartBase(input);
 
   const compactFormat = new Intl.NumberFormat(LOCALE, {
     ...input.valueFormat,
@@ -63,12 +56,10 @@ export const buildCartesianParts = <Row extends ChartRow>(
 
   const axisLabel = { color: theme.mutedForeground };
 
-  const showLegend = input.showLegend ?? true;
-
   return {
     categories: resolveCategories(input.categories, theme),
-    formatValue: (value: number): string => fullFormat.format(value),
-    animation: !(input.reducedMotion ?? false),
+    formatValue: base.formatValue,
+    animation: base.animation,
     categoryAxis: {
       type: 'category' as const,
       data: input.data.map((row) => String(row[input.index])),
@@ -92,25 +83,10 @@ export const buildCartesianParts = <Row extends ChartRow>(
       left: 0,
       right: 0,
       top: 8,
-      bottom: showLegend ? 32 : 0,
+      bottom: base.legendSpace,
       containLabel: true,
     },
-    legend: {
-      show: showLegend,
-      bottom: 0,
-      icon: 'roundRect',
-      itemWidth: 10,
-      itemHeight: 10,
-      // Point markers carry a ring; legend icons do not.
-      itemStyle: { borderWidth: 0 },
-      textStyle: { color: theme.mutedForeground },
-    },
-    tooltip: {
-      show: input.showTooltip ?? true,
-      trigger: 'axis' as const,
-      backgroundColor: theme.popover,
-      borderColor: theme.border,
-      textStyle: { color: theme.popoverForeground },
-    },
+    legend: base.legend,
+    tooltip: { ...base.tooltip, trigger: 'axis' as const },
   };
 };

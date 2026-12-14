@@ -259,4 +259,9 @@ class ComponentPreviewController extends Controller
     {
         return Inertia::render('components/Charts/LineChart');
     }
+
+    public function chartsPieChart(): Response
+    {
+        return Inertia::render('components/Charts/PieChart');
+    }
 }

@@ -1,4 +1,5 @@
-import type { ChartCategory, ChartRow } from './cartesian';
+import type { ChartCategory } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { ComputedRef, Ref } from 'vue';
 
 import { useMutationObserver } from '@vueuse/core';
@@ -129,20 +130,45 @@ export const useChartTheme = (): Readonly<Ref<ChartTheme>> => {
 };
 
 /**
+ * Computes `read` again whenever `theme` changes. Colours resolved from the
+ * DOM, such as a `var(--token)`, change with the appearance setting, but
+ * Vue can't see that, so the theme stands in as the dependency.
+ */
+const computedWithTheme = <Value>(
+  theme: Readonly<Ref<ChartTheme>>,
+  read: () => Value,
+): ComputedRef<Value> =>
+  computed(() => {
+    // oxlint-disable-next-line typescript/no-meaningless-void-operator -- Reads the theme only to re-run when it changes; the colours come from the DOM.
+    void theme.value;
+
+    return read();
+  });
+
+/**
+ * Resolves each colour, which may be a `var(--token)` or an `oklch()` value,
+ * to a form ECharts can parse, and again in dark mode.
+ */
+export const useResolvedColors = (
+  colors: () => Array<string>,
+  theme: Readonly<Ref<ChartTheme>>,
+): ComputedRef<Array<string>> =>
+  computedWithTheme(theme, () =>
+    colors().map((color) => resolveChartColor(color)),
+  );
+
+/**
  * Resolves each category's own colour, which may be a `var(--token)` or an
- * `oklch()` value. Reading `theme` makes it resolve again in dark mode.
+ * `oklch()` value, and again in dark mode.
  */
 export const useResolvedCategories = <Row extends ChartRow>(
   categories: () => Array<ChartCategory<Row>>,
   theme: Readonly<Ref<ChartTheme>>,
 ): ComputedRef<Array<ChartCategory<Row>>> =>
-  computed(() => {
-    // oxlint-disable-next-line typescript/no-meaningless-void-operator -- Reads the theme only to re-run when it changes; the colours come from the DOM.
-    void theme.value;
-
-    return categories().map((category) =>
+  computedWithTheme(theme, () =>
+    categories().map((category) =>
       typeof category === 'object' && category.color
         ? { ...category, color: resolveChartColor(category.color) }
         : category,
-    );
-  });
+    ),
+  );

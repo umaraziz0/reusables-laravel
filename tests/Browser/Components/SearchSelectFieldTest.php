@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Counts the options drawn inside the open list's visible area.
  */
@@ -23,10 +19,7 @@ const VISIBLE_OPTIONS_SCRIPT = <<<'JS'
     JS;
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('search select field opens a large list at the selected item and selects a filtered match', function (): void {

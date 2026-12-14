@@ -61,6 +61,7 @@ dataset('component preview routes', [
     'charts bar chart'             => 'components.charts.bar-chart',
     'charts area chart'            => 'components.charts.area-chart',
     'charts line chart'            => 'components.charts.line-chart',
+    'charts pie chart'             => 'components.charts.pie-chart',
 ]);
 
 test('component preview index requires authentication', function (): void {

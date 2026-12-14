@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Builds a selector for the tab with the given label inside the named tab list.
  */
@@ -15,10 +11,7 @@ function tabsPreviewTabSelector(string $listLabel, string $tabLabel): string
 }
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('right arrow selects the next tab and shows its panel', function (): void {

@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Presses the terms label element itself, because a click at its centre lands on the link.
  */
@@ -14,10 +10,7 @@ const PRESS_TERMS_LABEL_SCRIPT = <<<'JS'
     JS;
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('checkbox field follows a link in its label without toggling the box', function (): void {

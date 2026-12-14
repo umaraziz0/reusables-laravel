@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Builds a script that returns the visible controls of the showcase example with the given heading.
  * Each control is its aria-label, its text, or "…" for an ellipsis, plus how many lines the list spans.
@@ -31,10 +27,7 @@ function paginationVisibleLayoutScript(string $heading): string
 }
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('on a phone, pagination shows only the steps and the current page on one line', function (string $heading, array $expectedControls): void {

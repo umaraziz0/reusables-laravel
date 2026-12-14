@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Reads the ISO dates of the first open calendar grid's days in its own month.
  */
@@ -16,10 +12,7 @@ const OPEN_MONTH_DAYS_SCRIPT = <<<'JS'
     JS;
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('date picker field picks a day from the calendar and shows it in the input', function (): void {
