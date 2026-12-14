@@ -1,4 +1,5 @@
-import type { ChartCategory, ChartRow } from './cartesian';
+import type { ChartCategory } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { ComputedRef, Ref } from 'vue';
 
 import { useMutationObserver } from '@vueuse/core';

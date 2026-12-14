@@ -1,5 +1,6 @@
 <script setup lang="ts" generic="Row extends ChartRow">
-import type { ChartCategory, ChartRow } from './cartesian';
+import type { ChartCategory } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { ChartCurve } from './lineSeries';
 import type { HTMLAttributes } from 'vue';
 

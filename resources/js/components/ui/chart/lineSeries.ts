@@ -1,8 +1,5 @@
-import type {
-  CartesianChartInput,
-  ChartRow,
-  ResolvedCategory,
-} from './cartesian';
+import type { CartesianChartInput, ResolvedCategory } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { LineSeriesOption } from 'echarts/charts';
 
 import { buildCartesianParts, STACK_NAME } from './cartesian';

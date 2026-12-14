@@ -4,6 +4,8 @@ export { default as BarChart } from './BarChart.vue';
 
 export { default as LineChart } from './LineChart.vue';
 
-export type { ChartCategory, ChartRow } from './cartesian';
+export type { ChartCategory } from './cartesian';
+
+export type { ChartRow } from './chartBase';
 
 export type { ChartCurve } from './lineSeries';

@@ -1,4 +1,5 @@
-import type { CartesianChartInput, ChartRow } from './cartesian';
+import type { CartesianChartInput } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { BarSeriesOption } from 'echarts/charts';
 import type {
   GridComponentOption,

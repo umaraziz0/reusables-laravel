@@ -1,4 +1,4 @@
-import type { ChartRow } from './cartesian';
+import type { ChartRow } from './chartBase';
 import type { LineChartPartsInput } from './lineSeries';
 import type { LineSeriesOption } from 'echarts/charts';
 import type {
