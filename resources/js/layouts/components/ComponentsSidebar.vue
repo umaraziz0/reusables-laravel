@@ -45,6 +45,7 @@ import {
   Paperclip,
   Phone,
   RectangleEllipsis,
+  ScrollText,
   SeparatorHorizontal,
   ShieldCheck,
   SquareCheckBig,
@@ -121,6 +122,7 @@ import {
   passwordInput,
   popover,
   scorecard,
+  scrollArea,
   segmentedControl,
   separator,
   siteFooter,
@@ -361,6 +363,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Scorecard',
     href: scorecard(),
     icon: Gauge,
+  },
+  {
+    title: 'Scroll Area',
+    href: scrollArea(),
+    icon: ScrollText,
   },
   {
     title: 'Segmented Control',
