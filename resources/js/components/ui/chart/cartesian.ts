@@ -101,6 +101,8 @@ export const buildCartesianParts = <Row extends ChartRow>(
       icon: 'roundRect',
       itemWidth: 10,
       itemHeight: 10,
+      // Point markers carry a ring; legend icons do not.
+      itemStyle: { borderWidth: 0 },
       textStyle: { color: theme.mutedForeground },
     },
     tooltip: {

@@ -130,6 +130,7 @@ export const buildAreaChartOption = <Row extends ChartRow>(
         ...curve,
         connectNulls: false,
         showAllSymbol: true,
+        symbol: 'circle',
         data: toPoints(values, stacked),
         // Hidden point markers show on the hovered column.
         emphasis: { itemStyle: { opacity: 1 } },
@@ -139,7 +140,12 @@ export const buildAreaChartOption = <Row extends ChartRow>(
               ? MISSING_VALUE
               : formatTooltipValue(value),
         },
-        itemStyle: { color: category.color },
+        // A ring in the background colour sets the marker off the line.
+        itemStyle: {
+          color: category.color,
+          borderColor: theme.background,
+          borderWidth: LINE_WIDTH,
+        },
         lineStyle: { color: category.color, width: LINE_WIDTH },
         areaStyle: {
           color: {

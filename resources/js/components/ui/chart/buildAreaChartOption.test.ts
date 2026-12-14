@@ -13,6 +13,7 @@ const theme: ChartTheme = {
     'rgb(4, 4, 4)',
     'rgb(5, 5, 5)',
   ],
+  background: 'rgb(250, 250, 250)',
   border: 'rgb(200, 200, 200)',
   mutedForeground: 'rgb(100, 100, 100)',
   popover: 'rgb(255, 255, 255)',
@@ -107,6 +108,22 @@ describe('buildAreaChartOption', () => {
       buildVisitsChart({ data: [rows[0]], stacked: true }).series[0].data[0]
         .itemStyle.opacity,
     ).toBe(1);
+  });
+
+  it('rings each point marker with the background, so it stands off the line', () => {
+    const option = buildVisitsChart();
+
+    expect(option.series[0]).toMatchObject({
+      symbol: 'circle',
+      itemStyle: {
+        color: 'rgb(1, 1, 1)',
+        borderColor: 'rgb(250, 250, 250)',
+        borderWidth: 2,
+      },
+    });
+
+    // The legend icons take the series colour without the ring.
+    expect(option.legend).toMatchObject({ itemStyle: { borderWidth: 0 } });
   });
 
   it('fades each area from the series colour at the line to near clear at the base', () => {
