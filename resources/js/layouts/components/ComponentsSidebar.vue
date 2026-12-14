@@ -36,6 +36,7 @@ import {
   MessageSquareMore,
   MessageSquareText,
   Navigation,
+  Hash,
   PanelBottom,
   PanelRight,
   PanelsTopLeft,
@@ -112,6 +113,7 @@ import {
   fileInput,
   menu,
   navigationMenu,
+  numberInput,
   otpInput,
   pagination,
   passwordInput,
@@ -322,6 +324,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Navigation Menu',
     href: navigationMenu(),
     icon: Navigation,
+  },
+  {
+    title: 'Number Input',
+    href: numberInput(),
+    icon: Hash,
   },
   {
     title: 'OTP Input',

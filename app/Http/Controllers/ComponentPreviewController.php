@@ -90,6 +90,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/NavigationMenu');
     }
 
+    public function numberInput(): Response
+    {
+        return Inertia::render('components/NumberInput');
+    }
+
     public function otpInput(): Response
     {
         return Inertia::render('components/OtpInput');
