@@ -10,7 +10,7 @@ import VChart from 'vue-echarts';
 import { buildPieChartOption } from './buildPieChartOption';
 import ChartFrame from './ChartFrame.vue';
 import './echarts';
-import { resolveChartColor, useChartTheme } from './useChartTheme';
+import { useChartTheme, useResolvedColors } from './useChartTheme';
 
 /**
  * Plots one slice per row in `data`, named by its `index` column and sized by
@@ -48,12 +48,7 @@ const props = withDefaults(
 const theme = useChartTheme();
 const reducedMotion = usePreferredReducedMotion();
 
-/** Reading `theme` resolves the colours again in dark mode. */
-const resolvedColors = computed(() => {
-  void theme.value;
-
-  return props.colors.map((color) => resolveChartColor(color));
-});
+const resolvedColors = useResolvedColors(() => props.colors, theme);
 
 const chart = computed(() =>
   buildPieChartOption({
