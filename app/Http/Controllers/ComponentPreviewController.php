@@ -115,6 +115,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Scorecard');
     }
 
+    public function segmentedControl(): Response
+    {
+        return Inertia::render('components/SegmentedControl');
+    }
+
     public function separator(): Response
     {
         return Inertia::render('components/Separator');

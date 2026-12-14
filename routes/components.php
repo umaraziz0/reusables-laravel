@@ -38,6 +38,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
         Route::get('popover', [ComponentPreviewController::class, 'popover'])->name('components.popover');
         Route::get('scorecard', [ComponentPreviewController::class, 'scorecard'])->name('components.scorecard');
+        Route::get('segmented-control', [ComponentPreviewController::class, 'segmentedControl'])->name('components.segmented-control');
         Route::get('separator', [ComponentPreviewController::class, 'separator'])->name('components.separator');
         Route::get('site-footer', [ComponentPreviewController::class, 'siteFooter'])->name('components.site-footer');
         Route::get('site-header', [ComponentPreviewController::class, 'siteHeader'])->name('components.site-header');
