@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 /**
  * Reads the value of each typed field in the create user form.
  */
@@ -15,10 +11,7 @@ const FIELD_VALUES_SCRIPT = <<<'JS'
     JS;
 
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('a successful simulated save clears the form', function (): void {

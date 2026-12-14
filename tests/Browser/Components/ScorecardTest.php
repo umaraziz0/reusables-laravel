@@ -2,15 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Enums\Role;
-use App\Models\User;
-use Spatie\Permission\Models\Role as RoleModel;
-
 beforeEach(function (): void {
-    RoleModel::query()->create(['name' => Role::SUPERADMIN->value, 'guard_name' => 'web']);
-    $user = User::factory()->create();
-    $user->assignRole(Role::SUPERADMIN->value);
-    $this->actingAs($user);
+    $this->actingAs(createSuperadmin());
 });
 
 test('scorecards show their title and formatted number', function (): void {
