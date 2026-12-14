@@ -18,6 +18,7 @@ export type LineChartPartsInput<Row extends ChartRow> =
 /** How one series is drawn, beyond what the chart sets for every series. */
 export type LineSeriesSettings = {
   stacked?: boolean;
+  dots?: boolean;
 };
 
 export const LINE_WIDTH = 2;
@@ -35,10 +36,11 @@ const isMissing = (value: unknown): value is null | undefined =>
 /**
  * Turns a series' values into points. A missing value is drawn as a gap, but
  * a stack needs every layer, or the layers above it drop onto the axis there:
- * it stacks as zero. Point markers are hidden, except on a point with no
- * neighbour, which has no line or area to show it.
+ * it stacks as zero. Point markers are hidden until hover, except on a point
+ * with no neighbour, which has no line or area to show it, and on every point
+ * with a value when `dots` is set.
  */
-const toPoints = (values: Array<unknown>, stacked: boolean) => {
+const toPoints = (values: Array<unknown>, stacked: boolean, dots: boolean) => {
   const plotted = values.map((value) =>
     isMissing(value) ? (stacked ? 0 : null) : Number(value),
   );
@@ -50,7 +52,8 @@ const toPoints = (values: Array<unknown>, stacked: boolean) => {
     value,
     itemStyle: {
       opacity:
-        isDrawn(position) && !isDrawn(position - 1) && !isDrawn(position + 1)
+        isDrawn(position) &&
+        (dots || (!isDrawn(position - 1) && !isDrawn(position + 1)))
           ? 1
           : 0,
     },
@@ -98,7 +101,7 @@ export const buildLineChartParts = <Row extends ChartRow>(
       showAllSymbol: true,
       symbol: 'circle',
       symbolSize: MARKER_SIZE,
-      data: toPoints(values, stacked),
+      data: toPoints(values, stacked, settings.dots ?? false),
       // Hidden point markers show, and grow, on the hovered column.
       emphasis: {
         scale: HOVER_MARKER_SIZE / MARKER_SIZE,

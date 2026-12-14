@@ -8,6 +8,7 @@ import {
   CalendarRange,
   ChartArea,
   ChartColumn,
+  ChartLine,
   ChartNoAxesCombined,
   ChevronDown,
   ChevronsRight,
@@ -61,6 +62,7 @@ import {
 import {
   chartsAreaChart,
   chartsBarChart,
+  chartsLineChart,
   formCaptchaField,
   formCheckboxField,
   formDatePickerField,
@@ -169,6 +171,11 @@ const componentNavItems: Array<NavItem> = [
         title: 'Area Chart',
         href: chartsAreaChart(),
         icon: ChartArea,
+      },
+      {
+        title: 'Line Chart',
+        href: chartsLineChart(),
+        icon: ChartLine,
       },
       {
         title: 'Bar Chart',

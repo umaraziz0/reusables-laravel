@@ -60,6 +60,7 @@ dataset('component preview routes', [
     'form file dropzone field'     => 'components.form.file-dropzone-field',
     'charts bar chart'             => 'components.charts.bar-chart',
     'charts area chart'            => 'components.charts.area-chart',
+    'charts line chart'            => 'components.charts.line-chart',
 ]);
 
 test('component preview index requires authentication', function (): void {
