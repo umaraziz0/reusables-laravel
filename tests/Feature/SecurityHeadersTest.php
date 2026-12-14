@@ -117,6 +117,7 @@ test('csp is not applied to admin tool paths', function (string $uri): void {
 })->with([
     'activity log ui' => ['activitylog-ui/logs'],
     'api docs'        => ['docs/api'],
+    'email previews'  => ['emails/scalpel-alert'],
     'health'          => ['health'],
     'horizon'         => ['horizon/dashboard'],
     'laravel brain'   => ['_laravel-brain'],
