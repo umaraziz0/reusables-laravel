@@ -1,9 +1,5 @@
 <script setup lang="ts" generic="Row extends ChartRow">
-import type {
-  BarChartOption,
-  ChartCategory,
-  ChartRow,
-} from './buildBarChartOption';
+import type { ChartCategory, ChartRow } from './buildBarChartOption';
 import type { HTMLAttributes } from 'vue';
 
 import { usePreferredReducedMotion } from '@vueuse/core';
@@ -21,12 +17,9 @@ import { resolveChartColor, useChartTheme } from './useChartTheme';
  * Plots one bar series per entry in `categories` against the `index` column of
  * each row in `data`. `title` labels the chart for screen readers; it is not
  * shown. `valueFormat` formats the tooltip values and the `showLabels` bar
- * labels, and the value axis shows
- * the same style in compact notation. `option` is merged over the built
- * ECharts option last, for anything the props don't cover. Its `series`
- * merge into the built series by position, so
- * `series: [{}, { label: { show: true } }]` changes only the second series. While `loading`, the label gains "(loading)", because a
- * screen reader reads only the label of an image.
+ * labels, and the value axis shows the same style in compact notation. While
+ * `loading`, the label gains "(loading)", because a screen reader reads only
+ * the label of an image.
  */
 const props = withDefaults(
   defineProps<{
@@ -42,7 +35,6 @@ const props = withDefaults(
     showLabels?: boolean;
     valueFormat?: Intl.NumberFormatOptions;
     loading?: boolean;
-    option?: BarChartOption;
     class?: HTMLAttributes['class'];
   }>(),
   {
@@ -54,7 +46,6 @@ const props = withDefaults(
     showLabels: false,
     valueFormat: () => ({}),
     loading: false,
-    option: undefined,
   },
 );
 
@@ -89,7 +80,6 @@ const chartOption = computed(() =>
     showLabels: props.showLabels,
     valueFormat: props.valueFormat,
     reducedMotion: reducedMotion.value === 'reduce',
-    option: props.option,
   }),
 );
 </script>

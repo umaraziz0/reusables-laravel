@@ -7,8 +7,6 @@ import type {
 } from 'echarts/components';
 import type { ComposeOption } from 'echarts/core';
 
-import { format, util } from 'echarts/core';
-
 export type BarChartOption = ComposeOption<
   | BarSeriesOption
   | GridComponentOption
@@ -36,8 +34,6 @@ export type BarChartOptionInput<Row extends ChartRow> = {
   showGrid?: boolean;
   showLabels?: boolean;
   reducedMotion?: boolean;
-  /** Merged over the built option last, for anything the inputs don't cover. */
-  option?: BarChartOption;
 };
 
 const BAR_RADIUS = 4;
@@ -47,39 +43,6 @@ const BAR_MAX_WIDTH = 48;
 const STACK_NAME = 'total';
 
 const LOCALE = 'en-US';
-
-/** The fields of an ECharts axis tooltip entry that the tooltip reads. */
-type TooltipEntry = {
-  name?: unknown;
-  seriesName?: unknown;
-  value?: unknown;
-  color?: unknown;
-};
-
-const escapeHtml = (value: unknown): string => format.encodeHTML(String(value));
-
-/**
- * Builds the tooltip markup: the index value, then one row per series with a
- * colour dot, its label and its formatted value. Every label is escaped,
- * because ECharts inserts the result as HTML.
- */
-const renderTooltip = (
-  entries: Array<TooltipEntry>,
-  formatValue: (value: number) => string,
-): string => {
-  const heading = escapeHtml(entries[0]?.name ?? '');
-
-  const lines = entries.map(
-    (entry) =>
-      `<div class="flex items-center gap-2">` +
-      `<span class="size-2.5 shrink-0 rounded-[2px]" style="background:${escapeHtml(entry.color)}"></span>` +
-      `<span class="text-muted-foreground">${escapeHtml(entry.seriesName)}</span>` +
-      `<span class="ml-auto pl-4 font-medium tabular-nums">${escapeHtml(formatValue(Number(entry.value)))}</span>` +
-      `</div>`,
-  );
-
-  return `<div class="grid gap-1.5 text-xs"><div class="font-medium">${heading}</div>${lines.join('')}</div>`;
-};
 
 type ResolvedCategory = { key: string; label: string; color: string };
 
@@ -194,19 +157,14 @@ export const buildBarChartOption = <Row extends ChartRow>(
       backgroundColor: theme.popover,
       borderColor: theme.border,
       textStyle: { color: theme.popoverForeground },
-      formatter: (params: TooltipEntry | Array<TooltipEntry>) =>
-        renderTooltip(Array.isArray(params) ? params : [params], (value) =>
-          fullFormat.format(value),
-        ),
+      valueFormatter: (value: unknown) => fullFormat.format(Number(value)),
     },
     series: categories.map((category, position) => ({
       type: 'bar' as const,
       name: category.label,
       stack: stacked ? STACK_NAME : undefined,
       barMaxWidth: BAR_MAX_WIDTH,
-      // Each series gets its own copy: the override merge below writes into
-      // nested objects, so a shared one would leak between series.
-      label: { ...label },
+      label,
       data: input.data.map((row) => Number(row[category.key])),
       itemStyle: {
         color: category.color,
@@ -215,27 +173,5 @@ export const buildBarChartOption = <Row extends ChartRow>(
     })) satisfies Array<BarSeriesOption>,
   } satisfies BarChartOption;
 
-  if (!input.option) {
-    return option;
-  }
-
-  // Merge series by position, so an override's `series: [{}, { label: … }]`
-  // changes only the second series instead of replacing them all. ECharts'
-  // own merge replaces arrays whole; it handles every other key. Both merges
-  // write into the freshly built option, which nothing else holds.
-  const { series: overrideSeries, ...overrideRest } = input.option;
-  const merged = util.merge(option, overrideRest, true);
-
-  if (overrideSeries !== undefined) {
-    // ECharts reads a lone series object as a one-item array.
-    const overrides = Array.isArray(overrideSeries)
-      ? overrideSeries
-      : [overrideSeries];
-
-    merged.series = option.series.map((series, position) =>
-      util.merge(series, overrides[position] ?? {}, true),
-    );
-  }
-
-  return merged;
+  return option;
 };

@@ -154,26 +154,12 @@ describe('buildBarChartOption', () => {
     expect(formatter(0)).toBe('$0');
   });
 
-  it('lists every series in the tooltip with its full value and an escaped label', () => {
-    const option = buildRevenueChart({
-      categories: [{ key: 'revenue', label: '<b>Revenue</b>' }],
+  it('formats tooltip values with the full value format', () => {
+    const { valueFormatter } = buildRevenueChart({
       valueFormat: { style: 'currency', currency: 'USD' },
-    });
+    }).tooltip;
 
-    const html = option.tooltip.formatter([
-      {
-        name: 'Jan & Feb',
-        seriesName: '<b>Revenue</b>',
-        value: 48_215.5,
-        color: 'rgb(1, 1, 1)',
-      },
-    ]);
-
-    expect(html).toContain('Jan &amp; Feb');
-    expect(html).toContain('&lt;b&gt;Revenue&lt;/b&gt;');
-    expect(html).not.toContain('<b>');
-    expect(html).toContain('$48,215.50');
-    expect(html).toContain('background:rgb(1, 1, 1)');
+    expect(valueFormatter(48_215.5)).toBe('$48,215.50');
   });
 
   it('shows the legend, tooltip and grid lines unless they are turned off', () => {
@@ -203,19 +189,6 @@ describe('buildBarChartOption', () => {
     expect(buildRevenueChart({ reducedMotion: false }).animation).toBe(true);
   });
 
-  it('merges the option override over the built option', () => {
-    const option = buildBarChartOption({
-      data: rows,
-      index: 'month',
-      categories: ['revenue'],
-      theme,
-      option: { grid: { top: 40 }, legend: { left: 'left' } },
-    });
-
-    expect(option.grid).toMatchObject({ top: 40, left: 0 });
-    expect(option.legend).toMatchObject({ left: 'left', show: true });
-  });
-
   it('labels each bar with its formatted value only when asked', () => {
     expect(buildRevenueChart().series[0].label).toMatchObject({ show: false });
 
@@ -243,34 +216,5 @@ describe('buildBarChartOption', () => {
     expect(label).toMatchObject({ position: 'inside' });
     expect(label.formatter({ value: 0 })).toBe('');
     expect(label.formatter({ value: 12 })).toBe('12');
-  });
-
-  it('merges override series into the built series by position', () => {
-    const option = buildRevenueChart({
-      categories: ['revenue', 'costs'],
-      option: { series: [{}, { type: 'bar', label: { show: true } }] },
-    });
-
-    expect(option.series).toMatchObject([
-      { name: 'revenue', data: [1200, 1500], label: { show: false } },
-      {
-        name: 'costs',
-        data: [800, 900],
-        itemStyle: { color: 'rgb(2, 2, 2)' },
-        label: { show: true },
-      },
-    ]);
-  });
-
-  it('merges a single override series into the first series, as ECharts does', () => {
-    const option = buildRevenueChart({
-      categories: ['revenue', 'costs'],
-      option: { series: { type: 'bar', label: { show: true } } },
-    });
-
-    expect(option.series).toMatchObject([
-      { name: 'revenue', data: [1200, 1500], label: { show: true } },
-      { name: 'costs', data: [800, 900], label: { show: false } },
-    ]);
   });
 });
