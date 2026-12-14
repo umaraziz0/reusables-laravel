@@ -18,6 +18,7 @@ import {
   CircleUserRound,
   CloudDownload,
   CloudUpload,
+  Columns3,
   CreditCard,
   Ellipsis,
   Eye,
@@ -116,6 +117,7 @@ import {
   passwordInput,
   popover,
   scorecard,
+  segmentedControl,
   separator,
   siteFooter,
   siteHeader,
@@ -345,6 +347,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Scorecard',
     href: scorecard(),
     icon: Gauge,
+  },
+  {
+    title: 'Segmented Control',
+    href: segmentedControl(),
+    icon: Columns3,
   },
   {
     title: 'Separator',
