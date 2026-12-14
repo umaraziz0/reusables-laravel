@@ -22,6 +22,7 @@ enum AdminTool: string
 
     case ActivityLogUi = 'activitylog-ui';
     case ApiDocs       = 'api-docs';
+    case EmailPreviews = 'email-previews';
     case Health        = 'health';
     case Horizon       = 'horizon';
     case LaravelBrain  = 'laravel-brain';
@@ -72,6 +73,7 @@ enum AdminTool: string
         $path = match ($this) {
             self::ActivityLogUi => Config::string('activitylog-ui.route.prefix'),
             self::ApiDocs       => 'docs',
+            self::EmailPreviews => 'emails',
             self::Health        => 'health',
             self::Horizon       => Config::string('horizon.path'),
             self::LaravelBrain  => '_laravel-brain',
@@ -94,6 +96,7 @@ enum AdminTool: string
             self::LogViewer     => 'viewLogViewer',
             self::Telescope     => 'viewTelescope',
             self::ApiDocs,
+            self::EmailPreviews,
             self::Health,
             self::LaravelBrain,
             self::WebTinker => null,

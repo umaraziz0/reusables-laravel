@@ -113,7 +113,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 #### Security
 
-- [Laravel Scalpel](https://github.com/hryagstn/laravel-scalpel) - filesystem intrusion evidence scanner (runs in CI)
+- [Laravel Scalpel](https://github.com/hryagstn/laravel-scalpel) - filesystem intrusion evidence scanner. Runs in CI, and hourly in `production` and `staging`, where HIGH or CRITICAL findings or an incomplete scan email `DEV_EMAIL` once per server until they clear, then once more when they do. A world-readable `.env` (`0644`) counts as HIGH. Preview the email as `superadmin` at `/emails/scalpel-alert` (`?state=incomplete` or `?state=resolved` for the other variants)
 
 #### Others
 

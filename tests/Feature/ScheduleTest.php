@@ -24,3 +24,14 @@ test('health check heartbeats run every minute so the schedule and queue checks 
     'health:schedule-check-heartbeat',
     'health:queue-check-heartbeat',
 ]);
+
+test('the scalpel scan runs hourly in production and staging only', function (): void {
+    $scan = collect(resolve(Schedule::class)->events())
+        ->first(fn (Event $event): bool => str_contains((string) $event->command, 'scalpel:scan'));
+    throw_unless($scan instanceof Event, LogicException::class, 'The scalpel scan is not scheduled.');
+
+    expect($scan->expression)->toBe('0 * * * *')
+        ->and($scan->environments)->toBe(['production', 'staging'])
+        ->and($scan->withoutOverlapping)->toBeTrue()
+        ->and($scan->onOneServer)->toBeFalse();
+});
