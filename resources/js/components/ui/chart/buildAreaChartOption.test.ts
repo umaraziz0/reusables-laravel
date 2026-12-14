@@ -115,9 +115,9 @@ describe('buildAreaChartOption', () => {
 
     expect(option.series[0]).toMatchObject({
       symbol: 'circle',
-      symbolSize: 6,
-      // Grows to 8px on hover.
-      emphasis: { scale: 8 / 6 },
+      symbolSize: 8,
+      // Grows to 10px on hover.
+      emphasis: { scale: 10 / 8 },
       itemStyle: {
         color: 'rgb(1, 1, 1)',
         borderColor: 'rgb(250, 250, 250)',

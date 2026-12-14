@@ -24,9 +24,9 @@ export type LineSeriesSettings = {
 export const LINE_WIDTH = 2;
 
 /** A point marker's size at rest, and on hover. */
-const MARKER_SIZE = 6;
+const MARKER_SIZE = 8;
 
-const HOVER_MARKER_SIZE = 8;
+const HOVER_MARKER_SIZE = 10;
 
 const MISSING_VALUE = '—';
 
