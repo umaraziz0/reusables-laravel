@@ -34,6 +34,7 @@ export type BarChartOptionInput<Row extends ChartRow> = {
   showLegend?: boolean;
   showTooltip?: boolean;
   showGrid?: boolean;
+  showLabels?: boolean;
   reducedMotion?: boolean;
   /** Merged over the built option last, for anything the inputs don't cover. */
   option?: BarChartOption;
@@ -149,6 +150,20 @@ export const buildBarChartOption = <Row extends ChartRow>(
   const lastPosition = categories.length - 1;
   const showLegend = input.showLegend ?? true;
 
+  // Labels sit past the bar's end, or inside each segment of a stack, where
+  // an empty segment's "0" would overlap its neighbours.
+  const label = {
+    show: input.showLabels ?? false,
+    position: stacked
+      ? ('inside' as const)
+      : horizontal
+        ? ('right' as const)
+        : ('top' as const),
+    color: stacked ? undefined : theme.mutedForeground,
+    formatter: ({ value }: { value?: unknown }): string =>
+      stacked && Number(value) === 0 ? '' : fullFormat.format(Number(value)),
+  };
+
   const option = {
     animation: !(input.reducedMotion ?? false),
     // The bottom margin leaves room for the legend below the plot.
@@ -189,6 +204,7 @@ export const buildBarChartOption = <Row extends ChartRow>(
       name: category.label,
       stack: stacked ? STACK_NAME : undefined,
       barMaxWidth: BAR_MAX_WIDTH,
+      label,
       data: input.data.map((row) => Number(row[category.key])),
       itemStyle: {
         color: category.color,

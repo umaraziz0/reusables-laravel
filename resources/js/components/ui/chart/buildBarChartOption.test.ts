@@ -216,6 +216,35 @@ describe('buildBarChartOption', () => {
     expect(option.legend).toMatchObject({ left: 'left', show: true });
   });
 
+  it('labels each bar with its formatted value only when asked', () => {
+    expect(buildRevenueChart().series[0].label).toMatchObject({ show: false });
+
+    const option = buildRevenueChart({
+      showLabels: true,
+      valueFormat: { style: 'currency', currency: 'USD' },
+    });
+
+    const { label } = option.series[0];
+
+    expect(label).toMatchObject({ show: true, position: 'top' });
+    expect(label.formatter({ value: 23_700 })).toBe('$23,700.00');
+  });
+
+  it('places labels at the bar end, or inside stacked segments without zeros', () => {
+    expect(
+      buildRevenueChart({ showLabels: true, horizontal: true }).series[0].label,
+    ).toMatchObject({ position: 'right' });
+
+    const { label } = buildRevenueChart({
+      showLabels: true,
+      stacked: true,
+    }).series[0];
+
+    expect(label).toMatchObject({ position: 'inside' });
+    expect(label.formatter({ value: 0 })).toBe('');
+    expect(label.formatter({ value: 12 })).toBe('12');
+  });
+
   it('merges override series into the built series by position', () => {
     const option = buildRevenueChart({
       categories: ['revenue', 'costs'],

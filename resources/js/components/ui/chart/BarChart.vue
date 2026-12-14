@@ -20,7 +20,8 @@ import { resolveChartColor, useChartTheme } from './useChartTheme';
 /**
  * Plots one bar series per entry in `categories` against the `index` column of
  * each row in `data`. `title` labels the chart for screen readers; it is not
- * shown. `valueFormat` formats the tooltip values, and the value axis shows
+ * shown. `valueFormat` formats the tooltip values and the `showLabels` bar
+ * labels, and the value axis shows
  * the same style in compact notation. `option` is merged over the built
  * ECharts option last, for anything the props don't cover. Its `series`
  * merge into the built series by position, so
@@ -38,6 +39,7 @@ const props = withDefaults(
     showLegend?: boolean;
     showTooltip?: boolean;
     showGrid?: boolean;
+    showLabels?: boolean;
     valueFormat?: Intl.NumberFormatOptions;
     loading?: boolean;
     option?: BarChartOption;
@@ -49,6 +51,7 @@ const props = withDefaults(
     showLegend: true,
     showTooltip: true,
     showGrid: true,
+    showLabels: false,
     valueFormat: () => ({}),
     loading: false,
     option: undefined,
@@ -83,6 +86,7 @@ const chartOption = computed(() =>
     showLegend: props.showLegend,
     showTooltip: props.showTooltip,
     showGrid: props.showGrid,
+    showLabels: props.showLabels,
     valueFormat: props.valueFormat,
     reducedMotion: reducedMotion.value === 'reduce',
     option: props.option,
