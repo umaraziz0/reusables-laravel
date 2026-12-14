@@ -76,7 +76,13 @@ class ScalpelFindingsNotification extends Notification
         foreach (array_slice($this->findings, 0, self::MAX_LISTED_FINDINGS) as $finding) {
             $location = $finding->line === null ? $finding->file : "{$finding->file}:{$finding->line}";
 
-            $message->line("**{$finding->severity->value}** · {$finding->scannerName} · `{$location}`: {$finding->description}");
+            $message->line(sprintf(
+                '**%s** · %s · %s: %s',
+                $finding->severity->value,
+                $this->escapeMarkdown($finding->scannerName),
+                $this->escapeMarkdown($location),
+                $this->escapeMarkdown($finding->description),
+            ));
         }
 
         if ($count > self::MAX_LISTED_FINDINGS) {
@@ -90,6 +96,15 @@ class ScalpelFindingsNotification extends Notification
         return $message
             ->line('Run this on the server for the full report:')
             ->line($this->command());
+    }
+
+    /**
+     * File names and descriptions come from the scanned files, so an attacker could name a
+     * file to render as a link or formatting in the email. Escape every Markdown control character.
+     */
+    private function escapeMarkdown(string $text): string
+    {
+        return addcslashes($text, '\\`*_{}[]()#+-.!|~');
     }
 
     private function subject(string $summary): string
