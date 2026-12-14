@@ -204,7 +204,9 @@ export const buildBarChartOption = <Row extends ChartRow>(
       name: category.label,
       stack: stacked ? STACK_NAME : undefined,
       barMaxWidth: BAR_MAX_WIDTH,
-      label,
+      // Each series gets its own copy: the override merge below writes into
+      // nested objects, so a shared one would leak between series.
+      label: { ...label },
       data: input.data.map((row) => Number(row[category.key])),
       itemStyle: {
         color: category.color,
@@ -224,9 +226,14 @@ export const buildBarChartOption = <Row extends ChartRow>(
   const { series: overrideSeries, ...overrideRest } = input.option;
   const merged = util.merge(option, overrideRest, true);
 
-  if (Array.isArray(overrideSeries)) {
+  if (overrideSeries !== undefined) {
+    // ECharts reads a lone series object as a one-item array.
+    const overrides = Array.isArray(overrideSeries)
+      ? overrideSeries
+      : [overrideSeries];
+
     merged.series = option.series.map((series, position) =>
-      util.merge(series, overrideSeries[position] ?? {}, true),
+      util.merge(series, overrides[position] ?? {}, true),
     );
   }
 

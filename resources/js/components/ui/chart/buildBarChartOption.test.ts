@@ -252,13 +252,25 @@ describe('buildBarChartOption', () => {
     });
 
     expect(option.series).toMatchObject([
-      { name: 'revenue', data: [1200, 1500] },
+      { name: 'revenue', data: [1200, 1500], label: { show: false } },
       {
         name: 'costs',
         data: [800, 900],
         itemStyle: { color: 'rgb(2, 2, 2)' },
         label: { show: true },
       },
+    ]);
+  });
+
+  it('merges a single override series into the first series, as ECharts does', () => {
+    const option = buildRevenueChart({
+      categories: ['revenue', 'costs'],
+      option: { series: { type: 'bar', label: { show: true } } },
+    });
+
+    expect(option.series).toMatchObject([
+      { name: 'revenue', data: [1200, 1500], label: { show: true } },
+      { name: 'costs', data: [800, 900], label: { show: false } },
     ]);
   });
 });
