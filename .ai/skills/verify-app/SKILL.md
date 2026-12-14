@@ -84,6 +84,8 @@ Evidence goes to `tmp/verify-runs/<run-id>/`, which is gitignored and never dele
 - `<drive-name>.json`: the result and any dumps;
 - every screenshot.
 
+After looking at each screenshot, add a line for it to `tmp/verify-runs/<run-id>/screenshots.md`: `- <file>.png: <what it shows and proves>`. Later steps, such as choosing PR images, pick from this index instead of opening the images again.
+
 Proof standards:
 
 - Drive the real user path: log in through `/login` when login is what you are proving, and click the visible control. Use `actingAs` (the role prelude) only to skip setup that is not under test.
@@ -112,6 +114,7 @@ Inertia form submissions complete in drives: the redirect is followed, the flash
 - **Dev server is ignored:** drives always load `public/build` (the prelude ignores `public/hot`), so a running `vp dev` never changes what a drive sees. Rebuild with `launch.sh` after changing frontend code.
 - **Transitions:** chevrons and similar animate. Read computed `rotate` after `->wait(1)`, not right after the click.
 - **Text matches the first element:** `press("text")` and `click("text")` can land on a heading with the same text instead of the button. On `/components/data-mutation`, `press("Create user")` does not submit. When a label repeats, use a selector such as `button[type=submit]` or a `data-test` hook.
+- **Media emulation:** the browser plugin emulates only the colour scheme (`inDarkMode()`). It cannot set `prefers-reduced-motion` or other media features, so cover reduced-motion behaviour with a unit test and say in the report that no drive covers it.
 - **Failed assertions:** they leave `tests/Browser/Screenshots/it_verify.png` behind. Run `cleanup.sh`.
 
 ## Feature map
