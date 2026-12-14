@@ -57,6 +57,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 #### Components
 
 - [vue-turnstile](https://github.com/ruigomeseu/vue-turnstile) - Vue wrapper for Cloudflare Turnstile captcha
+- [vue-echarts](https://vue-echarts.dev/) - Vue wrapper for [Apache ECharts](https://echarts.apache.org/), behind the chart components (see the Charts component previews)
 
 #### Others
 

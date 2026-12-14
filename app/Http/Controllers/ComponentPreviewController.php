@@ -244,4 +244,9 @@ class ComponentPreviewController extends Controller
     {
         return Inertia::render('components/Form/FileDropzoneField');
     }
+
+    public function chartsBarChart(): Response
+    {
+        return Inertia::render('components/Charts/BarChart');
+    }
 }

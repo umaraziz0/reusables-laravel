@@ -81,4 +81,9 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
             Route::get('file-dropzone-field', [ComponentPreviewController::class, 'formFileDropzoneField'])
                 ->name('components.form.file-dropzone-field');
         });
+
+        Route::prefix('charts')->group(function (): void {
+            Route::get('bar-chart', [ComponentPreviewController::class, 'chartsBarChart'])
+                ->name('components.charts.bar-chart');
+        });
     });
