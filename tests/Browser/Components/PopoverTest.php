@@ -100,8 +100,26 @@ test('initial focus none leaves focus on the trigger', function (): void {
 });
 
 test('the arrow points at the trigger from the side the popover opens on', function (): void {
-    visit(route('components.popover', absolute: false))
+    $page = visit(route('components.popover', absolute: false))
         ->click('button:has(span.sr-only:text-is("Help (Top)"))')
-        ->assertVisible('[role="dialog"] [data-slot="popover-arrow"][data-side="top"]')
-        ->assertNoJavaScriptErrors();
+        ->assertVisible('[role="dialog"] [data-slot="popover-arrow"][data-side="top"]');
+
+    /** @var array{arrowPastPanel: float, tipToTrigger: float} $geometry */
+    $geometry = $page->script(<<<'JS'
+        (async () => {
+            const dialog = document.querySelector('[role="dialog"][data-open]');
+            await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
+
+            const arrow = dialog.querySelector('[data-slot="popover-arrow"]').getBoundingClientRect();
+            const panel = dialog.getBoundingClientRect();
+            const trigger = document.querySelector('button[aria-expanded="true"]').getBoundingClientRect();
+
+            return { arrowPastPanel: arrow.bottom - panel.bottom, tipToTrigger: trigger.top - arrow.bottom };
+        })()
+        JS);
+
+    expect($geometry['arrowPastPanel'])->toBeGreaterThan(5)
+        ->and($geometry['tipToTrigger'])->toBeGreaterThanOrEqual(3)->toBeLessThanOrEqual(5);
+
+    $page->assertNoJavaScriptErrors();
 });
