@@ -1,16 +1,14 @@
 <script setup lang="ts" generic="Row extends ChartRow">
 import type { PieChartVariant } from './buildPieChartOption';
 import type { ChartRow } from './chartBase';
-import type { HTMLAttributes } from 'vue';
+import type { ChartBaseProps } from './useChartBase';
 
-import { usePreferredReducedMotion } from '@vueuse/core';
 import { computed } from 'vue';
-import VChart from 'vue-echarts';
 
 import { buildPieChartOption } from './buildPieChartOption';
 import ChartFrame from './ChartFrame.vue';
-import './echarts';
-import { useChartTheme, useResolvedColors } from './useChartTheme';
+import { CHART_BASE_DEFAULTS, useChartBase } from './useChartBase';
+import { useResolvedColors } from './useChartTheme';
 
 /**
  * Plots one slice per row in `data`, named by its `index` column and sized by
@@ -22,46 +20,33 @@ import { useChartTheme, useResolvedColors } from './useChartTheme';
  * formatted with `valueFormat`, and its share of the whole.
  */
 const props = withDefaults(
-  defineProps<{
-    title: string;
-    data: Array<Row>;
-    index: keyof Row & string;
-    category: keyof Row & string;
-    variant?: PieChartVariant;
-    colors?: Array<string>;
-    showLegend?: boolean;
-    showTooltip?: boolean;
-    valueFormat?: Intl.NumberFormatOptions;
-    loading?: boolean;
-    class?: HTMLAttributes['class'];
-  }>(),
+  defineProps<
+    ChartBaseProps & {
+      data: Array<Row>;
+      index: keyof Row & string;
+      category: keyof Row & string;
+      variant?: PieChartVariant;
+      colors?: Array<string>;
+    }
+  >(),
   {
+    ...CHART_BASE_DEFAULTS,
     variant: 'donut',
     colors: () => [],
-    showLegend: true,
-    showTooltip: true,
-    valueFormat: () => ({}),
-    loading: false,
   },
 );
 
-const theme = useChartTheme();
-const reducedMotion = usePreferredReducedMotion();
-
+const { theme, baseInput } = useChartBase(props);
 const resolvedColors = useResolvedColors(() => props.colors, theme);
 
 const chart = computed(() =>
   buildPieChartOption({
+    ...baseInput.value,
     data: props.data,
     index: props.index,
     category: props.category,
-    theme: theme.value,
     variant: props.variant,
     colors: resolvedColors.value,
-    showLegend: props.showLegend,
-    showTooltip: props.showTooltip,
-    valueFormat: props.valueFormat,
-    reducedMotion: reducedMotion.value === 'reduce',
   }),
 );
 </script>
@@ -72,8 +57,7 @@ const chart = computed(() =>
     :title="title"
     :loading="loading"
     :empty="chart.isEmpty"
+    :option="chart.option"
     :class="props.class"
-  >
-    <VChart :option="chart.option" autoresize class="size-full" />
-  </ChartFrame>
+  />
 </template>

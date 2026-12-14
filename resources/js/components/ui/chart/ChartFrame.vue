@@ -1,22 +1,28 @@
 <script setup lang="ts">
+import type { EChartsCoreOption } from 'echarts/core';
 import type { HTMLAttributes } from 'vue';
 
 import { cn } from 'cn';
 import { computed } from 'vue';
+import VChart from 'vue-echarts';
 
 import { Skeleton } from '@/components/ui/skeleton';
 
+import './echarts';
+
 /**
  * The shell every chart renders in: an image labelled by `title`, a skeleton
- * while `loading`, and a "No data" box when `empty`. The label gains
- * "(loading)" or "(no data)", because a screen reader reads only the label of
- * an image. `name` sets the `data-slot`, and `<name>-empty` on the empty box.
+ * while `loading`, a "No data" box when `empty`, and otherwise the ECharts
+ * `option`, resized with its box. The label gains "(loading)" or "(no data)",
+ * because a screen reader reads only the label of an image. `name` sets the
+ * `data-slot`, and `<name>-empty` on the empty box.
  */
 const props = defineProps<{
   name: string;
   title: string;
   loading: boolean;
   empty: boolean;
+  option: EChartsCoreOption;
   class?: HTMLAttributes['class'];
 }>();
 
@@ -45,6 +51,6 @@ const accessibleLabel = computed(() => {
     >
       No data
     </div>
-    <slot v-else />
+    <VChart v-else :option="option" autoresize class="size-full" />
   </div>
 </template>
