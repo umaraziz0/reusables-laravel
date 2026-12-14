@@ -156,6 +156,34 @@ const currency: Intl.NumberFormatOptions = {
   </section>
 
   <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">Data labels</h3>
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <BarChart
+        title="Visits by traffic source, labelled"
+        :data="trafficBySource"
+        index="source"
+        :categories="[{ key: 'visits', label: 'Visits' }]"
+        :show-grid="false"
+        show-labels
+        class="h-64"
+      />
+      <BarChart
+        title="Support tickets by week and status, labelled"
+        :data="ticketsByWeek"
+        index="week"
+        :categories="[
+          { key: 'resolved', label: 'Resolved' },
+          { key: 'pending', label: 'Pending' },
+          { key: 'open', label: 'Open' },
+        ]"
+        stacked
+        show-labels
+        class="h-64"
+      />
+    </div>
+  </section>
+
+  <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">
       Without legend or grid
     </h3>

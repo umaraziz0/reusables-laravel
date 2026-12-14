@@ -42,6 +42,15 @@ test('a bar chart draws its axis labels, legend and formatted value axis', funct
         ->toContain('Search', 'Referral', '0%', '6%');
 });
 
+test('data labels show each bar\'s formatted value', function (): void {
+    $page = visit(route('components.charts.bar-chart', absolute: false))->assertNoJavaScriptErrors()->wait(1);
+
+    expect($page->script(readBarChart('Visits by traffic source, labelled'))['text'])
+        ->toContain('4,820', '760')
+        ->and($page->script(readBarChart('Visits by traffic source'))['text'])
+        ->not->toContain('4,820');
+});
+
 test('bars are coloured from the theme tokens and recoloured in dark mode', function (): void {
     $page = visit(route('components.charts.bar-chart', absolute: false))->assertNoJavaScriptErrors();
 
