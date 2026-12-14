@@ -6,6 +6,8 @@ import {
   AppWindow,
   CalendarDays,
   CalendarRange,
+  ChartColumn,
+  ChartNoAxesCombined,
   ChevronDown,
   ChevronsRight,
   ChevronsUpDown,
@@ -56,6 +58,7 @@ import {
 } from '@ui-sdk/vue/collapsible';
 
 import {
+  chartsBarChart,
   formCaptchaField,
   formCheckboxField,
   formDatePickerField,
@@ -153,6 +156,19 @@ const componentNavItems: Array<NavItem> = [
     title: 'Card',
     href: card(),
     icon: CreditCard,
+  },
+  {
+    title: 'Charts',
+    href: chartsBarChart(),
+    icon: ChartNoAxesCombined,
+    isFolder: true,
+    subItems: [
+      {
+        title: 'Bar Chart',
+        href: chartsBarChart(),
+        icon: ChartColumn,
+      },
+    ],
   },
   {
     title: 'Collapsible',
