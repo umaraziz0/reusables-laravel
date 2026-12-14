@@ -7,6 +7,7 @@ import { computed, shallowRef } from 'vue';
 /** Chart colours resolved to `rgb()`, which ECharts can parse. */
 export type ChartTheme = {
   colors: Array<string>;
+  background: string;
   border: string;
   mutedForeground: string;
   popover: string;
@@ -24,6 +25,7 @@ const SERIES_TOKENS = [
 /** Used during server rendering, where there are no CSS tokens to read. */
 const FALLBACK_THEME: ChartTheme = {
   colors: SERIES_TOKENS.map(() => 'rgb(115, 115, 115)'),
+  background: 'rgb(255, 255, 255)',
   border: 'rgb(229, 229, 229)',
   mutedForeground: 'rgb(115, 115, 115)',
   popover: 'rgb(255, 255, 255)',
@@ -86,6 +88,7 @@ const token = (name: string): string => resolveChartColor(`var(${name})`);
 const readTheme = (): ChartTheme => {
   return {
     colors: SERIES_TOKENS.map((name) => token(name)),
+    background: token('--background'),
     border: token('--border'),
     mutedForeground: token('--muted-foreground'),
     popover: token('--popover'),

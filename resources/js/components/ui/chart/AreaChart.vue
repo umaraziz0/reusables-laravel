@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="Row extends ChartRow">
-import type { AreaChartCurve } from './buildAreaChartOption';
 import type { ChartCategory, ChartRow } from './cartesian';
+import type { ChartCurve } from './lineSeries';
 import type { HTMLAttributes } from 'vue';
 
 import { usePreferredReducedMotion } from '@vueuse/core';
@@ -26,7 +26,7 @@ const props = withDefaults(
     index: keyof Row & string;
     categories: Array<ChartCategory<Row>>;
     stacked?: boolean;
-    curve?: AreaChartCurve;
+    curve?: ChartCurve;
     showLegend?: boolean;
     showTooltip?: boolean;
     showGrid?: boolean;

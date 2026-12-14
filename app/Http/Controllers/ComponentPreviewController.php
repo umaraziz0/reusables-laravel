@@ -254,4 +254,9 @@ class ComponentPreviewController extends Controller
     {
         return Inertia::render('components/Charts/AreaChart');
     }
+
+    public function chartsLineChart(): Response
+    {
+        return Inertia::render('components/Charts/LineChart');
+    }
 }

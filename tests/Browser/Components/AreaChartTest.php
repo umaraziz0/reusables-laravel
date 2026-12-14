@@ -39,7 +39,7 @@ function readAreaChart(string $title): string
                 strokes: Object.keys(segments),
                 segments,
                 markers: [...chart.querySelectorAll('svg path')]
-                    .filter((path) => path.getAttribute('fill') !== 'none' && path.getAttribute('stroke')?.startsWith('rgb') && path.getAttribute('stroke-opacity') !== '0')
+                    .filter((path) => path.getAttribute('d')?.startsWith('M1 0A1') && path.getAttribute('fill-opacity') !== '0')
                     .length,
             };
         })()

@@ -13,6 +13,7 @@ const theme: ChartTheme = {
     'rgb(4, 4, 4)',
     'rgb(5, 5, 5)',
   ],
+  background: 'rgb(250, 250, 250)',
   border: 'rgb(200, 200, 200)',
   mutedForeground: 'rgb(100, 100, 100)',
   popover: 'rgb(255, 255, 255)',
