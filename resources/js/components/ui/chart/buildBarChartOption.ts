@@ -7,7 +7,7 @@ import type {
 } from 'echarts/components';
 import type { ComposeOption } from 'echarts/core';
 
-import { buildCartesianParts } from './cartesian';
+import { buildCartesianParts, STACK_NAME } from './cartesian';
 
 export type BarChartOption = ComposeOption<
   | BarSeriesOption
@@ -26,8 +26,6 @@ export type BarChartOptionInput<Row extends ChartRow> =
 const BAR_RADIUS = 4;
 
 const BAR_MAX_WIDTH = 48;
-
-const STACK_NAME = 'total';
 
 /**
  * Builds the ECharts option for a bar chart from rows of data. The return type

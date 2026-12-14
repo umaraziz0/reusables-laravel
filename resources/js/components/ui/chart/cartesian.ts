@@ -24,6 +24,9 @@ export type ResolvedCategory = { key: string; label: string; color: string };
 
 const LOCALE = 'en-US';
 
+/** The one stack every series joins when a chart is stacked. */
+export const STACK_NAME = 'total';
+
 const resolveCategories = <Row extends ChartRow>(
   categories: Array<ChartCategory<Row>>,
   theme: ChartTheme,
