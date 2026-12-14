@@ -13,6 +13,9 @@ export type ChartBaseInput = {
 
 export const LOCALE = 'en-US';
 
+/** The strip below the plot the legend sits in. */
+const LEGEND_SPACE = 32;
+
 /**
  * Builds the parts of an ECharts option that every chart shares: the value
  * formatter, the animation switch, the legend below the chart and the
@@ -27,7 +30,8 @@ export const buildChartBase = (input: ChartBaseInput) => {
   return {
     formatValue: (value: number): string => fullFormat.format(value),
     animation: !(input.reducedMotion ?? false),
-    showLegend,
+    /** How much room to leave below the plot for the legend. */
+    legendSpace: showLegend ? LEGEND_SPACE : 0,
     legend: {
       show: showLegend,
       bottom: 0,

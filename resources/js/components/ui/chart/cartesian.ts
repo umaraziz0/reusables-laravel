@@ -83,7 +83,7 @@ export const buildCartesianParts = <Row extends ChartRow>(
       left: 0,
       right: 0,
       top: 8,
-      bottom: base.showLegend ? 32 : 0,
+      bottom: base.legendSpace,
       containLabel: true,
     },
     legend: base.legend,

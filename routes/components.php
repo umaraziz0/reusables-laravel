@@ -89,5 +89,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.charts.area-chart');
             Route::get('line-chart', [ComponentPreviewController::class, 'chartsLineChart'])
                 ->name('components.charts.line-chart');
+            Route::get('pie-chart', [ComponentPreviewController::class, 'chartsPieChart'])
+                ->name('components.charts.pie-chart');
         });
     });
