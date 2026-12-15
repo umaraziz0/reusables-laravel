@@ -4,7 +4,7 @@ Users switch between light, dark and system themes with a three-option segmented
 
 ## Sub-features
 
-- `theme-light`, `theme-dark`, `theme-system`: each option applies its theme. `System` is selected until the user picks one.
+- `theme-light`, `theme-dark`, `theme-system`: each option applies its theme. `Light` is selected until the user picks one.
 - `theme-keyboard`: arrow keys move the selection and apply it.
 - `theme-compact`: below 640 px, the components header shows the control as icons only. Their labels stay readable by screen readers.
 
@@ -35,7 +35,7 @@ Preconditions:
   ```
   The dump lists `Light`, `Dark` and `System`, because the labels stay in the DOM. To prove they are visually hidden, dump `getComputedStyle(b.querySelector("span")).position` for each button. It is `absolute` at 390 px and `static` at 1440 px.
 
-- **Follow the system.** Run `visit("/settings/appearance")->inDarkMode()` and dump the `dark` class. It is `true` while `System` is selected.
+- **Follow the system.** Run `$page = visit("/settings/appearance")->inDarkMode();` and dump the `dark` class. It is `false`, because `Light` is the default. Then `$page->click("System");` makes it `true`.
 - **Keyboard and reload.** With `Light` selected, run `$page->navigate("/settings/appearance")->wait(1);`: it stays light. Then `$page->keys("[role=radio][aria-checked=true]", "ArrowRight")->wait(1);` selects `Dark`.
 
 ## Gotchas
