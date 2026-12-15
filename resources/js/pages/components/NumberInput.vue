@@ -320,7 +320,10 @@ const submitOrder = (event: Event): void => {
                 <span aria-hidden="true">{{ field.handle }}</span>
                 <NumberInputScrubAreaCursor />
               </NumberInputScrubArea>
-              <NumberInputControl :aria-label="field.label" class="ps-2" />
+              <NumberInputControl
+                :aria-label="field.label"
+                class="ps-2 text-start"
+              />
             </NumberInputGroup>
           </NumberInput>
         </div>
