@@ -73,7 +73,7 @@ Stable handles:
 - **Test hooks:** `data-test` attributes: `login-button`, `register-user-button`, `update-profile-button`, `update-password-button`, `delete-user-button`, `confirm-delete-user-button`, `confirm-password-button`, `sidebar-menu-button`, `logout-button`.
 - **Slots:** `data-slot` attributes: `breadcrumb`, `breadcrumb-page`, `collapsible-trigger`, `sidebar` (desktop only).
 - **Sidebar:** `[data-sidebar="trigger"]` opens the sidebar. On mobile the open drawer is `[data-mobile="true"]`.
-- **Component state:** ui-sdk components expose state as `data-open`, `data-checked`, `data-disabled` and ARIA attributes such as `aria-checked`, not `data-state`.
+- **Component state:** ui-sdk components expose state as `data-open`, `data-checked`, `data-disabled` and ARIA attributes such as `aria-checked`, not `data-state`. The app sidebar is the exception: `[data-slot=sidebar]` has `data-state` `expanded` or `collapsed`.
 - **Routes:** `php artisan route:list --except-vendor` lists app routes. Fortify adds `/login`, `/register`, `/forgot-password` and `/email/verify`.
 
 ## Evidence
@@ -93,7 +93,7 @@ Proof standards:
 - Check side effects: after a mutation, `dump` the stored row (`\App\Models\User::query()->...`) inside the same snippet. The database rolls back when the drive ends.
 - No mocks. Mail is the array mailer, so reach it from inside the snippet with `\Illuminate\Support\Facades\Mail::fake()` before the action and `Mail::assertSent(...)` after it.
 - For UI changes, cover desktop (1440×900) and mobile (390×844), and look at every screenshot yourself.
-- For colour changes, also check dark mode: click `Dark` in the appearance tabs on the same page you screenshot.
+- For colour changes, also check dark mode: click `Dark` in the appearance control on the same page you screenshot.
 
 ## Cleanup
 
@@ -108,9 +108,11 @@ Inertia form submissions complete in drives: the redirect is followed, the flash
 ## Gotchas
 
 - **Production builds:** `/components` returns 404 under `APP_ENV=production`, and a production build leaves the preview pages out. `launch.sh` builds with `.env`'s `APP_ENV=local`. Don't build with `APP_ENV=production` before driving previews.
-- **Mobile sidebar:** at 390 px the sidebar is off-canvas, so `querySelectorAll` index lists change between viewports. The sidebar's "Form" group is itself a `collapsible-trigger`. Match elements by text, not index.
-- **Collapsed sidebar groups:** the Form group starts collapsed except on `/components/form/*` pages, so `assertSee("Input Field")` fails elsewhere.
+- **Mobile sidebar:** at 390 px the sidebar is off-canvas, so `querySelectorAll` index lists change between viewports. The sidebar's "Charts" and "Form" groups are themselves `collapsible-trigger`s. Match elements by text, not index.
+- **Collapsed sidebar groups:** the Charts and Form groups start collapsed except on their own pages (`/components/charts/*`, `/components/form/*`), so `assertSee("Input Field")` fails elsewhere.
 - **Fresh context per visit:** every `visit()` opens a new browser context with no cookies or localStorage, so the theme and cookies don't carry over between calls. Click `Dark` on each page you check. Navigate within one page (`$page->navigate("/path")` or clicks) when state has to carry over.
+- **A login outlives its page:** after a login in the snippet, the next `visit()` is still signed in, even though its browser context is new. Log out through the user menu before driving a guest page.
+- **Debug is off:** the drive server sets `app.debug` to `false` for every request, so server errors show the app's error page, not the debug screen. Read the exception in `storage/logs`.
 - **Dev server is ignored:** drives always load `public/build` (the prelude ignores `public/hot`), so a running `vp dev` never changes what a drive sees. Rebuild with `launch.sh` after changing frontend code.
 - **Transitions:** chevrons and similar animate. Read computed `rotate` after `->wait(1)`, not right after the click.
 - **Text matches the first element:** `press("text")` and `click("text")` can land on a heading with the same text instead of the button. On `/components/data-mutation`, `press("Create user")` does not submit. When a label repeats, use a selector such as `button[type=submit]` or a `data-test` hook.
