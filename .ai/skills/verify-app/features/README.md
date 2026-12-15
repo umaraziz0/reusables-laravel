@@ -39,11 +39,11 @@ Keep implementation details out of the map.
 
 ## Features
 
-- [Sign in and out](./sign-in.md): log in, a failed login, the password toggle, remember me, forgot password, log out.
-- [Registration](./registration.md): create an account, validation errors, the email-verification notice.
-- [App navigation](./app-navigation.md): the app sidebar links, the user menu, the mobile drawer.
+- [Sign in and out](./sign-in.md): log in, a failed login, login throttling, the password toggle, remember me, password reset, the two-factor challenge, log out.
+- [Registration](./registration.md): create an account, validation errors, the email-verification notice and link.
+- [App navigation](./app-navigation.md): the app sidebar links, the user menu, collapsing to icons, the mobile drawer.
 - [Profile settings](./profile-settings.md): update name and email, validation, delete account.
 - [Security settings](./security.md): the password-confirmation gate, change password, two-factor authentication, passkeys.
 - [Appearance](./appearance.md): light, dark and system theme from settings and from the components header.
 - [Error pages](./error-pages.md): the 4xx and 5xx error page, its copy per status, `Go home`, and the debug-screen exception.
-- [Component previews](./component-previews.md): the superadmin `/components` pages, sidebar navigation, data fetching and mutation, the captcha field, mobile header, the production 404.
+- [Component previews](./component-previews.md): the superadmin `/components` pages, sidebar navigation, charts, data fetching and mutation, the number-input booking form, the captcha field, mobile header, the production 404.

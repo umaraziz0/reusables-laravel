@@ -6,8 +6,8 @@ A signed-in user manages sign-in security under Settings → Security: they chan
 
 - `security-gate`: `/settings/security` redirects to `/user/confirm-password` until the password is confirmed. That page asks for the password, and offers `Confirm with passkey` when the browser supports WebAuthn.
 - `password-update`: `Current password`, `New password` and `Confirm password`, then `Save password`. Success shows a `Password updated.` toast.
-- `two-factor`: `Enable 2FA` opens a setup dialog with a QR code and a manual setup key. `Continue` moves to `Verify authentication code`, where a 6-digit code and `Confirm` turn it on. Once on, `Disable 2FA` turns it off and a `2FA Recovery Codes` card appears. Its `View Recovery Codes` button reveals the codes and a `Regenerate Codes` button. Closing the setup dialog before confirming shows `Continue setup` instead of `Enable 2FA`, until the page is reloaded or revisited. Then the unconfirmed setup is discarded and `Enable 2FA` returns.
-- `passkeys`: `Add passkey` asks for a passkey name and registers one. The list starts at `No passkeys yet`.
+- `two-factor`: `Enable 2FA` opens a setup dialog with a QR code and a manual setup key. `Continue` moves to `Verify authentication code`, where a 6-digit code and `Confirm` turn it on. Once on, `Disable 2FA` turns it off and a `2FA Recovery Codes` card appears. Its `View Recovery Codes` button reveals the codes and a `Regenerate Codes` button, and changes to `Hide Recovery Codes`. Closing the setup dialog before confirming shows `Continue setup` instead of `Enable 2FA`, until the page is reloaded or revisited. Then the unconfirmed setup is discarded and `Enable 2FA` returns.
+- `passkeys`: `Add passkey` asks for a `Passkey name`, with `Register passkey` and `Cancel`. The list starts at `No passkeys yet`, and each saved passkey can be removed.
 
 ## How to get to it (user POV)
 
@@ -42,6 +42,9 @@ Preconditions:
   dump(\App\Models\User::query()->where("email", "test@example.com")->value("two_factor_confirmed_at") !== null);
   ```
   The dump prints `true`.
+- **Recovery codes.** With 2FA on, run `$s->click("View Recovery Codes")->assertSee("Regenerate Codes")->click("Regenerate Codes")->wait(2)->click("Hide Recovery Codes")->assertSee("View Recovery Codes");`. To prove which codes show, compare the page's text with `json_decode(decrypt($u->fresh()->two_factor_recovery_codes))`.
+- **Disable 2FA.** Run `$s->click("Disable 2FA")->assertSee("Enable 2FA");`.
+- **Passkey form.** Run `$s->click("Add passkey")->assertSee("Passkey name")->click("Cancel")->assertDontSee("Passkey name");`.
 - **Gate.** Without the `withSession` line, run:
   ```php
   $s = visit("/settings/security")->assertPathIs("/user/confirm-password")->assertSee("Confirm password");
@@ -53,7 +56,7 @@ Preconditions:
 
 - The new password must pass `Password::defaults()`, like registration. `Zx7!kQm9@pL2#vR` is the known-good password.
 - Password updates are throttled to 6 a minute. The array cache resets on every drive.
-- Passkeys need a WebAuthn authenticator, which headless Chromium lacks, even though it shows `Add passkey`. Prove passkeys with feature tests and report the browser journey as unreachable.
+- Passkeys need a WebAuthn authenticator, which headless Chromium lacks, even though it shows `Add passkey` and `Confirm with passkey`. Drive the form up to `Register passkey`, and report registering, removing and confirming with a passkey as unreachable. The feature tests cover only the page's passkey data, not those journeys.
 - The OTP field is one real input with `id="otp"` behind six display-only slots. Type into `#otp`. The `code` field is hidden and holds the submitted value.
 - The setup dialog's buttons share text with the page (`Continue`, `Confirm`). Scope clicks to `[role=dialog]`.
-- Verified on 2026-12-10: the gate through the confirm page, the page, the password change with its `Password updated.` toast, enabling 2FA through the dialog and OTP field, revealing the recovery codes, disabling 2FA, and `Continue setup` after closing the dialog with `[role=dialog] [aria-label=Close]` (gone after a revisit).
+- Verified on 2026-12-15: every recipe above, the `Password updated.` toast, and `Continue setup` after closing the dialog with `[role=dialog] [aria-label=Close]` (gone after a revisit).

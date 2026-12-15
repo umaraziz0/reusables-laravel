@@ -5,9 +5,9 @@ A signed-in user changes their name and email under Settings → Profile. Saving
 ## Sub-features
 
 - `profile-update`: save a new name, and the toast confirms it.
-- `profile-email`: a new email is saved and marked unverified.
+- `profile-email`: a new email is saved and marked unverified. `Click here to resend the verification email.` then shows `A new verification link has been sent to your email address.`
 - `profile-invalid`: a taken email shows an inline error. An empty name or email never reaches the server, because both fields are `required` and the browser blocks the submit.
-- `profile-delete`: delete the account after password confirmation, then land on `/`.
+- `profile-delete`: delete the account after password confirmation, then land on `/`. A wrong password shows `The password is incorrect.` in the dialog, and `Cancel` closes it. The user can no longer log in, but the row is kept as soft-deleted.
 
 ## How to get to it (user POV)
 
@@ -29,15 +29,15 @@ Preconditions:
   dump(\App\Models\User::query()->where("email", "test@example.com")->value("name"));
   ```
   The dump prints `Renamed User`.
-- **Change email.** Type `new@example.com` into `email` and press `Save`. Then dump `email_verified_at` for `new@example.com`. It is `null`.
+- **Change email.** Type `new@example.com` into `email` and press `Save`. Then dump `email_verified_at` for `new@example.com`. It is `null`. For the resend, start the snippet with `\Illuminate\Support\Facades\Notification::fake();`, then run `$page->click("Click here to resend the verification email.")->assertSee("A new verification link has been sent to your email address.");`.
 - **Delete account.** Run:
   ```php
   $page = visit("/settings/profile")->click("[data-test=delete-user-button]")->assertSee("Are you sure you want to delete your account?");
-  $page->type("password", "password")->click("[data-test=confirm-delete-user-button]");
-  $page->wait(2);
-  dump(\App\Models\User::query()->where("email", "test@example.com")->exists());
+  $page->type("password", "wrong")->click("[data-test=confirm-delete-user-button]")->assertSee("The password is incorrect.");
+  $page->type("password", "password")->click("[data-test=confirm-delete-user-button]")->assertPathIs("/");
+  dump(\App\Models\User::query()->where("email", "test@example.com")->exists(), \App\Models\User::onlyTrashed()->where("email", "test@example.com")->exists());
   ```
-  The dump prints `false`.
+  The dump prints `false`, then `true`.
 - **Taken email.** Type `superadmin@example.com` into `email` and press `Save`. `The email has already been taken.` appears and the stored email is unchanged.
 - **Empty name.** Type `""` into `name`, press `Save`, then dump `document.querySelector("#name").validity.valueMissing`. It is `true`, and the stored name is unchanged.
 
@@ -48,4 +48,4 @@ Preconditions:
 - The section heading, the delete trigger and the dialog's confirm button all read `Delete account`. Click the `data-test` hooks, not the text.
 - Deleting requires a verified email, so never run it after an email change in the same drive. After a name change it works. The same goes for Security and Appearance: after an email change they redirect to `/email/verify`.
 - Emails must be lowercase; an uppercase email fails validation.
-- Verified in the browser on 2026-12-10: `/settings` redirects to the profile, `Save` shows `Profile updated.` and stores the name, a taken email is rejected, an empty name is blocked by the browser, a new email is stored unverified, and delete removes the row and lands on `/`.
+- Verified in the browser on 2026-12-15: every recipe above, `/settings` redirecting to the profile, cancelling the delete dialog, and a deleted user's login being refused.

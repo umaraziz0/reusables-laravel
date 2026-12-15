@@ -1,13 +1,13 @@
 # Error pages
 
-A web request that fails with a 4xx or 5xx status shows the app's error page instead of Laravel's default screen. It has the public site header and footer, `Error <status>`, a short title and message, and a `Go home` button that opens `/`. JSON and API requests, validation errors (422) and responses the app builds on purpose keep their own body. While debug is on, server errors (5xx) still show the debug screen.
+A web request that fails with a 4xx or 5xx status shows the app's error page instead of Laravel's default screen. It has the public site header and footer, `Error <status>`, a short title and message, and a `Go home` button that opens `/`. JSON and API requests, validation errors (422) and responses the app builds on purpose keep their own body. While debug is on, server errors (5xx) keep Laravel's own response.
 
 ## Sub-features
 
 - `error-copy`: 403 shows `Access denied`, 404 `Page not found`, 419 `Page expired`, 429 `Too many requests`, 500 `Server error` and 503 `Down for maintenance`. Any other 4xx falls back to `Request failed` and any other 5xx to `Server error`. The tab title is the error title.
 - `error-maintenance`: on 503 the button reads `Try again` and reloads the page, because the home page is down too.
 - `error-go-home`: `Go home` opens `/`.
-- `error-debug`: with debug on, 5xx responses show the debug screen. Preview the 5xx copy on `/components/error-page` (see [component-previews.md](./component-previews.md)).
+- `error-debug`: on a site with debug on, such as a local one, 5xx responses show Laravel's debug screen or plain error view. Drives can't show this: the drive server turns debug off for every request.
 
 ## How to get to it (user POV)
 
@@ -19,7 +19,7 @@ A web request that fails with a 4xx or 5xx status shows the app's error page ins
 Preconditions:
 
 - Role `guest` for the 404, `user` for the 403.
-- Drives run with `app.debug` on (from `.env`), so a real 5xx shows the debug screen, not this page. Drive the 5xx and 503 copy through the error-page preview instead.
+- Debug is off during drive requests, whatever `.env` or `config(["app.debug" => true])` says, so a real 5xx shows this page.
 
 - **404 and Go home.** With role `guest`, run:
   ```php
@@ -35,8 +35,17 @@ Preconditions:
   The title reads `Page not found - <app name>` and `overflowX` is `0`.
 - **403.** With role `user`, run `visit("/components/buttons")->assertSeeIn("[data-slot=error-page-status]", "Error 403")->assertSee("Access denied");`.
 
+- **Real 5xx.** With role `guest`, run:
+  ```php
+  \Illuminate\Support\Facades\Route::middleware("web")->get("/_drive-500", fn () => throw new \RuntimeException("boom"));
+  \Illuminate\Support\Facades\Route::middleware("web")->get("/_drive-503", fn () => abort(503));
+  visit("/_drive-500")->assertSeeIn("[data-slot=error-page-status]", "Error 500")->assertSee("Server error")->assertSee("Go home");
+  visit("/_drive-503")->assertSeeIn("[data-slot=error-page-status]", "Error 503")->assertSee("Down for maintenance")->assertSee("Try again");
+  ```
+- **Every status.** Use the preview's `Status` select (see [component-previews.md](./component-previews.md)).
+
 ## Gotchas
 
-- The page's root is `[data-slot=error-page]` and the status line is `[data-slot=error-page-status]`. Scope assertions to them: the site header and footer links appear on other pages too.
+- The page's content is `[data-slot=error-page]` and the status line is `[data-slot=error-page-status]`. Scope assertions to them. The site header and footer sit outside `error-page`, and their links appear on other pages too.
 - The page needs the Vite build. If it can't render, for example because the manifest is missing, the app falls back to Laravel's own error response.
-- Verified on 2026-12-10: the 404 at 1440 px and 390 px with `Go home` to `/`, the 403 for a plain user on `/components`, and the 404 for disabled previews.
+- Verified on 2026-12-15: every recipe above, and the 404 for disabled previews.
