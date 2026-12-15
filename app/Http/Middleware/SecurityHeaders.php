@@ -135,18 +135,6 @@ class SecurityHeaders
     }
 
     /**
-     * Get the origin of the Vite dev server serving assets, or null when assets come from the build.
-     */
-    protected function viteDevServerOrigin(): ?string
-    {
-        if (! Vite::isRunningHot()) {
-            return null;
-        }
-
-        return $this->originOf(mb_trim((string) file_get_contents(Vite::hotFile()))) ?? 'http://localhost:5173';
-    }
-
-    /**
      * Get the origin of the DigitalOcean Spaces CDN that public images load from, or null when it isn't configured.
      */
     protected function spacesCdnOrigin(): ?string
@@ -282,6 +270,18 @@ class SecurityHeaders
         }
 
         return $response;
+    }
+
+    /**
+     * Get the origin of the Vite dev server serving assets, or null when assets come from the build.
+     */
+    private function viteDevServerOrigin(): ?string
+    {
+        if (! Vite::isRunningHot()) {
+            return null;
+        }
+
+        return $this->originOf(mb_trim((string) file_get_contents(Vite::hotFile()))) ?? 'http://localhost:5173';
     }
 
     /**

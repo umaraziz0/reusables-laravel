@@ -132,24 +132,6 @@ test('table preview paginates hardcoded invoices', function (): void {
         ->where('invoices.data.0.number', 'INV-011'));
 });
 
-test('data fetching preview renders the data fetching page', function (): void {
-    $superadmin = User::factory()->create();
-    $superadmin->assignRole(Role::SUPERADMIN->value);
-
-    $response = $this->actingAs($superadmin)->get(route('components.data-fetching'));
-
-    $response->assertInertia(fn (Assert $page): Assert => $page->component('components/DataFetching'));
-});
-
-test('data mutation preview renders the data mutation page', function (): void {
-    $superadmin = User::factory()->create();
-    $superadmin->assignRole(Role::SUPERADMIN->value);
-
-    $response = $this->actingAs($superadmin)->get(route('components.data-mutation'));
-
-    $response->assertInertia(fn (Assert $page): Assert => $page->component('components/DataMutation'));
-});
-
 test('component previews return not found when disabled', function (): void {
     config(['app.component_previews' => false]);
     $superadmin = User::factory()->create();

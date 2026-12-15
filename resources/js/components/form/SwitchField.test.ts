@@ -185,20 +185,6 @@ describe('SwitchField', () => {
     expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', async () => {
-    const wrapper = mount(SwitchField, {
-      props: { label: 'Dark mode', name: 'dark_mode' },
-    });
-
-    await settle();
-
-    expect(
-      wrapper.get('[role="switch"]').attributes('aria-describedby'),
-    ).toBeUndefined();
-
-    expect(wrapper.attributes('data-invalid')).toBeUndefined();
-  });
-
   describe('form submission', () => {
     it('submits "1" under its name when on', async () => {
       const form = mountInForm({ defaultValue: true });

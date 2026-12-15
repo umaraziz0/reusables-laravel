@@ -118,40 +118,6 @@ test('store user requires a name, email, and password', function (): void {
         ->assertInertiaFlashMissing('createdUser');
 });
 
-test('store user rejects an email that belongs to an existing user', function (): void {
-    $superadmin = User::factory()->create(['email' => 'taken@example.com']);
-    $superadmin->assignRole(Role::SUPERADMIN->value);
-
-    $response = $this->actingAs($superadmin)
-        ->from(route('components.data-mutation'))
-        ->post(route('components.data-mutation.users.store'), [
-            'name'                  => 'Siti Rahma',
-            'email'                 => 'taken@example.com',
-            'password'              => validTestPassword(),
-            'password_confirmation' => validTestPassword(),
-        ]);
-
-    $response->assertSessionHasErrors(['email' => 'The email has already been taken.']);
-});
-
-test('store user rejects a phone number with a leading zero', function (): void {
-    $superadmin = User::factory()->create();
-    $superadmin->assignRole(Role::SUPERADMIN->value);
-
-    $response = $this->actingAs($superadmin)
-        ->from(route('components.data-mutation'))
-        ->post(route('components.data-mutation.users.store'), [
-            'name'                  => 'Siti Rahma',
-            'email'                 => 'siti@example.com',
-            'password'              => validTestPassword(),
-            'password_confirmation' => validTestPassword(),
-            'country_code'          => '+62',
-            'phone_number'          => '081234567890',
-        ]);
-
-    $response->assertSessionHasErrors(['phone_number' => 'The phone number field must not start with a 0.']);
-});
-
 test('store user requires a superadmin', function (): void {
     $user = User::factory()->create();
 

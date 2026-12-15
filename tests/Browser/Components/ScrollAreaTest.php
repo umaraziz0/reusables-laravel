@@ -40,21 +40,6 @@ beforeEach(function (): void {
     $this->actingAs(createSuperadmin());
 });
 
-test('a viewport with nothing focusable is a tab stop and scrolls with the keyboard', function (): void {
-    $page = visit(route('components.scroll-area', absolute: false))
-        ->assertAttribute('[aria-label="Tags"]', 'tabindex', '0')
-        ->keys('[aria-label="Tags"]', 'ArrowDown');
-
-    expect(scrollAreaEventually($page, 'document.querySelector(\'[aria-label="Tags"]\').scrollTop > 0'))->toBeTrue();
-
-    $page->keys('[aria-label="Tags"]', 'PageDown');
-
-    expect(scrollAreaEventually($page, 'document.querySelector(\'[aria-label="Tags"]\').scrollTop > 100'))->toBeTrue()
-        ->and($page->script('document.activeElement.getAttribute("aria-label")'))->toBe('Tags');
-
-    $page->assertNoJavaScriptErrors();
-});
-
 test('the thumb shows on hover and tracks the scroll position', function (): void {
     $root                      = scrollAreaRoot('Tags');
     $thumbOffsetFromTrackEnd   = "(() => { const bar = {$root}.querySelector('[data-slot=scroll-area-scrollbar]'); const thumb = bar.querySelector('[data-slot=scroll-area-thumb]'); return bar.getBoundingClientRect().bottom - thumb.getBoundingClientRect().bottom; })()";

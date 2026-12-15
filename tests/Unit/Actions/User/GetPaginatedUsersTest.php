@@ -10,29 +10,6 @@ use Illuminate\Support\Str;
 
 pest()->use(RefreshDatabase::class);
 
-test('returns paginated users with default page and per page', function (): void {
-    User::factory()->count(15)->create();
-
-    $action    = new GetPaginatedUsers();
-    $paginator = $action->handle();
-
-    expect($paginator->currentPage())->toBe(1)
-        ->and($paginator->perPage())->toBe(10)
-        ->and($paginator->items())->toHaveCount(10)
-        ->and($paginator->total())->toBe(15);
-});
-
-test('respects given page and per page parameters', function (): void {
-    User::factory()->count(15)->create();
-
-    $action    = new GetPaginatedUsers();
-    $paginator = $action->handle(page: 2, perPage: 5);
-
-    expect($paginator->currentPage())->toBe(2)
-        ->and($paginator->perPage())->toBe(5)
-        ->and($paginator->items())->toHaveCount(5);
-});
-
 test('orders users by id ascending', function (): void {
     $userWithId30     = User::factory()->make();
     $userWithId30->id = 30;

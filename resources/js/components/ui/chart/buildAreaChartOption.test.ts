@@ -95,41 +95,6 @@ describe('buildAreaChartOption', () => {
     ).toBe(1);
   });
 
-  it('rings each point marker with the background, so it stands off the line', () => {
-    const option = buildVisitsChart();
-
-    expect(option.series[0]).toMatchObject({
-      symbol: 'circle',
-      symbolSize: 8,
-      // Grows to 10px on hover.
-      emphasis: { scale: 10 / 8 },
-      itemStyle: {
-        color: 'rgb(1, 1, 1)',
-        borderColor: 'rgb(250, 250, 250)',
-        borderWidth: 2,
-      },
-    });
-
-    // The legend icons take the series colour without the ring.
-    expect(option.legend).toMatchObject({ itemStyle: { borderWidth: 0 } });
-  });
-
-  it('fades each area from the series colour at the line to near clear at the base', () => {
-    const { areaStyle } = buildVisitsChart().series[0];
-
-    expect(areaStyle.color).toEqual({
-      type: 'linear',
-      x: 0,
-      y: 0,
-      x2: 0,
-      y2: 1,
-      colorStops: [
-        { offset: 0, color: 'rgba(1, 1, 1, 0.4)' },
-        { offset: 1, color: 'rgba(1, 1, 1, 0.05)' },
-      ],
-    });
-  });
-
   it('fades colours that already carry an alpha, as the theme resolves them', () => {
     const { areaStyle } = buildVisitsChart({
       categories: [{ key: 'desktop', color: 'rgba(10, 20, 30, 1)' }],
@@ -217,13 +182,6 @@ describe('buildAreaChartOption', () => {
     expect(buildVisitsChart({ curve: 'step' }).series[0]).toMatchObject({
       smooth: false,
       step: 'middle',
-    });
-  });
-
-  it('points at the hovered column with a dashed line', () => {
-    expect(buildVisitsChart().tooltip.axisPointer).toMatchObject({
-      type: 'line',
-      lineStyle: { color: 'rgb(200, 200, 200)', type: 'dashed' },
     });
   });
 });

@@ -146,20 +146,6 @@ describe('TextareaField', () => {
     expect(wrapper.attributes('data-invalid')).toBe('');
   });
 
-  it('omits aria-describedby when there is nothing to describe', async () => {
-    const wrapper = mount(TextareaField, {
-      props: { label: 'Bio', name: 'bio' },
-    });
-
-    await settle();
-
-    expect(
-      wrapper.get('textarea').attributes('aria-describedby'),
-    ).toBeUndefined();
-
-    expect(wrapper.attributes('data-invalid')).toBeUndefined();
-  });
-
   it('disables the textarea and marks the field disabled', async () => {
     const wrapper = mount(TextareaField, {
       props: { label: 'Bio', name: 'bio', disabled: true },

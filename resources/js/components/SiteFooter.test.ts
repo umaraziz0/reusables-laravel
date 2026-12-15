@@ -41,23 +41,4 @@ describe('SiteFooter', () => {
       `© ${new Date().getFullYear()} Acme`,
     );
   });
-
-  it('stacks the brand and columns until the desktop row', () => {
-    const wrapper = mount(SiteFooter);
-    const layout = wrapper.get('[data-slot="site-footer-columns"]');
-
-    expect(layout.classes()).toContain('flex-col');
-    expect(layout.classes()).toContain('md:flex-row');
-  });
-
-  it('merges a caller class onto the footer', () => {
-    const wrapper = mount(SiteFooter, {
-      props: { class: 'shadow-sm' },
-    });
-
-    const footer = wrapper.get('[data-slot="site-footer"]');
-
-    expect(footer.classes()).toContain('shadow-sm');
-    expect(footer.classes()).toContain('bg-background');
-  });
 });

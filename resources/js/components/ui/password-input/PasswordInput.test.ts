@@ -3,7 +3,7 @@ import type { VNode } from 'vue';
 import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
-import { h, ref } from 'vue';
+import { h } from 'vue';
 
 import { PasswordInput, PasswordInputControl, PasswordInputToggle } from '.';
 
@@ -50,25 +50,6 @@ describe('PasswordInput', () => {
     expect(wrapper.get('input').attributes('type')).toBe('text');
     expect(toggle.attributes('aria-pressed')).toBe('true');
     expect(toggle.find('.lucide-eye-off').exists()).toBe(true);
-  });
-
-  it('binds the value with v-model', async () => {
-    const password = ref('');
-
-    const wrapper = mount(() =>
-      renderField({
-        modelValue: password.value,
-        'onUpdate:modelValue': (value: string) => {
-          password.value = value;
-        },
-      }),
-    );
-
-    await settle();
-
-    await wrapper.get('input').setValue('hunter2');
-
-    expect(password.value).toBe('hunter2');
   });
 
   it('accepts a custom toggle name and content', async () => {

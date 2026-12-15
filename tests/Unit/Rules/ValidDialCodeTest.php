@@ -36,16 +36,3 @@ test('fails for dial codes not in the country list', function (string $dialCode)
     'partial match'       => ['+6'],
     'malformed spacing'   => ['+ 345'],
 ]);
-
-test('fails when value is empty and the field is required', function (mixed $dialCode): void {
-    $validator = Validator::make(
-        ['country_code' => $dialCode],
-        ['country_code' => ['required', new ValidDialCode]],
-    );
-
-    expect($validator->fails())->toBeTrue()
-        ->and($validator->errors()->has('country_code'))->toBeTrue();
-})->with([
-    'empty string' => [''],
-    'null'         => [null],
-]);

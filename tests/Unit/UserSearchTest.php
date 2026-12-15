@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
 
 pest()->use(RefreshDatabase::class);
 
-test('search scope finds users by name', function (): void {
+test('search scope finds users by name, ignoring case', function (): void {
     $user = User::factory()->create(['name' => 'Jane Searchable']);
 
     User::factory()->create(['name' => 'Other Person']);
@@ -61,15 +61,6 @@ test('search scope finds users by full international phone number', function ():
     ]);
 
     $results = User::query()->filterByKeyword('+6281234567890')->get();
-
-    expect($results)->toHaveCount(1)
-        ->and($results->first()?->is($user))->toBeTrue();
-});
-
-test('search scope is case insensitive for names', function (): void {
-    $user = User::factory()->create(['name' => 'Jane Searchable']);
-
-    $results = User::query()->filterByKeyword('SEARCHABLE')->get();
 
     expect($results)->toHaveCount(1)
         ->and($results->first()?->is($user))->toBeTrue();
