@@ -154,22 +154,23 @@ Run `starter:init` **before** `composer run setup`. Setup migrates and seeds the
    - replaces the template's slug, database name and GitHub repository in `composer.json`, `.env*`, `herd.yml`, `phpunit.xml`, the CI workflows, `package.json`, `.changeset/config.json`, the README, `CONTRIBUTING.md` and the agent guidelines (the Composer package name is lowercased)
    - replaces the `composer.json` description
    - resets the version to `0.1.0` in `package.json`, empties `CHANGELOG.md`, deletes the template's pending changesets in `.changeset/`, and refreshes the `composer.lock` hash
+   - runs the Security and TIA Baseline workflows on pushes to `dev` instead of `main`, since feature PRs target `dev` (Release stays on `main`)
    - refuses to run twice unless you pass `--force`
 4. Create the two databases it prints (e.g. `acme_portal` and `acme_portal_testing`)
 5. Run `composer run setup` (see [Express Setup](#express-setup))
-6. Point `origin` at the new repository, keeping the template as a remote for pulling later updates, then review the diff, commit and push:
+6. Point `origin` at the new repository, keeping the template as a remote for pulling later updates, then review the diff, commit and push. `--no-verify` skips the pre-push hook, which blocks direct pushes to `main` and `staging`:
 
    ```bash
    git remote rename origin template
    git remote add origin git@github.com:owner/acme-portal.git
    git commit -am "chore: initialize project from starter kit"
-   git push -u origin main
+   git push --no-verify -u origin main
    ```
 
 7. Create `staging` and `dev` branches locally
 8. Choose the release branch (`main` by default). If changing it to `dev`, update `.github/workflows/release.yml`, `baseBranch` in `.changeset/config.json` and the release instructions in this README, then checkout `dev` to make changes
 9. Change Github default branch from `main` to `dev`
-10. Push both the `dev` and `staging` branches
+10. Push both the `dev` and `staging` branches: `git push --no-verify origin dev staging`
 11. Enable dependabot on Github repository
 12. Create the triage labels and the `no-changeset` label: `bash .github/scripts/setup-labels.sh` (needs an authenticated `gh`)
 
