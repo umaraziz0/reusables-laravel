@@ -82,7 +82,7 @@ const prefersDark = (): boolean => {
 const handleSystemThemeChange = () => {
   const currentAppearance = getStoredAppearance();
 
-  updateTheme(currentAppearance || 'system');
+  updateTheme(currentAppearance || 'light');
 };
 
 export const initializeTheme = (): void => {
@@ -90,16 +90,16 @@ export const initializeTheme = (): void => {
     return;
   }
 
-  // Initialize theme from saved preference or default to system...
+  // Initialize theme from saved preference or default to light...
   const savedAppearance = getStoredAppearance();
 
-  updateTheme(savedAppearance || 'system');
+  updateTheme(savedAppearance || 'light');
 
   // Set up system theme change listener...
   mediaQuery()?.addEventListener('change', handleSystemThemeChange);
 };
 
-const appearance = ref<Appearance>('system');
+const appearance = ref<Appearance>('light');
 
 export const useAppearance = (): UseAppearanceReturn => {
   onMounted(() => {
