@@ -153,3 +153,16 @@ test('a log that sticks to the end keeps new messages in view until the user scr
 
     $page->assertNoJavaScriptErrors();
 });
+
+test('a scroll area with a maximum height scrolls long content and shrinks to short content', function (): void {
+    $root = scrollAreaRoot('Long list');
+
+    $page = visit(route('components.scroll-area', absolute: false))
+        ->keys('[aria-label="Long list"]', 'End');
+
+    expect(scrollAreaEventually($page, "{$root}.hasAttribute('data-overflow-y') && !{$root}.hasAttribute('data-at-y-start') && {$root}.hasAttribute('data-at-y-end')"))->toBeTrue()
+        ->and($page->script('document.querySelector(\'[aria-label="Long list"]\').clientHeight'))->toBeLessThanOrEqual(160)
+        ->and($page->script('document.querySelector(\'[aria-label="Short list"]\').clientHeight'))->toBeLessThan(100);
+
+    $page->assertNoJavaScriptErrors();
+});

@@ -26,7 +26,7 @@ const props = withDefaults(
     "
   >
     <ScrollAreaThumb
-      class="relative rounded-full bg-border transition-colors hover:bg-muted-foreground/40 data-dragging:bg-muted-foreground/60"
+      class="relative rounded-full bg-foreground/15 transition-colors hover:bg-muted-foreground/40 data-dragging:bg-muted-foreground/60"
     />
   </ScrollAreaScrollbar>
 </template>

@@ -399,6 +399,40 @@ const addChatMessage = (): void => {
 
   <section class="space-y-4">
     <h3 class="text-sm font-medium text-muted-foreground">
+      Maximum height and fade colour
+    </h3>
+    <p class="max-w-md text-sm text-muted-foreground">
+      With a max height, a short list takes only the room it needs and a long
+      one scrolls. Set --scroll-area-fade to the colour behind the content.
+    </p>
+    <div class="grid max-w-md grid-cols-2 items-start gap-4">
+      <ScrollArea
+        fade
+        class="max-h-40 rounded-md border bg-muted [--scroll-area-fade:var(--muted)]"
+        role="region"
+        aria-label="Long list"
+      >
+        <ul class="p-3 text-sm">
+          <li v-for="tag in tags" :key="tag" class="py-1">{{ tag }}</li>
+        </ul>
+      </ScrollArea>
+      <ScrollArea
+        fade
+        class="max-h-40 rounded-md border bg-muted [--scroll-area-fade:var(--muted)]"
+        role="region"
+        aria-label="Short list"
+      >
+        <ul class="p-3 text-sm">
+          <li v-for="tag in tags.slice(0, 2)" :key="tag" class="py-1">
+            {{ tag }}
+          </li>
+        </ul>
+      </ScrollArea>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-sm font-medium text-muted-foreground">
       When scrollbars show
     </h3>
     <div class="grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
