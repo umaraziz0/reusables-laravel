@@ -147,6 +147,15 @@ test('a log that sticks to the end keeps new messages in view until the user scr
 
     expect(scrollAreaEventually($page, "!{$root}.hasAttribute('data-at-end') && {$root}.querySelector('[data-slot=scroll-area-scroll-to-end]').hasAttribute('data-visible')"))->toBeTrue();
 
+    $scrollTop        = 'document.querySelector(\'[aria-label="Build log"]\').scrollTop';
+    $settledScrollTop = $page->wait(0.5)->script($scrollTop);
+
+    $page->click('Add message')
+        ->assertSee('Build step 14 finished.')
+        ->wait(0.5);
+
+    expect($page->script($scrollTop))->toBe($settledScrollTop);
+
     $page->click('Jump to latest');
 
     expect(scrollAreaEventually($page, "{$root}.hasAttribute('data-at-end') && {$root}.hasAttribute('data-sticking')"))->toBeTrue();
