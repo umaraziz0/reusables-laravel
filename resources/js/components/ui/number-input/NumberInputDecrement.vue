@@ -17,7 +17,7 @@ const { ariaLabel = 'Decrease', class: className } = defineProps<{
     :aria-label="ariaLabel"
     :class="
       cn(
-        'inline-flex h-full w-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none select-none hover:bg-accent hover:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4',
+        'inline-flex h-full w-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none select-none hover:bg-accent hover:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:in-data-disabled:opacity-100 [&_svg]:size-4',
         className,
       )
     "
