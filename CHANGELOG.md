@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.19.0
+
+### Minor Changes
+
+- [#281](https://github.com/umaraziz0/reusables-laravel/pull/281) [`b616a51`](https://github.com/umaraziz0/reusables-laravel/commit/b616a51d1bddb0d6f6dc3f52947213e8349020b9) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a Popover component for small tasks that open beside their trigger, such as a filter panel, an inline edit or extra details. It works from the keyboard: Enter or Space opens it, Escape closes it and returns focus to the trigger, and a trigger can take a shortcut like `mod+i`. A new Popover page in the components sidebar shows placement, the arrow, where focus starts and returns, the modal modes, opening on hover, controlled state, keeping it open while there is unsaved work, and one popover shared by many triggers.
+
+- [#280](https://github.com/umaraziz0/reusables-laravel/pull/280) [`d725272`](https://github.com/umaraziz0/reusables-laravel/commit/d7252722db0b2b5ee16bc3069c52b05fb41b8e97) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a themed `PieChart` component that shows shares of a whole.
+  
+  - Draw a donut (the default) or a full pie with `variant`.
+  - Slices take the app's chart colours in row order; `colors` overrides them.
+  - The tooltip shows each slice's value and its share, for example "$6,300.00 (14.7%)".
+  - Rows with a missing, zero or negative value get no slice, and a chart with none left shows "No data".
+
+- [#287](https://github.com/umaraziz0/reusables-laravel/pull/287) [`cb7f226`](https://github.com/umaraziz0/reusables-laravel/commit/cb7f2268c2dd3bbac6b42412d1b09c6c3f9a08e5) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add an Image component that loads images lazily and reserves their space, so the page doesn't jump as they arrive.
+  
+  - Set `priority` for an image that is visible when the page opens, so it loads right away.
+  - Pass `sources` to use different files from a Tailwind breakpoint up, each with its own dimensions. Phones can get a tall crop and desktops a wide one, and the browser downloads only the one it shows.
+  - Files are served as they are, without resizing.
+  - Images from the DigitalOcean Spaces CDN are no longer blocked by the Content Security Policy when `DO_CDN_ENDPOINT` is set.
+  - A new Image page in the components sidebar shows each option.
+
+- [#279](https://github.com/umaraziz0/reusables-laravel/pull/279) [`5a96954`](https://github.com/umaraziz0/reusables-laravel/commit/5a969546a2b42df2ae0fb87d72ec851094ca3cf4) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a themed `LineChart` component.
+  
+  - Draw smooth, linear or step lines, with optional `dots` on every point.
+  - A missing value leaves a gap in the line, and a point with no neighbours still shows its marker.
+  - Chart point markers now have a ring in the page background instead of a white fill, so they no longer show as white discs in dark mode. This applies to `AreaChart` too.
+
+- [#282](https://github.com/umaraziz0/reusables-laravel/pull/282) [`f60f49d`](https://github.com/umaraziz0/reusables-laravel/commit/f60f49dc84e72bec5792902fb7809f8c23d685ff) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a SegmentedControl component for picking one of a few options from a row of buttons, with keyboard support and a sliding indicator, plus a showcase page. The appearance switcher now uses it, so it works with the arrow keys and screen readers announce it as a radio group.
+
+- [#270](https://github.com/umaraziz0/reusables-laravel/pull/270) [`b0eff91`](https://github.com/umaraziz0/reusables-laravel/commit/b0eff91adc60b63c1cb7b32d56b8d97b5d634353) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Scalpel now scans production and staging servers every hour and emails DEV_EMAIL when it finds HIGH or CRITICAL intrusion evidence or cannot finish a scan. Each server sends one email per new set of findings and one when they clear. Superadmins can preview the email at /emails/scalpel-alert.
+
+- [#285](https://github.com/umaraziz0/reusables-laravel/pull/285) [`134f5e3`](https://github.com/umaraziz0/reusables-laravel/commit/134f5e34f8fce4f04b7faeb5429024606c71321b) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a ScrollArea component for regions that scroll on their own, with scrollbars that match the theme in place of the browser's. Scrolling stays native, so the wheel, touch, find in page and the keyboard work as before: a region with nothing focusable inside becomes a tab stop that scrolls with the arrow, Page and Home/End keys. Give it a fixed or a maximum height. Choose the vertical, horizontal or both axes, when the scrollbars show, edge fades that appear while there is more to scroll (set `--scroll-area-fade` to match a card or other surface), and a log mode that keeps new lines in view with a "Jump to latest" button. A new Scroll Area page in the components sidebar shows each of these.
+  
+  The list in SearchSelectField, the mobile menu in SiteHeader and Table now scroll with it. A table wider than its container can be scrolled from the keyboard, and focus rings in the mobile menu are no longer cut off.
+
+- [#274](https://github.com/umaraziz0/reusables-laravel/pull/274) [`2566670`](https://github.com/umaraziz0/reusables-laravel/commit/25666702370b328bddacea8fc6e654a89ff16d40) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add an AreaChart component for dashboards, built on vue-echarts like BarChart. Pass rows, the column to plot along the axis and the series columns; it supports stacked areas, smooth, straight or stepped lines, currency or percent formatting, gaps for missing values, loading and empty states, and follows light and dark mode. Preview it under Charts → Area Chart in /components.
+
+- [#272](https://github.com/umaraziz0/reusables-laravel/pull/272) [`c38321c`](https://github.com/umaraziz0/reusables-laravel/commit/c38321ce834e0635531c34daf805b2b2f74cdb0a) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a BarChart component for dashboards, built on vue-echarts. Pass rows, the column to plot along the axis and the series columns; it supports stacked and horizontal bars, value labels on the bars, currency or percent formatting, loading and empty states, and follows light and dark mode. Preview it under Charts → Bar Chart in /components.
+
+- [#284](https://github.com/umaraziz0/reusables-laravel/pull/284) [`4e20577`](https://github.com/umaraziz0/reusables-laravel/commit/4e205777fa64001c79bb56d878441af45efa6747) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Add a NumberInput component for quantities, prices and other numbers. It keeps a numeric value while it shows text formatted for a locale, such as `$4.50`, `15%` or `1.234,50 €`, and a form submits the plain number. ArrowUp and ArrowDown step the value, Shift and Page Up or Page Down take larger steps, Home and End jump to the bounds, and typed values are clamped to `min` and `max` when Enter or leaving the field commits them. It works inside Field, so a required error or an error from the server shows under it. A new Number Input page in the components sidebar shows bounds, steps, formats, locales, the mouse wheel, scrubbing, disabled and read-only states, validation, controlled and controller use, and forms.
+  
+  The new NumberField form component wraps it with a label, description and error, like the other form fields, and `v-model` gives a number, or null when it is empty.
+
 ## 0.18.0
 
 ### Minor Changes
