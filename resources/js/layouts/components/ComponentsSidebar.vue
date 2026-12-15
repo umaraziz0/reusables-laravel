@@ -38,6 +38,7 @@ import {
   Navigation,
   Calculator,
   Hash,
+  Image,
   PanelBottom,
   PanelRight,
   PanelsTopLeft,
@@ -114,6 +115,7 @@ import {
   drawer,
   errorPage,
   fileInput,
+  image,
   menu,
   navigationMenu,
   numberInput,
@@ -323,6 +325,11 @@ const componentNavItems: Array<NavItem> = [
         icon: LetterText,
       },
     ],
+  },
+  {
+    title: 'Image',
+    href: image(),
+    icon: Image,
   },
   {
     title: 'Menu',

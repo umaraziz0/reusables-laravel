@@ -80,6 +80,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/FileInput');
     }
 
+    public function image(): Response
+    {
+        return Inertia::render('components/Image');
+    }
+
     public function menu(): Response
     {
         return Inertia::render('components/Menu');

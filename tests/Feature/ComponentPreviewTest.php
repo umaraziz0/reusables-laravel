@@ -28,6 +28,7 @@ dataset('component preview routes', [
     'drawer'                       => 'components.drawer',
     'error page'                   => 'components.error-page',
     'file input'                   => 'components.file-input',
+    'image'                        => 'components.image',
     'menu'                         => 'components.menu',
     'navigation menu'              => 'components.navigation-menu',
     'number input'                 => 'components.number-input',
