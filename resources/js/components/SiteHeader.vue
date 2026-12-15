@@ -25,6 +25,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { appName } from '@/lib/utils';
 import { home } from '@/routes';
@@ -257,29 +258,34 @@ const linksOf = (item: SiteHeaderItem): Array<SiteHeaderLink> =>
                   <X aria-hidden="true" />
                 </DrawerClose>
               </div>
-              <nav
-                aria-label="Primary"
-                data-slot="site-header-mobile-nav"
-                class="flex flex-col gap-1 overflow-y-auto"
-              >
-                <template v-for="item in links" :key="item.title">
-                  <p
-                    v-if="isGroup(item)"
-                    class="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground"
-                  >
-                    {{ item.title }}
-                  </p>
-                  <Link
-                    v-for="link in linksOf(item)"
-                    :key="link.title"
-                    :href="link.href"
-                    :aria-current="isCurrentUrl(link.href) ? 'page' : undefined"
-                    class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
-                  >
-                    {{ link.title }}
-                  </Link>
-                </template>
-              </nav>
+              <!-- Reaches into the drawer's padding, so the scrollbar and focus rings have room. -->
+              <ScrollArea class="-mx-4 -my-1" content-class="px-4 py-1">
+                <nav
+                  aria-label="Primary"
+                  data-slot="site-header-mobile-nav"
+                  class="flex flex-col gap-1"
+                >
+                  <template v-for="item in links" :key="item.title">
+                    <p
+                      v-if="isGroup(item)"
+                      class="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground"
+                    >
+                      {{ item.title }}
+                    </p>
+                    <Link
+                      v-for="link in linksOf(item)"
+                      :key="link.title"
+                      :href="link.href"
+                      :aria-current="
+                        isCurrentUrl(link.href) ? 'page' : undefined
+                      "
+                      class="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground"
+                    >
+                      {{ link.title }}
+                    </Link>
+                  </template>
+                </nav>
+              </ScrollArea>
             </DrawerContent>
           </Drawer>
         </div>

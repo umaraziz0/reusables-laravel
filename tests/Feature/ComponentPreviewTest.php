@@ -36,6 +36,7 @@ dataset('component preview routes', [
     'password input'               => 'components.password-input',
     'popover'                      => 'components.popover',
     'scorecard'                    => 'components.scorecard',
+    'scroll area'                  => 'components.scroll-area',
     'segmented control'            => 'components.segmented-control',
     'separator'                    => 'components.separator',
     'site footer'                  => 'components.site-footer',

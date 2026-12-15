@@ -120,6 +120,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Scorecard');
     }
 
+    public function scrollArea(): Response
+    {
+        return Inertia::render('components/ScrollArea');
+    }
+
     public function segmentedControl(): Response
     {
         return Inertia::render('components/SegmentedControl');

@@ -3,18 +3,20 @@ import type { HTMLAttributes } from 'vue';
 
 import { cn } from 'cn';
 
+import { ScrollArea } from '@/components/ui/scroll-area';
+
 const props = defineProps<{
   class?: HTMLAttributes['class'];
 }>();
 </script>
 
 <template>
-  <div data-slot="table-container" class="relative w-full overflow-auto">
+  <ScrollArea orientation="horizontal" class="w-full">
     <table
       data-slot="table"
       :class="cn('w-full caption-bottom text-sm', props.class)"
     >
       <slot />
     </table>
-  </div>
+  </ScrollArea>
 </template>
