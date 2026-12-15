@@ -36,6 +36,8 @@ import {
   MessageSquareMore,
   MessageSquareText,
   Navigation,
+  Calculator,
+  Hash,
   PanelBottom,
   PanelRight,
   PanelsTopLeft,
@@ -75,6 +77,7 @@ import {
   formFileField,
   formInputField,
   formInputGroupField,
+  formNumberField,
   formPasswordField,
   formPhoneNumberField,
   formRadioField,
@@ -112,6 +115,7 @@ import {
   fileInput,
   menu,
   navigationMenu,
+  numberInput,
   otpInput,
   pagination,
   passwordInput,
@@ -277,6 +281,11 @@ const componentNavItems: Array<NavItem> = [
         icon: TextCursorInput,
       },
       {
+        title: 'Number Field',
+        href: formNumberField(),
+        icon: Calculator,
+      },
+      {
         title: 'Password Field',
         href: formPasswordField(),
         icon: LockKeyhole,
@@ -322,6 +331,11 @@ const componentNavItems: Array<NavItem> = [
     title: 'Navigation Menu',
     href: navigationMenu(),
     icon: Navigation,
+  },
+  {
+    title: 'Number Input',
+    href: numberInput(),
+    icon: Hash,
   },
   {
     title: 'OTP Input',

@@ -90,6 +90,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/NavigationMenu');
     }
 
+    public function numberInput(): Response
+    {
+        return Inertia::render('components/NumberInput');
+    }
+
     public function otpInput(): Response
     {
         return Inertia::render('components/OtpInput');
@@ -203,6 +208,11 @@ class ComponentPreviewController extends Controller
     public function formSearchSelectField(): Response
     {
         return Inertia::render('components/Form/SearchSelectField');
+    }
+
+    public function formNumberField(): Response
+    {
+        return Inertia::render('components/Form/NumberField');
     }
 
     public function formPasswordField(): Response

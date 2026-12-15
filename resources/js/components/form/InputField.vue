@@ -11,7 +11,7 @@ import FieldFeedback from './FieldFeedback.vue';
 
 // --- Types --- //
 
-/** The text-like input types InputField renders. Use PasswordField for passwords. */
+/** The text-like input types InputField renders. Use PasswordField for passwords and NumberField for a numeric value. */
 type TextInputType = 'text' | 'email' | 'number' | 'search' | 'tel' | 'url';
 
 // --- Props --- //

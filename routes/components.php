@@ -6,6 +6,7 @@ use App\Http\Controllers\CaptchaFieldController;
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\DataFetchingPreviewController;
 use App\Http\Controllers\DataMutationPreviewController;
+use App\Http\Controllers\NumberInputPreviewController;
 use App\Http\Middleware\EnsureComponentPreviewsEnabled;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,8 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('file-input', [ComponentPreviewController::class, 'fileInput'])->name('components.file-input');
         Route::get('menu', [ComponentPreviewController::class, 'menu'])->name('components.menu');
         Route::get('navigation-menu', [ComponentPreviewController::class, 'navigationMenu'])->name('components.navigation-menu');
+        Route::get('number-input', [ComponentPreviewController::class, 'numberInput'])->name('components.number-input');
+        Route::post('number-input', [NumberInputPreviewController::class, 'store'])->name('components.number-input.store');
         Route::get('otp-input', [ComponentPreviewController::class, 'otpInput'])->name('components.otp-input');
         Route::get('pagination', [ComponentPreviewController::class, 'pagination'])->name('components.pagination');
         Route::get('password-input', [ComponentPreviewController::class, 'passwordInput'])->name('components.password-input');
@@ -54,6 +57,8 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.input-field');
             Route::get('input-group-field', [ComponentPreviewController::class, 'formInputGroupField'])
                 ->name('components.form.input-group-field');
+            Route::get('number-field', [ComponentPreviewController::class, 'formNumberField'])
+                ->name('components.form.number-field');
             Route::get('password-field', [ComponentPreviewController::class, 'formPasswordField'])
                 ->name('components.form.password-field');
             Route::get('phone-number-field', [ComponentPreviewController::class, 'formPhoneNumberField'])
