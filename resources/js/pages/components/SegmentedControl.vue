@@ -196,7 +196,6 @@ const keepSubscriptionWithoutSales = (
     <h3 class="text-sm font-medium text-muted-foreground">Form</h3>
     <form
       id="preferences-form"
-      data-test="preferences-form"
       class="flex max-w-md flex-col gap-4"
       @submit.prevent="submitPreferences"
     >
@@ -231,7 +230,6 @@ const keepSubscriptionWithoutSales = (
     <Field class="max-w-md">
       <FieldLabel>Email digest</FieldLabel>
       <SegmentedControl
-        data-test="digest-control"
         name="digest"
         form="preferences-form"
         default-value="weekly"

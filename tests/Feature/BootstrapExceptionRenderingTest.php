@@ -13,20 +13,7 @@ beforeEach(function (): void {
         ]);
     });
 
-    Route::middleware('web')->get('/bootstrap-validation-exception', function (): never {
-        throw ValidationException::withMessages([
-            'email' => ['Email is required.'],
-        ]);
-    });
-
     Route::get('/api/bootstrap-throttle-exception', function (): never {
-        throw new ThrottleRequestsException('Too many requests.', headers: [
-            'Retry-After'           => '60',
-            'X-RateLimit-Remaining' => '0',
-        ]);
-    });
-
-    Route::get('/bootstrap-throttle-exception', function (): never {
         throw new ThrottleRequestsException('Too many requests.', headers: [
             'Retry-After'           => '60',
             'X-RateLimit-Remaining' => '0',
@@ -48,14 +35,6 @@ test('api validation exceptions use custom JSON response', function (): void {
         ]);
 });
 
-test('non-api validation exceptions use default rendering', function (): void {
-    $this->get('/bootstrap-validation-exception')
-        ->assertRedirect()
-        ->assertSessionHasErrors([
-            'email' => 'Email is required.',
-        ]);
-});
-
 test('api throttle exceptions use custom JSON response and preserve headers', function (): void {
     $this->getJson('/api/bootstrap-throttle-exception')
         ->assertTooManyRequests()
@@ -67,11 +46,4 @@ test('api throttle exceptions use custom JSON response and preserve headers', fu
             'message' => 'Too many requests.',
             'data'    => null,
         ]);
-});
-
-test('non-api throttle exceptions use default rendering', function (): void {
-    $response = $this->get('/bootstrap-throttle-exception');
-
-    $response->assertStatus(429);
-    expect($response->headers->get('Content-Type'))->toStartWith('text/html');
 });

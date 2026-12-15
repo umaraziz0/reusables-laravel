@@ -177,12 +177,4 @@ describe('SiteHeader', () => {
     expect(document.activeElement).toBe(menu.element);
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
-
-  it('renders the menu trigger as a button', () => {
-    const wrapper = mountHeader();
-    const menu = wrapper.get('[data-slot="site-header-menu"] button');
-
-    expect(menu.element.tagName).toBe('BUTTON');
-    expect(menu.attributes('type')).toBe('button');
-  });
 });

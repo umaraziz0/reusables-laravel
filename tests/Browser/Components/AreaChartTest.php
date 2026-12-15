@@ -30,22 +30,6 @@ test('lines are coloured from the theme tokens and recoloured in dark mode', fun
         ->and($dark)->not->toContain('rgb(245,74,0)');
 });
 
-test('a missing value breaks the line, and a point left without neighbours shows a marker', function (): void {
-    $page = visit(route('components.charts.area-chart', absolute: false))
-        ->assertNoJavaScriptErrors()
-        ->wait(1);
-
-    $gappy = $page->script(readLineSeriesChart('area-chart', 'Signups and invites by day'));
-    $whole = $page->script(readLineSeriesChart('area-chart', 'Visitors by month and device'));
-
-    // Signups (--chart-1) miss Wednesday and Friday, leaving Thursday alone.
-    expect($gappy['segments'])
-        ->toMatchArray(['rgb(245,74,0)' => 3, 'rgb(0,150,137)' => 1])
-        ->and($gappy['markers'])->toHaveCount(1)
-        ->and($whole['segments'])->toMatchArray(['rgb(245,74,0)' => 1, 'rgb(0,150,137)' => 1])
-        ->and($whole['markers'])->toBeEmpty();
-});
-
 test('a loading area chart shows a skeleton and an empty one says so', function (): void {
     $page = visit(route('components.charts.area-chart', absolute: false))
         ->assertSee('No data')

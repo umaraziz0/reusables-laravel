@@ -164,7 +164,6 @@ const submitOrder = (event: Event): void => {
       <h3 class="text-sm font-medium text-muted-foreground">Basic</h3>
       <Field>
         <NumberInput
-          data-test="quantity"
           name="quantity"
           :default-value="1"
           :min="1"
@@ -195,7 +194,7 @@ const submitOrder = (event: Event): void => {
       <h3 class="text-sm font-medium text-muted-foreground">Min and max</h3>
       <Field>
         <FieldLabel>Guests</FieldLabel>
-        <NumberInput data-test="guests" :default-value="2" :min="1" :max="8">
+        <NumberInput :default-value="2" :min="1" :max="8">
           <NumberInputGroup>
             <NumberInputDecrement />
             <NumberInputControl />
@@ -215,7 +214,6 @@ const submitOrder = (event: Event): void => {
       <Field>
         <FieldLabel>Hours</FieldLabel>
         <NumberInput
-          data-test="hours"
           :default-value="1.5"
           :min="0"
           :max="24"
@@ -338,7 +336,7 @@ const submitOrder = (event: Event): void => {
       <h3 class="text-sm font-medium text-muted-foreground">Disabled</h3>
       <Field>
         <FieldLabel>Quantity</FieldLabel>
-        <NumberInput data-test="disabled" :default-value="3" disabled>
+        <NumberInput :default-value="3" disabled>
           <NumberInputGroup>
             <NumberInputDecrement />
             <NumberInputControl />
@@ -355,7 +353,7 @@ const submitOrder = (event: Event): void => {
       <h3 class="text-sm font-medium text-muted-foreground">Read-only</h3>
       <Field>
         <FieldLabel>Seats included</FieldLabel>
-        <NumberInput data-test="read-only" :default-value="5" read-only>
+        <NumberInput :default-value="5" read-only>
           <NumberInputGroup>
             <NumberInputDecrement />
             <NumberInputControl />
@@ -484,7 +482,6 @@ const submitOrder = (event: Event): void => {
       <Field>
         <FieldLabel>Zoom</FieldLabel>
         <NumberInput
-          data-test="zoom"
           :default-value="100"
           :min="10"
           :max="400"
@@ -509,12 +506,7 @@ const submitOrder = (event: Event): void => {
       <form :id="orderFormId" class="space-y-4" @submit.prevent="submitOrder">
         <Field>
           <FieldLabel>Quantity</FieldLabel>
-          <NumberInput
-            data-test="order-quantity"
-            name="quantity"
-            :default-value="2"
-            :min="1"
-          >
+          <NumberInput name="quantity" :default-value="2" :min="1">
             <NumberInputGroup>
               <NumberInputDecrement />
               <NumberInputControl />
@@ -525,7 +517,6 @@ const submitOrder = (event: Event): void => {
         <Field>
           <FieldLabel>Tip</FieldLabel>
           <NumberInput
-            data-test="order-tip"
             name="tip"
             :default-value="4.5"
             :min="0"
@@ -559,17 +550,10 @@ const submitOrder = (event: Event): void => {
         </FieldDescription>
       </Field>
       <div class="flex gap-2">
-        <Button
-          type="reset"
-          variant="outline"
-          :form="orderFormId"
-          data-test="order-reset"
-        >
+        <Button type="reset" variant="outline" :form="orderFormId">
           Reset
         </Button>
-        <Button type="submit" :form="orderFormId" data-test="order-save">
-          Save
-        </Button>
+        <Button type="submit" :form="orderFormId"> Save </Button>
       </div>
       <p
         v-if="submittedOrder"

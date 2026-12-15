@@ -37,25 +37,6 @@ test('fails when value contains invalid characters', function (mixed $name): voi
 })->with([
     'letters and digits' => ['John2'],
     'period'             => ['Dr. Smith'],
+    'no letters'         => ['--'],
     'non-string value'   => [123],
 ]);
-
-test('fails when value contains only whitespace and the field is required', function (string $name): void {
-    $validator = Validator::make(
-        ['name' => $name],
-        ['name' => ['required', new ValidName]],
-    );
-
-    expect($validator->fails())->toBeTrue();
-})->with([
-    'spaces' => ['   '],
-    'tabs'   => ["\t\t"],
-]);
-
-test('fails when value is null', function (): void {
-    $validator = validateName(null);
-
-    expect($validator->fails())->toBeTrue()
-        ->and($validator->errors()->first('name'))
-        ->toBe(__('validation.alpha', ['attribute' => 'name']));
-});

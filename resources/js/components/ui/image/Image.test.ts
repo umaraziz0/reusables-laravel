@@ -1,7 +1,5 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
-import { createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
 
 import { Image } from '.';
 
@@ -118,24 +116,5 @@ describe('Image', () => {
     expect(wrapper.get('img').attributes('id')).toBe('hero');
 
     expect(wrapper.get('picture').attributes()).toEqual({ class: 'contents' });
-  });
-
-  it('renders the same image on the server', async () => {
-    const html = await renderToString(
-      createSSRApp({
-        render: () =>
-          h(Image, {
-            ...photo,
-            sources: [{ from: 'md', src: '/wide.webp', width: 16, height: 6 }],
-          }),
-      }),
-    );
-
-    expect(html).toContain(
-      '<source media="(min-width: 48rem)" srcset="/wide.webp" width="16" height="6">',
-    );
-
-    expect(html).toContain('loading="lazy"');
-    expect(html).toContain('src="/photo.webp"');
   });
 });

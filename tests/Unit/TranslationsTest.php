@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Lang;
 
 const LANG_DIRECTORY = __DIR__ . '/../../lang';
 
@@ -21,13 +20,8 @@ function translationKeys(string $path): array
     ));
 }
 
-test('translations load from the root lang directory', function (): void {
-    // A `resources/lang` directory, if one exists, makes Laravel ignore `lang/`.
-    expect(lang_path())->toBe(base_path('lang'))
-        ->and(Lang::has('validation.captcha'))->toBeTrue();
-});
-
 test('the indonesian locale translates validation messages and json strings', function (): void {
+    // A `resources/lang` directory, if one exists, makes Laravel ignore `lang/`.
     app()->setLocale('id');
 
     expect(__('validation.required', ['attribute' => 'nama']))->toBe('Kolom nama wajib diisi.')

@@ -29,14 +29,6 @@ test('respondSuccess returns 200 with default message and null data', function (
         ]);
 });
 
-test('respondSuccess returns custom message', function () use ($helper): void {
-    $response = $helper->respondSuccess(message: 'Operation completed');
-    $data     = $response->getData(true);
-
-    expect($data['success'])->toBeTrue()
-        ->and($data['message'])->toBe('Operation completed');
-});
-
 test('respondSuccess accepts array data', function () use ($helper): void {
     $payload  = ['id' => 1, 'name' => 'Test'];
     $response = $helper->respondSuccess(data: $payload);
@@ -81,30 +73,6 @@ test('respondSuccess accepts JsonSerializable data', function () use ($helper): 
         ->and($data['data'])->toBe(['serialized' => true]);
 });
 
-test('respondSuccessWithPagination returns 200 with paginated structure', function () use ($helper): void {
-    $paginator  = new LengthAwarePaginator([], 0, 15);
-    $collection = UserResource::collection($paginator);
-
-    $response = $helper->respondSuccessWithPagination($collection);
-    $data     = $response->getData(true);
-
-    expect($response->getStatusCode())->toBe(Response::HTTP_OK)
-        ->and($data['success'])->toBeTrue()
-        ->and($data['message'])->toBe('Success')
-        ->and($data)->toHaveKeys(['data', 'meta', 'links']);
-});
-
-test('respondSuccessWithPagination returns custom message', function () use ($helper): void {
-    $paginator  = new LengthAwarePaginator([], 0, 15);
-    $collection = UserResource::collection($paginator);
-
-    $response = $helper->respondSuccessWithPagination($collection, message: 'Users retrieved');
-    $data     = $response->getData(true);
-
-    expect($data['success'])->toBeTrue()
-        ->and($data['message'])->toBe('Users retrieved');
-});
-
 test('respondSuccessWithPagination merges collection response data', function () use ($helper): void {
     $user       = User::factory()->create();
     $paginator  = new LengthAwarePaginator([$user], 1, 15);
@@ -114,6 +82,9 @@ test('respondSuccessWithPagination merges collection response data', function ()
     $data     = $response->getData(true);
 
     expect($response->getStatusCode())->toBe(Response::HTTP_OK)
+        ->and($data['success'])->toBeTrue()
+        ->and($data['message'])->toBe('Success')
+        ->and($data)->toHaveKey('links')
         ->and($data['data'][0]['uuid'] ?? null)->toBe($user->uuid)
         ->and($data['meta']['total'] ?? null)->toBe(1);
 });

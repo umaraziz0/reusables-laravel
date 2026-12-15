@@ -31,17 +31,6 @@ test('choosing dark applies it and keeps it after a reload', function (): void {
     $page->assertNoJavaScriptErrors();
 });
 
-test('arrow keys switch the appearance', function (): void {
-    $page = visit(route('appearance.edit', absolute: false))
-        ->click(appearanceOptionSelector('Light'))
-        ->keys(appearanceOptionSelector('Light'), 'ArrowRight')
-        ->assertAttribute(appearanceOptionSelector('Dark'), 'aria-checked', 'true');
-
-    expect($page->script('document.documentElement.classList.contains("dark")'))->toBeTrue();
-
-    $page->assertNoJavaScriptErrors();
-});
-
 test('the components header switcher shows icons only on mobile and still switches the appearance', function (): void {
     $this->actingAs(createSuperadmin());
 

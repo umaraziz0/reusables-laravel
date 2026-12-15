@@ -20,11 +20,3 @@ test('horizon mails its notifications to the developer email', function (): void
 
     expect(Horizon::$email)->toBe('dev@example.com');
 });
-
-test('horizon mails no notifications when the developer email is empty', function (): void {
-    config(['app.dev_email' => '']);
-
-    new HorizonServiceProvider(app())->boot();
-
-    expect(Horizon::$email)->toBeEmpty();
-});

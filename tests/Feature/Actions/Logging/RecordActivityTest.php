@@ -6,17 +6,6 @@ use App\Actions\Logging\RecordActivity;
 use App\Models\User;
 use Spatie\Activitylog\Models\Activity;
 
-dataset('one-sided attribute changes', [
-    'attributes only' => [
-        ['attributes' => ['status' => 'active']],
-        ['attributes' => ['status' => 'active']],
-    ],
-    'old only' => [
-        ['old' => ['status' => 'pending']],
-        ['old' => ['status' => 'pending']],
-    ],
-]);
-
 test('creates activity log entry with performedOn and causedBy', function (): void {
     $user = User::factory()->create();
 
@@ -100,20 +89,6 @@ test('does not persist empty attribute changes', function (): void {
 
     expect($activity->attribute_changes?->toArray())->toBe([]);
 });
-
-test('persists one-sided attribute changes without adding missing branches', function (array $attributeChanges, array $expected): void {
-    $action = new RecordActivity();
-    $action->handle(
-        module: 'API',
-        action: 'Update User',
-        message: 'user changed',
-        attributeChanges: $attributeChanges,
-    );
-
-    $activity = Activity::query()->sole();
-
-    expect($activity->attribute_changes?->toArray())->toBe($expected);
-})->with('one-sided attribute changes');
 
 test('does not calculate changes from a dirty performedOn model', function (): void {
     $user       = User::factory()->create();

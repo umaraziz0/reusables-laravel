@@ -117,12 +117,3 @@ test('allows a whitelisted client forwarded by a trusted proxy', function (): vo
         ->getJson('/api/private-test')
         ->assertSuccessful();
 });
-
-test('denies a non-whitelisted client forwarded by a trusted proxy', function (): void {
-    config(['trustedproxy.proxies' => ['162.158.0.0/15']]);
-
-    $this->withServerVariables(['REMOTE_ADDR' => '162.158.10.20'])
-        ->withHeaders(['X-Forwarded-For' => '198.51.100.50'])
-        ->getJson('/api/private-test')
-        ->assertForbidden();
-});

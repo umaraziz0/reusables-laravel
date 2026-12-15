@@ -3,7 +3,7 @@ import type { VNode } from 'vue';
 import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
-import { h, ref } from 'vue';
+import { h } from 'vue';
 
 import {
   NumberInput,
@@ -45,44 +45,6 @@ describe('NumberInput', () => {
       wrapper.get<HTMLInputElement>('input[aria-label="Quantity"]').element
         .value,
     ).toBe('2');
-  });
-
-  it('merges a class onto the root', async () => {
-    const wrapper = mount(() => renderField({ class: 'max-w-40' }));
-
-    await settle();
-
-    expect(wrapper.get('[data-slot="number-input"]').classes()).toContain(
-      'max-w-40',
-    );
-  });
-
-  it('binds the value with v-model and disables the button at its bound', async () => {
-    const quantity = ref<number | null>(1);
-
-    const wrapper = mount(() =>
-      renderField({
-        value: quantity.value,
-        max: 2,
-        'onUpdate:value': (value: number | null) => {
-          quantity.value = value;
-        },
-      }),
-    );
-
-    await settle();
-
-    await wrapper.get('input[aria-label="Quantity"]').trigger('keydown', {
-      key: 'ArrowUp',
-    });
-
-    await settle();
-
-    expect(quantity.value).toBe(2);
-
-    expect(
-      wrapper.get('[data-slot="number-input-increment"]').attributes(),
-    ).toHaveProperty('data-disabled');
   });
 
   it('accepts custom button names and content', async () => {

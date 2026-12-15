@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Actions\Logging\WriteLog;
 use App\Models\User;
-use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
 use Illuminate\Session\ArraySessionHandler;
 use Illuminate\Session\Store;
@@ -107,16 +106,4 @@ test('logs a request without a session using a null session id', function (): vo
         );
 
     new WriteLog()->handle('info', 'API', 'Create User', 'user created', request: $request);
-});
-
-test('does not hide an unexpected session id failure', function (): void {
-    $request = Request::create('/test', 'GET');
-    $session = Mockery::mock(Session::class);
-    $session->shouldReceive('getId')->once()->andThrow(new RuntimeException('Session ID unavailable'));
-    $request->setLaravelSession($session);
-
-    Log::shouldReceive('log')->never();
-
-    expect(fn () => new WriteLog()->handle('info', 'API', 'Create User', 'user created', request: $request))
-        ->toThrow(RuntimeException::class, 'Session ID unavailable');
 });

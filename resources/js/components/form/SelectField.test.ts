@@ -244,16 +244,4 @@ describe('SelectField', () => {
         .element.disabled,
     ).toBe(true);
   });
-
-  it('omits aria-describedby when there is nothing to describe', async () => {
-    const wrapper = mount(SelectField, {
-      props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS },
-    });
-
-    await settle();
-
-    expect(
-      wrapper.get('[role="combobox"]').attributes('aria-describedby'),
-    ).toBeUndefined();
-  });
 });

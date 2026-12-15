@@ -8,19 +8,16 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
 
-function contentSecurityPolicy(?string $viteOrigin): ?string
+/**
+ * Returns the CSP of a response whose assets come from the build, even when
+ * `vp dev` is running on this machine.
+ */
+function contentSecurityPolicyWithoutDevServer(): string
 {
-    $middleware = new class($viteOrigin) extends SecurityHeaders
-    {
-        public function __construct(private readonly ?string $origin) {}
+    test()->withVite();
+    Vite::useHotFile(storage_path('framework/missing-hot-file'));
 
-        protected function viteDevServerOrigin(): ?string
-        {
-            return $this->origin;
-        }
-    };
-
-    return $middleware->handle(
+    return (string) new SecurityHeaders()->handle(
         Request::create('/'),
         fn (Request $request): Response => new Response('ok'),
     )->headers->get('Content-Security-Policy');
@@ -39,20 +36,11 @@ test('production csp does not leak dev-only sources', function (): void {
     $this->app->detectEnvironment(fn (): string => 'production');
 
     // Without a Vite hot file, dev server sources and unsafe-eval must be absent.
-    $csp = contentSecurityPolicy(viteOrigin: null);
+    $csp = contentSecurityPolicyWithoutDevServer();
 
     expect($csp)->not->toContain("'unsafe-eval'")
         ->and($csp)->not->toContain('localhost:5173')
         ->and($csp)->toContain('upgrade-insecure-requests');
-});
-
-test('csp allows vite dev server assets while it runs outside local', function (): void {
-    // Browser tests run in the testing env against `vp dev` when a hot file exists.
-    $csp = contentSecurityPolicy(viteOrigin: 'http://localhost:5173');
-
-    expect($csp)->toMatch('/(?:^|;)\\s*style-src\\b[^;]*http:\\/\\/localhost:5173/')
-        ->and($csp)->toMatch('/(?:^|;)\\s*script-src\\b[^;]*http:\\/\\/localhost:5173/')
-        ->and($csp)->toMatch('/(?:^|;)\\s*img-src\\b[^;]*http:\\/\\/localhost:5173/');
 });
 
 test('csp allows the vite dev server origin from the hot file', function (string $hotFileUrl, string $origin, string $socketOrigin): void {
@@ -73,6 +61,7 @@ test('csp allows the vite dev server origin from the hot file', function (string
 
     expect($csp)->toMatch("/(?:^|;)\\s*script-src\\b[^;]*{$quotedOrigin}/")
         ->and($csp)->toMatch("/(?:^|;)\\s*style-src\\b[^;]*{$quotedOrigin}/")
+        ->and($csp)->toMatch("/(?:^|;)\\s*img-src\\b[^;]*{$quotedOrigin}/")
         ->and($csp)->toMatch('/(?:^|;)\\s*connect-src\\b[^;]*' . preg_quote($socketOrigin, '/') . '/')
         ->and($csp)->not->toContain('localhost:5173');
 })->with([
@@ -83,7 +72,7 @@ test('csp allows the vite dev server origin from the hot file', function (string
 test('csp allows images from the spaces cdn only when one is configured', function (?string $cdnUrl, string $imageSources): void {
     config(['filesystems.disks.do.url' => $cdnUrl]);
 
-    expect(contentSecurityPolicy(viteOrigin: null))->toContain("; {$imageSources}; ");
+    expect(contentSecurityPolicyWithoutDevServer())->toContain("; {$imageSources}; ");
 })->with([
     'cdn with a path' => ['https://acme.sgp1.cdn.digitaloceanspaces.com/dev', "img-src 'self' data: blob: https://acme.sgp1.cdn.digitaloceanspaces.com"],
     'not set'         => [null, "img-src 'self' data: blob:"],
@@ -96,9 +85,9 @@ test('csp allows eval only while the debug bar is active', function (string $env
     $this->app->detectEnvironment(fn (): string => $environment);
     config(['newdebugbar.enabled' => $isEnabled]);
 
-    $csp = contentSecurityPolicy(viteOrigin: null);
+    $csp = contentSecurityPolicyWithoutDevServer();
 
-    expect(str_contains((string) $csp, "'unsafe-eval'"))->toBe($allowsEval);
+    expect(str_contains($csp, "'unsafe-eval'"))->toBe($allowsEval);
 })->with([
     'enabled locally'     => ['local', true, true],
     'disabled locally'    => ['local', false, false],
