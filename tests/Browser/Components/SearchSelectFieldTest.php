@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 const VISIBLE_OPTIONS_SCRIPT = <<<'JS'
     (() => {
-        const list = document.querySelector('[data-slot=combobox-content] .overflow-y-auto');
+        const list = document.querySelector('[data-slot=combobox-content] [data-slot=scroll-area-viewport]');
         const bounds = list.getBoundingClientRect();
 
         return [...list.querySelectorAll('[role=option]')].filter((option) => {
@@ -74,6 +74,30 @@ test('search select field renders only the rows near the top of a long list', fu
 
     expect($page->script('document.querySelectorAll("[role=option]").length'))->toBeLessThan(30)
         ->and($page->script(VISIBLE_OPTIONS_SCRIPT))->toBeGreaterThanOrEqual(8);
+
+    $page->assertNoJavaScriptErrors();
+});
+
+test('search select field scrolls its list with a themed scrollbar that Tab skips', function (): void {
+    $page = visit(route('components.form.search-select-field', absolute: false))
+        ->click('#large_item')
+        ->assertSeeIn('[role="option"][aria-posinset="1"]', 'Item 000001')
+        ->hover('[role="option"][aria-posinset="2"]')
+        ->assertPresent('[data-slot=combobox-content] [data-slot=scroll-area-scrollbar][data-visible]');
+
+    expect($page->script('document.querySelector("[data-slot=combobox-content] [data-slot=scroll-area-viewport]").tabIndex'))->toBe(-1);
+
+    $page->keys('[role="combobox"]', array_fill(0, 15, 'ArrowDown'))->wait(0.3);
+
+    expect($page->script(<<<'JS'
+        (() => {
+            const viewport = document.querySelector('[data-slot=combobox-content] [data-slot=scroll-area-viewport]').getBoundingClientRect();
+            const highlighted = document.querySelector('[role=option][data-highlighted]').getBoundingClientRect();
+
+            return highlighted.top >= viewport.top && highlighted.bottom <= viewport.bottom;
+        })()
+        JS))->toBeTrue()
+        ->and($page->script('document.querySelector("[data-slot=combobox-content] [data-slot=scroll-area-viewport]").scrollTop'))->toBeGreaterThan(0);
 
     $page->assertNoJavaScriptErrors();
 });

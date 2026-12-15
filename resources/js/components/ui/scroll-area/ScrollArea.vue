@@ -3,7 +3,7 @@ import type {
   ScrollAreaController,
   ScrollAreaType,
 } from '@ui-sdk/vue/scroll-area';
-import type { HTMLAttributes } from 'vue';
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue';
 
 import {
   ScrollAreaContent,
@@ -12,7 +12,7 @@ import {
   ScrollAreaViewport,
 } from '@ui-sdk/vue/scroll-area';
 import { cn } from 'cn';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 import ScrollBar from './ScrollBar.vue';
 
@@ -40,9 +40,18 @@ const props = withDefaults(
   },
 );
 
+const viewport = ref<ComponentPublicInstance | null>(null);
+
 const scrollsVertically = computed(() => props.orientation !== 'horizontal');
 
 const scrollsHorizontally = computed(() => props.orientation !== 'vertical');
+
+/** The element that scrolls, for code that measures it, such as a virtualizer. */
+const viewportElement = computed<HTMLElement | null>(
+  () => viewport.value?.$el ?? null,
+);
+
+defineExpose({ viewportElement });
 </script>
 
 <template>
@@ -60,6 +69,7 @@ const scrollsHorizontally = computed(() => props.orientation !== 'vertical');
   >
     <template #default="{ state }">
       <ScrollAreaViewport
+        ref="viewport"
         v-bind="$attrs"
         :class="
           cn(

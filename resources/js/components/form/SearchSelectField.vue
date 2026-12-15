@@ -17,6 +17,7 @@ import {
   ComboboxValue,
 } from '@/components/ui/combobox';
 import { Field } from '@/components/ui/field';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { useFieldIds } from '@/composables/useFieldIds';
 
 import FieldFeedback from './FieldFeedback.vue';
@@ -64,12 +65,14 @@ const props = withDefaults(
 
 const query = ref('');
 const trigger = ref<ComponentPublicInstance | null>(null);
-const scroller = ref<HTMLElement | null>(null);
+const scrollArea = ref<InstanceType<typeof ScrollArea> | null>(null);
 const optionRows = ref<InstanceType<typeof SearchSelectOptions> | null>(null);
 
 const triggerId = computed(() => props.id ?? props.name);
 
 const triggerElement = computed(() => unrefElement(trigger));
+
+const scroller = computed(() => scrollArea.value?.viewportElement ?? null);
 
 // --- Hooks --- //
 
@@ -155,7 +158,13 @@ const { describedBy } = useFieldIds({
 
         <ComboboxEmpty>{{ emptyText }}</ComboboxEmpty>
 
-        <div ref="scroller" class="max-h-72 overflow-y-auto p-1">
+        <!-- The search input keeps focus and moves the highlight, so the list is no tab stop. -->
+        <ScrollArea
+          ref="scrollArea"
+          class="max-h-72"
+          content-class="p-1"
+          tabindex="-1"
+        >
           <ComboboxList
             v-slot="{ state }"
             class="max-h-none overflow-visible p-0"
@@ -167,7 +176,7 @@ const { describedBy } = useFieldIds({
               :item-height="itemHeight"
             />
           </ComboboxList>
-        </div>
+        </ScrollArea>
       </ComboboxContent>
     </Combobox>
 
