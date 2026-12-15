@@ -36,6 +36,7 @@ import {
   MessageSquareMore,
   MessageSquareText,
   Navigation,
+  Calculator,
   Hash,
   PanelBottom,
   PanelRight,
@@ -76,6 +77,7 @@ import {
   formFileField,
   formInputField,
   formInputGroupField,
+  formNumberField,
   formPasswordField,
   formPhoneNumberField,
   formRadioField,
@@ -277,6 +279,11 @@ const componentNavItems: Array<NavItem> = [
         title: 'Input Group Field',
         href: formInputGroupField(),
         icon: TextCursorInput,
+      },
+      {
+        title: 'Number Field',
+        href: formNumberField(),
+        icon: Calculator,
       },
       {
         title: 'Password Field',

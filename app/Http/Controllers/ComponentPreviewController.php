@@ -210,6 +210,11 @@ class ComponentPreviewController extends Controller
         return Inertia::render('components/Form/SearchSelectField');
     }
 
+    public function formNumberField(): Response
+    {
+        return Inertia::render('components/Form/NumberField');
+    }
+
     public function formPasswordField(): Response
     {
         return Inertia::render('components/Form/PasswordField');

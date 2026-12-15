@@ -57,6 +57,8 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
                 ->name('components.form.input-field');
             Route::get('input-group-field', [ComponentPreviewController::class, 'formInputGroupField'])
                 ->name('components.form.input-group-field');
+            Route::get('number-field', [ComponentPreviewController::class, 'formNumberField'])
+                ->name('components.form.number-field');
             Route::get('password-field', [ComponentPreviewController::class, 'formPasswordField'])
                 ->name('components.form.password-field');
             Route::get('phone-number-field', [ComponentPreviewController::class, 'formPhoneNumberField'])
