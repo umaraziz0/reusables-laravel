@@ -102,8 +102,15 @@ class SecurityHeaders
             $csp['script-src'][]  = $viteOrigin;
             $csp['script-src'][]  = "'unsafe-eval'"; // Needed for Vite HMR
             $csp['style-src'][]   = $viteOrigin;
+            $csp['img-src'][]     = $viteOrigin;
             $csp['connect-src'][] = $viteOrigin;
             $csp['connect-src'][] = $socketOrigin; // HMR WebSocket
+        }
+
+        $spacesCdnOrigin = $this->spacesCdnOrigin();
+
+        if ($spacesCdnOrigin !== null) {
+            $csp['img-src'][] = $spacesCdnOrigin;
         }
 
         // The debug bar's Alpine components evaluate their x-data expressions, which needs eval.
@@ -136,15 +143,17 @@ class SecurityHeaders
             return null;
         }
 
-        $url = parse_url(mb_trim((string) file_get_contents(Vite::hotFile())));
+        return $this->originOf(mb_trim((string) file_get_contents(Vite::hotFile()))) ?? 'http://localhost:5173';
+    }
 
-        if (! is_array($url) || ! isset($url['scheme'], $url['host'])) {
-            return 'http://localhost:5173';
-        }
+    /**
+     * Get the origin of the DigitalOcean Spaces CDN that public images load from, or null when it isn't configured.
+     */
+    protected function spacesCdnOrigin(): ?string
+    {
+        $cdnUrl = Config::get('filesystems.disks.do.url');
 
-        return isset($url['port'])
-            ? "{$url['scheme']}://{$url['host']}:{$url['port']}"
-            : "{$url['scheme']}://{$url['host']}";
+        return is_string($cdnUrl) ? $this->originOf($cdnUrl) : null;
     }
 
     /**
@@ -273,5 +282,21 @@ class SecurityHeaders
         }
 
         return $response;
+    }
+
+    /**
+     * Reduce a URL to its scheme, host and port, or null when it has no scheme or host.
+     */
+    private function originOf(string $url): ?string
+    {
+        $parts = parse_url($url);
+
+        if (! is_array($parts) || ! isset($parts['scheme'], $parts['host'])) {
+            return null;
+        }
+
+        return isset($parts['port'])
+            ? "{$parts['scheme']}://{$parts['host']}:{$parts['port']}"
+            : "{$parts['scheme']}://{$parts['host']}";
     }
 }

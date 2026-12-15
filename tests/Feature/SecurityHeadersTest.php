@@ -46,12 +46,13 @@ test('production csp does not leak dev-only sources', function (): void {
         ->and($csp)->toContain('upgrade-insecure-requests');
 });
 
-test('csp allows the vite dev server stylesheet while it runs outside local', function (): void {
+test('csp allows vite dev server assets while it runs outside local', function (): void {
     // Browser tests run in the testing env against `vp dev` when a hot file exists.
     $csp = contentSecurityPolicy(viteOrigin: 'http://localhost:5173');
 
     expect($csp)->toMatch('/(?:^|;)\\s*style-src\\b[^;]*http:\\/\\/localhost:5173/')
-        ->and($csp)->toMatch('/(?:^|;)\\s*script-src\\b[^;]*http:\\/\\/localhost:5173/');
+        ->and($csp)->toMatch('/(?:^|;)\\s*script-src\\b[^;]*http:\\/\\/localhost:5173/')
+        ->and($csp)->toMatch('/(?:^|;)\\s*img-src\\b[^;]*http:\\/\\/localhost:5173/');
 });
 
 test('csp allows the vite dev server origin from the hot file', function (string $hotFileUrl, string $origin, string $socketOrigin): void {
@@ -77,6 +78,17 @@ test('csp allows the vite dev server origin from the hot file', function (string
 })->with([
     'herd https' => ['https://acme.test:5173', 'https://acme.test:5173', 'wss://acme.test:5173'],
     'plain http' => ['http://127.0.0.1:5173/', 'http://127.0.0.1:5173', 'ws://127.0.0.1:5173'],
+]);
+
+test('csp allows images from the spaces cdn only when one is configured', function (?string $cdnUrl, string $imageSources): void {
+    config(['filesystems.disks.do.url' => $cdnUrl]);
+
+    expect(contentSecurityPolicy(viteOrigin: null))->toContain("; {$imageSources}; ");
+})->with([
+    'cdn with a path' => ['https://acme.sgp1.cdn.digitaloceanspaces.com/dev', "img-src 'self' data: blob: https://acme.sgp1.cdn.digitaloceanspaces.com"],
+    'not set'         => [null, "img-src 'self' data: blob:"],
+    'empty'           => ['', "img-src 'self' data: blob:"],
+    'no scheme'       => ['acme.sgp1.cdn.digitaloceanspaces.com', "img-src 'self' data: blob:"],
 ]);
 
 test('csp allows eval only while the debug bar is active', function (string $environment, bool $isEnabled, bool $allowsEval): void {
