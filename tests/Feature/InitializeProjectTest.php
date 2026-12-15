@@ -16,6 +16,7 @@ function temporaryProjectCopy(): string
 
     $files = [
         ...array_diff(InitializeProject::RENAMED_FILES, ['.env']),
+        ...InitializeProject::DEVELOPMENT_WORKFLOWS,
         'CHANGELOG.md',
         ...array_map(
             fn (string $path): string => InitializeProject::CHANGESET_DIRECTORY . '/' . basename($path),
@@ -113,6 +114,21 @@ test('it deletes the template\'s pending changesets but keeps the changeset read
     expect($changedFiles)->toContain(InitializeProject::CHANGESET_DIRECTORY . '/brave-owls-sing.md')
         ->and(File::glob("{$changesetDirectory}/*.md"))->toBe(["{$changesetDirectory}/README.md"])
         ->and(File::json("{$changesetDirectory}/config.json")['changelog'][1]['repo'])->toBe('acme/portal');
+});
+
+test('it runs the development workflows on dev instead of main', function (string $workflow): void {
+    $changedFiles = resolve(InitializeProject::class)->handle($this->projectPath, 'acme-portal', 'acme/portal');
+
+    expect($changedFiles)->toContain($workflow)
+        ->and(File::get("{$this->projectPath}/{$workflow}"))
+        ->toContain("  push:\n    branches:\n      - dev\n")
+        ->not->toMatch('/\bmain\b/');
+})->with(InitializeProject::DEVELOPMENT_WORKFLOWS);
+
+test('it updates the readme to say the baseline runs on dev', function (): void {
+    resolve(InitializeProject::class)->handle($this->projectPath, 'acme-portal', 'acme/portal');
+
+    expect(File::get("{$this->projectPath}/README.md"))->toContain('tia-baseline.yml` runs on every push to `dev`');
 });
 
 test('it sets the description and keeps composer.json valid json', function (): void {

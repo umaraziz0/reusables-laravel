@@ -9,8 +9,9 @@ use Illuminate\Support\Str;
 
 /**
  * Turns a fresh clone of the starter kit into a new project: renames the
- * template's identifiers, resets the version to 0.1.0, empties the changelog
- * and drops the template's pending changesets.
+ * template's identifiers, resets the version to 0.1.0, empties the changelog,
+ * drops the template's pending changesets and moves the development workflows
+ * from `main` to `dev`.
  */
 class InitializeProject
 {
@@ -45,6 +46,15 @@ class InitializeProject
         'herd.yml',
         'package.json',
         'phpunit.xml',
+    ];
+
+    /**
+     * Workflows that support feature PRs. The template's PRs target `main`, a new
+     * project's target `dev`. Every `main` in these files must mean the branch.
+     */
+    public const array DEVELOPMENT_WORKFLOWS = [
+        '.github/workflows/security.yml',
+        '.github/workflows/tia-baseline.yml',
     ];
 
     /**
@@ -85,6 +95,8 @@ class InitializeProject
             }
         }
 
+        array_push($changedFiles, ...$this->moveDevelopmentWorkflowsToDev($basePath));
+
         $resetVersion = fn (string $contents): string => (string) preg_replace(
             '/^(\s*"version":\s*)"[^"]+"/m',
             '$1"' . self::INITIAL_VERSION . '"',
@@ -115,6 +127,32 @@ class InitializeProject
 
         $changedFiles = array_values(array_unique($changedFiles));
         sort($changedFiles);
+
+        return $changedFiles;
+    }
+
+    /**
+     * @return list<string> the files that changed, relative to the project root
+     */
+    private function moveDevelopmentWorkflowsToDev(string $basePath): array
+    {
+        $changedFiles = [];
+
+        foreach (self::DEVELOPMENT_WORKFLOWS as $file) {
+            if ($this->rewrite($basePath, $file, fn (string $contents): string => (string) preg_replace('/\bmain\b/', 'dev', $contents))) {
+                $changedFiles[] = $file;
+            }
+        }
+
+        $updateReadme = fn (string $contents): string => Str::replace(
+            '`.github/workflows/tia-baseline.yml` runs on every push to `main`',
+            '`.github/workflows/tia-baseline.yml` runs on every push to `dev`',
+            $contents,
+        );
+
+        if ($this->rewrite($basePath, 'README.md', $updateReadme)) {
+            $changedFiles[] = 'README.md';
+        }
 
         return $changedFiles;
     }

@@ -6,12 +6,15 @@
 
 glob_matcher: doublestar
 
-# pre-push:
-#   jobs:
-# - name: Prevent direct push to main/staging
-#   tags:
-#     - security
-#   run: bash .lefthook/pre-push/protect-main-branches.sh
+# Use `scripts`, not `jobs` with `run`: lefthook skips `run` jobs when a push has
+# no new files, such as pushing an up-to-date dev to main.
+pre-push:
+  scripts:
+    'protect-main-branches.sh':
+      runner: bash
+      use_stdin: true
+      tags:
+        - security
 
 commit-msg:
   commands:
