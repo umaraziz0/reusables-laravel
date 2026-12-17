@@ -45,7 +45,7 @@ trait ProfileValidationRules
             'required',
             'string',
             'lowercase',
-            'email',
+            'email:strict,spoof',
             'max:255',
             $userId === null
                 ? Rule::unique(User::class)
