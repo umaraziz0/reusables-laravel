@@ -1,11 +1,11 @@
 ---
 name: verify-app
-description: Drive this project's web app (Laravel + Inertia + Vue) in a real headless browser through Pest's browser plugin and capture proof. Use to verify a UI or HTTP behavior change works for a user, to reproduce a UI bug, or when another workflow (verify-implementation) asks for this project's verify skill.
+description: Drive this project's web app (Laravel + Inertia + Vue) in a real headless browser through Pest's browser plugin, or call its API on a seeded server, and capture proof. Use to verify a UI, HTTP or API behavior change works for a user, to reproduce a UI bug, or when another workflow (verify-implementation) asks for this project's verify skill.
 ---
 
 # Verify the app
 
-The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard and app sidebar, settings (profile, security, appearance), the web error pages, and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. Secondary surfaces, not covered here: the private JSON API under `/api` (Sanctum + IP whitelist; drive with Pest feature tests) and artisan commands.
+The user-facing surface is the web app: auth (Fortify, with 2FA and passkeys), the dashboard and app sidebar, settings (profile, security, appearance), the web error pages, and the superadmin `/components` previews. Drive it with `pest-plugin-browser` (Playwright) through `vendor/bin/pest --agent`, wrapped by the helpers in `scripts/`. The private JSON API under `/api` (Sanctum token + IP whitelist) is called with curl against a seeded server: see [API](#api). Artisan commands are run directly.
 
 Paths below are relative to the repo root. `$S` is `.ai/skills/verify-app/scripts`.
 
@@ -118,6 +118,21 @@ Inertia form submissions complete in drives: the redirect is followed, the flash
 - **Text matches the first element:** `press("text")` and `click("text")` can land on a heading with the same text instead of the button. On `/components/data-mutation`, `press("Create user")` does not submit. When a label repeats, use a selector such as `button[type=submit]` or a `data-test` hook.
 - **Media emulation:** the browser plugin emulates only the colour scheme (`inDarkMode()`). It cannot set `prefers-reduced-motion` or other media features, so cover reduced-motion behaviour with a unit test and say in the report that no drive covers it.
 - **Failed assertions:** they leave `tests/Browser/Screenshots/it_verify.png` behind. Run `cleanup.sh`.
+
+## API
+
+`$S/api-server.sh up` creates `<database>_verify`, migrates and seeds it (`superadmin@example.com`, `test@example.com` and the demo users), and serves `http://127.0.0.1:8765/api` with `APP_ENV=staging`, so the IP whitelist runs as on a server, and `API_ALLOWED_IPS=127.0.0.1`. The Herd site and your `.env` database are untouched.
+
+1. Run `$S/api-server.sh up`.
+2. Issue a token with every ability: `T=$(env $($S/api-server.sh env) php artisan tinker --execute 'echo App\Models\User::query()->where("email", "superadmin@example.com")->sole()->createToken("verify", array_column(App\Enums\Ability\UserAbility::cases(), "value"))->plainTextToken;')`. Pass fewer abilities to check a refusal.
+3. Call it: `curl -s -H "Authorization: Bearer $T" -H 'Accept: application/json' http://127.0.0.1:8765/api/users`.
+4. Change state for a scenario with `env $($S/api-server.sh env) php artisan tinker --execute '...'`, and check the expected numbers with `$S/api-server.sh sql "<query>"`.
+5. Run `$S/api-server.sh down` after the last call and after a failed run. It stops the server and drops the database.
+
+- **One at a time:** `up` refuses while `tmp/verify-runs/.api-server` exists. A crashed run leaves it behind; `down` clears it.
+- **psql:** found on `PATH`, else in Postgres.app, Homebrew's `libpq` or DBngin. Set `PSQL=/path/to/psql` otherwise.
+- **Rate limit:** `php -S` serves one request at a time, so going over the limit by hand is too slow. Cover a 429 with a feature test that lowers the limit.
+- **Server errors:** debug is off, so read the exception in `tmp/verify-runs/api-server.log` or `storage/logs`.
 
 ## Feature map
 

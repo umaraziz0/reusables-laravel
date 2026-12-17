@@ -158,11 +158,14 @@ return [
     | application. It will prevent lazy loading, silently discarding
     | attributes and prevents accessing missing attributes.
     |
-    | Enabled by default.
+    | Off here: App\Database\StrictModels turns it on in every
+    | environment, and in production logs a lazy load or a discarded
+    | attribute instead of throwing. This option can't be limited to
+    | some environments.
     |
     */
 
-    ShouldBeStrict::class => true,
+    ShouldBeStrict::class => false,
 
     /*
     |--------------------------------------------------------------------------
