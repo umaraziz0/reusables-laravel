@@ -108,7 +108,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 #### Linting & Formatting
 
 - [Laravel Pint](https://laravel.com/docs/pint) - formatter
-- [Rector for Laravel](https://github.com/driftingly/rector-laravel) - automated refactoring & upgrades
+- [Rector](https://github.com/rectorphp/rector) (with its bundled Laravel rules) - automated refactoring & upgrades
 - [Larastan](https://github.com/larastan/larastan) - static analysis
 - [Sloppy](https://github.com/heyosseus/sloppy) - flags AI-slop code patterns in changed PHP (runs in CI)
 

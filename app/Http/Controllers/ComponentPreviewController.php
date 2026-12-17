@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -165,7 +166,7 @@ class ComponentPreviewController extends Controller
         $statuses = ['paid', 'pending', 'unpaid'];
         $methods  = ['Credit Card', 'PayPal', 'Bank Transfer'];
 
-        $invoices = collect(range(1, 47))->map(fn (int $number): array => [
+        $invoices = Collection::range(1, 47)->map(fn (int $number): array => [
             'id'     => $number,
             'number' => sprintf('INV-%03d', $number),
             'status' => $statuses[$number % 3],

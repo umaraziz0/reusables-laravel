@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Pest\Rector\Set\PestSetList;
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use RectorLaravel\Rector\Class_\AddHasFactoryToModelsRector;
 use RectorLaravel\Set\LaravelSetList;
 
@@ -20,13 +19,12 @@ return RectorConfig::configure()
         LaravelSetList::LARAVEL_FACADE_ALIASES_TO_FULL_NAMES,
         LaravelSetList::LARAVEL_FACTORIES,
         LaravelSetList::LARAVEL_IF_HELPERS,
-        LaravelSetList::LARAVEL_LEGACY_FACTORIES_TO_CLASSES,
         PestSetList::CODING_STYLE,
     ])
     ->withImportNames(
         removeUnusedImports: true,
     )
-    ->withComposerBased(laravel: true)
+    ->withComposerBased(laravel: true, pest: true)
     ->withCache(
         cacheDirectory: __DIR__ . '/tmp/rector',
         cacheClass: FileCacheStorage::class,
@@ -42,14 +40,16 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         __DIR__ . '/public/frankenphp-worker.php',
+        __DIR__ . '/database/migrations/2026_05_29_060227_add_attribute_changes_column_to_activity_log_table.php',
         AddHasFactoryToModelsRector::class,
-        ClosureToArrowFunctionRector::class,
     ])
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
+        typeDeclarationDocblocks: true,
         privatization: true,
-        earlyReturn: true,
+        laravelTypeDeclarations: true,
+        laravelTesting: true,
     )
     ->withPhpSets();
