@@ -17,7 +17,7 @@ test('users can authenticate using the login screen', function (): void {
 
     $response = $this->post(route('login.store'), [
         'email'    => $user->email,
-        'password' => 'password',
+        'password' => 'placeholder',
     ]);
 
     $this->assertAuthenticated();
@@ -36,7 +36,7 @@ test('users with two factor enabled are redirected to two factor challenge', fun
 
     $response = $this->post(route('login'), [
         'email'    => $user->email,
-        'password' => 'password',
+        'password' => 'placeholder',
     ]);
 
     $response->assertRedirect(route('two-factor.login'));
@@ -60,7 +60,7 @@ test('soft deleted users can not authenticate', function (): void {
 
     $response = $this->post(route('login.store'), [
         'email'    => $user->email,
-        'password' => 'password',
+        'password' => 'placeholder',
     ]);
 
     $this->assertGuest();

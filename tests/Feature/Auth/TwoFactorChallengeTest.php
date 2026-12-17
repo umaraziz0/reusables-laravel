@@ -26,7 +26,7 @@ test('two factor challenge can be rendered', function (): void {
 
     $this->post(route('login'), [
         'email'    => $user->email,
-        'password' => 'password',
+        'password' => 'placeholder',
     ]);
 
     $this->get(route('two-factor.login'))

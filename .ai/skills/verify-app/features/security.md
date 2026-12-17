@@ -17,7 +17,7 @@ A signed-in user manages sign-in security under Settings → Security: they chan
 
 Preconditions:
 
-- Role `user` (`test@example.com`, password `password`).
+- Role `user` (`test@example.com`, password `placeholder`).
 - Skip the gate with `$this->withSession(["auth.password_confirmed_at" => time()]);` as the snippet's first line.
 
 - **Page renders.** Run:
@@ -28,7 +28,7 @@ Preconditions:
   ```
 - **Change password.** On the same page, run:
   ```php
-  $s->type("current_password", "password")->type("password", "Zx7!kQm9@pL2#vR")->type("password_confirmation", "Zx7!kQm9@pL2#vR")->click("[data-test=update-password-button]");
+  $s->type("current_password", "placeholder")->type("password", "Zx7!kQm9@pL2#vR")->type("password_confirmation", "Zx7!kQm9@pL2#vR")->click("[data-test=update-password-button]");
   $s->wait(3);
   dump(\Illuminate\Support\Facades\Hash::check("Zx7!kQm9@pL2#vR", \App\Models\User::query()->where("email", "test@example.com")->value("password")));
   ```
@@ -48,7 +48,7 @@ Preconditions:
 - **Gate.** Without the `withSession` line, run:
   ```php
   $s = visit("/settings/security")->assertPathIs("/user/confirm-password")->assertSee("Confirm password");
-  $s->type("password", "password")->click("[data-test=confirm-password-button]")->assertPathIs("/settings/security");
+  $s->type("password", "placeholder")->click("[data-test=confirm-password-button]")->assertPathIs("/settings/security");
   ```
   The rest of the recipes then run on `$s` without `withSession`.
 

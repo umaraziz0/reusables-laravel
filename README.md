@@ -194,7 +194,7 @@ This script automatically:
 - Builds the frontend (`pnpm run build`), which Inertia pages and the browser tests need
 - Installs the Laravel Boost guidelines & skills and the extra agent skills from `skills-lock.json`
 
-In `local` (and in tests), the seeder creates two demo users with the password `password`: `superadmin@example.com` (the `superadmin` role, which can open `/components` and the admin tools) and `test@example.com` (no role). Other environments only get the roles. Re-seed any time with `php artisan db:seed`.
+In `local` (and in tests), the seeder creates two demo users with the password `placeholder`: `superadmin@example.com` (the `superadmin` role, which can open `/components` and the admin tools) and `test@example.com` (no role). Other environments only get the roles. Re-seed any time with `php artisan db:seed`.
 
 ### Manual Setup
 

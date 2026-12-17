@@ -85,7 +85,7 @@ test('password can be updated', function (): void {
         ->actingAs($user)
         ->from(route('security.edit'))
         ->put(route('user-password.update'), [
-            'current_password'      => 'password',
+            'current_password'      => 'placeholder',
             'password'              => validTestPassword(),
             'password_confirmation' => validTestPassword(),
         ]);

@@ -58,7 +58,7 @@ test('user can delete their account', function (): void {
     $response = $this
         ->actingAs($user)
         ->delete(route('profile.destroy'), [
-            'password' => 'password',
+            'password' => 'placeholder',
         ]);
 
     $response
@@ -74,7 +74,7 @@ test('deleting the account clears the inertia history', function (): void {
 
     $page = $this->actingAs($user)
         ->followingRedirects()
-        ->delete(route('profile.destroy'), ['password' => 'password'])
+        ->delete(route('profile.destroy'), ['password' => 'placeholder'])
         ->viewData('page');
 
     expect($page['clearHistory'] ?? false)->toBeTrue();

@@ -4,7 +4,7 @@
 #
 # <snippet.php> holds Pest statements only (no <?php, no use, fully qualified
 # classes). The role prelude runs first: it seeds roles plus the demo users
-# superadmin@example.com and test@example.com (password "password"), then logs
+# superadmin@example.com and test@example.com (password "placeholder"), then logs
 # in as the chosen role ("guest" stays logged out). Default role: superadmin.
 #
 # Evidence lands in tmp/verify-runs/<run-id>/ (gitignored):

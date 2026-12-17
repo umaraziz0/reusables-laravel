@@ -34,7 +34,7 @@ Preconditions:
   ```php
   $page = visit("/settings/profile")->click("[data-test=delete-user-button]")->assertSee("Are you sure you want to delete your account?");
   $page->type("password", "wrong")->click("[data-test=confirm-delete-user-button]")->assertSee("The password is incorrect.");
-  $page->type("password", "password")->click("[data-test=confirm-delete-user-button]")->assertPathIs("/");
+  $page->type("password", "placeholder")->click("[data-test=confirm-delete-user-button]")->assertPathIs("/");
   dump(\App\Models\User::query()->where("email", "test@example.com")->exists(), \App\Models\User::onlyTrashed()->where("email", "test@example.com")->exists());
   ```
   The dump prints `false`, then `true`.

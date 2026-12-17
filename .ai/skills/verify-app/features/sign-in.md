@@ -24,12 +24,12 @@ A registered user signs in with email and password and lands on the dashboard. A
 
 Preconditions:
 
-- Role `guest`. The prelude seeded `test@example.com` with password `password`.
+- Role `guest`. The prelude seeded `test@example.com` with password `placeholder`.
 
 - **Redirect when logged out.** Run `visit("/dashboard")->assertPathIs("/login");`.
 - **Log in.** Run:
   ```php
-  $page = visit("/login")->type("email", "test@example.com")->type("password", "password");
+  $page = visit("/login")->type("email", "test@example.com")->type("password", "placeholder");
   $page->screenshot(fullPage: false, filename: "login-filled");
   $page->press("Log in")->assertPathIs("/dashboard")->assertNoJavaScriptErrors();
   ```
@@ -52,7 +52,7 @@ Preconditions:
   ```php
   $google = app(\PragmaRX\Google2FA\Google2FA::class); $secret = $google->generateSecretKey();
   \App\Models\User::query()->where("email", "test@example.com")->firstOrFail()->forceFill(["two_factor_secret" => encrypt($secret), "two_factor_recovery_codes" => encrypt(json_encode(["aaaaaaaaaa-bbbbbbbbbb"])), "two_factor_confirmed_at" => now()])->save();
-  $p = visit("/login")->type("email", "test@example.com")->type("password", "password")->press("Log in")->assertPathIs("/two-factor-challenge");
+  $p = visit("/login")->type("email", "test@example.com")->type("password", "placeholder")->press("Log in")->assertPathIs("/two-factor-challenge");
   $p->type("#otp", $google->getCurrentOtp($secret))->press("Continue")->assertPathIs("/dashboard");
   ```
   For the recovery code, replace the last line with `$p->click("login using a recovery code")->type("recovery_code", "aaaaaaaaaa-bbbbbbbbbb")->press("Continue")->assertPathIs("/dashboard");`.
