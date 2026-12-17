@@ -123,12 +123,32 @@ describe('CaptchaField', () => {
     expect(wrapper.emitted('error')).toEqual([['300010']]);
   });
 
-  it('starts a new challenge and clears the token on reset', async () => {
+  it('shows a failed challenge over the server error until a challenge passes', async () => {
+    const serverError = 'The captcha verification failed. Please try again.';
+
+    const wrapper = await mountField({ error: serverError });
+
+    renderOptions['error-callback']?.('300010');
+
+    await flushPromises();
+
+    expect(wrapper.get('#captcha-error').text()).toBe(
+      'The captcha verification failed. Reload the page and try again.',
+    );
+
+    renderOptions.callback?.('passed-token');
+
+    await flushPromises();
+
+    expect(wrapper.get('#captcha-error').text()).toBe(serverError);
+  });
+
+  it('starts a new challenge and clears the token and failure message on reset', async () => {
     const field = ref<{ reset: () => void }>();
 
     const token = ref('spent-token');
 
-    mount(() =>
+    const wrapper = mount(() =>
       h(CaptchaField, {
         ref: field,
         label: 'Verification',
@@ -141,7 +161,19 @@ describe('CaptchaField', () => {
 
     await flushPromises();
 
+    renderOptions['error-callback']?.('300010');
+
+    token.value = 'spent-token';
+
+    await flushPromises();
+
+    expect(wrapper.find('#captcha-error').exists()).toBe(true);
+
     field.value?.reset();
+
+    await flushPromises();
+
+    expect(wrapper.find('#captcha-error').exists()).toBe(false);
 
     expect(turnstile.reset).toHaveBeenCalledWith('widget-1');
 
