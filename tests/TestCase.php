@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\ParallelTesting;
 use Laravel\Fortify\Features;
+use Override;
+use RuntimeException;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Open until the process ends, which releases the lock.
+     *
+     * @var resource|null
+     */
+    private static $databaseLock;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -16,10 +28,47 @@ abstract class TestCase extends BaseTestCase
         $this->withoutVite();
     }
 
+    /**
+     * @return array<class-string, class-string>
+     */
+    #[Override]
+    protected function setUpTraits(): array
+    {
+        if (in_array(RefreshDatabase::class, class_uses_recursive(static::class), true)) {
+            $this->lockDatabase();
+        }
+
+        return parent::setUpTraits();
+    }
+
     protected function skipUnlessFortifyHas(string $feature, ?string $message = null): void
     {
         if (! Features::enabled($feature)) {
             $this->markTestSkipped($message ?? "Fortify feature [{$feature}] is not enabled.");
         }
+    }
+
+    /**
+     * Wait until no other test run uses this database. Each run starts by rebuilding its tables,
+     * which breaks the tests of a run that is still going. Parallel processes have a database each.
+     */
+    private function lockDatabase(): void
+    {
+        if (self::$databaseLock !== null) {
+            return;
+        }
+
+        $lock = fopen(sys_get_temp_dir() . '/' . DB::getDatabaseName() . '.lock', 'c');
+        throw_if($lock === false, RuntimeException::class, 'The lock file of the testing database could not be opened.');
+
+        if (! flock($lock, LOCK_EX | LOCK_NB)) {
+            if (ParallelTesting::token() === false) {
+                fwrite(STDERR, 'Waiting for another test run to finish with the testing database.' . PHP_EOL);
+            }
+
+            flock($lock, LOCK_EX);
+        }
+
+        self::$databaseLock = $lock;
     }
 }
