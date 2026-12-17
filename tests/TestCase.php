@@ -51,6 +51,7 @@ abstract class TestCase extends BaseTestCase
     /**
      * Wait until no other test run uses this database. Each run starts by rebuilding its tables,
      * which breaks the tests of a run that is still going. Parallel processes have a database each.
+     * The "e" mode keeps child processes, such as a browser server, from holding the lock after a killed run.
      */
     private function lockDatabase(): void
     {
@@ -58,7 +59,7 @@ abstract class TestCase extends BaseTestCase
             return;
         }
 
-        $lock = fopen(sys_get_temp_dir() . '/' . DB::getDatabaseName() . '.lock', 'c');
+        $lock = fopen(sys_get_temp_dir() . '/' . DB::getDatabaseName() . '.lock', 'ce');
         throw_if($lock === false, RuntimeException::class, 'The lock file of the testing database could not be opened.');
 
         if (! flock($lock, LOCK_EX | LOCK_NB)) {
