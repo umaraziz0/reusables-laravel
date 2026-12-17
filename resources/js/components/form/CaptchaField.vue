@@ -33,7 +33,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** The token ran out. Turnstile fetches a new one on its own. */
   expired: [];
-  /** The challenge failed, with Turnstile's error code. */
+  /** The challenge failed, with Turnstile's error code. The field shows its own message. */
   error: [code: string];
 }>();
 
@@ -42,6 +42,9 @@ const emit = defineEmits<{
 const container = useTemplateRef<HTMLDivElement>('container');
 
 const loadError = ref<string>();
+
+/** Set while the latest challenge has failed in the browser. */
+const challengeError = ref<string>();
 
 let turnstile: Turnstile | undefined;
 
@@ -53,7 +56,10 @@ let isUnmounted = false;
 
 const fieldId = computed(() => props.id ?? 'captcha');
 
-const shownError = computed(() => props.error ?? loadError.value);
+/** A failed challenge comes first, since the server's error is about an older token. */
+const shownError = computed(
+  () => challengeError.value ?? props.error ?? loadError.value,
+);
 
 // --- Hooks --- //
 
@@ -96,6 +102,8 @@ onMounted(async () => {
     'response-field': false,
     callback: (token) => {
       model.value = token;
+
+      challengeError.value = undefined;
     },
     'expired-callback': () => {
       model.value = '';
@@ -104,6 +112,9 @@ onMounted(async () => {
     },
     'error-callback': (code) => {
       model.value = '';
+
+      challengeError.value =
+        'The captcha verification failed. Reload the page and try again.';
 
       emit('error', code);
     },
@@ -126,6 +137,8 @@ onBeforeUnmount(() => {
  */
 const reset = (): void => {
   model.value = '';
+
+  challengeError.value = undefined;
 
   if (turnstile && widgetId !== undefined) {
     turnstile.reset(widgetId);
@@ -157,7 +170,11 @@ defineExpose({ reset });
       </span>
     </FieldLegend>
 
-    <div :id="fieldId" ref="container" class="min-h-16.25" />
+    <div
+      :id="fieldId"
+      ref="container"
+      class="flex min-h-16.25 justify-center"
+    />
 
     <!-- The server's `ValidateCaptcha` reads the token from `captcha`. -->
     <input type="hidden" name="captcha" :value="model" />
