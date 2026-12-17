@@ -23,7 +23,7 @@ Route::middleware([EnsureComponentPreviewsEnabled::class, 'auth', 'role:superadm
         Route::get('buttons', [ComponentPreviewController::class, 'buttons'])->name('components.buttons');
         Route::get('card', [ComponentPreviewController::class, 'card'])->name('components.card');
         Route::get('collapsible', [ComponentPreviewController::class, 'collapsible'])->name('components.collapsible');
-        Route::get('data-fetching', DataFetchingPreviewController::class)->name('components.data-fetching');
+        Route::get('data-fetching', [DataFetchingPreviewController::class, 'index'])->name('components.data-fetching');
         Route::get('data-mutation', [ComponentPreviewController::class, 'dataMutation'])->name('components.data-mutation');
         Route::post('data-mutation/users', [DataMutationPreviewController::class, 'store'])
             ->middleware(HandlePrecognitiveRequests::class)

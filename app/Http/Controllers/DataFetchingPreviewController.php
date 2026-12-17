@@ -26,7 +26,7 @@ class DataFetchingPreviewController extends Controller
      * state on screen, and a failing `users` widget is rescued so the rest of
      * the page still loads.
      */
-    public function __invoke(DataFetchingRequest $request, GetPaginatedUsers $getPaginatedUsers): Response
+    public function index(DataFetchingRequest $request, GetPaginatedUsers $getPaginatedUsers): Response
     {
         return Inertia::render('components/DataFetching', [
             'scenario' => $request->scenario()->value,
