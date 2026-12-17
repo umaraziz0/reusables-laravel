@@ -6,6 +6,7 @@ use Pest\Rector\Set\PestSetList;
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
 use RectorLaravel\Rector\Class_\AddHasFactoryToModelsRector;
+use RectorLaravel\Rector\MethodCall\EloquentQueryToModelStaticMethodRector;
 use RectorLaravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
@@ -42,6 +43,7 @@ return RectorConfig::configure()
         __DIR__ . '/public/frankenphp-worker.php',
         __DIR__ . '/database/migrations/2026_05_29_060227_add_attribute_changes_column_to_activity_log_table.php',
         AddHasFactoryToModelsRector::class,
+        EloquentQueryToModelStaticMethodRector::class,
     ])
     ->withPreparedSets(
         deadCode: true,
