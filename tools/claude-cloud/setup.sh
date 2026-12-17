@@ -17,9 +17,9 @@ PNPM_VERSION=12.29.0
 # Pinned develop commits: the releases (phpredis 6.3.0, pcov 1.0.12) do not work on PHP 8.6.
 PHPREDIS_COMMIT=4b2f460a81916fcca2323c10296f73eaff7e90e3
 PCOV_COMMIT=3795c08561d69ca7f55f693492de59a65a6a182d
-# Same version as .github/workflows/security.yml. 2.x has no --pre-commit flag, which lefthook.yml uses.
-BETTERLEAKS_VERSION=1.4.0
-BETTERLEAKS_SHA256=e2cb2b909baf64f48abaf2487c1a5874751196bd9d715e4fd68f7f94b0fbf601
+# Keep in step with .github/workflows/security.yml.
+BETTERLEAKS_VERSION=2.0.3
+BETTERLEAKS_SHA256=08300905d9c526a19712779ba05084a734ed9fdcc633da72a8ec4a708a6ba2ac
 PPA_FINGERPRINT=B8DC7E53946656EFBCE4C1DD71DAEAAB4AD4CAB6
 REPOSITORY=https://github.com/umaraziz0/reusables-laravel.git
 

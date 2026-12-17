@@ -41,13 +41,13 @@ pre-commit:
               - security
             run: bash .lefthook/pre-commit/block-sensitive-paths.sh
 
-          # Requires betterleaks on PATH (e.g. brew install betterleaks).
+          # Requires betterleaks 2.x on PATH (e.g. brew install betterleaks).
           - name: Secret scan (betterleaks)
             tags:
               - security
-            run: betterleaks git --pre-commit --redact --staged --verbose --config .betterleaks.toml
+            run: bash .lefthook/pre-commit/scan-secrets.sh
             fail_text: |
-              Betterleaks reported secrets in staged changes (or betterleaks is not installed).
+              Betterleaks reported secrets in staged changes (or betterleaks 2.x is not installed).
               Install: brew install betterleaks  — Docs: https://github.com/betterleaks/betterleaks
 
     # --- Linting --- #
