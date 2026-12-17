@@ -7,6 +7,7 @@ use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Logging\RedactSensitiveData;
 use App\Actions\Logging\WriteLog;
 use App\Jobs\LogActivity;
+use App\Traits\ApiResponseHelpers;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Log\LogManager;
 use Illuminate\Support\Facades\File;
@@ -30,6 +31,11 @@ arch('routes operational logs through WriteLog')
     ->expect('App')
     ->not->toUse([Log::class, LogManager::class, LoggerInterface::class, 'logger', 'info'])
     ->ignoring(WriteLog::class);
+
+arch('API controllers answer through ApiResponseHelpers, never the response() helper')
+    ->expect('App\Http\Controllers\API')
+    ->toUse(ApiResponseHelpers::class)
+    ->not->toUse(['response']);
 
 arch('encrypts the LogActivity job payload')->expect(LogActivity::class)->toImplement(ShouldBeEncrypted::class);
 
