@@ -121,7 +121,9 @@
       "@php artisan ide-helper:generate",
       "@php artisan ide-helper:models -RW",
       "@php artisan sloppy:rules --format=markdown --output=docs/agents/sloppy-rules.md -n",
-      "@php artisan boost:update --ansi -n"
+      "@php artisan boost:update --ansi -n",
+      "rector process app/Models",
+      "pint app/Models"
     ],
     "post-root-package-install": [
       "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
