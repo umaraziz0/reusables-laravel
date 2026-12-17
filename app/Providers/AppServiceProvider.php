@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Database\StrictModels;
 use App\Enums\AdminTool;
 use App\Enums\Role as RoleEnum;
 use App\Models\User;
@@ -44,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         $isTesting = app()->runningUnitTests();
 
         $this->configureDefaults($isLocal, $isTesting);
+        StrictModels::configure(logInsteadOfThrowing: app()->isProduction());
         $this->configureScramble();
         $this->configureApiRateLimiting();
         $this->configureAuthorization();
