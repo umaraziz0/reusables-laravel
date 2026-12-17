@@ -32,6 +32,10 @@ arch('routes operational logs through WriteLog')
     ->not->toUse([Log::class, LogManager::class, LoggerInterface::class, 'logger', 'info'])
     ->ignoring(WriteLog::class);
 
+arch('controllers use named methods, not __invoke')
+    ->expect('App\Http\Controllers')
+    ->not->toHaveMethod('__invoke');
+
 arch('API controllers answer through ApiResponseHelpers, never the response() helper')
     ->expect('App\Http\Controllers\API')
     ->toUse(ApiResponseHelpers::class)

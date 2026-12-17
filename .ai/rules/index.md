@@ -10,6 +10,7 @@ Before planning or editing, check every row for a glob matching the file's path 
 | app/Models/** | .ai/rules/boost/models.md |
 | tests/** | .ai/rules/boost/tests.md |
 | docs/** | .ai/rules/docs.md |
+| app/Http/Controllers/**, routes/** | .ai/rules/http.md |
 | app/Jobs/** | .ai/rules/jobs.md |
 | database/migrations/** | .ai/rules/migrations.md |
 | tests/** | .ai/rules/tests.md |
