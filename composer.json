@@ -6,6 +6,7 @@
   "license": "MIT",
   "require": {
     "php": "^8.6",
+    "ext-intl": "*",
     "beyondcode/laravel-self-diagnosis": "^3.1",
     "dedoc/scramble": "^0.13.55",
     "doctrine/dbal": "^4.6.0",

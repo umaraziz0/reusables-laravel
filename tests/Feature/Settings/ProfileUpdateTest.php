@@ -52,6 +52,37 @@ test('email verification status is unchanged when the email address is unchanged
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });
 
+test('email addresses that are likely typos or lookalikes are rejected', function (string $email): void {
+    $user = User::factory()->create();
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name'  => 'Test User',
+            'email' => $email,
+        ])
+        ->assertSessionHasErrors(['email' => 'The email field must be a valid email address.']);
+
+    expect($user->refresh()->email)->not->toBe($email);
+})->with([
+    'domain without a top-level domain' => ['user@gmail'],
+    'Cyrillic lookalike letter'         => ["p\u{0430}ypal@example.com"],
+]);
+
+test('email addresses with an internationalized domain are accepted', function (): void {
+    $user = User::factory()->create();
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name'  => 'Test User',
+            'email' => 'user@münchen.de',
+        ])
+        ->assertSessionHasNoErrors();
+
+    expect($user->refresh()->email)->toBe('user@münchen.de');
+});
+
 test('user can delete their account', function (): void {
     $user = User::factory()->create();
 

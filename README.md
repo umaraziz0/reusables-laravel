@@ -133,9 +133,10 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 ### Prerequisites
 
-1. PostgreSQL
-2. Redis (required for cache tags, queues, and Horizon; `.env.example` sets `CACHE_STORE=redis`)
-3. [Betterleaks](https://github.com/betterleaks/betterleaks) 2.x for the pre-commit secret scan (for example: `brew install betterleaks` on macOS)
+1. PHP 8.6 with the `intl` extension (email validation uses it to detect lookalike characters)
+2. PostgreSQL
+3. Redis (required for cache tags, queues, and Horizon; `.env.example` sets `CACHE_STORE=redis`)
+4. [Betterleaks](https://github.com/betterleaks/betterleaks) 2.x for the pre-commit secret scan (for example: `brew install betterleaks` on macOS)
 
 ### Starting a New Project from This Template
 
