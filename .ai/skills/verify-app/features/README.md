@@ -6,7 +6,7 @@ This directory is the maintained source for verifying user-facing behavior of th
 
 - `scripts/launch.sh` ran in this checkout and `scripts/doctor.sh` exits 0.
 - No other Pest process is running. All drives share the testing database (`DB_DATABASE` in `phpunit.xml`).
-- Every drive starts from an empty, freshly migrated database. The `drive.sh` prelude seeds the roles and two verified demo users, both with password `password`:
+- Every drive starts from an empty, freshly migrated database. The `drive.sh` prelude seeds the roles and two verified demo users, both with password `placeholder`:
   - `superadmin@example.com`, with the superadmin role;
   - `test@example.com`, a plain user.
 - The Herd site (`herd sites` lists it) is the user's own instance. Never drive it.

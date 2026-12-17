@@ -47,7 +47,7 @@ $S/drive.sh <run-id> <drive-name> <snippet.php> [guest|user|superadmin]
 - **Run ID:** pick one per verification run, such as `2026-11-19-profile`. It names the evidence folder.
 - **Snippet:** statements only. No `<?php` and no `use`, so fully qualify classes (`\App\Models\User`). A file, so apostrophes are safe.
 - **Session state:** `$this->withSession([...])` as the snippet's first line reaches the browser session. `["auth.password_confirmed_at" => time()]` passes the password-confirmation gate on `/settings/security`.
-- **Role:** the prelude runs `$this->seed()`, which seeds the roles plus `superadmin@example.com` (superadmin) and `test@example.com` (plain user), both with password `password` and a verified email. It then logs in as the chosen role. `guest` stays logged out. The default is `superadmin`.
+- **Role:** the prelude runs `$this->seed()`, which seeds the roles plus `superadmin@example.com` (superadmin) and `test@example.com` (plain user), both with password `placeholder` and a verified email. It then logs in as the chosen role. `guest` stays logged out. The default is `superadmin`.
 
 Browser API, verified in this repo:
 
