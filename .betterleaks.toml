@@ -1,15 +1,18 @@
 title = "Reusables Laravel"
+minVersion = "2.0.0"
+
+# Paths where this returns true are not scanned.
+# lang/: "Reset Password" → "..." reads as a generic password.
+prefilter = '''
+matchesAny(attributes["path"] ?? "", [
+  "(^|/)\\.agents(/|$)",
+  "(^|/)\\.claude(/|$)",
+  "(^|/)\\.codex(/|$)",
+  "(^|/)\\.cursor(/|$)",
+  "(^|/)\\.opencode(/|$)",
+  "^lang/",
+])
+'''
 
 [extend]
 useDefault = true
-
-[[allowlists]]
-paths = [
-  '''(^|/)\.agents(/|$)''',
-  '''(^|/)\.claude(/|$)''',
-  '''(^|/)\.codex(/|$)''',
-  '''(^|/)\.cursor(/|$)''',
-  '''(^|/)\.opencode(/|$)''',
-  # Translation files: "Reset Password" → "..." reads as a generic password.
-  '''^lang/''',
-]

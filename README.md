@@ -63,7 +63,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 - [Lefthook](https://github.com/evilmartians/lefthook) - git hooks & staged file processing (format, lint, commitlint)
 - [commitlint](https://commitlint.js.org/) - enforces Conventional Commits on `commit-msg`
-- [Betterleaks](https://github.com/betterleaks/betterleaks) - secret scanning on pre-commit (`betterleaks git --pre-commit --staged`, via Lefthook) and in CI
+- [Betterleaks](https://github.com/betterleaks/betterleaks) - secret scanning on pre-commit (staged diff, via Lefthook) and in CI
 - [Changesets](https://changesets.dev) - one release note per PR, collected into versioned releases & changelog via GitHub Actions
 
 ### Backend
@@ -135,7 +135,7 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 1. PostgreSQL
 2. Redis (required for cache tags, queues, and Horizon; `.env.example` sets `CACHE_STORE=redis`)
-3. [Betterleaks](https://github.com/betterleaks/betterleaks) for the pre-commit secret scan (for example: `brew install betterleaks` on macOS)
+3. [Betterleaks](https://github.com/betterleaks/betterleaks) 2.x for the pre-commit secret scan (for example: `brew install betterleaks` on macOS)
 
 ### Starting a New Project from This Template
 

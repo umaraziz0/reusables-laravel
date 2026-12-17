@@ -59,10 +59,10 @@ Git hooks are defined in [`lefthook.yml`](lefthook.yml). On each commit, Lefthoo
 
 - **Frontend**: Vite+ staged checks (`vp staged`) for JS/TS/Vue (and related) files, including the Cloudflare Oxlint preset, landmines, and security rules
 - **Backend**: Pint, Rector, and PHPStan for staged PHP and Blade files
-- **Security**: [Betterleaks](https://github.com/betterleaks/betterleaks) `git --pre-commit --staged` (with `--redact`) to block secrets in staged changes; CI scans incoming pull-request commits (see `.github/workflows/ci.yml`)
+- **Security**: [Betterleaks](https://github.com/betterleaks/betterleaks) scans the staged diff to block secrets (see `.lefthook/pre-commit/scan-secrets.sh`); CI scans incoming pull-request commits (see `.github/workflows/security.yml`)
 - **Commit message**: [Conventional Commits](https://www.conventionalcommits.org/) lint via Commitlint
 
-Install Betterleaks globally or via your package manager so `betterleaks` is on your `PATH`.
+Install Betterleaks 2.x globally or via your package manager so `betterleaks` is on your `PATH`.
 
 Pre-commit runs a **staged-diff scan**, not a full `git log` walk—verbose output should show bytes scanned on the staged changes.
 
