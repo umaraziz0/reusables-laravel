@@ -68,6 +68,6 @@ cat >&3 <<'CONTEXT'
 Cloud session is ready: PHP 8.6, Node 26, Postgres and Redis are running, dependencies are installed, both databases are migrated and frontend assets are built.
 - There is no Herd here, so `reusables-laravel.test` does not resolve. Use Pest (including browser tests) to check behavior.
 - `vp` is the project's local binary, which has no `vp env`.
-- `gh pr` and `gh issue` fail with 403 because GraphQL is blocked. Use REST: `gh api repos/umaraziz0/reusables-laravel/issues/<n>` to read an issue, and `gh api repos/umaraziz0/reusables-laravel/pulls -f title=... -f head=<branch> -f base=main -F body=@<file>` to open a PR.
+- `gh pr` and `gh issue` fail with 403 because GraphQL is blocked. Use REST: `gh api repos/umaraziz0/reusables-laravel/issues/<n>` to read an issue, and `gh api repos/umaraziz0/reusables-laravel/pulls -f title=... -f head=<branch> -f base=<base branch> -F body=@<file>` to open a PR.
 - Every PR needs a changeset; see AGENTS.md.
 CONTEXT

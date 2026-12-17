@@ -46,6 +46,8 @@ class InitializeProject
         'herd.yml',
         'package.json',
         'phpunit.xml',
+        'tools/claude-cloud/session-start.sh',
+        'tools/claude-cloud/setup.sh',
     ];
 
     /**
