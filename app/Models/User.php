@@ -153,7 +153,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     // --- Query Scopes --- //
 
     /**
-     * @param  Builder<User>  $query
+     * @param  Builder<static>  $query
      */
     protected function scopeFilterByKeyword(Builder $query, ?string $keyword): void
     {
