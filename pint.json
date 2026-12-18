@@ -20,7 +20,8 @@
         "try",
         "foreach",
         "for",
-        "do"
+        "do",
+        "if"
       ]
     },
     "concat_space": {
