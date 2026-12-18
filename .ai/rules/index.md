@@ -4,6 +4,7 @@ Before planning or editing, check every row for a glob matching the file's path 
 
 | Applies to | Rule file |
 | --- | --- |
+| docs/adr/** | .ai/rules/adr.md |
 | app/** | .ai/rules/app.md |
 | app/Http/**, routes/** | .ai/rules/boost/http-routes.md |
 | resources/js/** | .ai/rules/boost/js.md |
