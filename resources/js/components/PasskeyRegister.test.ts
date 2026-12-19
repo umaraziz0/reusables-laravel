@@ -16,8 +16,21 @@ vi.mock('@laravel/passkeys/vue', () => ({
 
 enableAutoUnmount(afterEach);
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+/** Chrome on macOS, so the suggested name doesn't depend on the machine running the tests. */
+const MAC_CHROME_USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 describe('PasskeyRegister', () => {
   it('suggests a name from the browser and OS each time the form opens', async () => {
+    // oxlint-disable-next-line landmines/no-test-doubles -- The suggested name comes from the browser's user agent, which differs between the machines that run the tests.
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      MAC_CHROME_USER_AGENT,
+    );
+
     const wrapper = mount(PasskeyRegister);
 
     await wrapper.get('button').trigger('click');
