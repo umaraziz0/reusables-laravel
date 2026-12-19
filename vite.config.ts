@@ -111,6 +111,10 @@ export default defineConfig(
         }),
       ]),
       server: {
+        // laravel-vite-plugin points asset URLs at its dev server, which it
+        // never starts under Vitest. An empty origin keeps them relative, so
+        // the browser-mode server serves them.
+        origin: process.env.VITEST ? '' : undefined,
         watch: {
           ignored: [
             '**/.ai/**',
@@ -318,6 +322,8 @@ export default defineConfig(
                 // The tests assume a desktop layout; the default viewport is
                 // a 414px phone.
                 viewport: { width: 1024, height: 768 },
+                // The app marks test hooks with `data-test`.
+                locators: { testIdAttribute: 'data-test' },
               },
             },
           },

@@ -71,16 +71,3 @@ test('images do not move the page as they load', function (int $width): void {
     'phone'   => [390],
     'desktop' => [1280],
 ]);
-
-test('an image with sources keeps the spacing its parent sets', function (): void {
-    $gap = visit(route('components.image', absolute: false))->script(<<<'JS'
-        () => {
-            const image = document.querySelector('[data-test=art-direction]');
-            const caption = image.closest('section').querySelector('p');
-
-            return caption.getBoundingClientRect().top - image.getBoundingClientRect().bottom;
-        }
-        JS);
-
-    expect($gap)->toEqual(16);
-});

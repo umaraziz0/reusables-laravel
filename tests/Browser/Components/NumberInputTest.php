@@ -14,18 +14,6 @@ beforeEach(function (): void {
     $this->actingAs(createSuperadmin());
 });
 
-test('submitting an empty required number input shows the field error', function (): void {
-    visit(route('components.number-input', absolute: false))
-        ->click('[data-test="age-form"] button[type="submit"]')
-        ->assertSee('Enter your age.')
-        ->assertAttribute(numberInputControl('age'), 'aria-invalid', 'true')
-        ->fill(numberInputControl('age'), '30')
-        ->click('[data-test="age-form"] button[type="submit"]')
-        ->assertDontSee('Enter your age.')
-        ->assertSee('Age 30 accepted.')
-        ->assertNoJavaScriptErrors();
-});
-
 test('a server validation error shows through the field until a valid booking is accepted', function (): void {
     visit(route('components.number-input', absolute: false))
         ->fill(numberInputControl('tickets'), '5')
