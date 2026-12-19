@@ -1,6 +1,7 @@
 import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
+import { h } from 'vue';
 
 import SelectField from './SelectField.vue';
 
@@ -31,22 +32,18 @@ const mountSelectField = async (props: PlanFieldProps = {}) => {
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-const mountInForm = async (fieldAttributes: string) => {
-  const wrapper = mount({
-    components: { SelectField },
-    setup: () => ({ options: PLAN_OPTIONS }),
-    template: `
-      <form>
-        <SelectField
-          label="Plan"
-          name="plan"
-          :options="options"
-          model-value="pro"
-          ${fieldAttributes}
-        />
-      </form>
-    `,
-  });
+const mountInForm = async (fieldAttributes: Record<string, boolean>) => {
+  const wrapper = mount(() =>
+    h('form', [
+      h(SelectField, {
+        label: 'Plan',
+        name: 'plan',
+        options: PLAN_OPTIONS,
+        modelValue: 'pro',
+        ...fieldAttributes,
+      }),
+    ]),
+  );
 
   return wrapper;
 };
@@ -219,7 +216,7 @@ describe('SelectField', () => {
   });
 
   it('submits the value with the form under its name and marks it required', async () => {
-    const wrapper = await mountInForm('required');
+    const wrapper = await mountInForm({ required: true });
 
     expect(
       wrapper.get<HTMLTextAreaElement>('[data-slot="select-form-input"]')
@@ -232,7 +229,7 @@ describe('SelectField', () => {
   });
 
   it('disables both the trigger and the submitted value', async () => {
-    const wrapper = await mountInForm('disabled');
+    const wrapper = await mountInForm({ disabled: true });
 
     expect(wrapper.get('[role="combobox"]').attributes()).toHaveProperty(
       'disabled',
