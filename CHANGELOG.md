@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1
+
+### Patch Changes
+
+- [#322](https://github.com/umaraziz0/reusables-laravel/pull/322) [`8dc135c`](https://github.com/umaraziz0/reusables-laravel/commit/8dc135cc5d749869326ebb6a4a854bccf0c30a77) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Update ui-sdk to 0.1.0-beta.26, Inertia to 3.12, and Vue to 3.5.48, plus toolchain updates (vite-plus 1.11.1, vize 0.919, tsrs 7.1.0 stable, pnpm 12.30.1).
+
 ## 0.20.0
 
 ### Minor Changes
