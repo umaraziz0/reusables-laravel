@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.20.0
+
+### Minor Changes
+
+- [#295](https://github.com/umaraziz0/reusables-laravel/pull/295) [`defd03b`](https://github.com/umaraziz0/reusables-laravel/commit/defd03bbfe1a9ab2aafa37d5c0031fbaf7149014) Thanks [@umaraziz0](https://github.com/umaraziz0)! - `starter:init` now sets the Security and TIA Baseline workflows to run on `dev`, and a pre-push hook blocks direct pushes to `main` and `staging`.
+
+- [#312](https://github.com/umaraziz0/reusables-laravel/pull/312) [`3054ba5`](https://github.com/umaraziz0/reusables-laravel/commit/3054ba536039ad368ff37b4a1bb11fccdba9cb4d) Thanks [@umaraziz0](https://github.com/umaraziz0)! - `CaptchaField` now shows its own message when the Turnstile challenge fails in the browser, so pages only need to pass `:error="errors.captcha"`. The `error` event still fires. If your page already passes a message back from that event, you can remove that code. The widget is also centred horizontally.
+
+- [#293](https://github.com/umaraziz0/reusables-laravel/pull/293) [`b4d9e0d`](https://github.com/umaraziz0/reusables-laravel/commit/b4d9e0d865a18b172a6d2da27e73c5a4514b5460) Thanks [@umaraziz0](https://github.com/umaraziz0)! - New visitors now see the light theme by default instead of following their system setting. Choosing System or Dark in the appearance settings still works, and saved choices are kept.
+
+- [#311](https://github.com/umaraziz0/reusables-laravel/pull/311) [`856290c`](https://github.com/umaraziz0/reusables-laravel/commit/856290c59e26e5e60e96dd09cf09ab0893477577) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Sign-up, profile updates and user creation through the API now reject email addresses that are probably typos (`user@gmail`) or that mix lookalike letters from different scripts (`pаypal@example.com` with a Cyrillic "а"). Internationalized domains such as `user@münchen.de` still work.
+  
+  Before upgrading:
+  
+  - Install the `intl` PHP extension on every server. It is now required, and `composer install` fails without it.
+  - Existing users whose stored address is now rejected, such as `admin@localhost`, can't save their profile until they change it. They can still sign in.
+  - Addresses that mix Latin with Cyrillic, Greek or Arabic, such as `иван@example.com`, are rejected too, even when they are real. If your users have addresses like these, remove `spoof` from `emailRules()` in `app/Concerns/ProfileValidationRules.php`.
+
+### Patch Changes
+
+- [#310](https://github.com/umaraziz0/reusables-laravel/pull/310) [`57a4023`](https://github.com/umaraziz0/reusables-laravel/commit/57a4023aab23d30f1e86e4b5f95d10279cb9201e) Thanks [@umaraziz0](https://github.com/umaraziz0)! - In production, lazy loading a relation or filling a field that isn't fillable no longer fails the request: it is logged as a warning instead. Reading a column the query didn't select still fails everywhere, and tests and local development still throw on all three.
+
+- [#315](https://github.com/umaraziz0/reusables-laravel/pull/315) [`b7dc879`](https://github.com/umaraziz0/reusables-laravel/commit/b7dc879f5fc288a67df4e8d9134011f350d4b870) Thanks [@umaraziz0](https://github.com/umaraziz0)! - `composer lint` no longer rewrites `Model::query()->with(...)` to `Model::with(...)` or `Model::query()->get()` to `Model::all()`. Rector 2.9.6 added that rewrite to its Laravel code quality set, and it is now skipped, so explicit `query()` calls stay as written.
+
+- [#303](https://github.com/umaraziz0/reusables-laravel/pull/303) [`9bbbc26`](https://github.com/umaraziz0/reusables-laravel/commit/9bbbc26a28ccc6ff6922032022f48426cf5aeef7) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The demo accounts and the user factory now use the password `placeholder` instead of `password`, so a new test that logs in with the factory password no longer trips the pre-commit secret scan. Run `php artisan migrate:fresh --seed` to give your local demo accounts the new password.
+
+- [#314](https://github.com/umaraziz0/reusables-laravel/pull/314) [`8447652`](https://github.com/umaraziz0/reusables-laravel/commit/844765236854b666b346d84671fa5c1a135c31e6) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Composer dependencies are updated, including the Symfony and Guzzle releases that fix 37 published security advisories.
+  
+  `composer update` no longer leaves your models modified: it now runs Rector and Pint on `app/Models` after IDE Helper rewrites the docblocks. An attribute with a cast and only a mutator is now documented with the type of the cast, for example `CarbonImmutable|null` instead of `DateTimeInterface|string|null|null`.
+  
+  Rector's Laravel rules now come from `rector/rector`, so `driftingly/rector-laravel` is no longer a dependency. If your project requires it, run `composer remove --dev driftingly/rector-laravel` before you update Rector to 2.9.5 or later.
+
+- [#320](https://github.com/umaraziz0/reusables-laravel/pull/320) [`5fcf226`](https://github.com/umaraziz0/reusables-laravel/commit/5fcf2264b2b9ef6bcce656549e673d3c25b12a1e) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The welcome page no longer downloads the unused Inter stylesheet from rsms.me, only the regular weight of Instrument Sans is preloaded, and fonts now load under `vp dev` instead of being blocked by the Content Security Policy.
+
 ## 0.19.0
 
 ### Minor Changes
