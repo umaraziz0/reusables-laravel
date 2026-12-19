@@ -168,7 +168,8 @@ const submitOrder = (event: Event): void => {
           :default-value="1"
           :min="1"
           @value-commit="
-            (value) => (committedQuantity = `Committed ${value ?? 'empty'}.`)
+            (value: number | null) =>
+              (committedQuantity = `Committed ${value ?? 'empty'}.`)
           "
         >
           <NumberInputScrubArea :pixels-per-step="4">
