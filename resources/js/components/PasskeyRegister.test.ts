@@ -1,12 +1,10 @@
-// @vitest-environment-options {"settings":{"navigator":{"userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}}}
-
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { ref } from 'vue';
 
 import PasskeyRegister from './PasskeyRegister.vue';
 
-// oxlint-disable-next-line landmines/no-test-doubles -- The real composable needs WebAuthn, which happy-dom lacks; the form logic under test stays real.
+// oxlint-disable-next-line landmines/no-test-doubles -- The real composable needs a WebAuthn authenticator, which the test browser lacks; the form logic under test stays real.
 vi.mock('@laravel/passkeys/vue', () => ({
   usePasskeyRegister: () => ({
     register: async (): Promise<void> => {},

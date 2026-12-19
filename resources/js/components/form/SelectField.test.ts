@@ -1,6 +1,6 @@
 import { settle } from '@ui-sdk/core/testing';
-import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vite-plus/test';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 import { h } from 'vue';
 
 import SelectField from './SelectField.vue';
@@ -24,6 +24,7 @@ interface PlanFieldProps {
 const mountSelectField = async (props: PlanFieldProps = {}) => {
   const wrapper = mount(SelectField, {
     props: { label: 'Plan', name: 'plan', options: PLAN_OPTIONS, ...props },
+    attachTo: document.body,
   });
 
   return wrapper;
@@ -47,6 +48,8 @@ const mountInForm = async (fieldAttributes: Record<string, boolean>) => {
 
   return wrapper;
 };
+
+enableAutoUnmount(afterEach);
 
 describe('SelectField', () => {
   it('links the label to the trigger using the name when no id is given', async () => {

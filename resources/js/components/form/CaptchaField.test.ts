@@ -26,7 +26,7 @@ interface CaptchaFieldTestProps {
 let renderOptions: TurnstileRenderOptions;
 
 const turnstile = {
-  // oxlint-disable-next-line landmines/no-test-doubles -- Plays Cloudflare's widget, which happy-dom can't load.
+  // oxlint-disable-next-line landmines/no-test-doubles -- Plays Cloudflare's widget, so the tests load nothing over the network.
   render: vi.fn<Turnstile['render']>((_container, options) => {
     renderOptions = options;
 
@@ -39,7 +39,7 @@ const turnstile = {
 beforeEach(() => {
   vi.clearAllMocks();
 
-  // oxlint-disable-next-line landmines/no-test-doubles -- Turnstile is Cloudflare's cross-origin script, which happy-dom can't load; the field's logic under test stays real.
+  // oxlint-disable-next-line landmines/no-test-doubles -- Turnstile is Cloudflare's cross-origin script, which the tests keep off the network; the field's logic under test stays real.
   vi.stubGlobal('turnstile', turnstile);
 
   vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key');
@@ -227,7 +227,7 @@ describe('CaptchaField', () => {
 
     const appended: Array<Node> = [];
 
-    // oxlint-disable-next-line landmines/no-test-doubles -- happy-dom fails every script load as soon as the script is appended, so the test keeps the script out of the DOM and fires its load event itself.
+    // oxlint-disable-next-line landmines/no-test-doubles -- The test keeps Cloudflare's script out of the DOM, so it never loads over the network, and fires its load event itself.
     const append = vi
       .spyOn(document.head, 'append')
       .mockImplementation((...nodes) => {

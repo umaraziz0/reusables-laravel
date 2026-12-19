@@ -1,35 +1,32 @@
 /**
- * Test helpers for file inputs. happy-dom's `DataTransfer` doesn't report the
- * `Files` type a browser gives dragged files, so drags use a stand-in.
+ * Test helpers for file inputs. They hand files to the component through a
+ * real `DataTransfer`, as the browser does for a drag or the file picker.
  */
 
 import { settle } from '@ui-sdk/core/testing';
 
-const fileDataTransfer = (files: Array<File>) => ({
-  types: ['Files'],
-  files,
-  items: files.map((file) => ({
-    kind: 'file',
-    type: file.type,
-    getAsFile: (): File => file,
-    webkitGetAsEntry: (): null => null,
-  })),
-  dropEffect: 'none',
-  effectAllowed: 'all',
-});
+const dataTransferOf = (files: Array<File>): DataTransfer => {
+  const dataTransfer = new DataTransfer();
+
+  for (const file of files) {
+    dataTransfer.items.add(file);
+  }
+
+  return dataTransfer;
+};
 
 const dispatchDragEvent = (
   target: Element,
   type: 'dragenter' | 'dragover' | 'drop',
   files: Array<File>,
 ): void => {
-  const event = new Event(type, { bubbles: true, cancelable: true });
-
-  Object.defineProperty(event, 'dataTransfer', {
-    value: fileDataTransfer(files),
-  });
-
-  target.dispatchEvent(event);
+  target.dispatchEvent(
+    new DragEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      dataTransfer: dataTransferOf(files),
+    }),
+  );
 };
 
 /** Drags files over a drop zone without dropping them. */
@@ -56,11 +53,7 @@ export const dropFiles = async (
   await settle();
 };
 
-/**
- * Chooses files in the picker, as the browser reports them to the hidden
- * input. An array stands in for the `FileList`, which keeps each `File`'s
- * identity where happy-dom's `DataTransfer` would copy it.
- */
+/** Chooses files in the picker, as the browser reports them to the hidden input. */
 export const pickFiles = async (
   root: Element,
   files: Array<File>,
@@ -73,11 +66,7 @@ export const pickFiles = async (
     throw new Error('No file input found to pick files with.');
   }
 
-  Object.defineProperty(input, 'files', {
-    value: files,
-    configurable: true,
-    writable: true,
-  });
+  input.files = dataTransferOf(files).files;
 
   input.dispatchEvent(new Event('change', { bubbles: true }));
 

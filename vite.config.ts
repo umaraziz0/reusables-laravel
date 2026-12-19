@@ -10,6 +10,7 @@ import { vitePlusConfig } from '@vizejs/vite-plugin/vite-plus';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus';
+import { playwright } from 'vite-plus/test/browser-playwright';
 
 // Vitest starts Vite in serve mode, which laravel-vite-plugin refuses to do
 // when CI is set. Component tests don't serve assets, so skip that check.
@@ -67,6 +68,15 @@ const disabledReactRules = Object.fromEntries(
  */
 const vizeIntegration = { fmt: false, check: false } as const;
 
+/**
+ * Tests of plain logic that touches no DOM. They run in Node; every other
+ * test runs in a real Chromium through Vitest browser mode.
+ */
+const nodeTests = [
+  'resources/js/lib/**/*.test.ts',
+  'resources/js/components/ui/chart/build*.test.ts',
+];
+
 export default defineConfig(
   await vitePlusConfig(
     {
@@ -84,7 +94,9 @@ export default defineConfig(
             }),
           ],
         }),
-        inertia(),
+        // Component tests render no Inertia pages, so skip the SSR dev server
+        // and its module-graph warm-up.
+        inertia(process.env.VITEST ? { ssr: false } : {}),
         tailwindcss(),
         vize({
           template: {
@@ -282,13 +294,34 @@ export default defineConfig(
         '**/*.vue': 'vize-vp-task lint',
       },
       test: {
-        environment: 'happy-dom',
-        // `vitest doctor` measured vmThreads as the fastest pool that keeps
-        // per-file isolation (#217). Test code runs in a VM context, so
-        // `instanceof` across realms can fail.
-        pool: 'vmThreads',
-        include: ['resources/js/**/*.test.ts'],
         setupFiles: ['resources/js/vitest.setup.ts'],
+        projects: [
+          {
+            extends: true,
+            test: {
+              name: 'node',
+              environment: 'node',
+              include: nodeTests,
+            },
+          },
+          {
+            extends: true,
+            test: {
+              name: 'browser',
+              include: ['resources/js/**/*.test.ts'],
+              exclude: nodeTests,
+              browser: {
+                enabled: true,
+                provider: playwright(),
+                headless: true,
+                instances: [{ browser: 'chromium' }],
+                // The tests assume a desktop layout; the default viewport is
+                // a 414px phone.
+                viewport: { width: 1024, height: 768 },
+              },
+            },
+          },
+        ],
       },
     },
     vizeIntegration,
