@@ -91,6 +91,8 @@ export default defineConfig(
           fonts: [
             bunny('Instrument Sans', {
               weights: [400, 500, 600],
+              // Preload only the body weight; 500 and 600 load on first use.
+              preload: [{ weight: 400 }],
             }),
           ],
         }),
