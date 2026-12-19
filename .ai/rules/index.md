@@ -7,6 +7,8 @@ Before planning or editing, check every row for a glob matching the file's path 
 | app/** | .ai/rules/app.md |
 | app/Http/**, routes/** | .ai/rules/boost/http-routes.md |
 | resources/js/** | .ai/rules/boost/js.md |
+| database/migrations/** | .ai/rules/boost/migrations.md |
+| app/Models/**, database/migrations/** | .ai/rules/boost/models-migrations.md |
 | app/Models/** | .ai/rules/boost/models.md |
 | tests/** | .ai/rules/boost/tests.md |
 | docs/** | .ai/rules/docs.md |
