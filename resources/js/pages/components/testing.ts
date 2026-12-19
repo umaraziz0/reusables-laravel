@@ -40,6 +40,19 @@ export const queryOrFail = <T extends Element = HTMLElement>(
   return element;
 };
 
+/** Returns the preview page's example section with the given heading, or fails the test. */
+export const sectionTitled = (heading: string): HTMLElement => {
+  const section = [...document.querySelectorAll('section')].find(
+    (element) => element.querySelector('h3')?.textContent.trim() === heading,
+  );
+
+  if (!section) {
+    throw new Error(`No example titled "${heading}".`);
+  }
+
+  return section;
+};
+
 /** Focuses the element and presses a key on it, as a keyboard user would. */
 export const pressKey = async (
   element: HTMLElement | SVGElement,
