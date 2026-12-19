@@ -86,39 +86,3 @@ function createSuperadmin(): User
 
     return $user;
 }
-
-/**
- * Returns a browser script that reads the line or area chart whose
- * `data-slot` is `$slot` and whose accessible label is `$title`: its axis and
- * legend text, the stroke colours of the lines the SVG renderer drew, how
- * many unbroken pieces each colour's lines have (a gap starts a new piece),
- * the fill and ring colours of the point markers showing, and how many
- * shapes have a gradient fill.
- */
-function readLineSeriesChart(string $slot, string $title): string
-{
-    return <<<JS
-        (() => {
-            const chart = document.querySelector('[data-slot="{$slot}"][aria-label="{$title}"]');
-            const paths = [...chart.querySelectorAll('svg path')];
-            const lines = paths.filter((path) => path.getAttribute('fill') === 'none' && path.getAttribute('stroke')?.startsWith('rgb'));
-            const segments = {};
-
-            for (const line of lines) {
-                const stroke = line.getAttribute('stroke');
-                const pieces = (line.getAttribute('d').match(/M/g) ?? []).length;
-                segments[stroke] = (segments[stroke] ?? 0) + pieces;
-            }
-
-            return {
-                text: [...chart.querySelectorAll('svg text')].map((text) => text.textContent),
-                strokes: Object.keys(segments),
-                segments,
-                markers: paths
-                    .filter((path) => path.getAttribute('d')?.startsWith('M1 0A1') && path.getAttribute('fill-opacity') !== '0')
-                    .map((path) => ({ fill: path.getAttribute('fill'), ring: path.getAttribute('stroke') })),
-                fills: paths.filter((path) => path.getAttribute('fill')?.startsWith('url(')).length,
-            };
-        })()
-        JS;
-}

@@ -1,6 +1,7 @@
 import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
+import { h } from 'vue';
 
 import DateRangePickerField from './DateRangePickerField.vue';
 
@@ -27,21 +28,17 @@ const commit = async (
   await settle();
 };
 
-const mountInForm = (fieldAttributes: string) =>
-  mount({
-    components: { DateRangePickerField },
-    setup: () => ({ stay: ['2026-10-16', '2026-10-20'] }),
-    template: `
-      <form>
-        <DateRangePickerField
-          label="Stay"
-          name="stay"
-          :model-value="stay"
-          ${fieldAttributes}
-        />
-      </form>
-    `,
-  });
+const mountInForm = (fieldAttributes: Record<string, string> = {}) =>
+  mount(() =>
+    h('form', [
+      h(DateRangePickerField, {
+        label: 'Stay',
+        name: 'stay',
+        modelValue: ['2026-10-16', '2026-10-20'],
+        ...fieldAttributes,
+      }),
+    ]),
+  );
 
 const formData = (wrapper: ReturnType<typeof mountInForm>): FormData =>
   new FormData(wrapper.get<HTMLFormElement>('form').element);
@@ -64,7 +61,7 @@ describe('DateRangePickerField', () => {
   });
 
   it('submits both ends under the name by default', async () => {
-    const wrapper = mountInForm('');
+    const wrapper = mountInForm();
 
     await settle();
 
@@ -75,7 +72,10 @@ describe('DateRangePickerField', () => {
   });
 
   it('submits each end under its own name when given', async () => {
-    const wrapper = mountInForm('start-name="check_in" end-name="check_out"');
+    const wrapper = mountInForm({
+      startName: 'check_in',
+      endName: 'check_out',
+    });
 
     await settle();
 

@@ -175,6 +175,10 @@ describe('SiteHeader', () => {
     await settle();
 
     expect(document.activeElement).toBe(menu.element);
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
+
+    // The drawer leaves the DOM once its exit animation ends.
+    await expect
+      .poll(() => document.querySelector('[role="dialog"]'))
+      .toBeNull();
   });
 });

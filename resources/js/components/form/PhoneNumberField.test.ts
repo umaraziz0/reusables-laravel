@@ -4,6 +4,7 @@ import type { VueWrapper } from '@vue/test-utils';
 import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
+import { h } from 'vue';
 
 import PhoneNumberField from './PhoneNumberField.vue';
 
@@ -47,21 +48,19 @@ const mountPhoneNumberField = (
     attachTo: document.body,
   });
 
-const mountInForm = async (fieldAttributes: string): Promise<VueWrapper> => {
-  const wrapper = mount({
-    components: { PhoneNumberField },
-    setup: () => ({ countries: COUNTRIES }),
-    template: `
-      <form>
-        <PhoneNumberField
-          label="Phone"
-          name="phone"
-          :countries="countries"
-          ${fieldAttributes}
-        />
-      </form>
-    `,
-  });
+const mountInForm = async (
+  fieldAttributes: Record<string, string | boolean>,
+): Promise<VueWrapper> => {
+  const wrapper = mount(() =>
+    h('form', [
+      h(PhoneNumberField, {
+        label: 'Phone',
+        name: 'phone',
+        countries: COUNTRIES,
+        ...fieldAttributes,
+      }),
+    ]),
+  );
 
   return wrapper;
 };
@@ -235,9 +234,11 @@ describe('PhoneNumberField', () => {
   });
 
   it('submits the number and dial code and marks the number required', async () => {
-    const wrapper = await mountInForm(
-      'model-value="5550100" dial-code="+1" required',
-    );
+    const wrapper = await mountInForm({
+      modelValue: '5550100',
+      dialCode: '+1',
+      required: true,
+    });
 
     expect(submitted(wrapper).get('phone')).toBe('5550100');
     expect(submitted(wrapper).get('phone_dial_code')).toBe('+1');
@@ -248,9 +249,10 @@ describe('PhoneNumberField', () => {
   });
 
   it('submits the default dial code under a custom name when uncontrolled', async () => {
-    const wrapper = await mountInForm(
-      'default-dial-code="+44" dial-code-name="country_code"',
-    );
+    const wrapper = await mountInForm({
+      defaultDialCode: '+44',
+      dialCodeName: 'country_code',
+    });
 
     expect(submitted(wrapper).get('country_code')).toBe('+44');
     expect(submitted(wrapper).has('phone_dial_code')).toBe(false);
@@ -258,23 +260,18 @@ describe('PhoneNumberField', () => {
 
   it('submits the dial code to an external form named by the form attribute', async () => {
     const wrapper = mount(
-      {
-        components: { PhoneNumberField },
-        setup: () => ({ countries: COUNTRIES }),
-        template: `
-          <div>
-            <form id="contact"></form>
-            <PhoneNumberField
-              label="Phone"
-              name="phone"
-              form="contact"
-              model-value="5550100"
-              dial-code="+1"
-              :countries="countries"
-            />
-          </div>
-        `,
-      },
+      () =>
+        h('div', [
+          h('form', { id: 'contact' }),
+          h(PhoneNumberField, {
+            label: 'Phone',
+            name: 'phone',
+            form: 'contact',
+            modelValue: '5550100',
+            dialCode: '+1',
+            countries: COUNTRIES,
+          }),
+        ]),
       { attachTo: document.body },
     );
 
@@ -285,7 +282,7 @@ describe('PhoneNumberField', () => {
   });
 
   it('disables the trigger, the number and the submitted dial code', async () => {
-    const wrapper = await mountInForm('model-value="812" disabled');
+    const wrapper = await mountInForm({ modelValue: '812', disabled: true });
 
     expect(trigger(wrapper).attributes()).toHaveProperty('disabled');
 

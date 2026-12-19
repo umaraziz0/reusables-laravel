@@ -3,6 +3,7 @@ import type { VueWrapper } from '@vue/test-utils';
 import { settle } from '@ui-sdk/core/testing';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it } from 'vite-plus/test';
+import { h } from 'vue';
 
 import SearchSelectField from './SearchSelectField.vue';
 
@@ -47,21 +48,19 @@ const mountSearchSelectField = (
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-const mountInForm = async (fieldAttributes: string): Promise<VueWrapper> => {
-  const wrapper = mount({
-    components: { SearchSelectField },
-    setup: () => ({ options: COUNTRY_OPTIONS }),
-    template: `
-      <form>
-        <SearchSelectField
-          label="Country"
-          name="country"
-          :options="options"
-          ${fieldAttributes}
-        />
-      </form>
-    `,
-  });
+const mountInForm = async (
+  fieldAttributes: Record<string, string | boolean>,
+): Promise<VueWrapper> => {
+  const wrapper = mount(() =>
+    h('form', [
+      h(SearchSelectField, {
+        label: 'Country',
+        name: 'country',
+        options: COUNTRY_OPTIONS,
+        ...fieldAttributes,
+      }),
+    ]),
+  );
 
   return wrapper;
 };
@@ -196,7 +195,7 @@ describe('SearchSelectField', () => {
   });
 
   it('submits the value with the form under its name and marks it required', async () => {
-    const wrapper = await mountInForm('model-value="ca" required');
+    const wrapper = await mountInForm({ modelValue: 'ca', required: true });
 
     expect(
       new FormData(wrapper.get<HTMLFormElement>('form').element).get('country'),
@@ -211,7 +210,7 @@ describe('SearchSelectField', () => {
   });
 
   it('shows and submits the default value when uncontrolled', async () => {
-    const wrapper = await mountInForm('default-value="ca"');
+    const wrapper = await mountInForm({ defaultValue: 'ca' });
 
     expect(wrapper.get('button').text()).toBe('Canada');
 
@@ -221,7 +220,7 @@ describe('SearchSelectField', () => {
   });
 
   it('disables both the trigger and the submitted value', async () => {
-    const wrapper = await mountInForm('model-value="ca" disabled');
+    const wrapper = await mountInForm({ modelValue: 'ca', disabled: true });
 
     expect(wrapper.get('button').attributes()).toHaveProperty('disabled');
 

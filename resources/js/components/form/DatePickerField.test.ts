@@ -1,26 +1,24 @@
 import { settle } from '@ui-sdk/core/testing';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vite-plus/test';
+import { h } from 'vue';
 
 import DatePickerField from './DatePickerField.vue';
 
 /**
  * Mounts the field inside a form, where its hidden control submits the value.
  */
-const mountInForm = (fieldAttributes: string) =>
-  mount({
-    components: { DatePickerField },
-    template: `
-      <form>
-        <DatePickerField
-          label="Due date"
-          name="due_date"
-          model-value="2026-10-16"
-          ${fieldAttributes}
-        />
-      </form>
-    `,
-  });
+const mountInForm = (fieldAttributes: Record<string, boolean>) =>
+  mount(() =>
+    h('form', [
+      h(DatePickerField, {
+        label: 'Due date',
+        name: 'due_date',
+        modelValue: '2026-10-16',
+        ...fieldAttributes,
+      }),
+    ]),
+  );
 
 const submittedDueDate = (wrapper: ReturnType<typeof mountInForm>) =>
   new FormData(wrapper.get<HTMLFormElement>('form').element).get('due_date');
@@ -85,7 +83,7 @@ describe('DatePickerField', () => {
   });
 
   it('submits the ISO date with the form under its name and marks it required', async () => {
-    const wrapper = mountInForm('required');
+    const wrapper = mountInForm({ required: true });
 
     await settle();
 
@@ -97,7 +95,7 @@ describe('DatePickerField', () => {
   });
 
   it('disables the input and leaves the date out of the submission', async () => {
-    const wrapper = mountInForm('disabled');
+    const wrapper = mountInForm({ disabled: true });
 
     await settle();
 
