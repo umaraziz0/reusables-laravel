@@ -30,10 +30,7 @@ class SecurityHeaders
         'style-src' => [
             "'self'",
             "'unsafe-inline'", // Vue :style bindings + nonce-less inline styles; nonce is not applied to style-src
-            'https://fonts.gstatic.com',
-            'https://fonts.googleapis.com',
-            'https://fonts.bunny.net',
-            'https://rsms.me', // Inter font CDN (default Laravel)
+            'https://fonts.bunny.net', // Figtree on the Horizon and Telescope dashboards
         ],
         'img-src' => [
             "'self'",
@@ -43,10 +40,7 @@ class SecurityHeaders
         'font-src' => [
             "'self'",
             'data:',
-            'https://fonts.gstatic.com',
-            'https://fonts.googleapis.com',
-            'https://fonts.bunny.net',
-            'https://rsms.me', // Inter font files (default Laravel)
+            'https://fonts.bunny.net', // Figtree on the Horizon and Telescope dashboards
         ],
         'connect-src' => [
             "'self'",
@@ -103,6 +97,7 @@ class SecurityHeaders
             $csp['script-src'][]  = "'unsafe-eval'"; // Needed for Vite HMR
             $csp['style-src'][]   = $viteOrigin;
             $csp['img-src'][]     = $viteOrigin;
+            $csp['font-src'][]    = $viteOrigin; // laravel-vite-plugin serves fonts from the dev server
             $csp['connect-src'][] = $viteOrigin;
             $csp['connect-src'][] = $socketOrigin; // HMR WebSocket
         }

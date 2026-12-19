@@ -62,12 +62,19 @@ test('csp allows the vite dev server origin from the hot file', function (string
     expect($csp)->toMatch("/(?:^|;)\\s*script-src\\b[^;]*{$quotedOrigin}/")
         ->and($csp)->toMatch("/(?:^|;)\\s*style-src\\b[^;]*{$quotedOrigin}/")
         ->and($csp)->toMatch("/(?:^|;)\\s*img-src\\b[^;]*{$quotedOrigin}/")
+        ->and($csp)->toMatch("/(?:^|;)\\s*font-src\\b[^;]*{$quotedOrigin}/")
         ->and($csp)->toMatch('/(?:^|;)\\s*connect-src\\b[^;]*' . preg_quote($socketOrigin, '/') . '/')
         ->and($csp)->not->toContain('localhost:5173');
 })->with([
     'herd https' => ['https://acme.test:5173', 'https://acme.test:5173', 'wss://acme.test:5173'],
     'plain http' => ['http://127.0.0.1:5173/', 'http://127.0.0.1:5173', 'ws://127.0.0.1:5173'],
 ]);
+
+test('csp allows no font host beyond the app and the vendor dashboards', function (): void {
+    // laravel-vite-plugin downloads the app's fonts at build time and serves them from /build.
+    // Horizon and Telescope load Figtree from Bunny Fonts.
+    expect(contentSecurityPolicyWithoutDevServer())->toContain("; font-src 'self' data: https://fonts.bunny.net; ");
+});
 
 test('csp allows images from the spaces cdn only when one is configured', function (?string $cdnUrl, string $imageSources): void {
     config(['filesystems.disks.do.url' => $cdnUrl]);
