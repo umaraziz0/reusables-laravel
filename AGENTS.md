@@ -16,6 +16,17 @@ The five default labels, each named after its role: `needs-triage`, `needs-info`
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
+=== .ai/boost-corrections rules ===
+
+# Corrections to generated guidance
+
+Boost regenerates its guidelines and skills. Each item here replaces the matching text in the guideline or skill it names.
+
+- Inertia guideline: use only the Inertia features the task needs. Pages set layout props with `setLayoutProps()` from `@inertiajs/vue3`; it has no `useLayoutProps` export. The Vite config file is `vite.config.ts`.
+- `inertia-vue-development`: Vue components can have more than one root element.
+- `fortify-development`: list Fortify's endpoints with `php artisan route:list --only-vendor --action=Fortify`. Boost has no `list-routes` tool.
+- `pest-plugin-agent`: the browser packages are already dev dependencies. If Playwright or its browsers are missing, run `vp install` and `pnpm exec playwright install`, not `npm install playwright@latest`. Browser tests start their own server, so do not run `php artisan serve`.
+
 === .ai/changesets rules ===
 
 # Changesets
@@ -43,6 +54,8 @@ Before finishing a change to PHP files, run `vendor/bin/sloppy diff main --fail-
 Fix a failing test by fixing the code, or by correcting what the test asserts and saying why. The diff check reports weakened tests (skipped, deleted, or emptied assertions) as SL503.
 
 Rule descriptions: `docs/agents/sloppy-rules.md`.
+
+In a project whose branches start from `dev`, compare against `dev` instead of `main`.
 
 === .ai/ui-sdk rules ===
 

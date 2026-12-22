@@ -7,4 +7,6 @@ Before finishing a change to PHP files, run `vendor/bin/sloppy diff main --fail-
 Fix a failing test by fixing the code, or by correcting what the test asserts and saying why. The diff check reports weakened tests (skipped, deleted, or emptied assertions) as SL503.
 
 Rule descriptions: `docs/agents/sloppy-rules.md`.
+
+In a project whose branches start from `dev`, compare against `dev` instead of `main`.
 @endverbatim
