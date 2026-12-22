@@ -92,6 +92,7 @@ return [
         'exclude' => [
             // 'wayfinder-development',
             // 'inertia-vue-development',
+            'laravel-brain',
         ],
     ],
 

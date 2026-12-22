@@ -34,7 +34,6 @@
         "activitylog-development",
         "laravel-permission-development",
         "truss-schema",
-        "laravel-brain",
         "pest-plugin-agent",
         "verify-app"
     ]
