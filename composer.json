@@ -14,7 +14,7 @@
     "inertiajs/inertia-laravel": "^3.8",
     "laravel/chisel": "^0.1.1",
     "laravel/fortify": "^1.45",
-    "laravel/framework": "^13.48.0",
+    "laravel/framework": "^13.49.0",
     "laravel/horizon": "^5.52",
     "laravel/nightwatch": "^1.30.7",
     "laravel/octane": "^2.28",
