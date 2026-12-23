@@ -8,7 +8,6 @@ use App\Actions\Fields\NormalizeEmail;
 use App\Actions\Fields\NormalizeName;
 use App\Rules\ValidDialCode;
 use App\Rules\ValidIndonesianPhoneNumber;
-use App\Rules\ValidName;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
@@ -27,7 +26,7 @@ trait UserCreationValidationRules
     protected function userCreationRules(): array
     {
         return [
-            'name'         => [...$this->nameRules(), new ValidName],
+            'name'         => $this->nameRules(),
             'email'        => $this->emailRules(),
             'password'     => $this->passwordRules(),
             'country_code' => ['nullable', 'string', new ValidDialCode],

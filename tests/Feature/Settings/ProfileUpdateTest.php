@@ -35,6 +35,20 @@ test('profile information can be updated', function (): void {
         ->and($user->email_verified_at)->toBeNull();
 });
 
+test('a name that nobody has is refused', function (): void {
+    $user = User::factory()->create(['name' => 'Siti Rahma']);
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name'  => '=1+1',
+            'email' => $user->email,
+        ])
+        ->assertSessionHasErrors('name');
+
+    expect($user->refresh()->name)->toBe('Siti Rahma');
+});
+
 test('email verification status is unchanged when the email address is unchanged', function (): void {
     $user = User::factory()->create();
 
