@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.21.0
+
+### Minor Changes
+
+- [#325](https://github.com/umaraziz0/reusables-laravel/pull/325) [`bfcd4cc`](https://github.com/umaraziz0/reusables-laravel/commit/bfcd4ccf36a8682907745a2ac912dcbef32ac604) Thanks [@umaraziz0](https://github.com/umaraziz0)! - The `do` (DigitalOcean Spaces) disk now stores new files as private and throws an exception when an operation fails. If you relied on public files, link to them with `temporaryUrl()` or set the visibility to `public` on upload. If you checked for a `false` return value, catch the exception instead.
+
+### Patch Changes
+
+- [#328](https://github.com/umaraziz0/reusables-laravel/pull/328) [`dfdf9c7`](https://github.com/umaraziz0/reusables-laravel/commit/dfdf9c7e039aa98fb325505b5b6a05bff3bc8b60) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Registration and profile updates check names, and names such as "Muh. Rizky" and "Budi, S.Kom" are accepted.
+  
+  - A name can have letters of any alphabet, spaces, periods, commas, hyphens and apostrophes. It starts with a letter or an apostrophe, so a spreadsheet never reads it as a formula.
+  - `ValidName` is gone. `nameRules()` has the full rule, so remove `new ValidName` where you added it.
+  - The API docs no longer show a pattern for fields with a `regex` rule.
+  - Horizon runs one export at a time in production by default. Set `HORIZON_EXPORTS_MAX_PROCESSES` to run more.
+
+- [#322](https://github.com/umaraziz0/reusables-laravel/pull/322) [`8dc135c`](https://github.com/umaraziz0/reusables-laravel/commit/8dc135cc5d749869326ebb6a4a854bccf0c30a77) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Update ui-sdk to 0.1.0-beta.26, Inertia to 3.12, and Vue to 3.5.48, plus toolchain updates (vite-plus 1.11.1, vize 0.919, tsrs 7.1.0 stable, pnpm 12.30.1).
+
 ## 0.20.0
 
 ### Minor Changes
