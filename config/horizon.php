@@ -272,8 +272,9 @@ return [
                 'maxProcesses' => (int) env('HORIZON_MAX_PROCESSES', 4),
             ],
 
+            // One at a time, because the database works hard on each and may share this server's CPU.
             'supervisor-exports' => [
-                'maxProcesses' => (int) env('HORIZON_EXPORTS_MAX_PROCESSES', 2),
+                'maxProcesses' => (int) env('HORIZON_EXPORTS_MAX_PROCESSES', 1),
             ],
         ]),
 

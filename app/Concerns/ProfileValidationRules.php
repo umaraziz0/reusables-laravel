@@ -12,6 +12,17 @@ use Illuminate\Validation\Rules\Unique;
 trait ProfileValidationRules
 {
     /**
+     * People type an apostrophe in several ways, such as in "Nur'aini" and "‘Aisyah".
+     */
+    private const string APOSTROPHES = '\'’‘`';
+
+    /**
+     * A person's name in any alphabet, also with initials and titles, such as "Muh. Rizky, S.Kom".
+     * It can't start with a character that makes a spreadsheet read it as a formula.
+     */
+    private const string NAME_PATTERN = '/\A(?=.*\p{L})[\p{L}' . self::APOSTROPHES . '][\p{L}\p{M}' . self::APOSTROPHES . ' .,-]*\z/u';
+
+    /**
      * Get the validation rules used to validate user profiles.
      *
      * @return array<string, array<int, Unique|ValidationRule|array<mixed>|string>>
@@ -27,11 +38,11 @@ trait ProfileValidationRules
     /**
      * Get the validation rules used to validate user names.
      *
-     * @return array<int, ValidationRule|array<mixed>|string>
+     * @return list<string>
      */
     protected function nameRules(): array
     {
-        return ['required', 'string', 'max:255'];
+        return ['required', 'string', 'max:255', 'regex:' . self::NAME_PATTERN];
     }
 
     /**

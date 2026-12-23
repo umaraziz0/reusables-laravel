@@ -8,6 +8,8 @@ use App\Database\StrictModels;
 use App\Enums\AdminTool;
 use App\Enums\Role as RoleEnum;
 use App\Models\User;
+use Dedoc\Scramble\Configuration\RuleTransformers;
+use Dedoc\Scramble\RuleTransformers\RegexRule;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
@@ -85,6 +87,12 @@ class AppServiceProvider extends ServiceProvider
     private function configureScramble(): void
     {
         Scramble::configure()
+            // The API cleans values up before it checks them, so a published pattern would refuse
+            // values that it accepts, such as a name with spaces around it. It also loses the flags
+            // of the regex.
+            ->withRuleTransformers(function (RuleTransformers $transformers): void {
+                $transformers->use(array_values(array_diff($transformers->all(), [RegexRule::class])));
+            })
             ->withDocumentTransformers(function (OpenApi $openApi): void {
                 $openApi->secure(
                     SecurityScheme::http('bearer')
