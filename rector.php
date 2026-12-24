@@ -6,6 +6,7 @@ use Pest\Rector\Set\PestSetList;
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
 use RectorLaravel\Rector\Class_\AddHasFactoryToModelsRector;
+use RectorLaravel\Rector\ClassMethod\ScopeNamedClassMethodToScopeAttributedClassMethodRector;
 use RectorLaravel\Rector\MethodCall\EloquentQueryToModelStaticMethodRector;
 use RectorLaravel\Set\LaravelSetList;
 
@@ -44,6 +45,9 @@ return RectorConfig::configure()
         __DIR__ . '/database/migrations/2026_05_29_060227_add_attribute_changes_column_to_activity_log_table.php',
         AddHasFactoryToModelsRector::class,
         EloquentQueryToModelStaticMethodRector::class,
+        // A #[Scope] method named after a column, such as `status`, is called as a relationship when
+        // that column isn't loaded.
+        ScopeNamedClassMethodToScopeAttributedClassMethodRector::class,
     ])
     ->withPreparedSets(
         deadCode: true,

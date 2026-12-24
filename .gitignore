@@ -58,9 +58,6 @@ frankenphp-worker.php
 # generated reports
 reports/
 
-# IDE helper generated files
-_ide_helper*
-
 .vitest/
 
 .humanlayer/

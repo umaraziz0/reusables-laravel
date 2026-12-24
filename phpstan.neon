@@ -30,6 +30,8 @@ parameters:
 
     level: 7
 
+    parseModelCastsMethod: true
+
     tmpDir: tmp/phpstan
 
 rules:
