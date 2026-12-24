@@ -120,7 +120,6 @@ An opinionated starter kit & collection of reusable components etc for Laravel /
 
 - [Pest](https://pestphp.com/) - automated testing, code coverage, type coverage, and test impact analysis
 - [Laravel Octane](https://laravel.com/docs/octane) - serve application using high-powered servers ([FrankenPHP](https://frankenphp.dev/) via `OCTANE_SERVER`)
-- [Laravel IDE Helper](https://github.com/barryvdh/laravel-ide-helper) - IDE autocompletion stubs (regenerated on `composer update`)
 
 #### AI Agent Tooling
 
