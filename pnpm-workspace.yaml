@@ -30,3 +30,15 @@ minimumReleaseAgeExclude:
   - '@voidzero-dev/vite-plus-win32-x64-msvc@1.11.1'
   - tsrs@7.1.0
   - vite-plus@1.11.1
+  - '@vizejs/native-darwin-arm64@1.0.0-alpha.2'
+  - '@vizejs/native-darwin-x64@1.0.0-alpha.2'
+  - '@vizejs/native-linux-arm64-gnu@1.0.0-alpha.2'
+  - '@vizejs/native-linux-arm64-musl@1.0.0-alpha.2'
+  - '@vizejs/native-linux-x64-gnu@1.0.0-alpha.2'
+  - '@vizejs/native-linux-x64-musl@1.0.0-alpha.2'
+  - '@vizejs/native-win32-arm64-msvc@1.0.0-alpha.2'
+  - '@vizejs/native-win32-x64-msvc@1.0.0-alpha.2'
+  - '@vizejs/native@1.0.0-alpha.2'
+  - '@vizejs/unplugin@1.0.0-alpha.2'
+  - '@vizejs/vite-plugin@1.0.0-alpha.2'
+  - vize@1.0.0-alpha.2
