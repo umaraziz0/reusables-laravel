@@ -50,7 +50,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "catalog:",
-    "@vizejs/vite-plugin": "0.919.0",
+    "@vizejs/vite-plugin": "1.0.0-alpha.2",
     "@vue/test-utils": "^2.6.0",
     "concurrently": "^10.1.0",
     "eslint-plugin-no-secrets": "^2.3.3",
@@ -66,8 +66,8 @@
     "tsrs": "7.1.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vize": "0.919.0",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "vize": "1.0.0-alpha.2"
   },
   "optionalDependencies": {
     "@laravel/multiplex": "^0.4.5",
