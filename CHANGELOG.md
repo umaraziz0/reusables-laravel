@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0
+
+### Minor Changes
+
+- [#332](https://github.com/umaraziz0/reusables-laravel/pull/332) [`42732a3`](https://github.com/umaraziz0/reusables-laravel/commit/42732a30989a3aeb25ae7c6c22cd2d77bcb7face) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Tests now fail when code sleeps through Laravel's `Sleep` helper without `Sleep::fake()`, instead of silently skipping the wait. Add `Sleep::fake()` to tests that expect a sleep, including failed logins and password resets, which Laravel pads to a fixed duration.
+
+- [#329](https://github.com/umaraziz0/reusables-laravel/pull/329) [`f108e54`](https://github.com/umaraziz0/reusables-laravel/commit/f108e54eb9432cae88c7a57439c2bbbe5bcae19d) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Remove Laravel IDE Helper. `composer update` no longer rewrites your models. PHPStan reads their types from the migrations and `casts()`, so add a handwritten `@property` only where it can't, such as for models from packages.
+
 ## 0.21.0
 
 ### Minor Changes
