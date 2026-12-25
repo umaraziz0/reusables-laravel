@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Sleep;
 use Laravel\Fortify\Features;
 
 test('login screen can be rendered', function (): void {
@@ -45,6 +46,8 @@ test('users with two factor enabled are redirected to two factor challenge', fun
 });
 
 test('users can not authenticate with invalid password', function (): void {
+    Sleep::fake();
+
     $user = User::factory()->create();
 
     $this->post(route('login.store'), [
@@ -56,6 +59,8 @@ test('users can not authenticate with invalid password', function (): void {
 });
 
 test('soft deleted users can not authenticate', function (): void {
+    Sleep::fake();
+
     $user = User::factory()->trashed()->create();
 
     $response = $this->post(route('login.store'), [

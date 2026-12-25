@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Sleep;
 use Laravel\Fortify\Features;
 
 beforeEach(function (): void {
@@ -20,6 +21,7 @@ test('reset password link screen can be rendered', function (): void {
 
 test('reset password screen can be rendered', function (): void {
     Notification::fake();
+    Sleep::fake();
 
     $user = User::factory()->create();
 
@@ -36,6 +38,7 @@ test('reset password screen can be rendered', function (): void {
 
 test('password can be reset with valid token', function (): void {
     Notification::fake();
+    Sleep::fake();
 
     $user = User::factory()->create();
 
@@ -60,6 +63,8 @@ test('password can be reset with valid token', function (): void {
 });
 
 test('password cannot be reset with invalid token', function (): void {
+    Sleep::fake();
+
     $user = User::factory()->create();
 
     $response = $this->post(route('password.update'), [
