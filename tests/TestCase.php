@@ -11,6 +11,7 @@ use Illuminate\Foundation\Testing\WithCachedEvents;
 use Illuminate\Foundation\Testing\WithCachedRoutes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\ParallelTesting;
+use Illuminate\Support\Sleep;
 use Laravel\Fortify\Features;
 use Override;
 use RuntimeException;
@@ -33,6 +34,8 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         $this->withoutVite();
+
+        Sleep::preventStraySleeping();
     }
 
     /**

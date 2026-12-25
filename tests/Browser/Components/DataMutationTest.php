@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Sleep;
+
 /**
  * Reads the value of each typed field in the create user form.
  */
@@ -11,6 +13,7 @@ const FIELD_VALUES_SCRIPT = <<<'JS'
     JS;
 
 beforeEach(function (): void {
+    Sleep::fake();
     $this->actingAs(createSuperadmin());
 });
 

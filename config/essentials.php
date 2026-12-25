@@ -54,11 +54,12 @@ return [
     | This option allows you to fake sleep when running tests. When
     | enabled, the framework will fake sleep for all tests.
     |
-    | Enabled by default.
+    | Disabled here: a global fake would hide unexpected sleeps, which
+    | tests/TestCase.php turns into failures instead.
     |
     */
 
-    FakeSleep::class => true,
+    FakeSleep::class => false,
 
     /*
     |--------------------------------------------------------------------------

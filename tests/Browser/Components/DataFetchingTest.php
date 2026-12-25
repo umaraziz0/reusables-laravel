@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Illuminate\Support\Sleep;
 
 beforeEach(function (): void {
+    Sleep::fake();
     $this->actingAs(createSuperadmin());
     User::factory()->count(11)->create();
 });
