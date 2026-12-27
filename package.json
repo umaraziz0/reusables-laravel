@@ -22,7 +22,7 @@
     "@inertiajs/vue3": "^3.12.0",
     "@laravel/passkeys": "^0.4.1",
     "@lucide/vue": "^1.94.0",
-    "@tanstack/vue-virtual": "^3.14.3",
+    "@tanstack/vue-virtual": "^3.14.4",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/vue": "0.1.0-beta.26",
     "@vueuse/core": "^15.1.0",
