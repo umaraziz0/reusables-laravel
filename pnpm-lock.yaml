@@ -327,8 +327,8 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1(prettier@3.10.3)
       skills:
-        specifier: ^1.11.0
-        version: 1.11.0
+        specifier: ^1.12.2
+        version: 1.12.2
       tailwindcss-debug-screens:
         specifier: ^3.0.1
         version: 3.0.1(tailwindcss@4.3.5)
@@ -2984,8 +2984,8 @@ packages:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
 
-  skills@1.11.0:
-    resolution: {integrity: sha512-vR7f/MGsM35UERuDF+puDh/7I4YtJEouYMnw1VplAeyvPLu9+sec4Cph6xsZbP0kUpQUEzczb1J5k1SUMFrfrw==}
+  skills@1.12.2:
+    resolution: {integrity: sha512-pXKuBx29GnNqtZcXRmb8tyHhk+IrV62UCLWG0ADeKcsEmlybkWjyy5LG9Lk+JOHBj8g8DmJDj/pKhh/tNoRbeQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -5559,7 +5559,7 @@ snapshots:
 
   sisteransi@2.0.1: {}
 
-  skills@1.11.0:
+  skills@1.12.2:
     dependencies:
       nostics: 1.4.0
       tar: 8.1.9

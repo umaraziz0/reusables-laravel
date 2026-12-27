@@ -61,7 +61,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-blade": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "skills": "^1.11.0",
+    "skills": "^1.12.2",
     "tailwindcss-debug-screens": "^3.0.1",
     "tsrs": "7.1.0",
     "vite": "catalog:",
