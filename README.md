@@ -192,7 +192,7 @@ This script automatically:
 - Installs Node dependencies via pnpm
 - Installs the Lefthook Git hooks
 - Builds the frontend (`pnpm run build`), which Inertia pages and the browser tests need
-- Installs the Laravel Boost guidelines & skills and the extra agent skills from `skills-lock.json`
+- Installs the Laravel Boost guidelines, skills & MCP server config and the extra agent skills from `skills-lock.json`
 
 In `local` (and in tests), the seeder creates two demo users with the password `placeholder`: `superadmin@example.com` (the `superadmin` role, which can open `/components` and the admin tools) and `test@example.com` (no role). Other environments only get the roles. Re-seed any time with `php artisan db:seed`.
 
@@ -229,10 +229,11 @@ If you prefer manual installation:
    pnpm run build
    ```
 
-5. **AI Agent Skills**
+5. **AI Agent Skills & MCP**
 
    ```bash
    php artisan boost:update -n
+   php artisan boost:install --mcp -n
    pnpm exec skills experimental_install --frozen-lockfile -a claude-code cursor opencode codex
    ```
 
