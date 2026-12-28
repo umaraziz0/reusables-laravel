@@ -176,7 +176,7 @@ When task B depends on task A, and A’s PR is not yet reviewed or merged into `
 
 Release notes and version bumps come from [Changesets](https://changesets.dev), not from commit messages. Each PR adds one changeset: a Markdown file in `.changeset/` that says what changed for someone reading the release notes.
 
-The `Changeset` workflow fails a PR that has no changeset. To skip the check for a PR that needs no release note, add the `no-changeset` label or an empty changeset.
+The `Changeset` workflow fails a PR that has no changeset. To skip the check for a PR that needs no release note, add the `no-changeset` label or an empty changeset. Dependabot PRs skip the check automatically.
 
 ### Adding a changeset
 

@@ -172,7 +172,7 @@ Run `starter:init` **before** `composer run setup`. Setup migrates and seeds the
 9. Change Github default branch from `main` to `dev`
 10. Push both the `dev` and `staging` branches: `git push --no-verify origin dev staging`
 11. Enable dependabot on Github repository
-12. Create the triage labels and the `no-changeset` label: `bash .github/scripts/setup-labels.sh` (needs an authenticated `gh`)
+12. Create the triage, `no-changeset` and `dependencies` labels: `bash .github/scripts/setup-labels.sh` (needs an authenticated `gh`)
 
 ### Express Setup
 

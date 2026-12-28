@@ -1,6 +1,6 @@
 # Requires a changeset on every PR (an empty one is fine) unless the PR has
 # the `no-changeset` label. The Version Packages PR consumes changesets, so it
-# is exempt. See .changeset/README.md.
+# is exempt, and so are Dependabot's PRs. See .changeset/README.md.
 
 name: Changeset
 
@@ -15,7 +15,8 @@ jobs:
   changeset:
     if: >-
       !contains(github.event.pull_request.labels.*.name, 'no-changeset') &&
-      !startsWith(github.head_ref, 'changeset-release/')
+      !startsWith(github.head_ref, 'changeset-release/') &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
