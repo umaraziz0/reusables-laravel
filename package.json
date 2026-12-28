@@ -67,7 +67,7 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "vize": "0.919.0"
+    "vize": "0.932.0"
   },
   "optionalDependencies": {
     "@laravel/multiplex": "^0.4.6",
