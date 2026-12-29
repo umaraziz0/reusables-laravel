@@ -113,6 +113,7 @@ defineOptions({
     :can-manage-two-factor="canManageTwoFactor"
     :requires-confirmation="requiresConfirmation"
     :two-factor-enabled="twoFactorEnabled"
+    :two-factor-setup-begun="twoFactorSetupBegun"
   />
 
   <ManagePasskeys

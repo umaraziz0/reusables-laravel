@@ -46,7 +46,10 @@ class SecurityController extends Controller
         if (Features::canManageTwoFactorAuthentication()) {
             $request->ensureStateIsValid();
 
-            $props['twoFactorEnabled']     = $request->user()->hasEnabledTwoFactorAuthentication();
+            $isTwoFactorEnabled = $request->user()->hasEnabledTwoFactorAuthentication();
+
+            $props['twoFactorEnabled']     = $isTwoFactorEnabled;
+            $props['twoFactorSetupBegun']  = ! $isTwoFactorEnabled && $request->user()->two_factor_secret !== null;
             $props['requiresConfirmation'] = Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm');
         }
 

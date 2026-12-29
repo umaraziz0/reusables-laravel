@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { ShieldCheck } from '@lucide/vue';
-import { onUnmounted, ref } from 'vue';
+import { onUnmounted, ref, watch } from 'vue';
 
 import Heading from '@/components/Heading.vue';
 import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
@@ -14,17 +14,27 @@ export type Props = {
   canManageTwoFactor?: boolean;
   requiresConfirmation?: boolean;
   twoFactorEnabled?: boolean;
+  /** The account has a setup secret that no code has confirmed yet. */
+  twoFactorSetupBegun?: boolean;
 };
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   canManageTwoFactor: false,
   requiresConfirmation: false,
   twoFactorEnabled: false,
+  twoFactorSetupBegun: false,
 });
 
 const { hasSetupData, clearTwoFactorAuthData } = useTwoFactorAuth();
 
 const showSetupModal = ref<boolean>(false);
+
+// The QR code, setup key and recovery codes on this page belong to the state they were loaded in. The
+// server also drops an unfinished setup by itself, on any later load of this page.
+watch(
+  () => [props.twoFactorEnabled, props.twoFactorSetupBegun],
+  () => clearTwoFactorAuthData(),
+);
 
 onUnmounted(() => clearTwoFactorAuthData());
 </script>
