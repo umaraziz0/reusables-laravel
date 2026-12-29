@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.22.0
+
+### Minor Changes
+
+- [#332](https://github.com/umaraziz0/reusables-laravel/pull/332) [`42732a3`](https://github.com/umaraziz0/reusables-laravel/commit/42732a30989a3aeb25ae7c6c22cd2d77bcb7face) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Tests now fail when code sleeps through Laravel's `Sleep` helper without `Sleep::fake()`, instead of silently skipping the wait. Add `Sleep::fake()` to tests that expect a sleep, including failed logins and password resets, which Laravel pads to a fixed duration.
+
+- [#329](https://github.com/umaraziz0/reusables-laravel/pull/329) [`f108e54`](https://github.com/umaraziz0/reusables-laravel/commit/f108e54eb9432cae88c7a57439c2bbbe5bcae19d) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Remove Laravel IDE Helper. `composer update` no longer rewrites your models. PHPStan reads their types from the migrations and `casts()`, so add a handwritten `@property` only where it can't, such as for models from packages.
+
+### Patch Changes
+
+- [#351](https://github.com/umaraziz0/reusables-laravel/pull/351) [`cf77cf0`](https://github.com/umaraziz0/reusables-laravel/commit/cf77cf028e7ebd41a244f4d3b683c02ee1ae49bf) Thanks [@umaraziz0](https://github.com/umaraziz0)! - `composer setup` now writes the Laravel Boost MCP config for Claude Code, Cursor, OpenCode and Codex, so agents in a fresh clone start with the Boost tools. In an existing clone without it, run `php artisan boost:install --mcp -n`.
+  
+  The template now includes the pre-production checklist that the README links to, at `docs/pre-production-checklist.md`. Keep completed copies out of public repositories.
+
+- [#354](https://github.com/umaraziz0/reusables-laravel/pull/354) [`49bbd5f`](https://github.com/umaraziz0/reusables-laravel/commit/49bbd5f0ef8fe569640bc12bc6fe14f6a842b6ad) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Uptime checks on `/up` get an answer again. The security page no longer shows recovery codes from before 2FA was turned off, or offers to continue a 2FA setup that has ended.
+
+- [#331](https://github.com/umaraziz0/reusables-laravel/pull/331) [`0f7765d`](https://github.com/umaraziz0/reusables-laravel/commit/0f7765dcc721c032de51a3e02787cb96da34e70c) Thanks [@umaraziz0](https://github.com/umaraziz0)! - Update Vize to 1.0.0-alpha.2, the first alpha of Vize v1. No config changes are needed.
+
 ## 0.21.0
 
 ### Minor Changes
